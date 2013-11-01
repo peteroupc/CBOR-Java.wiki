@@ -2,7 +2,7 @@
 
     public enum CBORType extends java.lang.Enum<CBORType>
 
-Represents a type that a CBOR Object can have.
+Represents a type that a CBOR object can have.
 ## Enum Constants
 
 * `Array`<br>
@@ -18,7 +18,7 @@ Represents a type that a CBOR Object can have.
 * `SimpleValue`<br>
   A "simple value" other than floating point values, true, and false.
 * `TextString`<br>
-  A text String.
+  A text string.
 
 ## Methods
 
@@ -41,7 +41,7 @@ A "simple value" other than floating point values, true, and false.
 An array of bytes.
 ### TextString
     public static final CBORType TextString
-A text String.
+A text string.
 ### Array
     public static final CBORType Array
 An array of CBOR objects.
@@ -55,4 +55,4 @@ A map of CBOR objects.
 ### valueOf
     public static CBORType valueOf(java.lang.String name)
 
-_Generated on 2013-11-01T08:45:33.916Z_
+_Generated on 2013-11-01T09:12:09.358Z_
