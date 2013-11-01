@@ -3,7 +3,7 @@
     public final class CBORObject extends java.lang.Object
 
 Represents an Object in Concise Binary Object Representation (CBOR) and contains methods for reading and writing CBOR data.  CBOR is defined in RFC 7049. <p> Thread Safety: CBOR objects that are numbers, "simple values", and text strings are immutable (their values can't be changed), so they are inherently safe for use by multiple threads. CBOR objects that are arrays, maps, and byte strings are mutable, but this class doesn't attempt to synchronize reads and writes to those objects by multiple threads, so those objects are not thread safe without such synchronization. </p>
-## Summary
+## Fields
 
 * `static CBORObject False`<br>
   Represents the value false.
@@ -13,160 +13,14 @@ Represents an Object in Concise Binary Object Representation (CBOR) and contains
   Represents the value true.
 * `static CBORObject Undefined`<br>
   Represents the value undefined.
-* `void Add(CBORObject obj)`<br>
-* `void Add(CBORObject key,
-   CBORObject value)`<br>
-* `java.math.BigInteger AsBigInteger()`<br>
-  Converts this Object to an arbitrary-length integer.
-* `boolean AsBoolean()`<br>
-  Returns false if this Object is False, Null, or Undefined; otherwise, true.
-* `byte AsByte()`<br>
-  Converts this Object to a byte.
-* `double AsDouble()`<br>
-  Converts this Object to a 64-bit floating point number.
-* `short AsInt16()`<br>
-  Converts this Object to a 16-bit signed integer.
-* `int AsInt32()`<br>
-  Converts this Object to a 32-bit signed integer.
-* `long AsInt64()`<br>
-  Converts this Object to a 64-bit signed integer.
-* `float AsSingle()`<br>
-  Converts this Object to a 32-bit floating point number.
-* `java.lang.String AsString()`<br>
-* `boolean ContainsKey(CBORObject key)`<br>
-  Determines whether a value of the given key exists in this Object.
-* `boolean equals(java.lang.Object obj)`<br>
-* `static CBORObject FromBytes(byte[] data)`<br>
-  Generates a CBOR Object from an array of CBOR-encoded bytes.
-* `static CBORObject FromJSONString(java.lang.String str)`<br>
-  Generates a CBOR Object from a String in JavaScript Object Notation (JSON) format.
-* `static CBORObject FromObject(java.math.BigInteger bigintValue)`<br>
-  Generates a CBOR Object from an arbitrary-precision integer.
-* `static CBORObject FromObject(boolean value)`<br>
-  Returns the CBOR true value or false value, depending on "value".
-* `static CBORObject FromObject(byte value)`<br>
-  Generates a CBOR Object from a byte.
-* `static CBORObject FromObject(byte[] value)`<br>
-  Generates a CBOR Object from a byte array.
-* `static CBORObject FromObject(CBORObject value)`<br>
-  Generates a CBOR Object from a CBOR Object.
-* `static CBORObject FromObject(CBORObject[] array)`<br>
-  Generates a CBOR Object from an array of CBOR objects.
-* `static CBORObject FromObject(char value)`<br>
-  Generates a CBOR String Object from a Unicode character.
-* `static CBORObject FromObject(double value)`<br>
-  Generates a CBOR Object from a 64-bit floating-point number.
-* `static CBORObject FromObject(float value)`<br>
-  Generates a CBOR Object from a 32-bit floating-point number.
-* `static CBORObject FromObject(int value)`<br>
-  Generates a CBOR Object from a 32-bit signed integer.
-* `static <T> CBORObject FromObject(java.util.List<T> value)`<br>
-  Generates a CBOR Object from an list of objects.
-* `static CBORObject FromObject(long value)`<br>
-  Generates a CBOR Object from a 64-bit signed integer.
-* `static <TKey,TValue> CBORObject FromObject(java.util.Map<TKey,TValue> dic)`<br>
-  Generates a CBOR Object from a map of objects.
-* `static CBORObject FromObject(java.lang.Object obj)`<br>
-  Generates a CBORObject from an arbitrary Object.
-* `static CBORObject FromObject(short value)`<br>
-  Generates a CBOR Object from a 16-bit signed integer.
-* `static CBORObject FromObject(java.lang.String stringValue)`<br>
-  Generates a CBOR Object from a String.
-* `static CBORObject FromObjectAndTag(java.lang.Object o,
-                java.math.BigInteger bigintTag)`<br>
-  Generates a CBOR Object from an arbitrary Object and gives the resulting Object a tag.
-* `static CBORObject FromObjectAndTag(java.lang.Object o,
-                int intTag)`<br>
-  Generates a CBOR Object from an arbitrary Object and gives the resulting Object a tag.
-* `CBORObject get(CBORObject key)`<br>
-  Gets the value of a CBOR Object in this map.
-* `CBORObject get(int index)`<br>
-  Gets the value of a CBOR Object by integer index in this array.
-* `CBORObject get(java.lang.String key)`<br>
-  Gets or sets the value of a CBOR Object in this map, using a String as the key.
-* `java.math.BigInteger getInnermostTag()`<br>
-  Gets the last defined tag for this CBOR data item, or 0 if the item is untagged.
-* `java.util.Collection<CBORObject> getKeys()`<br>
-  Gets a collection of the keys of this CBOR Object.
-* `int getSimpleValue()`<br>
-  Returns the simple value ID of this Object, or -1 if this Object is not a simple value (including if the value is a floating-point number).
-* `java.math.BigInteger[] GetTags()`<br>
-* `CBORType getType()`<br>
-  Gets the general data type of this CBOR Object.
-* `int hashCode()`<br>
-* `boolean isFalse()`<br>
-  Gets whether this value is a CBOR false value.
-* `boolean isNull()`<br>
-  Gets whether this value is a CBOR null value.
-* `boolean isTagged()`<br>
-  Gets whether this data item has at least one tag.
-* `boolean isTrue()`<br>
-  Gets whether this value is a CBOR true value.
-* `boolean isUndefined()`<br>
-  Gets whether this value is a CBOR undefined value.
-* `static CBORObject NewArray()`<br>
-  Creates a new empty CBOR array.
-* `static CBORObject NewMap()`<br>
-  Creates a new empty CBOR map.
-* `static CBORObject Read(java.io.InputStream stream)`<br>
-  Reads an Object in CBOR format from a data stream.
-* `boolean Remove(CBORObject obj)`<br>
-  If this Object is an array, removes the first instance of the specified item from the array.
-* `void set(CBORObject key,
-   CBORObject value)`<br>
-* `void set(int index,
-   CBORObject value)`<br>
-* `void set(java.lang.String key,
-   CBORObject value)`<br>
-* `int size()`<br>
-  Gets the number of keys in this map, or the number of items in this array, or 0 if this item is neither an array nor a map.
-* `byte[] ToBytes()`<br>
-  Gets the binary representation of this data item.
-* `java.lang.String ToJSONString()`<br>
-  Converts this Object to a JSON String.
-* `java.lang.String toString()`<br>
-  Returns this CBOR Object in String form.
-* `static void Write(java.math.BigInteger bigint,
-     java.io.OutputStream s)`<br>
-  Writes a big integer in CBOR format to a data stream.
-* `static void Write(boolean value,
-     java.io.OutputStream s)`<br>
-  Writes a Boolean value in CBOR format to a data stream.
-* `static void Write(byte value,
-     java.io.OutputStream s)`<br>
-  Writes a byte in CBOR format to a data stream.
-* `static void Write(char value,
-     java.io.OutputStream s)`<br>
-  Writes a Unicode character as a String in CBOR format to a data stream.
-* `static void Write(double value,
-     java.io.OutputStream s)`<br>
-  Writes a 64-bit floating-point number in CBOR format to a data stream.
-* `static void Write(float value,
-     java.io.OutputStream s)`<br>
-  Writes a 32-bit floating-point number in CBOR format to a data stream.
-* `static void Write(int value,
-     java.io.OutputStream s)`<br>
-  Writes a 32-bit signed integer in CBOR format to a data stream.
-* `static void Write(long value,
-     java.io.OutputStream s)`<br>
-  Writes a 64-bit unsigned integer in CBOR format to a data stream.
-* `static void Write(java.lang.Object o,
-     java.io.OutputStream s)`<br>
-  Writes an arbitrary Object to a CBOR data stream.
-* `static void Write(short value,
-     java.io.OutputStream s)`<br>
-  Writes a 16-bit signed integer in CBOR format to a data stream.
-* `static void Write(java.lang.String str,
-     java.io.OutputStream s)`<br>
-  Writes a String in CBOR format to a data stream.
-* `void WriteTo(java.io.OutputStream s)`<br>
-  Writes this CBOR Object to a data stream.
 
 ## Methods
 
 * `void Add(CBORObject obj)`<br>
+  Adds a new Object to the end of this array.
 * `void Add(CBORObject key,
    CBORObject value)`<br>
+  Adds a new Object to the end of this array.
 * `java.math.BigInteger AsBigInteger()`<br>
   Converts this Object to an arbitrary-length integer.
 * `boolean AsBoolean()`<br>
@@ -187,6 +41,7 @@ Represents an Object in Concise Binary Object Representation (CBOR) and contains
 * `boolean ContainsKey(CBORObject key)`<br>
   Determines whether a value of the given key exists in this Object.
 * `boolean equals(java.lang.Object obj)`<br>
+  Compares the equality of two CBOR objects.
 * `static CBORObject FromBytes(byte[] data)`<br>
   Generates a CBOR Object from an array of CBOR-encoded bytes.
 * `static CBORObject FromJSONString(java.lang.String str)`<br>
@@ -242,9 +97,11 @@ Represents an Object in Concise Binary Object Representation (CBOR) and contains
 * `int getSimpleValue()`<br>
   Returns the simple value ID of this Object, or -1 if this Object is not a simple value (including if the value is a floating-point number).
 * `java.math.BigInteger[] GetTags()`<br>
+  Gets a list of all tags, from outermost to innermost.
 * `CBORType getType()`<br>
   Gets the general data type of this CBOR Object.
 * `int hashCode()`<br>
+  Calculates the hash code of this Object.
 * `boolean isFalse()`<br>
   Gets whether this value is a CBOR false value.
 * `boolean isNull()`<br>
@@ -346,13 +203,25 @@ Gets whether this value is a CBOR null value.
 Gets whether this value is a CBOR undefined value.
 ### equals
     public boolean equals(java.lang.Object obj)
+Compares the equality of two CBOR objects.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
+
+**Parameters:**
+
+* <code>obj</code> - The Object to compare
+
+
+**Returns:**
+
+* true if the objects are equal; otherwise, false.
+
 ### hashCode
     public int hashCode()
+Calculates the hash code of this Object.
 
 **Overrides:**
 
@@ -386,6 +255,7 @@ Gets the number of keys in this map, or the number of items in this array, or 0 
 Gets whether this data item has at least one tag.
 ### GetTags
     public java.math.BigInteger[] GetTags()
+Gets a list of all tags, from outermost to innermost.
 ### getInnermostTag
     public java.math.BigInteger getInnermostTag()
 Gets the last defined tag for this CBOR data item, or 0 if the item is untagged.
@@ -414,7 +284,7 @@ Gets the value of a CBOR Object in this map.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The key is null (as opposed to CBORObject.Null
+* <code>java.lang.NullPointerException</code> - The key is null (as opposed to CBORObject.Null).
 
 ### set
     public void set(CBORObject key,
@@ -436,6 +306,23 @@ Returns the simple value ID of this Object, or -1 if this Object is not a simple
 ### Add
     public void Add(CBORObject key,
        CBORObject value)
+Adds a new Object to the end of this array.
+
+**Parameters:**
+
+* <code>obj</code> - A CBOR Object.
+
+
+**Throws:**
+
+* <code>java.lang.IllegalStateException</code> - This Object is not a map.
+
+* <code>java.lang.NullPointerException</code> - key or value is null (as opposed to CBORObject.Null).
+
+* <code>java.lang.IllegalArgumentException</code> - key already exists in this map.
+
+* <code>java.lang.IllegalStateException</code> - This Object is not a map.
+
 ### ContainsKey
     public boolean ContainsKey(CBORObject key)
 Determines whether a value of the given key exists in this Object.
@@ -449,8 +336,24 @@ Determines whether a value of the given key exists in this Object.
 
 * True if the given key is found, or false if the given key is not found or this Object is not a map.
 
+
+**Throws:**
+
+* <code>java.lang.NullPointerException</code> - key is null (as opposed to CBORObject.Null).
+
 ### Add
     public void Add(CBORObject obj)
+Adds a new Object to the end of this array.
+
+**Parameters:**
+
+* <code>obj</code> - A CBOR Object.
+
+
+**Throws:**
+
+* <code>java.lang.IllegalStateException</code> - This Object is not an array.
+
 ### Remove
     public boolean Remove(CBORObject obj)
 If this Object is an array, removes the first instance of the specified item from the array.  If this Object is a map, removes the item with the given key from the map.
@@ -641,9 +544,7 @@ Writes this CBOR Object to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(long value,
@@ -662,9 +563,7 @@ Writes a 64-bit unsigned integer in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(int value,
@@ -683,9 +582,7 @@ Writes a 32-bit signed integer in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(short value,
@@ -704,9 +601,7 @@ Writes a 16-bit signed integer in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(char value,
@@ -725,9 +620,7 @@ Writes a Unicode character as a String in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(boolean value,
@@ -746,9 +639,7 @@ Writes a Boolean value in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(byte value,
@@ -767,9 +658,7 @@ Writes a byte in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(float value,
@@ -788,9 +677,7 @@ Writes a 32-bit floating-point number in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### Write
     public static void Write(double value,
@@ -809,9 +696,7 @@ Writes a 64-bit floating-point number in CBOR format to a data stream.
 
 * <code>java.lang.NullPointerException</code> - s is null.
 
-* <code>System.IOException</code> - An I/O error occurred.
-
-* <code>java.io.IOException</code>
+* <code>java.io.IOException</code> - An I/O error occurred.
 
 ### ToBytes
     public byte[] ToBytes()
@@ -844,7 +729,7 @@ Generates a CBOR Object from a String in JavaScript Object Notation (JSON) forma
 
 **Parameters:**
 
-* <code>str</code> - 
+* <code>str</code> - A String in JSON format.
 
 ### ToJSONString
     public java.lang.String ToJSONString()
@@ -1064,4 +949,4 @@ Returns this CBOR Object in String form. The format is intended to be human-read
 * A text representation of this Object.
 
 
-_Generated on 2013-11-01T08:24:41.855Z_
+_Generated on 2013-11-01T08:45:33.217Z_

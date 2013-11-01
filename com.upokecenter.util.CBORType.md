@@ -55,4 +55,4 @@ A map of CBOR objects.
 ### valueOf
     public static CBORType valueOf(java.lang.String name)
 
-_Generated on 2013-11-01T08:24:42.182Z_
+_Generated on 2013-11-01T08:45:33.916Z_
