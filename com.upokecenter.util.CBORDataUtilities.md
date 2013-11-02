@@ -1,0 +1,194 @@
+# com.upokecenter.util.CBORDataUtilities
+
+    public final class CBORDataUtilities extends Object
+
+Contains methods useful for reading and writing strings and parsing
+ numbers.
+## Methods
+
+* `static long GetUtf8Length(String s,
+             boolean replace)`<br>
+  Calculates the number of bytes needed to encode a string in UTF-8.
+* `static CBORObject ParseJSONNumber(String str,
+               boolean integersOnly,
+               boolean positiveOnly)`<br>
+  Parses a number whose format follows the JSON specification (RFC
+ 4627).
+* `static int ReadUtf8(InputStream stream,
+        int byteLength,
+        StringBuilder builder,
+        boolean replace)`<br>
+  Reads a string in UTF-8 encoding from a data stream.
+* `static int ReadUtf8FromBytes(byte[] data,
+                 int offset,
+                 int byteLength,
+                 StringBuilder builder,
+                 boolean replace)`<br>
+  Reads a string in UTF-8 encoding from a byte array.
+* `static int WriteUtf8(String str,
+         OutputStream stream,
+         boolean replace)`<br>
+  Writes a string in UTF-8 encoding to a data stream.
+
+## Method Details
+
+### GetUtf8Length
+    public static long GetUtf8Length(String s,
+                 boolean replace)
+Calculates the number of bytes needed to encode a string in UTF-8.
+
+**Parameters:**
+
+* <code>s</code> - A Unicode string.
+
+* <code>replace</code> - If true, treats unpaired surrogate code points as
+ replacement characters (U+FFFD) instead, meaning each one takes
+ 3 UTF-8 bytes. If false, stops processing when an unpaired surrogate
+ code point is reached.
+
+
+**Returns:**
+
+* The number of bytes needed to encode the given string in UTF-8,
+ or -1 if the string contains an unpaired surrogate code point and "replace"
+ is false.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "s" is null.
+
+### WriteUtf8
+    public static int WriteUtf8(String str,
+            OutputStream stream,
+            boolean replace)
+                     throws IOException
+Writes a string in UTF-8 encoding to a data stream.
+
+**Parameters:**
+
+* <code>str</code> - A string to write.
+
+* <code>stream</code> - A writable data stream.
+
+* <code>replace</code> - If true, replaces unpaired surrogate code points
+ with the replacement character (U+FFFD). If false, stops processing
+ when an unpaired surrogate code point is seen.
+
+
+**Returns:**
+
+* 0 if the entire string was written; or -1 if the string contains
+ an unpaired surrogate code point and "replace" is false.
+
+
+**Throws:**
+
+* <code>IOException</code>
+
+### ReadUtf8FromBytes
+    public static int ReadUtf8FromBytes(byte[] data,
+                    int offset,
+                    int byteLength,
+                    StringBuilder builder,
+                    boolean replace)
+Reads a string in UTF-8 encoding from a byte array.
+
+**Parameters:**
+
+* <code>data</code> - A byte array containing a UTF-8 string
+
+* <code>offset</code> - Offset into the byte array to start reading
+
+* <code>byteLength</code> - Length, in bytes, of the UTF-8 string
+
+* <code>builder</code> - A string builder object where the resulting string
+ will be stored.
+
+* <code>replace</code> - If true, replaces invalid encoding with the replacement
+ character (U+FFFD). If false, stops processing when an unpaired
+ surrogate code point is seen.
+
+
+**Returns:**
+
+* 0 if the entire string was read without errors, or -1 if the
+ string is not valid UTF-8 and "replace" is false.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "data" is null or "builder"
+ is null.
+
+* <code>IllegalArgumentException</code> - "offset" is less than 0, "byteLength"
+ is less than 0, or offset plus byteLength is greater than the length
+ of "data".
+
+### ReadUtf8
+    public static int ReadUtf8(InputStream stream,
+           int byteLength,
+           StringBuilder builder,
+           boolean replace)
+                    throws IOException
+Reads a string in UTF-8 encoding from a data stream.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+* <code>byteLength</code> - The length, in bytes, of the string. If this is less
+ than 0, this function will read until the end of the stream.
+
+* <code>builder</code> - A string builder object where the resulting string
+ will be stored.
+
+* <code>replace</code> - If true, replaces invalid encoding with the replacement
+ character (U+FFFD). If false, stops processing when an unpaired
+ surrogate code point is seen.
+
+
+**Returns:**
+
+* 0 if the entire string was read without errors, -1 if the string
+ is not valid UTF-8 and "replace" is false (even if the end of the stream
+ is reached), or -2 if the end of the stream was reached before the entire
+ string was read.
+
+
+**Throws:**
+
+* <code>IOException</code> - An I/O error occurred.
+
+* <code>NullPointerException</code> - "stream" is null or "builder"
+ is null.
+
+### ParseJSONNumber
+    public static CBORObject ParseJSONNumber(String str,
+                         boolean integersOnly,
+                         boolean positiveOnly)
+Parses a number whose format follows the JSON specification (RFC
+ 4627). Roughly speaking, a valid number consists of an optional minus
+ sign, one or more digits (starting with 1 to 9 unless the only digit
+ is 0), an optional decimal point with one or more digits, and an optional
+ letter E or e with one or more digits (the exponent).
+
+**Parameters:**
+
+* <code>str</code> - A string to parse.
+
+* <code>integersOnly</code> - If true, no decimal points are allowed in the
+ string.
+
+* <code>positiveOnly</code> - If true, only positive numbers are allowed (the
+ leading minus is disallowed).
+
+
+**Returns:**
+
+* A CBOR object that represents the parsed number, or null if
+ the exponent is less than -(2^64) or greater than 2^64-1 or if the entire
+ string does not represent a valid number.
+
+
+_Generated on 2013-11-02T16:51:52.688Z_

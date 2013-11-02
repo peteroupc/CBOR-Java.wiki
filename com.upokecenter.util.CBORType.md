@@ -1,6 +1,6 @@
 # com.upokecenter.util.CBORType
 
-    public enum CBORType extends java.lang.Enum<CBORType>
+    public enum CBORType extends Enum<CBORType>
 
 Represents a type that a CBOR object can have.
 ## Enum Constants
@@ -14,7 +14,8 @@ Represents a type that a CBOR object can have.
 * `Map`<br>
   A map of CBOR objects.
 * `Number`<br>
-  A number of any kind, including integers, big integers, floating point numbers, and decimal fractions.
+  A number of any kind, including integers, big integers, floating
+ point numbers, and decimal fractions.
 * `SimpleValue`<br>
   A "simple value" other than floating point values, true, and false.
 * `TextString`<br>
@@ -22,14 +23,16 @@ Represents a type that a CBOR object can have.
 
 ## Methods
 
-* `static CBORType valueOf(java.lang.String name)`<br>
+* `static CBORType valueOf(String name)`<br>
 * `static CBORType[] values()`<br>
 
 ## Enum Constant Details
 
 ### Number
     public static final CBORType Number
-A number of any kind, including integers, big integers, floating point numbers, and decimal fractions.  The floating-point value Not-a-Number is also included in the Number type.
+A number of any kind, including integers, big integers, floating
+ point numbers, and decimal fractions. The floating-point value
+ Not-a-Number is also included in the Number type.
 ### Boolean
     public static final CBORType Boolean
 The simple values true and false.
@@ -53,6 +56,6 @@ A map of CBOR objects.
 ### values
     public static CBORType[] values()
 ### valueOf
-    public static CBORType valueOf(java.lang.String name)
+    public static CBORType valueOf(String name)
 
-_Generated on 2013-11-01T09:12:09.358Z_
+_Generated on 2013-11-02T16:51:53.788Z_

@@ -1,21 +1,21 @@
 # com.upokecenter.util.CBORException
 
-    public class CBORException extends java.lang.RuntimeException
+    public class CBORException extends RuntimeException
 
 Description of CBORException.
 ## Methods
 
 * `CBORException()`<br>
-* `CBORException(java.lang.String message)`<br>
-* `CBORException(java.lang.String message,
-             java.lang.Throwable innerException)`<br>
+* `CBORException(String message)`<br>
+* `CBORException(String message,
+             Throwable innerException)`<br>
 
 ## Constructors
 
 * `CBORException()`<br>
-* `CBORException(java.lang.String message)`<br>
-* `CBORException(java.lang.String message,
-             java.lang.Throwable innerException)`<br>
+* `CBORException(String message)`<br>
+* `CBORException(String message,
+             Throwable innerException)`<br>
 
 
-_Generated on 2013-11-01T09:12:08.129Z_
+_Generated on 2013-11-02T16:51:52.992Z_
