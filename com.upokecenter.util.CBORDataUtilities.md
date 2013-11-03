@@ -6,9 +6,20 @@ Contains methods useful for reading and writing strings and parsing
  numbers.
 ## Methods
 
+* `static byte[] GetUtf8Bytes(String str,
+            boolean replace)`<br>
+  Encodes a string in UTF-8 as a byte array.
 * `static long GetUtf8Length(String s,
              boolean replace)`<br>
   Calculates the number of bytes needed to encode a string in UTF-8.
+* `static String GetUtf8String(byte[] bytes,
+             boolean replace)`<br>
+  Generates a text string from a UTF-8 byte array.
+* `static String GetUtf8String(byte[] bytes,
+             int offset,
+             int byteLength,
+             boolean replace)`<br>
+  Generates a text string from a portion of a UTF-8 byte array.
 * `static CBORObject ParseJSONNumber(String str,
                boolean integersOnly,
                boolean positiveOnly)`<br>
@@ -31,6 +42,91 @@ Contains methods useful for reading and writing strings and parsing
   Writes a string in UTF-8 encoding to a data stream.
 
 ## Method Details
+
+### GetUtf8String
+    public static String GetUtf8String(byte[] bytes,
+                   boolean replace)
+Generates a text string from a UTF-8 byte array.
+
+**Parameters:**
+
+* <code>bytes</code> - A byte array containing text encoded in UTF-8.
+
+* <code>replace</code> - If true, replaces invalid encoding with the replacement
+ character (U+FFFD). If false, stops processing when invalid UTF-8
+ is seen.
+
+
+**Returns:**
+
+* A string represented by the UTF-8 byte array.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "bytes" is null.
+
+* <code>IllegalArgumentException</code> - The string is not valid UTF-8
+ and "replace" is false
+
+### GetUtf8String
+    public static String GetUtf8String(byte[] bytes,
+                   int offset,
+                   int byteLength,
+                   boolean replace)
+Generates a text string from a portion of a UTF-8 byte array.
+
+**Parameters:**
+
+* <code>bytes</code> - A byte array containing text encoded in UTF-8.
+
+* <code>offset</code> - Offset into the byte array to start reading
+
+* <code>byteLength</code> - Length, in bytes, of the UTF-8 string
+
+* <code>replace</code> - If true, replaces invalid encoding with the replacement
+ character (U+FFFD). If false, stops processing when invalid UTF-8
+ is seen.
+
+
+**Returns:**
+
+* A string represented by the UTF-8 byte array.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "bytes" is null.
+
+* <code>IllegalArgumentException</code> - The portion of the byte array
+ is not valid UTF-8 and "replace" is false
+
+### GetUtf8Bytes
+    public static byte[] GetUtf8Bytes(String str,
+                  boolean replace)
+Encodes a string in UTF-8 as a byte array.
+
+**Parameters:**
+
+* <code>str</code> - A text string.
+
+* <code>replace</code> - If true, replaces unpaired surrogate code points
+ with the replacement character (U+FFFD). If false, stops processing
+ when an unpaired surrogate code point is seen.
+
+
+**Returns:**
+
+* The string encoded in UTF-8.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "str" is null.
+
+* <code>IllegalArgumentException</code> - The string contains an unpaired
+ surrogate code point and "replace" is false, or an internal error
+ occurred.
 
 ### GetUtf8Length
     public static long GetUtf8Length(String s,
@@ -106,8 +202,8 @@ Reads a string in UTF-8 encoding from a byte array.
  will be stored.
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
- character (U+FFFD). If false, stops processing when an unpaired
- surrogate code point is seen.
+ character (U+FFFD). If false, stops processing when invalid UTF-8
+ is seen.
 
 
 **Returns:**
@@ -190,5 +286,3 @@ Parses a number whose format follows the JSON specification (RFC
  the exponent is less than -(2^64) or greater than 2^64-1 or if the entire
  string does not represent a valid number.
 
-
-_Generated on 2013-11-02T16:51:52.688Z_

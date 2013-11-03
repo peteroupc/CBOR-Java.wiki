@@ -1084,5 +1084,3 @@ Returns this CBOR object in string form. The format is intended to
 
 * A text representation of this object.
 
-
-_Generated on 2013-11-02T16:51:53.461Z_

@@ -17,5 +17,3 @@ Description of CBORException.
 * `CBORException(String message,
              Throwable innerException)`<br>
 
-
-_Generated on 2013-11-02T16:51:52.992Z_

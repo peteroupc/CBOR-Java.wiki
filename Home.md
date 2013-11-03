@@ -1,5 +1,10 @@
 # API Documentation
 
+* [com.upokecenter.util.BEncoding](wiki/com.upokecenter.util.BEncoding) - 
+Contains methods for reading and writing objects represented in
+ BEncode, a serialization format used in the BitTorrent protocol.
+
+
 * [com.upokecenter.util.CBORDataUtilities](wiki/com.upokecenter.util.CBORDataUtilities) - 
 Contains methods useful for reading and writing strings and parsing
  numbers.
@@ -18,5 +23,3 @@ Represents a type that a CBOR object can have.
 Description of CBORException.
 
 
-
-_Generated on 2013-11-02T16:51:54.062Z_

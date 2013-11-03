@@ -57,5 +57,3 @@ A map of CBOR objects.
     public static CBORType[] values()
 ### valueOf
     public static CBORType valueOf(String name)
-
-_Generated on 2013-11-02T16:51:53.788Z_
