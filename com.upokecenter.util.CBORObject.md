@@ -50,10 +50,12 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets the value of this object as a string object.
 * `boolean ContainsKey(CBORObject key)`<br>
   Determines whether a value of the given key exists in this object.
+* `static CBORObject DecodeFromBytes(byte[] data)`<br>
+  Generates a CBOR object from an array of CBOR-encoded bytes.
+* `byte[] EncodeToBytes()`<br>
+  Gets the binary representation of this data item.
 * `boolean equals(Object obj)`<br>
   Compares the equality of two CBOR objects.
-* `static CBORObject FromBytes(byte[] data)`<br>
-  Generates a CBOR object from an array of CBOR-encoded bytes.
 * `static CBORObject FromJSONString(String str)`<br>
   Generates a CBOR object from a string in JavaScript Object Notation
  (JSON) format.
@@ -152,8 +154,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `int size()`<br>
   Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
-* `byte[] ToBytes()`<br>
-  Gets the binary representation of this data item.
 * `String ToJSONString()`<br>
   Converts this object to a JSON string.
 * `String toString()`<br>
@@ -251,8 +251,8 @@ Calculates the hash code of this object.
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
-### FromBytes
-    public static CBORObject FromBytes(byte[] data)
+### DecodeFromBytes
+    public static CBORObject DecodeFromBytes(byte[] data)
 Generates a CBOR object from an array of CBOR-encoded bytes.
 
 **Parameters:**
@@ -813,8 +813,8 @@ Writes a 64-bit floating-point number in CBOR format to a data stream.
 
 * <code>IOException</code> - An I/O error occurred.
 
-### ToBytes
-    public byte[] ToBytes()
+### EncodeToBytes
+    public byte[] EncodeToBytes()
 Gets the binary representation of this data item.
 
 **Returns:**
