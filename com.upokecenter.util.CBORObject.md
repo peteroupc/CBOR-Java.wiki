@@ -1,6 +1,6 @@
 # com.upokecenter.util.CBORObject
 
-    public final class CBORObject extends Object
+    public final class CBORObject extends Object implements Comparable<CBORObject>
 
 Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data. CBOR is defined
@@ -30,12 +30,14 @@ Represents an object in Concise Binary Object Representation (CBOR)
    CBORObject value)`<br>
   Adds a new object to the end of this array.
 * `BigInteger AsBigInteger()`<br>
-  Converts this object to an arbitrary-length integer.
+  Converts this object to an arbitrary-precision integer.
 * `boolean AsBoolean()`<br>
   Returns false if this object is False, Null, or Undefined; otherwise,
  true.
 * `byte AsByte()`<br>
   Converts this object to a byte.
+* `DecimalFraction AsDecimalFraction()`<br>
+  Converts this object to a decimal fraction.
 * `double AsDouble()`<br>
   Converts this object to a 64-bit floating point number.
 * `short AsInt16()`<br>
@@ -48,6 +50,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to a 32-bit floating point number.
 * `String AsString()`<br>
   Gets the value of this object as a string object.
+* `int compareTo(CBORObject other)`<br>
+  Compares two CBOR objects.
 * `boolean ContainsKey(CBORObject key)`<br>
   Determines whether a value of the given key exists in this object.
 * `static CBORObject DecodeFromBytes(byte[] data)`<br>
@@ -225,6 +229,34 @@ Gets whether this value is a CBOR null value.
 ### isUndefined
     public boolean isUndefined()
 Gets whether this value is a CBOR undefined value.
+### compareTo
+    public int compareTo(CBORObject other)
+Compares two CBOR objects. <p>In this implementation:</p> <ul>
+ <li>If either value is true, it is treated as the number 1.</li> <li>If
+ either value is false, null, or the undefined value, it is treated
+ as the number 0.</li> <li>If both objects are numbers, their mathematical
+ values are compared.</li> <li>If both objects are arrays, each element
+ is compared. If one array is shorter than the other and the other array
+ begins with that array (for the purposes of comparison), the shorter
+ array is considered less than the longer array.</li> <li>If both
+ objects are maps, returns 0.</li> </ul>
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;CBORObject&gt;</code>
+
+
+**Parameters:**
+
+* <code>other</code> - A value to compare with.
+
+
+**Returns:**
+
+* Less than 0, if this value is less than the other object; or
+ 0, if both values are equal; or greater than 0, if this value is less
+ than the other object or if the other object is null.
+
 ### equals
     public boolean equals(Object obj)
 Compares the equality of two CBOR objects.
@@ -469,6 +501,20 @@ Converts this object to a 64-bit floating point number.
 * <code>IllegalStateException</code> - This object's type is
  not a number type.
 
+### AsDecimalFraction
+    public DecimalFraction AsDecimalFraction()
+Converts this object to a decimal fraction.
+
+**Returns:**
+
+* A decimal fraction for this object's value.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object's type is
+ not a number type.
+
 ### AsSingle
     public float AsSingle()
 Converts this object to a 32-bit floating point number.
@@ -485,8 +531,8 @@ Converts this object to a 32-bit floating point number.
 
 ### AsBigInteger
     public BigInteger AsBigInteger()
-Converts this object to an arbitrary-length integer. Floating point
- values are truncated to an integer.
+Converts this object to an arbitrary-precision integer. Floating
+ point values are truncated to an integer.
 
 **Returns:**
 

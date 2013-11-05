@@ -15,6 +15,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data.
 
 
+* [com.upokecenter.util.DecimalFraction](wiki/com.upokecenter.util.DecimalFraction) - 
+Represents an arbitrary-precision decimal floating-point number.
+
+
 * [com.upokecenter.util.CBORType](wiki/com.upokecenter.util.CBORType) - 
 Represents a type that a CBOR object can have.
 

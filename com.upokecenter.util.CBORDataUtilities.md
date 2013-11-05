@@ -20,6 +20,9 @@ Contains methods useful for reading and writing strings and parsing
              int byteLength,
              boolean replace)`<br>
   Generates a text string from a portion of a UTF-8 byte array.
+* `static CBORObject ParseJSONNumber(String str)`<br>
+  Parses a number whose format follows the JSON specification See #ParseJSONNumber(str,
+ integersOnly, parseOnly) for more information.
 * `static CBORObject ParseJSONNumber(String str,
                boolean integersOnly,
                boolean positiveOnly)`<br>
@@ -258,6 +261,22 @@ Reads a string in UTF-8 encoding from a data stream.
 
 * <code>NullPointerException</code> - "stream" is null or "builder"
  is null.
+
+### ParseJSONNumber
+    public static CBORObject ParseJSONNumber(String str)
+Parses a number whose format follows the JSON specification See #ParseJSONNumber(str,
+ integersOnly, parseOnly) for more information.
+
+**Parameters:**
+
+* <code>str</code> - A string to parse.
+
+
+**Returns:**
+
+* A CBOR object that represents the parsed number, or null if
+ the exponent is less than -(2^64) or greater than 2^64-1 or if the entire
+ string does not represent a valid number.
 
 ### ParseJSONNumber
     public static CBORObject ParseJSONNumber(String str,
