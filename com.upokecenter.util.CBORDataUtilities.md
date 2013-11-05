@@ -6,6 +6,9 @@ Contains methods useful for reading and writing strings and parsing
  numbers.
 ## Methods
 
+* `static int CodePointCompare(String strA,
+                String strB)`<br>
+  Compares two strings in Unicode code point order.
 * `static byte[] GetUtf8Bytes(String str,
             boolean replace)`<br>
   Encodes a string in UTF-8 as a byte array.
@@ -156,6 +159,28 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 **Throws:**
 
 * <code>NullPointerException</code> - "s" is null.
+
+### CodePointCompare
+    public static int CodePointCompare(String strA,
+                   String strB)
+Compares two strings in Unicode code point order. Unpaired surrogates
+ are treated as individual code points.
+
+**Parameters:**
+
+* <code>a</code> - The first string.
+
+* <code>b</code> - The second string.
+
+
+**Returns:**
+
+* A value indicating which string is "less" or "greater". 0:
+ Both strings are equal or null. Less than 0: a is null and b isn't; or
+ the first code point that's different is less in A than in B; or b starts
+ with a and is longer than a. Greater than 0: b is null and a isn't; or the
+ first code point that's different is greater in A than in B; or a starts
+ with b and is longer than b.
 
 ### WriteUtf8
     public static int WriteUtf8(String str,

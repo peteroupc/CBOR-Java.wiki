@@ -77,6 +77,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from an array of CBOR objects.
 * `static CBORObject FromObject(char value)`<br>
   Generates a CBOR string object from a Unicode character.
+* `static CBORObject FromObject(DecimalFraction decfrac)`<br>
+  Generates a CBOR object from a decimal fraction.
 * `static CBORObject FromObject(double value)`<br>
   Generates a CBOR object from a 64-bit floating-point number.
 * `static CBORObject FromObject(float value)`<br>
@@ -239,7 +241,8 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul>
  is compared. If one array is shorter than the other and the other array
  begins with that array (for the purposes of comparison), the shorter
  array is considered less than the longer array.</li> <li>If both
- objects are maps, returns 0.</li> </ul>
+ objects are strings, compares each string code-point by code-point.</li>
+ <li>If both objects are maps, returns 0.</li> </ul>
 
 **Specified by:**
 
@@ -944,6 +947,19 @@ Generates a CBOR object from an arbitrary-precision integer.
 * A CBOR number object.
 
 ### FromObject
+    public static CBORObject FromObject(DecimalFraction decfrac)
+Generates a CBOR object from a decimal fraction.
+
+**Parameters:**
+
+* <code>bigintValue</code> - An arbitrary-precision decimal number.
+
+
+**Returns:**
+
+* A CBOR number object.
+
+### FromObject
     public static CBORObject FromObject(String stringValue)
 Generates a CBOR object from a string.
 
@@ -986,7 +1002,8 @@ Generates a CBOR object from a 32-bit floating-point number.
 Generates a CBOR object from a 64-bit floating-point number.
 ### FromObject
     public static CBORObject FromObject(byte[] value)
-Generates a CBOR object from a byte array. The byte array is not copied.
+Generates a CBOR object from a byte array. The byte array is copied
+ to a new byte array.
 
 **Parameters:**
 
@@ -995,8 +1012,8 @@ Generates a CBOR object from a byte array. The byte array is not copied.
 
 **Returns:**
 
-* A CBOR object that uses the byte array, or CBORObject.Null
- if stringValue is null.
+* A CBOR object where each byte of the given byte array is copied
+ to a new array, or CBORObject.Null if stringValue is null.
 
 
 **Throws:**
