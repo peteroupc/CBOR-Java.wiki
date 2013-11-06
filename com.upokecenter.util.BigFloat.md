@@ -26,8 +26,13 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
 * `int signum()`<br>
 * `BigFloat Subtract(BigFloat decfrac)`<br>
+* `BigInteger ToBigInteger()`<br>
+* `double ToDouble()`<br>
+  Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
 * `String ToPlainString()`<br>
+* `float ToSingle()`<br>
+  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
 
 ## Constructors
@@ -82,6 +87,26 @@ Represents an arbitrary-precision binary floating-point number.
     public static BigFloat FromSingle(float flt)
 ### FromDouble
     public static BigFloat FromDouble(double dbl)
+### ToBigInteger
+    public BigInteger ToBigInteger()
+### ToSingle
+    public float ToSingle()
+Converts this value to a 32-bit floating-point number. The half-up
+ rounding mode is used.
+
+**Returns:**
+
+* The closest 32-bit floating-point number to this value.
+
+### ToDouble
+    public double ToDouble()
+Converts this value to a 64-bit floating-point number. The half-up
+ rounding mode is used.
+
+**Returns:**
+
+* The closest 64-bit floating-point number to this value.
+
 ### toString
     public String toString()
 

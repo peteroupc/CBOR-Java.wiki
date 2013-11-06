@@ -26,8 +26,11 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
 * `int signum()`<br>
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
+* `BigInteger ToBigInteger()`<br>
+* `double ToDouble()`<br>
 * `String ToEngineeringString()`<br>
 * `String ToPlainString()`<br>
+* `float ToSingle()`<br>
 * `String toString()`<br>
 
 ## Constructors
@@ -76,6 +79,12 @@ Represents an arbitrary-precision decimal floating-point number.
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;DecimalFraction&gt;</code>
 
+### ToBigInteger
+    public BigInteger ToBigInteger()
+### ToSingle
+    public float ToSingle()
+### ToDouble
+    public double ToDouble()
 ### FromSingle
     public static DecimalFraction FromSingle(float flt)
 ### FromDouble
