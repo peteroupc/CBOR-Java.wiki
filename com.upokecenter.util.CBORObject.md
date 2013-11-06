@@ -69,7 +69,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Returns the CBOR true value or false value, depending on "value".
 * `static CBORObject FromObject(byte value)`<br>
   Generates a CBOR object from a byte.
-* `static CBORObject FromObject(byte[] value)`<br>
+* `static CBORObject FromObject(byte[] bytes)`<br>
   Generates a CBOR object from a byte array.
 * `static CBORObject FromObject(CBORObject value)`<br>
   Generates a CBOR object from a CBOR object.
@@ -242,7 +242,9 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul>
  begins with that array (for the purposes of comparison), the shorter
  array is considered less than the longer array.</li> <li>If both
  objects are strings, compares each string code-point by code-point.</li>
- <li>If both objects are maps, returns 0.</li> </ul>
+ <li>If both objects are maps, returns 0.</li> <li>If each object
+ is a different type, then they are sorted by their type number, in the
+ order given for the CBORType enumeration.</li> </ul>
 
 **Specified by:**
 
@@ -534,8 +536,8 @@ Converts this object to a 32-bit floating point number.
 
 ### AsBigInteger
     public BigInteger AsBigInteger()
-Converts this object to an arbitrary-precision integer. Floating
- point values are truncated to an integer.
+Converts this object to an arbitrary-precision integer. Fractional
+ values are truncated to an integer.
 
 **Returns:**
 
@@ -1001,7 +1003,7 @@ Generates a CBOR object from a 32-bit floating-point number.
     public static CBORObject FromObject(double value)
 Generates a CBOR object from a 64-bit floating-point number.
 ### FromObject
-    public static CBORObject FromObject(byte[] value)
+    public static CBORObject FromObject(byte[] bytes)
 Generates a CBOR object from a byte array. The byte array is copied
  to a new byte array.
 
@@ -1013,13 +1015,7 @@ Generates a CBOR object from a byte array. The byte array is copied
 **Returns:**
 
 * A CBOR object where each byte of the given byte array is copied
- to a new array, or CBORObject.Null if stringValue is null.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The string contains an unpaired
- surrogate code point.
+ to a new array, or CBORObject.Null if "bytes" is null.
 
 ### FromObject
     public static CBORObject FromObject(CBORObject[] array)

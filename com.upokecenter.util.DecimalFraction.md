@@ -14,6 +14,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
 * `int compareTo(DecimalFraction decfrac)`<br>
 * `boolean equals(Object obj)`<br>
+* `static DecimalFraction FromDouble(double dbl)`<br>
+* `static DecimalFraction FromSingle(float flt)`<br>
 * `BigInteger getExponent()`<br>
 * `BigInteger getMantissa()`<br>
 * `int hashCode()`<br>
@@ -78,6 +80,10 @@ Represents an arbitrary-precision decimal floating-point number.
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;DecimalFraction&gt;</code>
 
+### FromSingle
+    public static DecimalFraction FromSingle(float flt)
+### FromDouble
+    public static DecimalFraction FromDouble(double dbl)
 ### toString
     public String toString()
 
