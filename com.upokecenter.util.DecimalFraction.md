@@ -14,6 +14,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
 * `int compareTo(DecimalFraction decfrac)`<br>
 * `boolean equals(Object obj)`<br>
+* `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
 * `static DecimalFraction FromDouble(double dbl)`<br>
 * `static DecimalFraction FromSingle(float flt)`<br>
 * `BigInteger getExponent()`<br>
@@ -21,9 +22,6 @@ Represents an arbitrary-precision decimal floating-point number.
 * `int hashCode()`<br>
 * `boolean isZero()`<br>
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
-* `BigInteger RescaleByExponentDiff(BigInteger mantissa,
-                     BigInteger e1,
-                     BigInteger e2)`<br>
 * `int signum()`<br>
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
 * `String ToEngineeringString()`<br>
@@ -59,10 +57,6 @@ Represents an arbitrary-precision decimal floating-point number.
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
-### RescaleByExponentDiff
-    public BigInteger RescaleByExponentDiff(BigInteger mantissa,
-                               BigInteger e1,
-                               BigInteger e2)
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac)
 ### Subtract
@@ -84,6 +78,8 @@ Represents an arbitrary-precision decimal floating-point number.
     public static DecimalFraction FromSingle(float flt)
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
+### FromBigFloat
+    public static DecimalFraction FromBigFloat(BigFloat bigfloat)
 ### toString
     public String toString()
 

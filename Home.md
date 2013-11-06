@@ -5,6 +5,10 @@ Contains methods for reading and writing objects represented in
  BEncode, a serialization format used in the BitTorrent protocol.
 
 
+* [com.upokecenter.util.BigFloat](wiki/com.upokecenter.util.BigFloat) - 
+Represents an arbitrary-precision binary floating-point number.
+
+
 * [com.upokecenter.util.CBORDataUtilities](wiki/com.upokecenter.util.CBORDataUtilities) - 
 Contains methods useful for reading and writing strings and parsing
  numbers.

@@ -29,6 +29,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `void Add(CBORObject key,
    CBORObject value)`<br>
   Adds a new object to the end of this array.
+* `BigFloat AsBigFloat()`<br>
+  Converts this object to an arbitrary-precision binary floating
+ point number.
 * `BigInteger AsBigInteger()`<br>
   Converts this object to an arbitrary-precision integer.
 * `boolean AsBoolean()`<br>
@@ -63,6 +66,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject FromJSONString(String str)`<br>
   Generates a CBOR object from a string in JavaScript Object Notation
  (JSON) format.
+* `static CBORObject FromObject(BigFloat decfrac)`<br>
+  Generates a CBOR object from an arbitrary-precision binary floating-point
+ number.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
   Generates a CBOR object from an arbitrary-precision integer.
 * `static CBORObject FromObject(boolean value)`<br>
@@ -520,6 +526,24 @@ Converts this object to a decimal fraction.
 * <code>IllegalStateException</code> - This object's type is
  not a number type.
 
+### AsBigFloat
+    public BigFloat AsBigFloat()
+Converts this object to an arbitrary-precision binary floating
+ point number.
+
+**Returns:**
+
+* An arbitrary-precision binary floating point number for
+ this object's value. Note that if this object is a decimal fraction
+ with a fractional part, the conversion may lose information depending
+ on the number.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object's type is
+ not a number type.
+
 ### AsSingle
     public float AsSingle()
 Converts this object to a 32-bit floating point number.
@@ -942,6 +966,21 @@ Generates a CBOR object from an arbitrary-precision integer.
 **Parameters:**
 
 * <code>bigintValue</code> - An arbitrary-precision value.
+
+
+**Returns:**
+
+* A CBOR number object.
+
+### FromObject
+    public static CBORObject FromObject(BigFloat decfrac)
+Generates a CBOR object from an arbitrary-precision binary floating-point
+ number.
+
+**Parameters:**
+
+* <code>bigintValue</code> - An arbitrary-precision binary floating-point
+ number.
 
 
 **Returns:**
