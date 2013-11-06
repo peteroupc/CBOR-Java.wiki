@@ -3,6 +3,8 @@
     public class DecimalFraction extends Object implements Comparable<DecimalFraction>
 
 Represents an arbitrary-precision decimal floating-point number.
+ Consists of a integer mantissa and an integer exponent, both arbitrary-precision.
+ The value of the number is equal to mantissa * 10^exponent.
 ## Methods
 
 * `DecimalFraction(BigInteger mantissa)`<br>

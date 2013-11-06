@@ -3,6 +3,8 @@
     public class BigFloat extends Object implements Comparable<BigFloat>
 
 Represents an arbitrary-precision binary floating-point number.
+ Consists of a integer mantissa and an integer exponent, both arbitrary-precision.
+ The value of the number is equal to mantissa * 2^exponent.
 ## Methods
 
 * `BigFloat(BigInteger mantissa)`<br>
