@@ -38,7 +38,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Returns false if this object is False, Null, or Undefined; otherwise,
  true.
 * `byte AsByte()`<br>
-  Converts this object to a byte.
+  Converts this object to a byte (0 to 255).
 * `DecimalFraction AsDecimalFraction()`<br>
   Converts this object to a decimal fraction.
 * `double AsDouble()`<br>
@@ -75,7 +75,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject FromObject(boolean value)`<br>
   Returns the CBOR true value or false value, depending on "value".
 * `static CBORObject FromObject(byte value)`<br>
-  Generates a CBOR object from a byte.
+  Generates a CBOR object from a byte (0 to 255).
 * `static CBORObject FromObject(byte[] bytes)`<br>
   Generates a CBOR object from a byte array.
 * `static CBORObject FromObject(CBORObject value)`<br>
@@ -179,7 +179,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Writes a Boolean value in CBOR format to a data stream.
 * `static void Write(byte value,
      OutputStream s)`<br>
-  Writes a byte in CBOR format to a data stream.
+  Writes a byte (0 to 255) in CBOR format to a data stream.
 * `static void Write(char value,
      OutputStream s)`<br>
   Writes a Unicode character as a string in CBOR format to a data stream.
@@ -601,8 +601,8 @@ Converts this object to a 16-bit signed integer. Floating point values
 
 ### AsByte
     public byte AsByte()
-Converts this object to a byte. Floating point values are truncated
- to an integer.
+Converts this object to a byte (0 to 255). Floating point values are
+ truncated to an integer.
 
 **Returns:**
 
@@ -839,7 +839,7 @@ Writes a Boolean value in CBOR format to a data stream.
     public static void Write(byte value,
          OutputStream s)
                   throws IOException
-Writes a byte in CBOR format to a data stream.
+Writes a byte (0 to 255) in CBOR format to a data stream.
 
 **Parameters:**
 
@@ -1038,7 +1038,7 @@ Generates a CBOR string object from a Unicode character.
 Returns the CBOR true value or false value, depending on "value".
 ### FromObject
     public static CBORObject FromObject(byte value)
-Generates a CBOR object from a byte.
+Generates a CBOR object from a byte (0 to 255).
 ### FromObject
     public static CBORObject FromObject(float value)
 Generates a CBOR object from a 32-bit floating-point number.
