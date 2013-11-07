@@ -2,7 +2,7 @@
 
     public class CBORException extends RuntimeException
 
-Description of CBORException.
+Exception thrown for errors involving CBOR data.
 ## Methods
 
 * `CBORException()`<br>

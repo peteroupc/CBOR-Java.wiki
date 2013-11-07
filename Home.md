@@ -28,6 +28,6 @@ Represents a type that a CBOR object can have.
 
 
 * [com.upokecenter.util.CBORException](wiki/com.upokecenter.util.CBORException) - 
-Description of CBORException.
+Exception thrown for errors involving CBOR data.
 
 
