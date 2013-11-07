@@ -61,8 +61,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from an array of CBOR-encoded bytes.
 * `byte[] EncodeToBytes()`<br>
   Gets the binary representation of this data item.
-* `boolean equals(Object obj)`<br>
+* `boolean equals(CBORObject obj)`<br>
   Compares the equality of two CBOR objects.
+* `boolean equals(Object obj)`<br>
 * `static CBORObject FromJSONString(String str)`<br>
   Generates a CBOR object from a string in JavaScript Object Notation
  (JSON) format.
@@ -250,7 +251,8 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul>
  objects are strings, compares each string code-point by code-point.</li>
  <li>If both objects are maps, returns 0.</li> <li>If each object
  is a different type, then they are sorted by their type number, in the
- order given for the CBORType enumeration.</li> </ul>
+ order given for the CBORType enumeration.</li> <p>This method is
+ not consistent with the Equals method.</p> </ul>
 
 **Specified by:**
 
@@ -270,12 +272,14 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul>
 
 ### equals
     public boolean equals(Object obj)
-Compares the equality of two CBOR objects.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
+### equals
+    public boolean equals(CBORObject obj)
+Compares the equality of two CBOR objects.
 
 **Parameters:**
 

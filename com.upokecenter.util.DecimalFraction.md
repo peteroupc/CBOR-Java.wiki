@@ -1,6 +1,6 @@
 # com.upokecenter.util.DecimalFraction
 
-    public class DecimalFraction extends Object implements Comparable<DecimalFraction>
+    public final class DecimalFraction extends Object implements Comparable<DecimalFraction>
 
 Represents an arbitrary-precision decimal floating-point number.
  Consists of a integer mantissa and an integer exponent, both arbitrary-precision.
@@ -15,6 +15,7 @@ Represents an arbitrary-precision decimal floating-point number.
                BigInteger mantissa)`<br>
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
 * `int compareTo(DecimalFraction decfrac)`<br>
+* `boolean equals(DecimalFraction obj)`<br>
 * `boolean equals(Object obj)`<br>
 * `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
 * `static DecimalFraction FromDouble(double dbl)`<br>
@@ -48,6 +49,8 @@ Represents an arbitrary-precision decimal floating-point number.
     public BigInteger getExponent()
 ### getMantissa
     public BigInteger getMantissa()
+### equals
+    public boolean equals(DecimalFraction obj)
 ### equals
     public boolean equals(Object obj)
 

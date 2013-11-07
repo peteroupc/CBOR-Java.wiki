@@ -1,6 +1,6 @@
 # com.upokecenter.util.BigFloat
 
-    public class BigFloat extends Object implements Comparable<BigFloat>
+    public final class BigFloat extends Object implements Comparable<BigFloat>
 
 Represents an arbitrary-precision binary floating-point number.
  Consists of a integer mantissa and an integer exponent, both arbitrary-precision.
@@ -15,6 +15,7 @@ Represents an arbitrary-precision binary floating-point number.
         BigInteger mantissa)`<br>
 * `BigFloat Add(BigFloat decfrac)`<br>
 * `int compareTo(BigFloat decfrac)`<br>
+* `boolean equals(BigFloat obj)`<br>
 * `boolean equals(Object obj)`<br>
 * `static BigFloat FromDecimalFraction(DecimalFraction decfrac)`<br>
 * `static BigFloat FromDouble(double dbl)`<br>
@@ -50,6 +51,8 @@ Represents an arbitrary-precision binary floating-point number.
     public BigInteger getExponent()
 ### getMantissa
     public BigInteger getMantissa()
+### equals
+    public boolean equals(BigFloat obj)
 ### equals
     public boolean equals(Object obj)
 
