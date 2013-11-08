@@ -243,7 +243,7 @@ Converts this value to a 64-bit floating-point number. The half-up
 ### toString
     public String toString()
 Converts this value to a string. The format of the return value is exactly
- the same as that of the java.math.DecimalFraction.toString() method.
+ the same as that of the java.math.BigDecimal.toString() method.
 
 **Overrides:**
 
@@ -253,9 +253,9 @@ Converts this value to a string. The format of the return value is exactly
     public String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
- the java.math.DecimalFraction.toEngineeringString() method.
+ the java.math.BigDecimal.toEngineeringString() method.
 ### ToPlainString
     public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
- format of the return value follows the format of the java.math.DecimalFraction.toPlainString()
+ format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
