@@ -17,8 +17,16 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat(long exponentLong,
         BigInteger mantissa)`<br>
   Creates a bigfloat with the value exponentLong*2^mantissa.
+* `BigFloat Abs()`<br>
+  Gets the absolute value of this object.
 * `BigFloat Add(BigFloat decfrac)`<br>
   Finds the sum of this object and another bigfloat.
+* `boolean CanConvertToDouble()`<br>
+  Returns whether this value can be converted to a 64-bit floating-point
+ number without rounding.
+* `boolean CanConvertToSingle()`<br>
+  Returns whether this value can be converted to a 32-bit floating-point
+ number without rounding.
 * `int compareTo(BigFloat other)`<br>
   Compares two bigfloats.
 * `boolean equals(BigFloat obj)`<br>
@@ -41,6 +49,8 @@ Represents an arbitrary-precision binary floating-point number.
   Gets whether this object's value equals 0.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
   Multiplies two bigfloats.
+* `BigFloat Negate()`<br>
+  Gets an object with the same value as this one, but with the sign reversed.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `BigFloat Subtract(BigFloat decfrac)`<br>
@@ -105,6 +115,12 @@ Calculates this object's hash code.
 
 * This object's hash code.
 
+### Negate
+    public BigFloat Negate()
+Gets an object with the same value as this one, but with the sign reversed.
+### Abs
+    public BigFloat Abs()
+Gets the absolute value of this object.
 ### Add
     public BigFloat Add(BigFloat decfrac)
 Finds the sum of this object and another bigfloat. The result's exponent
@@ -198,6 +214,14 @@ Creates a bigfloat from a 64-bit floating-point number.
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
  part in this value will be discarded when converting to a big integer.
+### CanConvertToDouble
+    public boolean CanConvertToDouble()
+Returns whether this value can be converted to a 64-bit floating-point
+ number without rounding.
+### CanConvertToSingle
+    public boolean CanConvertToSingle()
+Returns whether this value can be converted to a 32-bit floating-point
+ number without rounding.
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-up
@@ -219,7 +243,7 @@ Converts this value to a 64-bit floating-point number. The half-up
 ### toString
     public String toString()
 Converts this value to a string. The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+ the same as that of the java.math.DecimalFraction.toString() method.
 
 **Overrides:**
 
@@ -229,9 +253,9 @@ Converts this value to a string. The format of the return value is exactly
     public String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
- the java.math.BigDecimal.toEngineeringString() method.
+ the java.math.DecimalFraction.toEngineeringString() method.
 ### ToPlainString
     public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
- format of the return value follows the format of the java.math.BigDecimal.toPlainString()
+ format of the return value follows the format of the java.math.DecimalFraction.toPlainString()
  method.

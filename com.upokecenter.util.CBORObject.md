@@ -171,6 +171,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to a JSON string.
 * `String toString()`<br>
   Returns this CBOR object in string form.
+* `static void Write(BigFloat bignum,
+     OutputStream s)`<br>
+  Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(BigInteger bigint,
      OutputStream s)`<br>
   Writes a big integer in CBOR format to a data stream.
@@ -180,9 +183,15 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(byte value,
      OutputStream s)`<br>
   Writes a byte (0 to 255) in CBOR format to a data stream.
+* `static void Write(CBORObject o,
+     OutputStream s)`<br>
+  Writes a CBOR object to a CBOR data stream.
 * `static void Write(char value,
      OutputStream s)`<br>
   Writes a Unicode character as a string in CBOR format to a data stream.
+* `static void Write(DecimalFraction bignum,
+     OutputStream s)`<br>
+  Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(double value,
      OutputStream s)`<br>
   Writes a 64-bit floating-point number in CBOR format to a data stream.
@@ -708,6 +717,44 @@ Writes a string in CBOR format to a data stream.
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
+    public static void Write(BigFloat bignum,
+         OutputStream s)
+                  throws IOException
+Writes a bigfloat in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>bi</code> - Bigfloat to write.
+
+* <code>s</code> - Stream to write to.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - s is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(DecimalFraction bignum,
+         OutputStream s)
+                  throws IOException
+Writes a bigfloat in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>bi</code> - Decimal fraction to write.
+
+* <code>s</code> - Stream to write to.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - s is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
     public static void Write(BigInteger bigint,
          OutputStream s)
                   throws IOException
@@ -722,7 +769,9 @@ Writes a big integer in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>IOException</code>
+* <code>NullPointerException</code> - s is null.
+
+* <code>IOException</code> - An I/O error occurred.
 
 ### WriteTo
     public void WriteTo(OutputStream s)
@@ -814,6 +863,8 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 
 * <code>NullPointerException</code> - s is null.
 
+* <code>IllegalArgumentException</code> - "s" is a surrogate code point.
+
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
@@ -899,6 +950,23 @@ Gets the binary representation of this data item.
 **Returns:**
 
 * A byte array in CBOR format.
+
+### Write
+    public static void Write(CBORObject o,
+         OutputStream s)
+                  throws IOException
+Writes a CBOR object to a CBOR data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write
+
+* <code>s</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>IOException</code>
 
 ### Write
     public static void Write(Object o,

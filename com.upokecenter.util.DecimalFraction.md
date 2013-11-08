@@ -19,6 +19,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction(long exponentLong,
                BigInteger mantissa)`<br>
   Creates a decimal fraction with the value exponentLong*10^mantissa.
+* `DecimalFraction Abs()`<br>
+  Gets the absolute value of this object.
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
   Finds the sum of this object and another decimal fraction.
 * `int compareTo(DecimalFraction decfrac)`<br>
@@ -31,9 +33,11 @@ Represents an arbitrary-precision decimal floating-point number.
   Creates a decimal fraction from an arbitrary-precision binary floating-point
  number.
 * `static DecimalFraction FromDouble(double dbl)`<br>
-  Creates a bigfloat from a 64-bit floating-point number.
+  Creates a decimal fraction from a 64-bit floating-point number.
 * `static DecimalFraction FromSingle(float flt)`<br>
-  Creates a bigfloat from a 32-bit floating-point number.
+  Creates a decimal fraction from a 32-bit floating-point number.
+* `static DecimalFraction FromString(String s)`<br>
+  Creates a decimal fraction from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
@@ -44,6 +48,8 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets whether this object's value equals 0.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
+* `DecimalFraction Negate()`<br>
+  Gets an object with the same value as this one, but with the sign reversed.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
@@ -110,6 +116,28 @@ Calculates this object's hash code.
 
 * This object's hash code.
 
+### FromString
+    public static DecimalFraction FromString(String s)
+Creates a decimal fraction from a string that represents a number.
+ <p> The format of the string generally consists of:</p><ul> <li> An optional
+ '-' or '+' character (if '-', the value is negative.)</li> <li> One
+ or more digits, with a single optional decimal point after the first
+ digit and before the last digit.</li> <li> Optionally, E+ (positive
+ exponent) or E- (negative exponent) plus one or more digits specifying
+ the exponent.</li> </ul> <p></p> <p>The format generally follows the
+ definition in java.math.getBigDecimal(), except that the digits must
+ be ASCII digits ('0' through '9').</p>
+
+**Parameters:**
+
+* <code>s</code> - A string that represents a number.
+
+### Negate
+    public DecimalFraction Negate()
+Gets an object with the same value as this one, but with the sign reversed.
+### Abs
+    public DecimalFraction Abs()
+Gets the absolute value of this object.
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac)
 Finds the sum of this object and another decimal fraction. The result's
@@ -183,7 +211,7 @@ Converts this value to a 64-bit floating-point number. The half-up
 
 ### FromSingle
     public static DecimalFraction FromSingle(float flt)
-Creates a bigfloat from a 32-bit floating-point number.
+Creates a decimal fraction from a 32-bit floating-point number.
 
 **Parameters:**
 
@@ -192,7 +220,7 @@ Creates a bigfloat from a 32-bit floating-point number.
 
 **Returns:**
 
-* A bigfloat with the same value as "flt".
+* A decimal fraction with the same value as "flt".
 
 
 **Throws:**
@@ -201,7 +229,7 @@ Creates a bigfloat from a 32-bit floating-point number.
 
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
-Creates a bigfloat from a 64-bit floating-point number.
+Creates a decimal fraction from a 64-bit floating-point number.
 
 **Parameters:**
 
@@ -210,7 +238,7 @@ Creates a bigfloat from a 64-bit floating-point number.
 
 **Returns:**
 
-* A bigfloat with the same value as "dbl"
+* A decimal fraction with the same value as "dbl"
 
 
 **Throws:**
@@ -229,7 +257,7 @@ Creates a decimal fraction from an arbitrary-precision binary floating-point
 ### toString
     public String toString()
 Converts this value to a string. The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+ the same as that of the java.math.DecimalFraction.toString() method.
 
 **Overrides:**
 
@@ -239,9 +267,9 @@ Converts this value to a string. The format of the return value is exactly
     public String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
- the java.math.BigDecimal.toEngineeringString() method.
+ the java.math.DecimalFraction.toEngineeringString() method.
 ### ToPlainString
     public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
- format of the return value follows the format of the java.math.BigDecimal.toPlainString()
+ format of the return value follows the format of the java.math.DecimalFraction.toPlainString()
  method.
