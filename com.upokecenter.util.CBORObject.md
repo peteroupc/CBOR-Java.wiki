@@ -144,8 +144,15 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Calculates the hash code of this object.
 * `boolean isFalse()`<br>
   Gets whether this value is a CBOR false value.
+* `boolean IsNaN()`<br>
+  Gets whether this CBOR object represents a not-a-number value (as
+ opposed to whether this object's type is not a number type).
+* `boolean IsNegativeInfinity()`<br>
+  Gets whether this CBOR object represents negative infinity.
 * `boolean isNull()`<br>
   Gets whether this value is a CBOR null value.
+* `boolean IsPositiveInfinity()`<br>
+  Gets whether this CBOR object represents positive infinity.
 * `boolean isTagged()`<br>
   Gets whether this data item has at least one tag.
 * `boolean isTrue()`<br>
@@ -157,6 +164,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject Multiply(CBORObject a,
         CBORObject b)`<br>
   Multiplies two CBOR number objects.
+* `CBORObject Negate()`<br>
+  Gets this object's value with the sign reversed.
 * `static CBORObject NewArray()`<br>
   Creates a new empty CBOR array.
 * `static CBORObject NewMap()`<br>
@@ -267,15 +276,34 @@ Gets whether this value is a CBOR undefined value.
 ### isZero
     public boolean isZero()
 Gets whether this object's value equals 0.
+### Negate
+    public CBORObject Negate()
+Gets this object's value with the sign reversed.
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object's type is
+ not a number type.
+
 ### signum
     public int signum()
 Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - This object's type is not a number
- type.
+* <code>IllegalStateException</code> - This object's type is
+ not a number type.
 
+### IsPositiveInfinity
+    public boolean IsPositiveInfinity()
+Gets whether this CBOR object represents positive infinity.
+### IsNegativeInfinity
+    public boolean IsNegativeInfinity()
+Gets whether this CBOR object represents negative infinity.
+### IsNaN
+    public boolean IsNaN()
+Gets whether this CBOR object represents a not-a-number value (as
+ opposed to whether this object's type is not a number type).
 ### compareTo
     public int compareTo(CBORObject other)
 Compares two CBOR objects. <p>In this implementation:</p> <ul>

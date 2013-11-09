@@ -46,6 +46,12 @@ Represents an arbitrary-precision decimal floating-point number.
   Calculates this object's hash code.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
+* `DecimalFraction Max(DecimalFraction a,
+   DecimalFraction b)`<br>
+  Gets the greater value between two DecimalFraction values.
+* `DecimalFraction Min(DecimalFraction a,
+   DecimalFraction b)`<br>
+  Gets the lesser value between two DecimalFraction values.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
 * `DecimalFraction Negate()`<br>
@@ -138,6 +144,14 @@ Gets an object with the same value as this one, but with the sign reversed.
 ### Abs
     public DecimalFraction Abs()
 Gets the absolute value of this object.
+### Max
+    public DecimalFraction Max(DecimalFraction a,
+                  DecimalFraction b)
+Gets the greater value between two DecimalFraction values.
+### Min
+    public DecimalFraction Min(DecimalFraction a,
+                  DecimalFraction b)
+Gets the lesser value between two DecimalFraction values.
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac)
 Finds the sum of this object and another decimal fraction. The result's

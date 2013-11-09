@@ -41,6 +41,12 @@ Represents an arbitrary-precision binary floating-point number.
   Calculates this object's hash code.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
+* `BigFloat Max(BigFloat a,
+   BigFloat b)`<br>
+  Gets the greater value between two BigFloat values.
+* `BigFloat Min(BigFloat a,
+   BigFloat b)`<br>
+  Gets the lesser value between two BigFloat values.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
   Multiplies two bigfloats.
 * `BigFloat Negate()`<br>
@@ -115,6 +121,14 @@ Gets an object with the same value as this one, but with the sign reversed.
 ### Abs
     public BigFloat Abs()
 Gets the absolute value of this object.
+### Max
+    public BigFloat Max(BigFloat a,
+           BigFloat b)
+Gets the greater value between two BigFloat values.
+### Min
+    public BigFloat Min(BigFloat a,
+           BigFloat b)
+Gets the lesser value between two BigFloat values.
 ### Add
     public BigFloat Add(BigFloat decfrac)
 Finds the sum of this object and another bigfloat. The result's exponent
