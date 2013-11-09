@@ -125,7 +125,7 @@ Creates a decimal fraction from a string that represents a number.
  digit and before the last digit.</li> <li> Optionally, E+ (positive
  exponent) or E- (negative exponent) plus one or more digits specifying
  the exponent.</li> </ul> <p></p> <p>The format generally follows the
- definition in java.math.getBigDecimal(), except that the digits must
+ definition in java.math.BigDecimal(), except that the digits must
  be ASCII digits ('0' through '9').</p>
 
 **Parameters:**
