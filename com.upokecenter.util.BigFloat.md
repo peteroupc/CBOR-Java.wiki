@@ -21,12 +21,6 @@ Represents an arbitrary-precision binary floating-point number.
   Gets the absolute value of this object.
 * `BigFloat Add(BigFloat decfrac)`<br>
   Finds the sum of this object and another bigfloat.
-* `boolean CanConvertToDouble()`<br>
-  Returns whether this value can be converted to a 64-bit floating-point
- number without rounding.
-* `boolean CanConvertToSingle()`<br>
-  Returns whether this value can be converted to a 32-bit floating-point
- number without rounding.
 * `int compareTo(BigFloat other)`<br>
   Compares two bigfloats.
 * `boolean equals(BigFloat obj)`<br>
@@ -214,14 +208,6 @@ Creates a bigfloat from a 64-bit floating-point number.
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
  part in this value will be discarded when converting to a big integer.
-### CanConvertToDouble
-    public boolean CanConvertToDouble()
-Returns whether this value can be converted to a 64-bit floating-point
- number without rounding.
-### CanConvertToSingle
-    public boolean CanConvertToSingle()
-Returns whether this value can be converted to a 32-bit floating-point
- number without rounding.
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-up
