@@ -29,6 +29,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `void Add(CBORObject key,
    CBORObject value)`<br>
   Adds a new object to the end of this array.
+* `static CBORObject Addition(CBORObject a,
+        CBORObject b)`<br>
+  Finds the sum of two CBOR number objects.
 * `BigFloat AsBigFloat()`<br>
   Converts this object to an arbitrary-precision binary floating
  point number.
@@ -145,6 +148,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets whether this value is a CBOR true value.
 * `boolean isUndefined()`<br>
   Gets whether this value is a CBOR undefined value.
+* `static CBORObject Multiply(CBORObject a,
+        CBORObject b)`<br>
+  Multiplies two CBOR number objects.
 * `static CBORObject NewArray()`<br>
   Creates a new empty CBOR array.
 * `static CBORObject NewMap()`<br>
@@ -167,6 +173,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `int size()`<br>
   Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
+* `static CBORObject Subtract(CBORObject a,
+        CBORObject b)`<br>
+  Finds the difference between two CBOR number objects.
 * `String ToJSONString()`<br>
   Converts this object to a JSON string.
 * `String toString()`<br>
@@ -999,6 +1008,36 @@ Generates a CBOR object from a string in JavaScript Object Notation
 Converts this object to a JSON string. This function works not only
  with arrays and maps (the only proper JSON objects under RFC 4627),
  but also integers, strings, byte arrays, and other JSON data types.
+### Addition
+    public static CBORObject Addition(CBORObject a,
+                  CBORObject b)
+Finds the sum of two CBOR number objects.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - Either or both operands are not
+ numbers (as opposed to Not-a-Number, NaN).
+
+### Subtract
+    public static CBORObject Subtract(CBORObject a,
+                  CBORObject b)
+Finds the difference between two CBOR number objects.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - Either or both operands are not
+ numbers (as opposed to Not-a-Number, NaN).
+
+### Multiply
+    public static CBORObject Multiply(CBORObject a,
+                  CBORObject b)
+Multiplies two CBOR number objects.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - Either or both operands are not
+ numbers (as opposed to Not-a-Number, NaN).
+
 ### NewArray
     public static CBORObject NewArray()
 Creates a new empty CBOR array.
