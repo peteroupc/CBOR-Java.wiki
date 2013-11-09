@@ -148,6 +148,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets whether this value is a CBOR true value.
 * `boolean isUndefined()`<br>
   Gets whether this value is a CBOR undefined value.
+* `boolean isZero()`<br>
+  Gets whether this object's value equals 0.
 * `static CBORObject Multiply(CBORObject a,
         CBORObject b)`<br>
   Multiplies two CBOR number objects.
@@ -170,6 +172,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `void set(String key,
    CBORObject value)`<br>
   Sets the value of a CBOR object in this map, using a string as the key.
+* `int signum()`<br>
+  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `int size()`<br>
   Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
@@ -256,6 +260,18 @@ Gets whether this value is a CBOR null value.
 ### isUndefined
     public boolean isUndefined()
 Gets whether this value is a CBOR undefined value.
+### isZero
+    public boolean isZero()
+Gets whether this object's value equals 0.
+### signum
+    public int signum()
+Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - This object's type is not a number
+ type.
+
 ### compareTo
     public int compareTo(CBORObject other)
 Compares two CBOR objects. <p>In this implementation:</p> <ul>
