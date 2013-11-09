@@ -95,10 +95,14 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from a 32-bit floating-point number.
 * `static CBORObject FromObject(int value)`<br>
   Generates a CBOR object from a 32-bit signed integer.
+* `static CBORObject FromObject(int[] array)`<br>
+  Generates a CBOR object from an array of 32-bit integers.
 * `static <T> CBORObject FromObject(List<T> value)`<br>
   Generates a CBOR object from an list of objects.
 * `static CBORObject FromObject(long value)`<br>
   Generates a CBOR object from a 64-bit signed integer.
+* `static CBORObject FromObject(long[] array)`<br>
+  Generates a CBOR object from an array of 64-bit integers.
 * `static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)`<br>
   Generates a CBOR object from a map of objects.
 * `static CBORObject FromObject(Object obj)`<br>
@@ -1180,8 +1184,8 @@ Generates a CBOR object from a byte array. The byte array is copied
 
 **Returns:**
 
-* A CBOR object where each byte of the given byte array is copied
- to a new array, or CBORObject.Null if "bytes" is null.
+* A CBOR byte string object where each byte of the given byte
+ array is copied to a new array, or CBORObject.Null if "bytes" is null.
 
 ### FromObject
     public static CBORObject FromObject(CBORObject[] array)
@@ -1196,6 +1200,34 @@ Generates a CBOR object from an array of CBOR objects.
 
 * A CBOR object where each element of the given array is copied
  to a new array, or CBORObject.Null if "array" is null.
+
+### FromObject
+    public static CBORObject FromObject(int[] array)
+Generates a CBOR object from an array of 32-bit integers.
+
+**Parameters:**
+
+* <code>array</code> - An array of 32-bit integers.
+
+
+**Returns:**
+
+* A CBOR array object where each element of the given array is
+ copied to a new array, or CBORObject.Null if "array" is null.
+
+### FromObject
+    public static CBORObject FromObject(long[] array)
+Generates a CBOR object from an array of 64-bit integers.
+
+**Parameters:**
+
+* <code>array</code> - An array of 64-bit integers.
+
+
+**Returns:**
+
+* A CBOR array object where each element of the given array is
+ copied to a new array, or CBORObject.Null if "array" is null.
 
 ### FromObject
     public static <T> CBORObject FromObject(List<T> value)
