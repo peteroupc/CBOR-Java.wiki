@@ -308,17 +308,17 @@ Gets whether this CBOR object represents a not-a-number value (as
     public int compareTo(CBORObject other)
 Compares two CBOR objects. <p>In this implementation:</p> <ul>
  <li>If either value is true, it is treated as the number 1.</li> <li>If
- either value is false, null, or the undefined value, it is treated
- as the number 0.</li> <li>If both objects are numbers, their mathematical
- values are compared.</li> <li>If both objects are arrays, each element
- is compared. If one array is shorter than the other and the other array
- begins with that array (for the purposes of comparison), the shorter
- array is considered less than the longer array.</li> <li>If both
- objects are strings, compares each string code-point by code-point.</li>
- <li>If both objects are maps, returns 0.</li> <li>If each object
- is a different type, then they are sorted by their type number, in the
- order given for the CBORType enumeration.</li> <p>This method is
- not consistent with the Equals method.</p> </ul>
+ either value is false, CBORObject.Null, or the undefined value,
+ it is treated as the number 0.</li> <li>If both objects are numbers,
+ their mathematical values are compared.</li> <li>If both objects
+ are arrays, each element is compared. If one array is shorter than
+ the other and the other array begins with that array (for the purposes
+ of comparison), the shorter array is considered less than the longer
+ array.</li> <li>If both objects are strings, compares each string
+ code-point by code-point.</li> <li>If both objects are maps, returns
+ 0.</li> <li>If each object is a different type, then they are sorted
+ by their type number, in the order given for the CBORType enumeration.</li>
+ <p>This method is not consistent with the Equals method.</p> </ul>
 
 **Specified by:**
 

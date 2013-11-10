@@ -4,7 +4,16 @@
 
 Represents an arbitrary-precision binary floating-point number.
  Consists of a integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number is equal to mantissa * 2^exponent.
+ The value of the number is equal to mantissa * 2^exponent. <p> Note:
+ This class doesn't yet implement certain operations, notably division,
+ that require results to be rounded. That's because I haven't decided
+ yet how to incorporate rounding into the API, since the results of
+ some divisions can't be represented exactly in a bigfloat (for example,
+ 1/10). Should I include precision and rounding mode, as is done in
+ Java's Big Decimal class, or should I also include minimum and maximum
+ exponent in the rounding parameters, for better support when converting
+ to other decimal number formats? Or is there a better approach to supporting
+ rounding? </p>
 ## Methods
 
 * `BigFloat(BigInteger mantissa)`<br>
