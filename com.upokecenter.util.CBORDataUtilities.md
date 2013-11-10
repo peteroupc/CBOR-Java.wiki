@@ -24,8 +24,7 @@ Contains methods useful for reading and writing strings and parsing
              boolean replace)`<br>
   Generates a text string from a portion of a UTF-8 byte array.
 * `static CBORObject ParseJSONNumber(String str)`<br>
-  Parses a number whose format follows the JSON specification See #ParseJSONNumber(str,
- integersOnly, parseOnly) for more information.
+  Parses a number whose format follows the JSON specification.
 * `static CBORObject ParseJSONNumber(String str,
                boolean integersOnly,
                boolean positiveOnly)`<br>
@@ -289,8 +288,8 @@ Reads a string in UTF-8 encoding from a data stream.
 
 ### ParseJSONNumber
     public static CBORObject ParseJSONNumber(String str)
-Parses a number whose format follows the JSON specification See #ParseJSONNumber(str,
- integersOnly, parseOnly) for more information.
+Parses a number whose format follows the JSON specification. See
+ #ParseJSONNumber(str, integersOnly, parseOnly) for more information.
 
 **Parameters:**
 
@@ -317,8 +316,8 @@ Parses a number whose format follows the JSON specification (RFC
 
 * <code>str</code> - A string to parse.
 
-* <code>integersOnly</code> - If true, no decimal points are allowed in the
- string.
+* <code>integersOnly</code> - If true, no decimal points or exponents are allowed
+ in the string.
 
 * <code>positiveOnly</code> - If true, only positive numbers are allowed (the
  leading minus is disallowed).

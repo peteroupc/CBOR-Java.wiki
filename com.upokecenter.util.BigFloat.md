@@ -168,7 +168,8 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 Gets whether this object's value equals 0.
 ### compareTo
     public int compareTo(BigFloat other)
-Compares two bigfloats.
+Compares two bigfloats. <p>This method is not consistent with the
+ Equals method.</p>
 
 **Specified by:**
 

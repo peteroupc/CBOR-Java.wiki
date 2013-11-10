@@ -192,7 +192,8 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 Gets whether this object's value equals 0.
 ### compareTo
     public int compareTo(DecimalFraction decfrac)
-Compares two decimal fractions.
+Compares two decimal fractions. <p>This method is not consistent
+ with the Equals method.</p>
 
 **Specified by:**
 
@@ -201,7 +202,7 @@ Compares two decimal fractions.
 
 **Parameters:**
 
-* <code>other</code> - Another decimal fractions.
+* <code>other</code> - Another decimal fraction.
 
 
 **Returns:**
