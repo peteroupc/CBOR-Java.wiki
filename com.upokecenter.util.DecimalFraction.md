@@ -19,15 +19,15 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction(BigInteger mantissa)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
-* `DecimalFraction(BigInteger exponent,
-               BigInteger mantissa)`<br>
+* `DecimalFraction(BigInteger mantissa,
+               BigInteger exponent)`<br>
   Creates a decimal fraction with the value exponent*10^mantissa.
+* `DecimalFraction(BigInteger mantissa,
+               long exponentLong)`<br>
+  Creates a decimal fraction with the value exponentLong*10^mantissa.
 * `DecimalFraction(long mantissaLong)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
-* `DecimalFraction(long exponentLong,
-               BigInteger mantissa)`<br>
-  Creates a decimal fraction with the value exponentLong*10^mantissa.
 * `DecimalFraction Abs()`<br>
   Gets the absolute value of this object.
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
@@ -88,15 +88,15 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction(BigInteger mantissa)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
-* `DecimalFraction(BigInteger exponent,
-               BigInteger mantissa)`<br>
+* `DecimalFraction(BigInteger mantissa,
+               BigInteger exponent)`<br>
   Creates a decimal fraction with the value exponent*10^mantissa.
+* `DecimalFraction(BigInteger mantissa,
+               long exponentLong)`<br>
+  Creates a decimal fraction with the value exponentLong*10^mantissa.
 * `DecimalFraction(long mantissaLong)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
-* `DecimalFraction(long exponentLong,
-               BigInteger mantissa)`<br>
-  Creates a decimal fraction with the value exponentLong*10^mantissa.
 
 ## Method Details
 
@@ -223,6 +223,8 @@ Converts this value to a 32-bit floating-point number. The half-up
 **Returns:**
 
 * The closest 32-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 32-bit floating point number.
 
 ### ToDouble
     public double ToDouble()
@@ -232,6 +234,8 @@ Converts this value to a 64-bit floating-point number. The half-up
 **Returns:**
 
 * The closest 64-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 64-bit floating point number.
 
 ### FromSingle
     public static DecimalFraction FromSingle(float flt)

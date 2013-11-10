@@ -18,14 +18,14 @@ Represents an arbitrary-precision binary floating-point number.
 
 * `BigFloat(BigInteger mantissa)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
-* `BigFloat(BigInteger exponent,
-        BigInteger mantissa)`<br>
+* `BigFloat(BigInteger mantissa,
+        BigInteger exponent)`<br>
   Creates a bigfloat with the value exponent*2^mantissa.
+* `BigFloat(BigInteger mantissa,
+        long exponentLong)`<br>
+  Creates a bigfloat with the value exponentLong*2^mantissa.
 * `BigFloat(long mantissaLong)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
-* `BigFloat(long exponentLong,
-        BigInteger mantissa)`<br>
-  Creates a bigfloat with the value exponentLong*2^mantissa.
 * `BigFloat Abs()`<br>
   Gets the absolute value of this object.
 * `BigFloat Add(BigFloat decfrac)`<br>
@@ -82,14 +82,14 @@ Represents an arbitrary-precision binary floating-point number.
 
 * `BigFloat(BigInteger mantissa)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
-* `BigFloat(BigInteger exponent,
-        BigInteger mantissa)`<br>
+* `BigFloat(BigInteger mantissa,
+        BigInteger exponent)`<br>
   Creates a bigfloat with the value exponent*2^mantissa.
+* `BigFloat(BigInteger mantissa,
+        long exponentLong)`<br>
+  Creates a bigfloat with the value exponentLong*2^mantissa.
 * `BigFloat(long mantissaLong)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
-* `BigFloat(long exponentLong,
-        BigInteger mantissa)`<br>
-  Creates a bigfloat with the value exponentLong*2^mantissa.
 
 ## Method Details
 
@@ -240,6 +240,8 @@ Converts this value to a 32-bit floating-point number. The half-up
 **Returns:**
 
 * The closest 32-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 32-bit floating point number.
 
 ### ToDouble
     public double ToDouble()
@@ -249,6 +251,8 @@ Converts this value to a 64-bit floating-point number. The half-up
 **Returns:**
 
 * The closest 64-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 64-bit floating point number.
 
 ### toString
     public String toString()
