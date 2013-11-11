@@ -64,7 +64,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
 * `DecimalFraction Negate()`<br>
-  Gets an object with the same value as this one, but with the sign reversed.
+  Gets an object with the same ((value instanceof this one) ? (this one)value
+ : null), but with the sign reversed.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
@@ -149,7 +150,8 @@ Creates a decimal fraction from a string that represents a number.
 
 ### Negate
     public DecimalFraction Negate()
-Gets an object with the same value as this one, but with the sign reversed.
+Gets an object with the same ((value instanceof this one) ? (this one)value
+ : null), but with the sign reversed.
 ### Abs
     public DecimalFraction Abs()
 Gets the absolute value of this object.
@@ -240,6 +242,9 @@ Converts this value to a 64-bit floating-point number. The half-up
 ### FromSingle
     public static DecimalFraction FromSingle(float flt)
 Creates a decimal fraction from a 32-bit floating-point number.
+ This method computes the exact value of the floating point number,
+ not an approximation, as is often the case by converting the number
+ to a string.
 
 **Parameters:**
 
@@ -258,6 +263,9 @@ Creates a decimal fraction from a 32-bit floating-point number.
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
 Creates a decimal fraction from a 64-bit floating-point number.
+ This method computes the exact value of the floating point number,
+ not an approximation, as is often the case by converting the number
+ to a string.
 
 **Parameters:**
 

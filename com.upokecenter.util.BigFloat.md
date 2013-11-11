@@ -59,7 +59,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
   Multiplies two bigfloats.
 * `BigFloat Negate()`<br>
-  Gets an object with the same value as this one, but with the sign reversed.
+  Gets an object with the same ((value instanceof this one) ? (this one)value
+ : null), but with the sign reversed.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `BigFloat Subtract(BigFloat decfrac)`<br>
@@ -126,7 +127,8 @@ Calculates this object's hash code.
 
 ### Negate
     public BigFloat Negate()
-Gets an object with the same value as this one, but with the sign reversed.
+Gets an object with the same ((value instanceof this one) ? (this one)value
+ : null), but with the sign reversed.
 ### Abs
     public BigFloat Abs()
 Gets the absolute value of this object.
