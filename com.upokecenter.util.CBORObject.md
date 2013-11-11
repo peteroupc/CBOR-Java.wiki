@@ -575,6 +575,8 @@ Converts this object to a 64-bit floating point number.
 **Returns:**
 
 * The closest 64-bit floating point number to this object.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 64-bit floating point number.
 
 
 **Throws:**
@@ -621,6 +623,8 @@ Converts this object to a 32-bit floating point number.
 **Returns:**
 
 * The closest 32-bit floating point number to this object.
+ The return value can be positive infinity or negative infinity if
+ this object's value exceeds the range of a 32-bit floating point number.
 
 
 **Throws:**
