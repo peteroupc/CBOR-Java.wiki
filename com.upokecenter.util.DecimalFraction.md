@@ -33,11 +33,13 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
   Finds the sum of this object and another decimal fraction.
 * `int compareTo(DecimalFraction decfrac)`<br>
-  Compares two decimal fractions.
+  Compares the mathematical values of two decimal fractions.
 * `boolean equals(DecimalFraction obj)`<br>
-  Determines whether this object is equal to another object.
+  Determines whether this object's mantissa and exponent are equal
+ to those of another object.
 * `boolean equals(Object obj)`<br>
-  Determines whether this object is equal to another object.
+  Determines whether this object's mantissa and exponent are equal
+ to those of another object and that other object is a decimal fraction.
 * `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
   Creates a decimal fraction from an arbitrary-precision binary floating-point
  number.
@@ -110,10 +112,12 @@ Gets this object's exponent. This object's value will be an integer
 Gets this object's unscaled value.
 ### equals
     public boolean equals(DecimalFraction obj)
-Determines whether this object is equal to another object.
+Determines whether this object's mantissa and exponent are equal
+ to those of another object.
 ### equals
     public boolean equals(Object obj)
-Determines whether this object is equal to another object.
+Determines whether this object's mantissa and exponent are equal
+ to those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
@@ -194,8 +198,10 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 Gets whether this object's value equals 0.
 ### compareTo
     public int compareTo(DecimalFraction decfrac)
-Compares two decimal fractions. <p>This method is not consistent
- with the Equals method.</p>
+Compares the mathematical values of two decimal fractions. <p>This
+ method is not consistent with the Equals method because two different
+ decimal fractions with the same mathematical value, but different
+ exponents, will compare as equal.</p>
 
 **Specified by:**
 
