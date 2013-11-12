@@ -42,6 +42,12 @@ Contains methods useful for reading and writing strings and parsing
                  boolean replace)`<br>
   Reads a string in UTF-8 encoding from a byte array.
 * `static int WriteUtf8(String str,
+         int offset,
+         int length,
+         OutputStream stream,
+         boolean replace)`<br>
+  Writes a portion of a string in UTF-8 encoding to a data stream.
+* `static int WriteUtf8(String str,
          OutputStream stream,
          boolean replace)`<br>
   Writes a string in UTF-8 encoding to a data stream.
@@ -183,6 +189,49 @@ Compares two strings in Unicode code point order. Unpaired surrogates
 
 ### WriteUtf8
     public static int WriteUtf8(String str,
+            int offset,
+            int length,
+            OutputStream stream,
+            boolean replace)
+                     throws IOException
+Writes a portion of a string in UTF-8 encoding to a data stream.
+
+**Parameters:**
+
+* <code>str</code> - A string to write.
+
+* <code>offset</code> - The zero-based index where the string portion to write
+ begins.
+
+* <code>length</code> - The length of the string portion to write.
+
+* <code>stream</code> - A writable data stream.
+
+* <code>replace</code> - If true, replaces unpaired surrogate code points
+ with the replacement character (U+FFFD). If false, stops processing
+ when an unpaired surrogate code point is seen.
+
+
+**Returns:**
+
+* 0 if the entire string portion was written; or -1 if the string
+ portion contains an unpaired surrogate code point and "replace"
+ is false.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "str" is null or "stream"
+ is null.
+
+* <code>IllegalArgumentException</code> - "offset" is less than 0, "length"
+ is less than 0, or "offset" plus "length" is greater than the string's
+ length.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### WriteUtf8
+    public static int WriteUtf8(String str,
             OutputStream stream,
             boolean replace)
                      throws IOException
@@ -207,7 +256,10 @@ Writes a string in UTF-8 encoding to a data stream.
 
 **Throws:**
 
-* <code>IOException</code>
+* <code>NullPointerException</code> - "str" is null or "stream"
+ is null.
+
+* <code>IOException</code> - An I/O error occurred.
 
 ### ReadUtf8FromBytes
     public static int ReadUtf8FromBytes(byte[] data,
