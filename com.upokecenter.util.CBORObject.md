@@ -292,7 +292,7 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
- not a number type.
+ not a number type, including the special not-a-number value (NaN).
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
@@ -310,7 +310,8 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul>
  <li>If either value is true, it is treated as the number 1.</li> <li>If
  either value is false, CBORObject.Null, or the undefined value,
  it is treated as the number 0.</li> <li>If both objects are numbers,
- their mathematical values are compared.</li> <li>If both objects
+ their mathematical values are compared. Here, NaN (not-a-number)
+ is considered greater than any number.</li> <li>If both objects
  are arrays, each element is compared. If one array is shorter than
  the other and the other array begins with that array (for the purposes
  of comparison), the shorter array is considered less than the longer

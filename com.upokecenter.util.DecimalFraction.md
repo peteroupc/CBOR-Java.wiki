@@ -28,6 +28,10 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction(long mantissaLong)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
+* `DecimalFraction(long mantissaLong,
+               long exponentLong)`<br>
+  Creates a decimal fraction with the given mantissa and an exponent
+ of 0.
 * `DecimalFraction Abs()`<br>
   Gets the absolute value of this object.
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
@@ -66,8 +70,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
 * `DecimalFraction Negate()`<br>
-  Gets an object with the same ((value instanceof this one) ? (this one)value
- : null), but with the sign reversed.
+  Gets an object with the same value as this one, but with the sign reversed.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
@@ -98,6 +101,10 @@ Represents an arbitrary-precision decimal floating-point number.
                long exponentLong)`<br>
   Creates a decimal fraction with the value exponentLong*10^mantissa.
 * `DecimalFraction(long mantissaLong)`<br>
+  Creates a decimal fraction with the given mantissa and an exponent
+ of 0.
+* `DecimalFraction(long mantissaLong,
+               long exponentLong)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
 
@@ -154,8 +161,7 @@ Creates a decimal fraction from a string that represents a number.
 
 ### Negate
     public DecimalFraction Negate()
-Gets an object with the same ((value instanceof this one) ? (this one)value
- : null), but with the sign reversed.
+Gets an object with the same value as this one, but with the sign reversed.
 ### Abs
     public DecimalFraction Abs()
 Gets the absolute value of this object.
