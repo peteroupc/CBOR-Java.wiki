@@ -172,6 +172,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Creates a new empty CBOR map.
 * `static CBORObject Read(InputStream stream)`<br>
   Reads an object in CBOR format from a data stream.
+* `static CBORObject ReadJSON(InputStream stream)`<br>
+  Generates a CBOR object from a data stream in JavaScript Object Notation
+ (JSON) format and UTF-8 encoding.
 * `boolean Remove(CBORObject obj)`<br>
   If this object is an array, removes the first instance of the specified
  item from the array.
@@ -788,7 +791,7 @@ Writes a bigfloat in CBOR format to a data stream.
 
 * <code>bi</code> - Bigfloat to write.
 
-* <code>s</code> - Stream to write to.
+* <code>s</code> - InputStream to write to.
 
 
 **Throws:**
@@ -807,7 +810,7 @@ Writes a bigfloat in CBOR format to a data stream.
 
 * <code>bi</code> - Decimal fraction to write.
 
-* <code>s</code> - Stream to write to.
+* <code>s</code> - InputStream to write to.
 
 
 **Throws:**
@@ -826,7 +829,7 @@ Writes a big integer in CBOR format to a data stream.
 
 * <code>bi</code> - Big integer to write.
 
-* <code>s</code> - Stream to write to.
+* <code>s</code> - InputStream to write to.
 
 
 **Throws:**
@@ -1055,6 +1058,34 @@ Generates a CBOR object from a string in JavaScript Object Notation
 **Parameters:**
 
 * <code>str</code> - A string in JSON format.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "str" is null.
+
+* <code>CBORException</code> - The string is not in JSON format.
+
+### ReadJSON
+    public static CBORObject ReadJSON(InputStream stream)
+                           throws IOException
+Generates a CBOR object from a data stream in JavaScript Object Notation
+ (JSON) format and UTF-8 encoding. This function only accepts maps
+ and arrays.
+
+**Parameters:**
+
+* <code>str</code> - A readable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "stream" is null.
+
+* <code>CBORException</code> - The data stream contains invalid UTF-8 or
+ is not in JSON format, or an I/O error occurred.
+
+* <code>IOException</code>
 
 ### ToJSONString
     public String ToJSONString()
