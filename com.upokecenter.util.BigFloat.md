@@ -52,10 +52,10 @@ Represents an arbitrary-precision binary floating-point number.
   Calculates this object's hash code.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
-* `BigFloat Max(BigFloat a,
+* `static BigFloat Max(BigFloat a,
    BigFloat b)`<br>
   Gets the greater value between two BigFloat values.
-* `BigFloat Min(BigFloat a,
+* `static BigFloat Min(BigFloat a,
    BigFloat b)`<br>
   Gets the lesser value between two BigFloat values.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
@@ -135,11 +135,11 @@ Gets an object with the same value as this one, but with the sign reversed.
     public BigFloat Abs()
 Gets the absolute value of this object.
 ### Max
-    public BigFloat Max(BigFloat a,
+    public static BigFloat Max(BigFloat a,
            BigFloat b)
 Gets the greater value between two BigFloat values.
 ### Min
-    public BigFloat Min(BigFloat a,
+    public static BigFloat Min(BigFloat a,
            BigFloat b)
 Gets the lesser value between two BigFloat values.
 ### Add

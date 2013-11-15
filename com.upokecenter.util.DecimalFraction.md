@@ -61,10 +61,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Calculates this object's hash code.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
-* `DecimalFraction Max(DecimalFraction a,
+* `static DecimalFraction Max(DecimalFraction a,
    DecimalFraction b)`<br>
   Gets the greater value between two DecimalFraction values.
-* `DecimalFraction Min(DecimalFraction a,
+* `static DecimalFraction Min(DecimalFraction a,
    DecimalFraction b)`<br>
   Gets the lesser value between two DecimalFraction values.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
@@ -166,11 +166,11 @@ Gets an object with the same value as this one, but with the sign reversed.
     public DecimalFraction Abs()
 Gets the absolute value of this object.
 ### Max
-    public DecimalFraction Max(DecimalFraction a,
+    public static DecimalFraction Max(DecimalFraction a,
                   DecimalFraction b)
 Gets the greater value between two DecimalFraction values.
 ### Min
-    public DecimalFraction Min(DecimalFraction a,
+    public static DecimalFraction Min(DecimalFraction a,
                   DecimalFraction b)
 Gets the lesser value between two DecimalFraction values.
 ### Add
@@ -231,7 +231,7 @@ Converts this value to an arbitrary-precision integer. Any fractional
  part in this value will be discarded when converting to a big integer.
 ### ToSingle
     public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-up
+Converts this value to a 32-bit floating-point number. The half-even
  rounding mode is used.
 
 **Returns:**
@@ -242,7 +242,7 @@ Converts this value to a 32-bit floating-point number. The half-up
 
 ### ToDouble
     public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-up
+Converts this value to a 64-bit floating-point number. The half-even
  rounding mode is used.
 
 **Returns:**

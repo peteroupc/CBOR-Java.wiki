@@ -1082,10 +1082,10 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 * <code>NullPointerException</code> - "stream" is null.
 
-* <code>CBORException</code> - The data stream contains invalid UTF-8 or
- is not in JSON format, or an I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
-* <code>IOException</code>
+* <code>CBORException</code> - The data stream contains invalid UTF-8 or
+ is not in JSON format.
 
 ### ToJSONString
     public String ToJSONString()
