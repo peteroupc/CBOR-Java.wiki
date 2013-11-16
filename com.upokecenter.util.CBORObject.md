@@ -798,6 +798,9 @@ Writes a bigfloat in CBOR format to a data stream.
 
 * <code>NullPointerException</code> - s is null.
 
+* <code>IllegalArgumentException</code> - The value's exponent is less
+ than -(2^64) or greater than (2^64-1).
+
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
@@ -818,6 +821,9 @@ Writes a bigfloat in CBOR format to a data stream.
 * <code>NullPointerException</code> - s is null.
 
 * <code>IOException</code> - An I/O error occurred.
+
+* <code>IllegalArgumentException</code> - The value's exponent is less
+ than -(2^64) or greater than (2^64-1).
 
 ### Write
     public static void Write(BigInteger bigint,
@@ -1182,6 +1188,12 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
 
 * A CBOR number object.
 
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The value's exponent is less
+ than -(2^64) or greater than (2^64-1).
+
 ### FromObject
     public static CBORObject FromObject(DecimalFraction decfrac)
 Generates a CBOR object from a decimal fraction.
@@ -1194,6 +1206,12 @@ Generates a CBOR object from a decimal fraction.
 **Returns:**
 
 * A CBOR number object.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The value's exponent is less
+ than -(2^64) or greater than (2^64-1).
 
 ### FromObject
     public static CBORObject FromObject(String stringValue)
