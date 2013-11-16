@@ -27,7 +27,8 @@ Contains methods useful for reading and writing strings and parsing
   Parses a number whose format follows the JSON specification.
 * `static CBORObject ParseJSONNumber(String str,
                boolean integersOnly,
-               boolean positiveOnly)`<br>
+               boolean positiveOnly,
+               boolean failOnExponentOverflow)`<br>
   Parses a number whose format follows the JSON specification (RFC
  4627).
 * `static int ReadUtf8(InputStream stream,
@@ -350,14 +351,16 @@ Parses a number whose format follows the JSON specification. See
 
 **Returns:**
 
-* A CBOR object that represents the parsed number, or null if
- the exponent is less than -(2^64) or greater than 2^64-1 or if the entire
- string does not represent a valid number.
+* A CBOR object that represents the parsed number. This function
+ will return a CBOR object representing positive or negative infinity
+ if the exponent is greater than 2^64-1 (unless the value is 0), and
+ will return zero if the exponent is less than -(2^64).
 
 ### ParseJSONNumber
     public static CBORObject ParseJSONNumber(String str,
                          boolean integersOnly,
-                         boolean positiveOnly)
+                         boolean positiveOnly,
+                         boolean failOnExponentOverflow)
 Parses a number whose format follows the JSON specification (RFC
  4627). Roughly speaking, a valid number consists of an optional minus
  sign, one or more digits (starting with 1 to 9 unless the only digit
@@ -374,10 +377,15 @@ Parses a number whose format follows the JSON specification (RFC
 * <code>positiveOnly</code> - If true, only positive numbers are allowed (the
  leading minus is disallowed).
 
+* <code>failOnExponentOverflow</code> - If true, this function will return
+ null if the exponent is less than -(2^64) or greater than 2^64-1 (unless
+ the value is 0). If false, this function will return a CBOR object representing
+ positive or negative infinity if the exponent is greater than 2^64-1
+ (unless the value is 0), and will return zero if the exponent is less
+ than -(2^64).
+
 
 **Returns:**
 
-* A CBOR object that represents the parsed number, or null if
- the exponent is less than -(2^64) or greater than 2^64-1 or if the entire
- string does not represent a valid number.
+* A CBOR object that represents the parsed number.
 
