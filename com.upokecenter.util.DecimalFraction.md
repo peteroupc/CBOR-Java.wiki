@@ -3,18 +3,18 @@
     public final class DecimalFraction extends Object implements Comparable<DecimalFraction>
 
 Represents an arbitrary-precision decimal floating-point number.
- Consists of a integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number is equal to mantissa * 10^exponent. <p> Note:
- This class doesn't yet implement certain operations, notably division,
- that require results to be rounded. That's because I haven't decided
- yet how to incorporate rounding into the API, since the results of
- some divisions can't be represented exactly in a decimal fraction
- (for example, 1/3). Should I include precision and rounding mode,
- as is done in Java's Big Decimal class, or should I also include minimum
- and maximum exponent in the rounding parameters, for better support
- when converting to other decimal number formats? Or is there a better
- approach to supporting rounding? </p>
-## Methods
+ Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
+ The value of the number is equal to mantissa * 10^exponent.
+## Fields
+
+* `static DecimalFraction One`<br>
+  Represents the number 1.
+* `static DecimalFraction Ten`<br>
+  Represents the number 10.
+* `static DecimalFraction Zero`<br>
+  Represents the number 0.
+
+## Constructors
 
 * `DecimalFraction(BigInteger mantissa)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
@@ -32,12 +32,56 @@ Represents an arbitrary-precision decimal floating-point number.
                long exponentLong)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
+
+## Methods
+
 * `DecimalFraction Abs()`<br>
   Gets the absolute value of this object.
+* `DecimalFraction Abs(PrecisionContext context)`<br>
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
-  Finds the sum of this object and another decimal fraction.
-* `int compareTo(DecimalFraction decfrac)`<br>
-  Compares the mathematical values of two decimal fractions.
+* `DecimalFraction Add(DecimalFraction op,
+   PrecisionContext ctx)`<br>
+  Finds the sum of this object and another object.
+* `int compareTo(DecimalFraction op)`<br>
+  Compares the mathematical values of this object and another object.
+* `DecimalFraction Divide(DecimalFraction divisor)`<br>
+  Divides this object by another decimal fraction and returns the result.
+* `DecimalFraction Divide(DecimalFraction divisor,
+      BigInteger exponent,
+      PrecisionContext ctx)`<br>
+  Divides two DecimalFraction objects.
+* `DecimalFraction Divide(DecimalFraction divisor,
+      BigInteger desiredExponent,
+      Rounding rounding)`<br>
+  Divides two DecimalFraction objects.
+* `DecimalFraction Divide(DecimalFraction divisor,
+      long desiredExponentLong,
+      PrecisionContext ctx)`<br>
+  Divides two DecimalFraction objects, and gives a particular exponent
+ to the result.
+* `DecimalFraction Divide(DecimalFraction divisor,
+      long desiredExponentLong,
+      Rounding rounding)`<br>
+  Divides two DecimalFraction objects.
+* `DecimalFraction Divide(DecimalFraction divisor,
+      PrecisionContext ctx)`<br>
+  Divides this DecimalFraction object by another DecimalFraction
+ object.
+* `DecimalFraction Divide(DecimalFraction divisor,
+      Rounding rounding)`<br>
+  Divides this object by another decimal fraction and returns a result
+ with the same exponent as this object (the dividend).
+* `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor)`<br>
+  Divides two DecimalFraction objects, and returns the integer part
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
+* `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
+                           PrecisionContext ctx)`<br>
+  Divides this object by another object, and returns the integer part
+ of the result, with the preferred exponent set to thisValue value's
+ exponent minus the divisor's exponent.
+* `DecimalFraction DivideToIntegerZeroScale(DecimalFraction divisor,
+                        PrecisionContext ctx)`<br>
 * `boolean equals(DecimalFraction obj)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
@@ -63,18 +107,48 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets whether this object's value equals 0.
 * `static DecimalFraction Max(DecimalFraction a,
    DecimalFraction b)`<br>
-  Gets the greater value between two DecimalFraction values.
+  Gets the greater value between two decimal fractions.
+* `static DecimalFraction MaxMagnitude(DecimalFraction a,
+            DecimalFraction b)`<br>
+  Gets the lesser value between two values, ignoring their signs.
 * `static DecimalFraction Min(DecimalFraction a,
    DecimalFraction b)`<br>
-  Gets the lesser value between two DecimalFraction values.
+  Gets the lesser value between two decimal fractions.
+* `static DecimalFraction MinMagnitude(DecimalFraction a,
+            DecimalFraction b)`<br>
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
+* `DecimalFraction Multiply(DecimalFraction op,
+        PrecisionContext ctx)`<br>
+  Multiplies two decimal fractions.
+* `DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
+              DecimalFraction augend)`<br>
+  Multiplies by one decimal fraction, and then adds another decimal
+ fraction.
+* `DecimalFraction MultiplyAndAdd(DecimalFraction op,
+              DecimalFraction augend,
+              PrecisionContext ctx)`<br>
+  Multiplies by one value, and then adds another value.
 * `DecimalFraction Negate()`<br>
   Gets an object with the same value as this one, but with the sign reversed.
+* `DecimalFraction Negate(PrecisionContext context)`<br>
+* `DecimalFraction Quantize(DecimalFraction op,
+        PrecisionContext ctx)`<br>
+  Returns a decimal fraction with the same value but a new exponent.
+* `DecimalFraction RemainderNaturalScale(DecimalFraction divisor)`<br>
+* `DecimalFraction RoundToIntegralExact(PrecisionContext ctx)`<br>
+* `DecimalFraction RoundToIntegralValue(PrecisionContext ctx)`<br>
+* `DecimalFraction RoundToPrecision(PrecisionContext ctx)`<br>
+  Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
-  Finds the difference between this object and another decimal fraction.
+  Subtracts a DecimalFraction object from this instance.
+* `DecimalFraction Subtract(DecimalFraction decfrac,
+        PrecisionContext ctx)`<br>
+  Subtracts a DecimalFraction object from another DecimalFraction
+ object.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
@@ -87,27 +161,20 @@ Represents an arbitrary-precision decimal floating-point number.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
-  Converts this value to a string.
+  Converts this value to a string.The format of the return value is exactly
+ the same as that of the java.math.BigDecimal.toString() method.
 
-## Constructors
+## Field Details
 
-* `DecimalFraction(BigInteger mantissa)`<br>
-  Creates a decimal fraction with the given mantissa and an exponent
- of 0.
-* `DecimalFraction(BigInteger mantissa,
-               BigInteger exponent)`<br>
-  Creates a decimal fraction with the value exponent*10^mantissa.
-* `DecimalFraction(BigInteger mantissa,
-               long exponentLong)`<br>
-  Creates a decimal fraction with the value exponentLong*10^mantissa.
-* `DecimalFraction(long mantissaLong)`<br>
-  Creates a decimal fraction with the given mantissa and an exponent
- of 0.
-* `DecimalFraction(long mantissaLong,
-               long exponentLong)`<br>
-  Creates a decimal fraction with the given mantissa and an exponent
- of 0.
-
+### One
+    public static final DecimalFraction One
+Represents the number 1.
+### Zero
+    public static final DecimalFraction Zero
+Represents the number 0.
+### Ten
+    public static final DecimalFraction Ten
+Represents the number 10.
 ## Method Details
 
 ### getExponent
@@ -121,6 +188,11 @@ Gets this object's unscaled value.
     public boolean equals(DecimalFraction obj)
 Determines whether this object's mantissa and exponent are equal
  to those of another object.
+
+**Parameters:**
+
+* <code>obj</code> - A DecimalFraction object.
+
 ### equals
     public boolean equals(Object obj)
 Determines whether this object's mantissa and exponent are equal
@@ -129,6 +201,16 @@ Determines whether this object's mantissa and exponent are equal
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Parameters:**
+
+* <code>obj</code> - A object object.
+
+
+**Returns:**
+
+* True if the objects are equal; false otherwise.
 
 ### hashCode
     public int hashCode()
@@ -151,79 +233,13 @@ Creates a decimal fraction from a string that represents a number.
  or more digits, with a single optional decimal point after the first
  digit and before the last digit.</li> <li> Optionally, E+ (positive
  exponent) or E- (negative exponent) plus one or more digits specifying
- the exponent.</li> </ul> <p></p> <p>The format generally follows the
+ the exponent.</li> </ul> <p></p> <p> The format generally follows the
  definition in java.math.BigDecimal(), except that the digits must
  be ASCII digits ('0' through '9').</p>
 
 **Parameters:**
 
 * <code>s</code> - A string that represents a number.
-
-### Negate
-    public DecimalFraction Negate()
-Gets an object with the same value as this one, but with the sign reversed.
-### Abs
-    public DecimalFraction Abs()
-Gets the absolute value of this object.
-### Max
-    public static DecimalFraction Max(DecimalFraction a,
-                  DecimalFraction b)
-Gets the greater value between two DecimalFraction values.
-### Min
-    public static DecimalFraction Min(DecimalFraction a,
-                  DecimalFraction b)
-Gets the lesser value between two DecimalFraction values.
-### Add
-    public DecimalFraction Add(DecimalFraction decfrac)
-Finds the sum of this object and another decimal fraction. The result's
- exponent is set to the lower of the exponents of the two operands.
-### Subtract
-    public DecimalFraction Subtract(DecimalFraction decfrac)
-Finds the difference between this object and another decimal fraction.
- The result's exponent is set to the lower of the exponents of the two
- operands.
-### Multiply
-    public DecimalFraction Multiply(DecimalFraction decfrac)
-Multiplies two decimal fractions. The resulting scale will be the
- sum of the scales of the two decimal fractions.
-
-**Parameters:**
-
-* <code>decfrac</code> - Another decimal fraction.
-
-
-**Returns:**
-
-* The product of the two decimal fractions.
-
-### signum
-    public int signum()
-Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
-### isZero
-    public boolean isZero()
-Gets whether this object's value equals 0.
-### compareTo
-    public int compareTo(DecimalFraction decfrac)
-Compares the mathematical values of two decimal fractions. <p>This
- method is not consistent with the Equals method because two different
- decimal fractions with the same mathematical value, but different
- exponents, will compare as equal.</p>
-
-**Specified by:**
-
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;DecimalFraction&gt;</code>
-
-
-**Parameters:**
-
-* <code>other</code> - Another decimal fraction.
-
-
-**Returns:**
-
-* Less than 0 if this value is less than the other value, or greater
- than 0 if this value is greater than the other value or if "other" is
- null, or 0 if both values are equal.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
@@ -260,7 +276,7 @@ Creates a decimal fraction from a 32-bit floating-point number.
 
 **Parameters:**
 
-* <code>dbl</code> - A 32-bit floating-point number.
+* <code>flt</code> - A 32-bit floating-point number.
 
 
 **Returns:**
@@ -304,12 +320,17 @@ Creates a decimal fraction from an arbitrary-precision binary floating-point
 
 ### toString
     public String toString()
-Converts this value to a string. The format of the return value is exactly
+Converts this value to a string.The format of the return value is exactly
  the same as that of the java.math.BigDecimal.toString() method.
 
 **Overrides:**
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A string representation of this object.
 
 ### ToEngineeringString
     public String ToEngineeringString()
@@ -321,3 +342,541 @@ Same as toString(), except that when an exponent is used it will be
 Converts this value to a string, but without an exponent part. The
  format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
+### signum
+    public int signum()
+Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+### isZero
+    public boolean isZero()
+Gets whether this object's value equals 0.
+### Abs
+    public DecimalFraction Abs()
+Gets the absolute value of this object.
+### Negate
+    public DecimalFraction Negate()
+Gets an object with the same value as this one, but with the sign reversed.
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor)
+Divides this object by another decimal fraction and returns the result.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+
+**Returns:**
+
+* The quotient of the two numbers.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - The result would have a nonterminating
+ decimal expansion.
+
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor,
+                     Rounding rounding)
+Divides this object by another decimal fraction and returns a result
+ with the same exponent as this object (the dividend).
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>rounding</code> - The rounding mode to use if the result must be scaled
+ down to have the same exponent as this value.
+
+
+**Returns:**
+
+* The quotient of the two numbers.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### DivideToIntegerNaturalScale
+    public DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor)
+Divides two DecimalFraction objects, and returns the integer part
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+
+**Returns:**
+
+* The integer part of the quotient of the two objects.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+### RemainderNaturalScale
+    public DecimalFraction RemainderNaturalScale(DecimalFraction divisor)
+
+**Parameters:**
+
+* <code>divisor</code> - A DecimalFraction object.
+
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor,
+                     long desiredExponentLong,
+                     PrecisionContext ctx)
+Divides two DecimalFraction objects, and gives a particular exponent
+ to the result.
+
+**Parameters:**
+
+* <code>divisor</code> - A DecimalFraction object.
+
+* <code>desiredExponentLong</code> - The desired exponent. A negative number
+ places the cutoff point to the right of the usual decimal point. A positive
+ number places the cutoff point to the left of the usual decimal point.
+
+* <code>ctx</code> - A precision context object to control the rounding mode.
+ The precision and exponent range settings of this context are ignored.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). Can be null, in which case the default rounding mode is HalfEven.
+
+
+**Returns:**
+
+* The quotient of the two objects.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor,
+                     long desiredExponentLong,
+                     Rounding rounding)
+Divides two DecimalFraction objects.
+
+**Parameters:**
+
+* <code>divisor</code> - A DecimalFraction object.
+
+* <code>desiredExponentLong</code> - A 64-bit signed integer.
+
+* <code>rounding</code> - A Rounding object.
+
+
+**Returns:**
+
+* The quotient of the two objects.
+
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor,
+                     BigInteger desiredExponent,
+                     Rounding rounding)
+Divides two DecimalFraction objects.
+
+**Parameters:**
+
+* <code>divisor</code> - A DecimalFraction object.
+
+* <code>desiredExponent</code> - A BigInteger object.
+
+* <code>rounding</code> - A Rounding object.
+
+
+**Returns:**
+
+* The quotient of the two objects.
+
+### Abs
+    public DecimalFraction Abs(PrecisionContext context)
+
+**Parameters:**
+
+* <code>context</code> - A PrecisionContext object.
+
+### Negate
+    public DecimalFraction Negate(PrecisionContext context)
+
+**Parameters:**
+
+* <code>context</code> - A PrecisionContext object.
+
+### Add
+    public DecimalFraction Add(DecimalFraction decfrac)
+
+**Parameters:**
+
+* <code>decfrac</code> - A DecimalFraction object.
+
+### Subtract
+    public DecimalFraction Subtract(DecimalFraction decfrac)
+Subtracts a DecimalFraction object from this instance.
+
+**Parameters:**
+
+* <code>decfrac</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+### Subtract
+    public DecimalFraction Subtract(DecimalFraction decfrac,
+                       PrecisionContext ctx)
+Subtracts a DecimalFraction object from another DecimalFraction
+ object.
+
+**Parameters:**
+
+* <code>decfrac</code> - A DecimalFraction object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+### Multiply
+    public DecimalFraction Multiply(DecimalFraction decfrac)
+Multiplies two decimal fractions. The resulting scale will be the
+ sum of the scales of the two decimal fractions.
+
+**Parameters:**
+
+* <code>decfrac</code> - Another decimal fraction.
+
+
+**Returns:**
+
+* The product of the two decimal fractions. If a precision context
+ is given, returns null if the result of rounding would cause an overflow.
+
+### MultiplyAndAdd
+    public DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
+                             DecimalFraction augend)
+Multiplies by one decimal fraction, and then adds another decimal
+ fraction.
+
+**Parameters:**
+
+* <code>multiplicand</code> - The value to multiply.
+
+* <code>augend</code> - The value to add.
+
+
+**Returns:**
+
+* The result this * multiplicand + augend.
+
+### DivideToIntegerNaturalScale
+    public DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
+                                          PrecisionContext ctx)
+Divides this object by another object, and returns the integer part
+ of the result, with the preferred exponent set to thisValue value's
+ exponent minus the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the integer part of the result. Flags will be
+ set on the given context only if the context's HasFlags is true and
+ the integer part of the result doesn't fit the precision and exponent
+ range without rounding.
+
+
+**Returns:**
+
+* The integer part of the quotient of the two objects. Returns
+ null if the return value would overflow the exponent range. A caller
+ can handle a null return value by treating it as positive infinity
+ if both operands have the same sign or as negative infinity if both
+ operands have different signs.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the integer part of the result is not exact.
+
+### DivideToIntegerZeroScale
+    public DecimalFraction DivideToIntegerZeroScale(DecimalFraction divisor,
+                                       PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>divisor</code> - A DecimalFraction object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor,
+                     PrecisionContext ctx)
+Divides this DecimalFraction object by another DecimalFraction
+ object. The preferred exponent for the result is this object's exponent
+ minus the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The quotient of the two objects. Returns null if the return
+ value would overflow the exponent range. A caller can handle a null
+ return value by treating it as positive infinity if both operands
+ have the same sign or as negative infinity if both operands have different
+ signs.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - Either ctx is null or ctx's precision
+ is 0, and the result would have a nonterminating decimal expansion;
+ or, the rounding mode is Rounding.Unnecessary and the result is not
+ exact.
+
+### Divide
+    public DecimalFraction Divide(DecimalFraction divisor,
+                     BigInteger exponent,
+                     PrecisionContext ctx)
+Divides two DecimalFraction objects.
+
+**Parameters:**
+
+* <code>divisor</code> - A DecimalFraction object.
+
+* <code>exponent</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The quotient of the two objects.
+
+### Max
+    public static DecimalFraction Max(DecimalFraction a,
+                  DecimalFraction b)
+Gets the greater value between two decimal fractions.
+
+**Parameters:**
+
+* <code>a</code> - A DecimalFraction object.
+
+* <code>b</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* The larger value of the two objects.
+
+### Min
+    public static DecimalFraction Min(DecimalFraction a,
+                  DecimalFraction b)
+Gets the lesser value between two decimal fractions.
+
+**Parameters:**
+
+* <code>a</code> - A DecimalFraction object.
+
+* <code>b</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* The smaller value of the two objects.
+
+### MaxMagnitude
+    public static DecimalFraction MaxMagnitude(DecimalFraction a,
+                           DecimalFraction b)
+Gets the lesser value between two values, ignoring their signs. If
+ the absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>a</code> - A DecimalFraction object.
+
+* <code>b</code> - A DecimalFraction object.
+
+### MinMagnitude
+    public static DecimalFraction MinMagnitude(DecimalFraction a,
+                           DecimalFraction b)
+### compareTo
+    public int compareTo(DecimalFraction op)
+Compares the mathematical values of this object and another object.
+ <p> This method is not consistent with the Equals method because two
+ different decimal fractions with the same mathematical value, but
+ different exponents, will compare as equal.</p>
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;DecimalFraction&gt;</code>
+
+
+**Parameters:**
+
+* <code>op</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* Less than 0 if this object's value is less than the other value,
+ or greater than 0 if this object's value is greater than the other value
+ or if "other" is null, or 0 if both values are equal.
+
+### Add
+    public DecimalFraction Add(DecimalFraction op,
+                  PrecisionContext ctx)
+Finds the sum of this object and another object. The result's exponent
+ is set to the lower of the exponents of the two operands.
+
+**Parameters:**
+
+* <code>decfrac</code> - The number to add to.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>op</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* The sum of thisValue and the other object. Returns null if
+ the result would overflow the exponent range.
+
+### Quantize
+    public DecimalFraction Quantize(DecimalFraction op,
+                       PrecisionContext ctx)
+Returns a decimal fraction with the same value but a new exponent.
+
+**Parameters:**
+
+* <code>otherValue</code> - A decimal fraction containing the desired exponent
+ of the result. The mantissa is ignored.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+* <code>op</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* A decimal fraction with the same value as this object but with
+ the exponent changed.
+
+### RoundToIntegralExact
+    public DecimalFraction RoundToIntegralExact(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### RoundToIntegralValue
+    public DecimalFraction RoundToIntegralValue(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### Multiply
+    public DecimalFraction Multiply(DecimalFraction op,
+                       PrecisionContext ctx)
+Multiplies two decimal fractions. The resulting scale will be the
+ sum of the scales of the two decimal fractions.
+
+**Parameters:**
+
+* <code>op</code> - Another decimal fraction.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The product of the two decimal fractions. If a precision context
+ is given, returns null if the result of rounding would cause an overflow.
+ The caller can handle a null return value by treating it as negative
+ infinity if this value and the other value have different signs, or
+ as positive infinity if this value and the other value have the same
+ sign.
+
+### MultiplyAndAdd
+    public DecimalFraction MultiplyAndAdd(DecimalFraction op,
+                             DecimalFraction augend,
+                             PrecisionContext ctx)
+Multiplies by one value, and then adds another value.
+
+**Parameters:**
+
+* <code>op</code> - The value to multiply.
+
+* <code>augend</code> - The value to add.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The result thisValue * multiplicand + augend. If a precision
+ context is given, returns null if the result of rounding would cause
+ an overflow. The caller can handle a null return value by treating
+ it as negative infinity if this value and the other value have different
+ signs, or as positive infinity if this value and the other value have
+ the same sign.
+
+### RoundToPrecision
+    public DecimalFraction RoundToPrecision(PrecisionContext ctx)
+Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. Can be null.
+
+
+**Returns:**
+
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if "context" is null
+ or the precision and exponent range are unlimited. Returns null if
+ the result of the rounding would cause an overflow. The caller can
+ handle a null return value by treating it as positive or negative infinity
+ depending on the sign of this object's value.
+

@@ -1,0 +1,232 @@
+# com.upokecenter.util.PrecisionContext
+
+    public class PrecisionContext extends Object
+
+Contains parameters for controlling the precision, rounding, and
+ exponent range of arbitrary-precision numbers.
+## Fields
+
+* `static PrecisionContext Decimal128`<br>
+  Precision context for the IEEE-754-2008 decimal128 format.
+* `static PrecisionContext Decimal32`<br>
+  Precision context for the IEEE-754-2008 decimal32 format.
+* `static PrecisionContext Decimal64`<br>
+  Precision context for the IEEE-754-2008 decimal64 format.
+* `static int FlagClamped`<br>
+  Signals that the exponent was adjusted to fit the exponent range.
+* `static int FlagInexact`<br>
+  Signals that the result was rounded to a different mathematical value,
+ but as close as possible to the original.
+* `static int FlagOverflow`<br>
+  Signals that the result is non-zero and the exponent is higher than
+ the highest exponent allowed.
+* `static int FlagRounded`<br>
+  Signals that the result was rounded to fit the precision; either the
+ value or the exponent may have changed from the original.
+* `static int FlagSubnormal`<br>
+  Signals that the result is non-zero and the exponent is lower than
+ the lowest exponent allowed.
+* `static int FlagUnderflow`<br>
+  Signals that the result is non-zero, the exponent is lower than the
+ lowest exponent allowed, and the result was rounded to a different
+ mathematical value, but as close as possible to the original.
+* `static PrecisionContext Unlimited`<br>
+  Unlimited precision context.
+
+## Constructors
+
+* `PrecisionContext(long precision)`<br>
+  Initializes a new PrecisionContext from a desired maximum precision.
+* `PrecisionContext(long precision,
+                Rounding rounding)`<br>
+  Initializes a new PrecisionContext.
+* `PrecisionContext(long precision,
+                Rounding rounding,
+                BigInteger eMin,
+                BigInteger eMax)`<br>
+  Initializes a new PrecisionContext.
+* `PrecisionContext(long precision,
+                Rounding rounding,
+                BigInteger eMin,
+                BigInteger eMax,
+                boolean clampNormalExponents)`<br>
+  Initializes a new PrecisionContext.
+* `PrecisionContext(long precision,
+                Rounding rounding,
+                long eMinLong,
+                long eMaxLong)`<br>
+  Initializes a new PrecisionContext.
+* `PrecisionContext(long precision,
+                Rounding rounding,
+                long eMinLong,
+                long eMaxLong,
+                boolean clampNormalExponents)`<br>
+  Initializes a new PrecisionContext.
+* `PrecisionContext(PrecisionContext pc)`<br>
+  Initializes a new PrecisionContext that is a copy of another PrecisionContext.
+* `PrecisionContext(Rounding rounding)`<br>
+  Initializes a new PrecisionContext from a desired rounding mode.
+
+## Methods
+
+* `boolean getClampNormalExponents()`<br>
+  If true, a converted number's Exponent property will not be higher
+ than EMax + 1 - Precision.
+* `BigInteger getEMax()`<br>
+  Gets the highest exponent possible when a converted number is expressed
+ in scientific notation with one digit before the decimal point.
+* `BigInteger getEMin()`<br>
+  Gets the lowest exponent possible when a converted number is expressed
+ in scientific notation with one digit before the decimal point.
+* `int getFlags()`<br>
+  Gets the flags that are set from converting numbers according to this
+ precision context.
+* `boolean getHasExponentRange()`<br>
+  Gets whether this context defines a minimum and maximum exponent.
+* `boolean getHasFlags()`<br>
+  Returns whether this context has a mutable Flags field.
+* `long getPrecision()`<br>
+  Gets the maximum length of a converted number in digits, ignoring
+ the decimal point and exponent.
+* `Rounding getRounding()`<br>
+  Gets the desired rounding mode when converting numbers that can't
+ be represented in the given precision and exponent range.
+* `void setFlags(int value)`<br>
+  Sets the flags that occur from converting numbers according to this
+ precision context.
+* `PrecisionContext WithBlankFlags()`<br>
+  Copies this PrecisionContext with HasFlags set to true and a Flags
+ value of 0.
+* `PrecisionContext WithNoFlags()`<br>
+  Copies this PrecisionContext with HasFlags set to false and a Flags
+ value of 0.
+* `PrecisionContext WithPrecision(long precision)`<br>
+  Copies this PrecisionContext with an unlimited exponent range.
+* `PrecisionContext WithRounding(Rounding rounding)`<br>
+  Copies this PrecisionContext with HasFlags set to true and a Flags
+ value of 0.
+* `PrecisionContext WithUnlimitedExponents()`<br>
+  Copies this PrecisionContext with an unlimited exponent range.
+
+## Field Details
+
+### FlagInexact
+    public static final int FlagInexact
+Signals that the result was rounded to a different mathematical value,
+ but as close as possible to the original.
+### FlagRounded
+    public static final int FlagRounded
+Signals that the result was rounded to fit the precision; either the
+ value or the exponent may have changed from the original.
+### FlagSubnormal
+    public static final int FlagSubnormal
+Signals that the result is non-zero and the exponent is lower than
+ the lowest exponent allowed.
+### FlagUnderflow
+    public static final int FlagUnderflow
+Signals that the result is non-zero, the exponent is lower than the
+ lowest exponent allowed, and the result was rounded to a different
+ mathematical value, but as close as possible to the original.
+### FlagOverflow
+    public static final int FlagOverflow
+Signals that the result is non-zero and the exponent is higher than
+ the highest exponent allowed.
+### FlagClamped
+    public static final int FlagClamped
+Signals that the exponent was adjusted to fit the exponent range.
+### Unlimited
+    public static final PrecisionContext Unlimited
+Unlimited precision context.
+### Decimal32
+    public static final PrecisionContext Decimal32
+Precision context for the IEEE-754-2008 decimal32 format.
+### Decimal64
+    public static final PrecisionContext Decimal64
+Precision context for the IEEE-754-2008 decimal64 format.
+### Decimal128
+    public static final PrecisionContext Decimal128
+Precision context for the IEEE-754-2008 decimal128 format.
+## Method Details
+
+### getEMax
+    public BigInteger getEMax()
+Gets the highest exponent possible when a converted number is expressed
+ in scientific notation with one digit before the decimal point. For
+ example, with a precision of 3 and an EMax of 100, the maximum value
+ possible is 9.99E+100. (This is not the same as the highest possible
+ Exponent property.) If HasExponentRange is false, this value will
+ be 0.
+### getHasExponentRange
+    public boolean getHasExponentRange()
+Gets whether this context defines a minimum and maximum exponent.
+ If false, converted exponents can have any exponent.
+### getEMin
+    public BigInteger getEMin()
+Gets the lowest exponent possible when a converted number is expressed
+ in scientific notation with one digit before the decimal point. For
+ example, with a precision of 3 and an EMin of -100, the next value that
+ comes after 0 is 0.001E-100. (This is not the same as the lowest possible
+ Exponent property.) If HasExponentRange is false, this value will
+ be 0.
+### getPrecision
+    public long getPrecision()
+Gets the maximum length of a converted number in digits, ignoring
+ the decimal point and exponent. For example, if precision is 3, a converted
+ number's mantissa can range from 0 to 999 (up to three digits long).
+ If 0, converted numbers can have any precision.
+### getClampNormalExponents
+    public boolean getClampNormalExponents()
+If true, a converted number's Exponent property will not be higher
+ than EMax + 1 - Precision. If a number's exponent is higher than that
+ value, but not high enough to cause overflow, the exponent is clamped
+ to that value and enough zeros are added to the number's mantissa to
+ account for the adjustment. If HasExponentRange is false, this value
+ is always false.
+### getRounding
+    public Rounding getRounding()
+Gets the desired rounding mode when converting numbers that can't
+ be represented in the given precision and exponent range.
+### getHasFlags
+    public boolean getHasFlags()
+Returns whether this context has a mutable Flags field.
+### getFlags
+    public int getFlags()
+Gets the flags that are set from converting numbers according to this
+ precision context. If HasFlags is false, this value will be 0.
+### setFlags
+    public void setFlags(int value)
+Sets the flags that occur from converting numbers according to this
+ precision context.
+
+**Throws:**
+
+* <code>IllegalStateException</code> - HasFlags is false.
+
+### WithRounding
+    public PrecisionContext WithRounding(Rounding rounding)
+Copies this PrecisionContext with HasFlags set to true and a Flags
+ value of 0.
+
+**Parameters:**
+
+* <code>rounding</code> - A Rounding object.
+
+### WithBlankFlags
+    public PrecisionContext WithBlankFlags()
+Copies this PrecisionContext with HasFlags set to true and a Flags
+ value of 0.
+### WithNoFlags
+    public PrecisionContext WithNoFlags()
+Copies this PrecisionContext with HasFlags set to false and a Flags
+ value of 0.
+### WithUnlimitedExponents
+    public PrecisionContext WithUnlimitedExponents()
+Copies this PrecisionContext with an unlimited exponent range.
+### WithPrecision
+    public PrecisionContext WithPrecision(long precision)
+Copies this PrecisionContext with an unlimited exponent range.
+
+**Parameters:**
+
+* <code>precision</code> - A 64-bit signed integer.
+

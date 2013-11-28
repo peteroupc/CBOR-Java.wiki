@@ -161,14 +161,14 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 ### CodePointCompare
     public static int CodePointCompare(String strA,
                    String strB)
-Compares two strings in Unicode code point order. Unpaired surrogates
+Compares two strings in Unicode code point order. Unpairedsurrogates
  are treated as individual code points.
 
 **Parameters:**
 
-* <code>a</code> - The first string.
+* <code>strA</code> - The first string.
 
-* <code>b</code> - The second string.
+* <code>strB</code> - The second string.
 
 
 **Returns:**

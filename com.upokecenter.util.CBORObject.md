@@ -28,7 +28,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Adds a new object to the end of this array.
 * `void Add(CBORObject key,
    CBORObject value)`<br>
-  Adds a new object to the end of this array.
+  Adds a new object to this map.
+* `void Add(String key,
+   CBORObject value)`<br>
+  Adds a new object to this map.
 * `static CBORObject Addition(CBORObject a,
         CBORObject b)`<br>
   Finds the sum of two CBOR number objects.
@@ -67,10 +70,11 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `boolean equals(CBORObject obj)`<br>
   Compares the equality of two CBOR objects.
 * `boolean equals(Object obj)`<br>
+  Determines whether this object and another object are equal.
 * `static CBORObject FromJSONString(String str)`<br>
   Generates a CBOR object from a string in JavaScript Object Notation
  (JSON) format.
-* `static CBORObject FromObject(BigFloat decfrac)`<br>
+* `static CBORObject FromObject(BigFloat bigValue)`<br>
   Generates a CBOR object from an arbitrary-precision binary floating-point
  number.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
@@ -212,7 +216,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(byte value,
      OutputStream s)`<br>
   Writes a byte (0 to 255) in CBOR format to a data stream.
-* `static void Write(CBORObject o,
+* `static void Write(CBORObject value,
      OutputStream s)`<br>
   Writes a CBOR object to a CBOR data stream.
 * `static void Write(char value,
@@ -233,7 +237,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(long value,
      OutputStream s)`<br>
   Writes a 64-bit unsigned integer in CBOR format to a data stream.
-* `static void Write(Object o,
+* `static void Write(Object objValue,
      OutputStream s)`<br>
   Writes an arbitrary object to a CBOR data stream.
 * `static void Write(short value,
@@ -309,20 +313,20 @@ Gets whether this CBOR object represents a not-a-number value (as
  opposed to whether this object's type is not a number type).
 ### compareTo
     public int compareTo(CBORObject other)
-Compares two CBOR objects. <p>In this implementation:</p> <ul>
- <li>If either value is true, it is treated as the number 1.</li> <li>If
- either value is false, CBORObject.Null, or the undefined value,
- it is treated as the number 0.</li> <li>If both objects are numbers,
+Compares two CBOR objects. <p> In this implementation:</p> <ul>
+ <li> If either value is true, it is treated as the number 1.</li> <li>
+ If either value is false, CBORObject.Null, or the undefined value,
+ it is treated as the number 0.</li> <li> If both objects are numbers,
  their mathematical values are compared. Here, NaN (not-a-number)
- is considered greater than any number.</li> <li>If both objects
+ is considered greater than any number.</li> <li> If both objects
  are arrays, each element is compared. If one array is shorter than
  the other and the other array begins with that array (for the purposes
  of comparison), the shorter array is considered less than the longer
- array.</li> <li>If both objects are strings, compares each string
- code-point by code-point.</li> <li>If both objects are maps, returns
- 0.</li> <li>If each object is a different type, then they are sorted
+ array.</li> <li> If both objects are strings, compares each string
+ code-point by code-point.</li> <li> If both objects are maps, returns
+ 0.</li> <li> If each object is a different type, then they are sorted
  by their type number, in the order given for the CBORType enumeration.</li>
- <p>This method is not consistent with the Equals method.</p> </ul>
+ <p> This method is not consistent with the Equals method.</p> </ul>
 
 **Specified by:**
 
@@ -342,10 +346,21 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul>
 
 ### equals
     public boolean equals(Object obj)
+Determines whether this object and another object are equal.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Parameters:**
+
+* <code>obj</code> - A object object.
+
+
+**Returns:**
+
+* True if the objects are equal; false otherwise.
 
 ### equals
     public boolean equals(CBORObject obj)
@@ -368,13 +383,18 @@ Calculates the hash code of this object.
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
+
+**Returns:**
+
+* A 32-bit hash code.
+
 ### DecodeFromBytes
     public static CBORObject DecodeFromBytes(byte[] data)
 Generates a CBOR object from an array of CBOR-encoded bytes.
 
 **Parameters:**
 
-* <code>data</code> - 
+* <code>data</code> - A byte[] object.
 
 
 **Returns:**
@@ -495,11 +515,34 @@ Returns the simple value ID of this object, or -1 if this object is not
 ### Add
     public void Add(CBORObject key,
        CBORObject value)
-Adds a new object to the end of this array.
+Adds a new object to this map.
 
 **Parameters:**
 
-* <code>obj</code> - A CBOR object.
+* <code>key</code> - A CBOR object representing the key.
+
+* <code>value</code> - A CBOR object representing the value.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - key or value is null (as opposed
+ to CBORObject.Null).
+
+* <code>IllegalArgumentException</code> - key already exists in this map.
+
+* <code>IllegalStateException</code> - This object is not a map.
+
+### Add
+    public void Add(String key,
+       CBORObject value)
+Adds a new object to this map.
+
+**Parameters:**
+
+* <code>key</code> - Astring representing the key.
+
+* <code>value</code> - A CBOR object representing the value.
 
 
 **Throws:**
@@ -772,7 +815,7 @@ Writes a string in CBOR format to a data stream.
 
 * <code>str</code> - The string to write. Can be null.
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -789,9 +832,9 @@ Writes a bigfloat in CBOR format to a data stream.
 
 **Parameters:**
 
-* <code>bi</code> - Bigfloat to write.
-
 * <code>s</code> - InputStream to write to.
+
+* <code>bignum</code> - A BigFloat object.
 
 
 **Throws:**
@@ -811,7 +854,7 @@ Writes a bigfloat in CBOR format to a data stream.
 
 **Parameters:**
 
-* <code>bi</code> - Decimal fraction to write.
+* <code>bignum</code> - Decimal fraction to write.
 
 * <code>s</code> - InputStream to write to.
 
@@ -833,7 +876,7 @@ Writes a big integer in CBOR format to a data stream.
 
 **Parameters:**
 
-* <code>bi</code> - Big integer to write.
+* <code>bigint</code> - Big integer to write.
 
 * <code>s</code> - InputStream to write to.
 
@@ -1023,7 +1066,7 @@ Gets the binary representation of this data item.
 * A byte array in CBOR format.
 
 ### Write
-    public static void Write(CBORObject o,
+    public static void Write(CBORObject value,
          OutputStream s)
                   throws IOException
 Writes a CBOR object to a CBOR data stream.
@@ -1040,14 +1083,14 @@ Writes a CBOR object to a CBOR data stream.
 * <code>IOException</code>
 
 ### Write
-    public static void Write(Object o,
+    public static void Write(Object objValue,
          OutputStream s)
                   throws IOException
 Writes an arbitrary object to a CBOR data stream.
 
 **Parameters:**
 
-* <code>value</code> - The value to write
+* <code>objValue</code> - The value to write
 
 * <code>s</code> - A writable data stream.
 
@@ -1081,7 +1124,7 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 **Parameters:**
 
-* <code>str</code> - A readable data stream.
+* <code>stream</code> - A readable data stream.
 
 
 **Throws:**
@@ -1103,6 +1146,13 @@ Converts this object to a JSON string. This function works not only
                   CBORObject b)
 Finds the sum of two CBOR number objects.
 
+**Parameters:**
+
+* <code>a</code> - A CBORObject object.
+
+* <code>b</code> - A CBORObject object.
+
+
 **Throws:**
 
 * <code>IllegalArgumentException</code> - Either or both operands are not
@@ -1113,6 +1163,18 @@ Finds the sum of two CBOR number objects.
                   CBORObject b)
 Finds the difference between two CBOR number objects.
 
+**Parameters:**
+
+* <code>a</code> - A CBORObject object.
+
+* <code>b</code> - A CBORObject object.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+
 **Throws:**
 
 * <code>IllegalArgumentException</code> - Either or both operands are not
@@ -1122,6 +1184,18 @@ Finds the difference between two CBOR number objects.
     public static CBORObject Multiply(CBORObject a,
                   CBORObject b)
 Multiplies two CBOR number objects.
+
+**Parameters:**
+
+* <code>a</code> - A CBORObject object.
+
+* <code>b</code> - A CBORObject object.
+
+
+**Returns:**
+
+* The product of the two objects.
+
 
 **Throws:**
 
@@ -1147,13 +1221,18 @@ Creates a new empty CBOR map.
 ### FromObject
     public static CBORObject FromObject(long value)
 Generates a CBOR object from a 64-bit signed integer.
+
+**Parameters:**
+
+* <code>value</code> - A 64-bit signed integer.
+
 ### FromObject
     public static CBORObject FromObject(CBORObject value)
 Generates a CBOR object from a CBOR object.
 
 **Parameters:**
 
-* <code>A</code> - CBOR object.
+* <code>value</code> - A CBOR object.
 
 
 **Returns:**
@@ -1174,13 +1253,13 @@ Generates a CBOR object from an arbitrary-precision integer.
 * A CBOR number object.
 
 ### FromObject
-    public static CBORObject FromObject(BigFloat decfrac)
+    public static CBORObject FromObject(BigFloat bigValue)
 Generates a CBOR object from an arbitrary-precision binary floating-point
  number.
 
 **Parameters:**
 
-* <code>bigintValue</code> - An arbitrary-precision binary floating-point
+* <code>bigValue</code> - An arbitrary-precision binary floating-point
  number.
 
 
@@ -1200,7 +1279,7 @@ Generates a CBOR object from a decimal fraction.
 
 **Parameters:**
 
-* <code>bigintValue</code> - An arbitrary-precision decimal number.
+* <code>decfrac</code> - An arbitrary-precision decimal number.
 
 
 **Returns:**
@@ -1236,24 +1315,59 @@ Generates a CBOR object from a string.
 ### FromObject
     public static CBORObject FromObject(int value)
 Generates a CBOR object from a 32-bit signed integer.
+
+**Parameters:**
+
+* <code>value</code> - A 32-bit signed integer.
+
 ### FromObject
     public static CBORObject FromObject(short value)
 Generates a CBOR object from a 16-bit signed integer.
+
+**Parameters:**
+
+* <code>value</code> - A Int16 object.
+
 ### FromObject
     public static CBORObject FromObject(char value)
 Generates a CBOR string object from a Unicode character.
+
+**Parameters:**
+
+* <code>value</code> - A char object.
+
 ### FromObject
     public static CBORObject FromObject(boolean value)
 Returns the CBOR true value or false value, depending on "value".
+
+**Parameters:**
+
+* <code>value</code> - A Boolean object.
+
 ### FromObject
     public static CBORObject FromObject(byte value)
 Generates a CBOR object from a byte (0 to 255).
+
+**Parameters:**
+
+* <code>value</code> - A Byte object.
+
 ### FromObject
     public static CBORObject FromObject(float value)
 Generates a CBOR object from a 32-bit floating-point number.
+
+**Parameters:**
+
+* <code>value</code> - A 32-bit floating-point number.
+
 ### FromObject
     public static CBORObject FromObject(double value)
 Generates a CBOR object from a 64-bit floating-point number.
+
+**Parameters:**
+
+* <code>value</code> - A 64-bit floating-point number.
+
 ### FromObject
     public static CBORObject FromObject(byte[] bytes)
 Generates a CBOR object from a byte array. The byte array is copied
@@ -1261,7 +1375,7 @@ Generates a CBOR object from a byte array. The byte array is copied
 
 **Parameters:**
 
-* <code>stringValue</code> - A byte array. Can be null.
+* <code>bytes</code> - A byte array. Can be null.
 
 
 **Returns:**
@@ -1334,6 +1448,8 @@ Generates a CBOR object from a map of objects.
 
 * <code>dic</code> - A map of CBOR objects.
 
+* <code>IDictionary<tkey< code=""> - A IDictionary&lt;TKey object.</tkey<></code>
+
 
 **Returns:**
 
@@ -1347,7 +1463,7 @@ Generates a CBORObject from an arbitrary object.
 
 **Parameters:**
 
-* <code>obj</code> - 
+* <code>obj</code> - A object object.
 
 
 **Returns:**
@@ -1394,7 +1510,7 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 * <code>o</code> - An arbitrary object.
 
-* <code>bigintTag</code> - A 32-bit integer that specifies a tag number.
+* <code>intTag</code> - A 32-bit integer that specifies a tag number.
 
 
 **Returns:**

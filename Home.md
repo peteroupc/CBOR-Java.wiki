@@ -19,6 +19,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data.
 
 
+* [com.upokecenter.util.CBORObjectPortable](wiki/com.upokecenter.util.CBORObjectPortable) -  
+
 * [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) - 
 Contains methods useful for reading and writing strings.
 
@@ -27,9 +29,16 @@ Contains methods useful for reading and writing strings.
 Represents an arbitrary-precision decimal floating-point number.
 
 
+* [com.upokecenter.util.PrecisionContext](wiki/com.upokecenter.util.PrecisionContext) - 
+Contains parameters for controlling the precision, rounding, and
+ exponent range of arbitrary-precision numbers.
+
+
 * [com.upokecenter.util.CBORType](wiki/com.upokecenter.util.CBORType) - 
 Represents a type that a CBOR object can have.
 
+
+* [com.upokecenter.util.Rounding](wiki/com.upokecenter.util.Rounding) -  
 
 * [com.upokecenter.util.CBORException](wiki/com.upokecenter.util.CBORException) - 
 Exception thrown for errors involving CBOR data.

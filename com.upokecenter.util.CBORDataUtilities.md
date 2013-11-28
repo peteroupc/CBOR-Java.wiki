@@ -196,9 +196,9 @@ public static int CodePointCompare(String strA,
 
 **Parameters:**
 
-* <code>a</code> - The first string.
+* <code>strA</code> - The first string.
 
-* <code>b</code> - The second string.
+* <code>strB</code> - The second string.
 
 
 **Returns:**
