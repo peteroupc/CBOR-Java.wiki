@@ -19,8 +19,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data.
 
 
-* [com.upokecenter.util.CBORObjectPortable](wiki/com.upokecenter.util.CBORObjectPortable) -  
-
 * [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) - 
 Contains methods useful for reading and writing strings.
 
