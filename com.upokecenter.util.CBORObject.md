@@ -113,14 +113,14 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBORObject from an arbitrary object.
 * `static CBORObject FromObject(short value)`<br>
   Generates a CBOR object from a 16-bit signed integer.
-* `static CBORObject FromObject(String stringValue)`<br>
+* `static CBORObject FromObject(String strValue)`<br>
   Generates a CBOR object from a string.
 * `static CBORObject FromObjectAndTag(Object o,
                 BigInteger bigintTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
-* `static CBORObject FromObjectAndTag(Object o,
-                int intTag)`<br>
+* `static CBORObject FromObjectAndTag(Object value,
+                int smallTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 * `CBORObject get(CBORObject key)`<br>
@@ -1293,12 +1293,12 @@ Generates a CBOR object from a decimal fraction.
  than -(2^64) or greater than (2^64-1).
 
 ### FromObject
-    public static CBORObject FromObject(String stringValue)
+    public static CBORObject FromObject(String strValue)
 Generates a CBOR object from a string.
 
 **Parameters:**
 
-* <code>stringValue</code> - A string value. Can be null.
+* <code>strValue</code> - A string value. Can be null.
 
 
 **Returns:**
@@ -1501,27 +1501,27 @@ Generates a CBOR object from an arbitrary object and gives the resulting
  greater than 2^64-1, or "o"'s type is unsupported.
 
 ### FromObjectAndTag
-    public static CBORObject FromObjectAndTag(Object o,
-                          int intTag)
+    public static CBORObject FromObjectAndTag(Object value,
+                          int smallTag)
 Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 
 **Parameters:**
 
-* <code>o</code> - An arbitrary object.
+* <code>value</code> - An arbitrary object.
 
-* <code>intTag</code> - A 32-bit integer that specifies a tag number.
+* <code>smallTag</code> - A 32-bit integer that specifies a tag number.
 
 
 **Returns:**
 
-* a CBOR object where the object "o" is converted to a CBOR object
- and given the tag "bigintTag".
+* a CBOR object where the object "value" is converted to a CBOR
+ object and given the tag "smallTag".
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "intTag" is less than 0 or "o"'s
+* <code>IllegalArgumentException</code> - "smallTag" is less than 0 or "value"'s
  type is unsupported.
 
 ### toString

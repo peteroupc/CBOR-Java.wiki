@@ -13,9 +13,9 @@ Represents an arbitrary-precision binary floating-point number.
         BigInteger exponent)`<br>
   Creates a bigfloat with the value exponent*2^mantissa.
 * `BigFloat(BigInteger mantissa,
-        long exponentLong)`<br>
-  Creates a bigfloat with the value exponentLong*2^mantissa.
-* `BigFloat(long mantissaLong)`<br>
+        long exponentSmall)`<br>
+  Creates a bigfloat with the value exponentSmall*2^mantissa.
+* `BigFloat(long mantissaSmall)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
 * `BigFloat Abs()`<br>
   Gets the absolute value of this object.
@@ -38,12 +38,12 @@ Represents an arbitrary-precision binary floating-point number.
       Rounding rounding)`<br>
   Divides two BigFloat objects.
 * `BigFloat Divide(BigFloat divisor,
-      long desiredExponentLong,
+      long desiredExponentSmall,
       PrecisionContext ctx)`<br>
   Divides two BigFloat objects, and gives a particular exponent to
  the result.
 * `BigFloat Divide(BigFloat divisor,
-      long desiredExponentLong,
+      long desiredExponentSmall,
       Rounding rounding)`<br>
   Divides two BigFloat objects.
 * `BigFloat Divide(BigFloat divisor,
@@ -116,6 +116,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Quantize(BigFloat op,
         PrecisionContext ctx)`<br>
   Returns a decimal fraction with the same value but a new exponent.
+* `BigFloat Reduce(PrecisionContext ctx)`<br>
 * `BigFloat RemainderNaturalScale(BigFloat divisor)`<br>
 * `BigFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
 * `BigFloat RoundToIntegralValue(PrecisionContext ctx)`<br>
@@ -154,9 +155,9 @@ Represents an arbitrary-precision binary floating-point number.
         BigInteger exponent)`<br>
   Creates a bigfloat with the value exponent*2^mantissa.
 * `BigFloat(BigInteger mantissa,
-        long exponentLong)`<br>
-  Creates a bigfloat with the value exponentLong*2^mantissa.
-* `BigFloat(long mantissaLong)`<br>
+        long exponentSmall)`<br>
+  Creates a bigfloat with the value exponentSmall*2^mantissa.
+* `BigFloat(long mantissaSmall)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
 
 ## Method Details
@@ -393,7 +394,7 @@ Divides two BigFloat objects, and returns the integer part of the
 
 ### Divide
     public BigFloat Divide(BigFloat divisor,
-              long desiredExponentLong,
+              long desiredExponentSmall,
               PrecisionContext ctx)
 Divides two BigFloat objects, and gives a particular exponent to
  the result.
@@ -402,7 +403,7 @@ Divides two BigFloat objects, and gives a particular exponent to
 
 * <code>divisor</code> - A BigFloat object.
 
-* <code>desiredExponentLong</code> - The desired exponent. A negative number
+* <code>desiredExponentSmall</code> - The desired exponent. A negative number
  places the cutoff point to the right of the usual decimal point. A positive
  number places the cutoff point to the left of the usual decimal point.
 
@@ -427,7 +428,7 @@ Divides two BigFloat objects, and gives a particular exponent to
 
 ### Divide
     public BigFloat Divide(BigFloat divisor,
-              long desiredExponentLong,
+              long desiredExponentSmall,
               Rounding rounding)
 Divides two BigFloat objects.
 
@@ -435,7 +436,7 @@ Divides two BigFloat objects.
 
 * <code>divisor</code> - A BigFloat object.
 
-* <code>desiredExponentLong</code> - A 64-bit signed integer.
+* <code>desiredExponentSmall</code> - A 64-bit signed integer.
 
 * <code>rounding</code> - A Rounding object.
 
@@ -454,7 +455,7 @@ Divides two BigFloat objects.
 
 * <code>divisor</code> - A BigFloat object.
 
-* <code>desiredExponentLong</code> - A BigInteger object.
+* <code>desiredExponentSmall</code> - A BigInteger object.
 
 * <code>rounding</code> - A Rounding object.
 
@@ -791,7 +792,11 @@ Returns a decimal fraction with the same value but a new exponent.
 * <code>otherValue</code> - A decimal fraction containing the desired exponent
  of the result. The mantissa is ignored.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags), except that this method will
+ never set FlagOverflow. Can be null.
 
 * <code>op</code> - A BigFloat object.
 
@@ -800,6 +805,12 @@ Returns a decimal fraction with the same value but a new exponent.
 
 * A decimal fraction with the same value as this object but with
  the exponent changed.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The result would require a greater
+ precision (digit length) than specified in the precision context.
 
 ### RoundToIntegralExact
     public BigFloat RoundToIntegralExact(PrecisionContext ctx)
@@ -810,6 +821,13 @@ Returns a decimal fraction with the same value but a new exponent.
 
 ### RoundToIntegralValue
     public BigFloat RoundToIntegralValue(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### Reduce
+    public BigFloat Reduce(PrecisionContext ctx)
 
 **Parameters:**
 

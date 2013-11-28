@@ -28,7 +28,7 @@ Use DataUtilities.GetUtf8String instead.
  Use DataUtilities.GetUtf8String instead.
 * `static String GetUtf8String(byte[] bytes,
              int offset,
-             int byteLength,
+             int bytesCount,
              boolean replace)`<br>
   Deprecated. 
 Use DataUtilities.GetUtf8String instead.
@@ -42,7 +42,7 @@ Use DataUtilities.GetUtf8String instead.
   Parses a number whose format follows the JSON specification (RFC
  4627).
 * `static int ReadUtf8(InputStream stream,
-        int byteLength,
+        int bytesCount,
         StringBuilder builder,
         boolean replace)`<br>
   Deprecated. 
@@ -50,7 +50,7 @@ Use DataUtilities.ReadUtf8 instead.
  Use DataUtilities.ReadUtf8 instead.
 * `static int ReadUtf8FromBytes(byte[] data,
                  int offset,
-                 int byteLength,
+                 int bytesCount,
                  StringBuilder builder,
                  boolean replace)`<br>
   Deprecated. 
@@ -104,7 +104,7 @@ public static String GetUtf8String(byte[] bytes,
     @Deprecated
 public static String GetUtf8String(byte[] bytes,
                               int offset,
-                              int byteLength,
+                              int bytesCount,
                               boolean replace)
 <span class="strong">Deprecated.</span>&nbsp;<i>Use DataUtilities.GetUtf8String instead.</i>
 
@@ -114,7 +114,7 @@ public static String GetUtf8String(byte[] bytes,
 
 * <code>offset</code> - Offset into the byte array to start reading
 
-* <code>byteLength</code> - Length, in bytes, of the UTF-8 string
+* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
  character (U+FFFD). If false, stops processing when invalid UTF-8
@@ -290,7 +290,7 @@ public static int WriteUtf8(String str,
     @Deprecated
 public static int ReadUtf8FromBytes(byte[] data,
                                int offset,
-                               int byteLength,
+                               int bytesCount,
                                StringBuilder builder,
                                boolean replace)
 <span class="strong">Deprecated.</span>&nbsp;<i>Use DataUtilities.ReadUtf8FromBytes instead.</i>
@@ -301,7 +301,7 @@ public static int ReadUtf8FromBytes(byte[] data,
 
 * <code>offset</code> - Offset into the byte array to start reading
 
-* <code>byteLength</code> - Length, in bytes, of the UTF-8 string
+* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string
 
 * <code>builder</code> - A string builder object where the resulting string
  will be stored.
@@ -322,14 +322,14 @@ public static int ReadUtf8FromBytes(byte[] data,
 * <code>NullPointerException</code> - "data" is null or "builder"
  is null.
 
-* <code>IllegalArgumentException</code> - "offset" is less than 0, "byteLength"
- is less than 0, or offset plus byteLength is greater than the length
+* <code>IllegalArgumentException</code> - "offset" is less than 0, "bytesCount"
+ is less than 0, or offset plus bytesCount is greater than the length
  of "data".
 
 ### ReadUtf8
     @Deprecated
 public static int ReadUtf8(InputStream stream,
-                      int byteLength,
+                      int bytesCount,
                       StringBuilder builder,
                       boolean replace)
                     throws IOException
@@ -339,7 +339,7 @@ public static int ReadUtf8(InputStream stream,
 
 * <code>stream</code> - A readable data stream.
 
-* <code>byteLength</code> - The length, in bytes, of the string. If this is less
+* <code>bytesCount</code> - The length, in bytes, of the string. If this is less
  than 0, this function will read until the end of the stream.
 
 * <code>builder</code> - A string builder object where the resulting string

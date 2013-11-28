@@ -53,13 +53,13 @@ Contains parameters for controlling the precision, rounding, and
   Initializes a new PrecisionContext.
 * `PrecisionContext(long precision,
                 Rounding rounding,
-                long eMinLong,
-                long eMaxLong)`<br>
+                long eMinSmall,
+                long eMaxSmall)`<br>
   Initializes a new PrecisionContext.
 * `PrecisionContext(long precision,
                 Rounding rounding,
-                long eMinLong,
-                long eMaxLong,
+                long eMinSmall,
+                long eMaxSmall,
                 boolean clampNormalExponents)`<br>
   Initializes a new PrecisionContext.
 * `PrecisionContext(PrecisionContext pc)`<br>

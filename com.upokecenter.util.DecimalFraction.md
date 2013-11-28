@@ -23,13 +23,13 @@ Represents an arbitrary-precision decimal floating-point number.
                BigInteger exponent)`<br>
   Creates a decimal fraction with the value exponent*10^mantissa.
 * `DecimalFraction(BigInteger mantissa,
-               long exponentLong)`<br>
-  Creates a decimal fraction with the value exponentLong*10^mantissa.
-* `DecimalFraction(long mantissaLong)`<br>
+               long exponentSmall)`<br>
+  Creates a decimal fraction with the value exponentSmall*10^mantissa.
+* `DecimalFraction(long mantissaSmall)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
-* `DecimalFraction(long mantissaLong,
-               long exponentLong)`<br>
+* `DecimalFraction(long mantissaSmall,
+               long exponentSmall)`<br>
   Creates a decimal fraction with the given mantissa and an exponent
  of 0.
 
@@ -42,7 +42,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Add(DecimalFraction op,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
-* `int compareTo(DecimalFraction op)`<br>
+* `int compareTo(DecimalFraction other)`<br>
   Compares the mathematical values of this object and another object.
 * `DecimalFraction Divide(DecimalFraction divisor)`<br>
   Divides this object by another decimal fraction and returns the result.
@@ -55,12 +55,12 @@ Represents an arbitrary-precision decimal floating-point number.
       Rounding rounding)`<br>
   Divides two DecimalFraction objects.
 * `DecimalFraction Divide(DecimalFraction divisor,
-      long desiredExponentLong,
+      long desiredExponentSmall,
       PrecisionContext ctx)`<br>
   Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 * `DecimalFraction Divide(DecimalFraction divisor,
-      long desiredExponentLong,
+      long desiredExponentSmall,
       Rounding rounding)`<br>
   Divides two DecimalFraction objects.
 * `DecimalFraction Divide(DecimalFraction divisor,
@@ -95,7 +95,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Creates a decimal fraction from a 64-bit floating-point number.
 * `static DecimalFraction FromSingle(float flt)`<br>
   Creates a decimal fraction from a 32-bit floating-point number.
-* `static DecimalFraction FromString(String s)`<br>
+* `static DecimalFraction FromString(String str)`<br>
   Creates a decimal fraction from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
@@ -135,6 +135,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Quantize(DecimalFraction op,
         PrecisionContext ctx)`<br>
   Returns a decimal fraction with the same value but a new exponent.
+* `DecimalFraction Reduce(PrecisionContext ctx)`<br>
 * `DecimalFraction RemainderNaturalScale(DecimalFraction divisor)`<br>
 * `DecimalFraction RoundToIntegralExact(PrecisionContext ctx)`<br>
 * `DecimalFraction RoundToIntegralValue(PrecisionContext ctx)`<br>
@@ -226,7 +227,7 @@ Calculates this object's hash code.
 * This object's hash code.
 
 ### FromString
-    public static DecimalFraction FromString(String s)
+    public static DecimalFraction FromString(String str)
 Creates a decimal fraction from a string that represents a number.
  <p> The format of the string generally consists of:</p><ul> <li> An optional
  '-' or '+' character (if '-', the value is negative.)</li> <li> One
@@ -239,7 +240,7 @@ Creates a decimal fraction from a string that represents a number.
 
 **Parameters:**
 
-* <code>s</code> - A string that represents a number.
+* <code>str</code> - A string that represents a number.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
@@ -421,6 +422,13 @@ Divides two DecimalFraction objects, and returns the integer part
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
+### Reduce
+    public DecimalFraction Reduce(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
 ### RemainderNaturalScale
     public DecimalFraction RemainderNaturalScale(DecimalFraction divisor)
 
@@ -430,7 +438,7 @@ Divides two DecimalFraction objects, and returns the integer part
 
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor,
-                     long desiredExponentLong,
+                     long desiredExponentSmall,
                      PrecisionContext ctx)
 Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
@@ -439,7 +447,7 @@ Divides two DecimalFraction objects, and gives a particular exponent
 
 * <code>divisor</code> - A DecimalFraction object.
 
-* <code>desiredExponentLong</code> - The desired exponent. A negative number
+* <code>desiredExponentSmall</code> - The desired exponent. A negative number
  places the cutoff point to the right of the usual decimal point. A positive
  number places the cutoff point to the left of the usual decimal point.
 
@@ -464,7 +472,7 @@ Divides two DecimalFraction objects, and gives a particular exponent
 
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor,
-                     long desiredExponentLong,
+                     long desiredExponentSmall,
                      Rounding rounding)
 Divides two DecimalFraction objects.
 
@@ -472,7 +480,7 @@ Divides two DecimalFraction objects.
 
 * <code>divisor</code> - A DecimalFraction object.
 
-* <code>desiredExponentLong</code> - A 64-bit signed integer.
+* <code>desiredExponentSmall</code> - A 64-bit signed integer.
 
 * <code>rounding</code> - A Rounding object.
 
@@ -729,7 +737,7 @@ Gets the lesser value between two values, ignoring their signs. If
     public static DecimalFraction MinMagnitude(DecimalFraction a,
                            DecimalFraction b)
 ### compareTo
-    public int compareTo(DecimalFraction op)
+    public int compareTo(DecimalFraction other)
 Compares the mathematical values of this object and another object.
  <p> This method is not consistent with the Equals method because two
  different decimal fractions with the same mathematical value, but
@@ -743,6 +751,8 @@ Compares the mathematical values of this object and another object.
 **Parameters:**
 
 * <code>op</code> - A DecimalFraction object.
+
+* <code>other</code> - A DecimalFraction object.
 
 
 **Returns:**

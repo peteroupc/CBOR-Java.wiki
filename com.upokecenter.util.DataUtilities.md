@@ -12,7 +12,7 @@ Contains methods useful for reading and writing strings. It is designed
 * `static byte[] GetUtf8Bytes(String str,
             boolean replace)`<br>
   Encodes a string in UTF-8 as a byte array.
-* `static long GetUtf8Length(String s,
+* `static long GetUtf8Length(String str,
              boolean replace)`<br>
   Calculates the number of bytes needed to encode a string in UTF-8.
 * `static String GetUtf8String(byte[] bytes,
@@ -20,17 +20,17 @@ Contains methods useful for reading and writing strings. It is designed
   Generates a text string from a UTF-8 byte array.
 * `static String GetUtf8String(byte[] bytes,
              int offset,
-             int byteLength,
+             int bytesCount,
              boolean replace)`<br>
   Generates a text string from a portion of a UTF-8 byte array.
 * `static int ReadUtf8(InputStream stream,
-        int byteLength,
+        int bytesCount,
         StringBuilder builder,
         boolean replace)`<br>
   Reads a string in UTF-8 encoding from a data stream.
 * `static int ReadUtf8FromBytes(byte[] data,
                  int offset,
-                 int byteLength,
+                 int bytesCount,
                  StringBuilder builder,
                  boolean replace)`<br>
   Reads a string in UTF-8 encoding from a byte array.
@@ -76,7 +76,7 @@ Generates a text string from a UTF-8 byte array.
 ### GetUtf8String
     public static String GetUtf8String(byte[] bytes,
                    int offset,
-                   int byteLength,
+                   int bytesCount,
                    boolean replace)
 Generates a text string from a portion of a UTF-8 byte array.
 
@@ -86,7 +86,7 @@ Generates a text string from a portion of a UTF-8 byte array.
 
 * <code>offset</code> - Offset into the byte array to start reading
 
-* <code>byteLength</code> - Length, in bytes, of the UTF-8 string
+* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
  character (U+FFFD). If false, stops processing when invalid UTF-8
@@ -133,7 +133,7 @@ Encodes a string in UTF-8 as a byte array.
  occurred.
 
 ### GetUtf8Length
-    public static long GetUtf8Length(String s,
+    public static long GetUtf8Length(String str,
                  boolean replace)
 Calculates the number of bytes needed to encode a string in UTF-8.
 
@@ -145,6 +145,8 @@ Calculates the number of bytes needed to encode a string in UTF-8.
  replacement characters (U+FFFD) instead, meaning each one takes
  3 UTF-8 bytes. If false, stops processing when an unpaired surrogate
  code point is reached.
+
+* <code>str</code> - A string object.
 
 
 **Returns:**
@@ -257,7 +259,7 @@ Writes a string in UTF-8 encoding to a data stream.
 ### ReadUtf8FromBytes
     public static int ReadUtf8FromBytes(byte[] data,
                     int offset,
-                    int byteLength,
+                    int bytesCount,
                     StringBuilder builder,
                     boolean replace)
 Reads a string in UTF-8 encoding from a byte array.
@@ -268,7 +270,7 @@ Reads a string in UTF-8 encoding from a byte array.
 
 * <code>offset</code> - Offset into the byte array to start reading
 
-* <code>byteLength</code> - Length, in bytes, of the UTF-8 string
+* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string
 
 * <code>builder</code> - A string builder object where the resulting string
  will be stored.
@@ -289,13 +291,13 @@ Reads a string in UTF-8 encoding from a byte array.
 * <code>NullPointerException</code> - "data" is null or "builder"
  is null.
 
-* <code>IllegalArgumentException</code> - "offset" is less than 0, "byteLength"
- is less than 0, or offset plus byteLength is greater than the length
+* <code>IllegalArgumentException</code> - "offset" is less than 0, "bytesCount"
+ is less than 0, or offset plus bytesCount is greater than the length
  of "data".
 
 ### ReadUtf8
     public static int ReadUtf8(InputStream stream,
-           int byteLength,
+           int bytesCount,
            StringBuilder builder,
            boolean replace)
                     throws IOException
@@ -305,7 +307,7 @@ Reads a string in UTF-8 encoding from a data stream.
 
 * <code>stream</code> - A readable data stream.
 
-* <code>byteLength</code> - The length, in bytes, of the string. If this is less
+* <code>bytesCount</code> - The length, in bytes, of the string. If this is less
  than 0, this function will read until the end of the stream.
 
 * <code>builder</code> - A string builder object where the resulting string
