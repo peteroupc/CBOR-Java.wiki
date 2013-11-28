@@ -5,7 +5,16 @@
 Represents an arbitrary-precision binary floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
  The value of the number is equal to mantissa * 2^exponent.
-## Methods
+## Fields
+
+* `static BigFloat One`<br>
+  Represents the number 1.
+* `static BigFloat Ten`<br>
+  Represents the number 10.
+* `static BigFloat Zero`<br>
+  Represents the number 0.
+
+## Constructors
 
 * `BigFloat(BigInteger mantissa)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
@@ -17,6 +26,9 @@ Represents an arbitrary-precision binary floating-point number.
   Creates a bigfloat with the value exponentSmall*2^mantissa.
 * `BigFloat(long mantissaSmall)`<br>
   Creates a bigfloat with the given mantissa and an exponent of 0.
+
+## Methods
+
 * `BigFloat Abs()`<br>
   Gets the absolute value of this object.
 * `BigFloat Abs(PrecisionContext context)`<br>
@@ -147,19 +159,17 @@ Represents an arbitrary-precision binary floating-point number.
   Converts this value to a string.The format of the return value is exactly
  the same as that of the java.math.BigDecimal.toString() method.
 
-## Constructors
+## Field Details
 
-* `BigFloat(BigInteger mantissa)`<br>
-  Creates a bigfloat with the given mantissa and an exponent of 0.
-* `BigFloat(BigInteger mantissa,
-        BigInteger exponent)`<br>
-  Creates a bigfloat with the value exponent*2^mantissa.
-* `BigFloat(BigInteger mantissa,
-        long exponentSmall)`<br>
-  Creates a bigfloat with the value exponentSmall*2^mantissa.
-* `BigFloat(long mantissaSmall)`<br>
-  Creates a bigfloat with the given mantissa and an exponent of 0.
-
+### One
+    public static final BigFloat One
+Represents the number 1.
+### Zero
+    public static final BigFloat Zero
+Represents the number 0.
+### Ten
+    public static final BigFloat Ten
+Represents the number 10.
 ## Method Details
 
 ### getExponent
@@ -455,8 +465,6 @@ Divides two BigFloat objects.
 
 * <code>divisor</code> - A BigFloat object.
 
-* <code>desiredExponentSmall</code> - A BigInteger object.
-
 * <code>rounding</code> - A Rounding object.
 
 * <code>desiredExponent</code> - A BigInteger object.
@@ -660,10 +668,6 @@ Divides this object by another object, and gives a particular exponent
  ignored. If HasFlags of the context is true, will also store the flags
  resulting from the operation (the flags are in addition to the pre-existing
  flags). Can be null, in which case the default rounding mode is HalfEven.
-
-* <code>desiredExponent</code> - A BigInteger object.
-
-* <code>thisValue</code> - A T object.
 
 * <code>exponent</code> - A BigInteger object.
 

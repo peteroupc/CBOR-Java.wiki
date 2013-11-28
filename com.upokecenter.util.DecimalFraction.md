@@ -110,12 +110,13 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets the greater value between two decimal fractions.
 * `static DecimalFraction MaxMagnitude(DecimalFraction a,
             DecimalFraction b)`<br>
-  Gets the lesser value between two values, ignoring their signs.
+  Gets the greater value between two values, ignoring their signs.
 * `static DecimalFraction Min(DecimalFraction a,
    DecimalFraction b)`<br>
   Gets the lesser value between two decimal fractions.
 * `static DecimalFraction MinMagnitude(DecimalFraction a,
             DecimalFraction b)`<br>
+  Gets the lesser value between two values, ignoring their signs.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
 * `DecimalFraction Multiply(DecimalFraction op,
@@ -724,8 +725,8 @@ Gets the lesser value between two decimal fractions.
 ### MaxMagnitude
     public static DecimalFraction MaxMagnitude(DecimalFraction a,
                            DecimalFraction b)
-Gets the lesser value between two values, ignoring their signs. If
- the absolute values are equal, has the same effect as Min.
+Gets the greater value between two values, ignoring their signs.
+ If the absolute values are equal, has the same effect as Max.
 
 **Parameters:**
 
@@ -736,6 +737,15 @@ Gets the lesser value between two values, ignoring their signs. If
 ### MinMagnitude
     public static DecimalFraction MinMagnitude(DecimalFraction a,
                            DecimalFraction b)
+Gets the lesser value between two values, ignoring their signs. If
+ the absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>a</code> - A DecimalFraction object.
+
+* <code>b</code> - A DecimalFraction object.
+
 ### compareTo
     public int compareTo(DecimalFraction other)
 Compares the mathematical values of this object and another object.

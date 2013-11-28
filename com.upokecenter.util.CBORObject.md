@@ -226,7 +226,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
      OutputStream s)`<br>
   Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(double value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a 64-bit floating-point number in CBOR format to a data stream.
 * `static void Write(float value,
      OutputStream s)`<br>
@@ -1040,7 +1040,7 @@ Writes a 32-bit floating-point number in CBOR format to a data stream.
 
 ### Write
     public static void Write(double value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a 64-bit floating-point number in CBOR format to a data stream.
 
@@ -1049,6 +1049,8 @@ Writes a 64-bit floating-point number in CBOR format to a data stream.
 * <code>value</code> - The value to write
 
 * <code>s</code> - A writable data stream.
+
+* <code>stream</code> - A InputStream object.
 
 
 **Throws:**
