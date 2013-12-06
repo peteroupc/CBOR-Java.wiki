@@ -139,8 +139,6 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 
 **Parameters:**
 
-* <code>s</code> - A Unicode string.
-
 * <code>replace</code> - If true, treats unpaired surrogate code points as
  replacement characters (U+FFFD) instead, meaning each one takes
  3 UTF-8 bytes. If false, stops processing when an unpaired surrogate

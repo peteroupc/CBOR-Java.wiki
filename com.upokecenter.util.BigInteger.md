@@ -1,0 +1,348 @@
+# com.upokecenter.util.BigInteger
+
+    public final class BigInteger extends Object implements Comparable<BigInteger>
+
+An arbitrary-precision integer.
+## Fields
+
+* `static BigInteger ONE`<br>
+  BigInteger object for the number one.
+* `static BigInteger TEN`<br>
+  BigInteger object for the number ten.
+* `static BigInteger ZERO`<br>
+  BigInteger object for the number zero.
+
+## Constructors
+
+* `BigInteger(byte[] bytes)`<br>
+  Initializes a BigInteger object from an array of bytes.
+
+## Methods
+
+* `BigInteger abs()`<br>
+* `BigInteger add(BigInteger bigintAugend)`<br>
+  Adds this object and another object.
+* `int compareTo(BigInteger other)`<br>
+  Compares a BigInteger object with this instance.
+* `BigInteger divide(BigInteger bigintDivisor)`<br>
+  Divides this instance by the value of a BigInteger object.
+* `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
+* `boolean equals(BigInteger other)`<br>
+* `boolean equals(Object obj)`<br>
+  Determines whether this object and another object are equal.
+* `BigInteger gcd(BigInteger bigintSecond)`<br>
+  Returns the greatest common divisor of two integers.
+* `int hashCode()`<br>
+  Returns the hash code for this instance.
+* `int intValue()`<br>
+* `boolean isEven()`<br>
+  Gets whether this value is even.
+* `boolean isZero()`<br>
+* `long longValue()`<br>
+* `BigInteger ModPow(BigInteger pow,
+      BigInteger mod)`<br>
+  Calculates the remainder when a BigInteger raised to a certain power
+ is divided by another BigInteger.
+* `static BigInteger ModPow(BigInteger bigintValue,
+      BigInteger pow,
+      BigInteger mod)`<br>
+  Calculates the remainder when a BigInteger raised to a certain power
+ is divided by another BigInteger.
+* `BigInteger multiply(BigInteger bigintMult)`<br>
+  Multiplies this instance by the value of a BigInteger object.
+* `BigInteger negate()`<br>
+* `BigInteger pow(BigInteger power)`<br>
+* `BigInteger pow(int powerSmall)`<br>
+* `BigInteger remainder(BigInteger divisor)`<br>
+  Finds the remainder that results when this instance is divided by
+ the value of a BigInteger object.
+* `BigInteger shiftLeft(int n)`<br>
+* `BigInteger shiftRight(int n)`<br>
+* `int signum()`<br>
+* `BigInteger Sqrt(BigInteger bi)`<br>
+* `BigInteger subtract(BigInteger subtrahend)`<br>
+  Subtracts a BigInteger from this BigInteger.
+* `boolean testBit(int index)`<br>
+* `byte[] toByteArray()`<br>
+  Returns a byte array of this object's value.
+* `String toString()`<br>
+  Converts this object to a text string.
+* `static BigInteger valueOf(long numberValue)`<br>
+
+## Field Details
+
+### ZERO
+    public static final BigInteger ZERO
+BigInteger object for the number zero.
+### ONE
+    public static final BigInteger ONE
+BigInteger object for the number one.
+### TEN
+    public static final BigInteger TEN
+BigInteger object for the number ten.
+## Method Details
+
+### testBit
+    public boolean testBit(int index)
+
+**Parameters:**
+
+* <code>index</code> - A 32-bit unsigned integer.
+
+### toByteArray
+    public byte[] toByteArray()
+Returns a byte array of this object's value.
+
+**Returns:**
+
+* A byte array that represents the value of this object.
+
+### shiftLeft
+    public BigInteger shiftLeft(int n)
+
+**Parameters:**
+
+* <code>n</code> - A 32-bit signed integer.
+
+### shiftRight
+    public BigInteger shiftRight(int n)
+
+**Parameters:**
+
+* <code>n</code> - A 32-bit signed integer.
+
+### valueOf
+    public static BigInteger valueOf(long numberValue)
+
+**Parameters:**
+
+* <code>numberValue</code> - A 64-bit signed integer.
+
+### intValue
+    public int intValue()
+### longValue
+    public long longValue()
+### pow
+    public BigInteger pow(BigInteger power)
+
+**Parameters:**
+
+* <code>power</code> - A BigInteger object.
+
+### pow
+    public BigInteger pow(int powerSmall)
+
+**Parameters:**
+
+* <code>powerSmall</code> - A 32-bit signed integer.
+
+### negate
+    public BigInteger negate()
+### abs
+    public BigInteger abs()
+### toString
+    public String toString()
+Converts this object to a text string.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A string representation of this object.
+
+### gcd
+    public BigInteger gcd(BigInteger bigintSecond)
+Returns the greatest common divisor of two integers.
+
+**Parameters:**
+
+* <code>bigintSecond</code> - A BigInteger object.
+
+### ModPow
+    public static BigInteger ModPow(BigInteger bigintValue,
+                BigInteger pow,
+                BigInteger mod)
+Calculates the remainder when a BigInteger raised to a certain power
+ is divided by another BigInteger.
+
+**Parameters:**
+
+* <code>bigintValue</code> - A BigInteger object.
+
+* <code>pow</code> - A BigInteger object.
+
+* <code>mod</code> - A BigInteger object.
+
+
+**Returns:**
+
+* (bigintValue^pow).remainder(mod)
+
+### ModPow
+    public BigInteger ModPow(BigInteger pow,
+                BigInteger mod)
+Calculates the remainder when a BigInteger raised to a certain power
+ is divided by another BigInteger.
+
+**Parameters:**
+
+* <code>pow</code> - A BigInteger object.
+
+* <code>mod</code> - A BigInteger object.
+
+### equals
+    public boolean equals(Object obj)
+Determines whether this object and another object are equal.
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+
+**Returns:**
+
+* True if the objects are equal; false otherwise.
+
+### hashCode
+    public int hashCode()
+Returns the hash code for this instance.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A 32-bit hash code.
+
+### add
+    public BigInteger add(BigInteger bigintAugend)
+Adds this object and another object.
+
+**Parameters:**
+
+* <code>bigintAugend</code> - A BigInteger object.
+
+
+**Returns:**
+
+* The sum of the two objects.
+
+### subtract
+    public BigInteger subtract(BigInteger subtrahend)
+Subtracts a BigInteger from this BigInteger.
+
+**Parameters:**
+
+* <code>subtrahend</code> - A BigInteger object.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+### multiply
+    public BigInteger multiply(BigInteger bigintMult)
+Multiplies this instance by the value of a BigInteger object.
+
+**Parameters:**
+
+* <code>bigintMult</code> - A BigInteger object.
+
+
+**Returns:**
+
+* The product of the two objects.
+
+### divide
+    public BigInteger divide(BigInteger bigintDivisor)
+Divides this instance by the value of a BigInteger object. The result
+ is rounded down (the fractional part is discarded). Except if the
+ result is 0, it will be negative if this object is positive and the other
+ is negative, or vice versa, and will be positive if both are positive
+ or both are negative.
+
+**Parameters:**
+
+* <code>bigintDivisor</code> - A BigInteger object.
+
+
+**Returns:**
+
+* The quotient of the two objects.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The divisor is zero.
+
+### divideAndRemainder
+    public BigInteger[] divideAndRemainder(BigInteger divisor)
+
+**Parameters:**
+
+* <code>divisor</code> - A BigInteger object.
+
+### remainder
+    public BigInteger remainder(BigInteger divisor)
+Finds the remainder that results when this instance is divided by
+ the value of a BigInteger object.
+
+**Parameters:**
+
+* <code>divisor</code> - A BigInteger object.
+
+
+**Returns:**
+
+* The remainder of the two objects.
+
+### compareTo
+    public int compareTo(BigInteger other)
+Compares a BigInteger object with this instance.
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
+
+
+**Parameters:**
+
+* <code>other</code> - A BigInteger object.
+
+
+**Returns:**
+
+* Zero if the values are equal; a negative number is this instance
+ is less, or a positive number if this instance is greater.
+
+### signum
+    public int signum()
+### isZero
+    public boolean isZero()
+### Sqrt
+    public BigInteger Sqrt(BigInteger bi)
+
+**Parameters:**
+
+* <code>bi</code> - A BigInteger object.
+
+### isEven
+    public boolean isEven()
+Gets whether this value is even.
+### equals
+    public boolean equals(BigInteger other)
+
+**Parameters:**
+
+* <code>other</code> - A BigInteger object.
+

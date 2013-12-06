@@ -67,7 +67,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from an array of CBOR-encoded bytes.
 * `byte[] EncodeToBytes()`<br>
   Gets the binary representation of this data item.
-* `boolean equals(CBORObject obj)`<br>
+* `boolean equals(CBORObject other)`<br>
   Compares the equality of two CBOR objects.
 * `boolean equals(Object obj)`<br>
   Determines whether this object and another object are equal.
@@ -119,7 +119,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
                 BigInteger bigintTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
-* `static CBORObject FromObjectAndTag(Object value,
+* `static CBORObject FromObjectAndTag(Object obValue,
                 int smallTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
@@ -363,12 +363,12 @@ Determines whether this object and another object are equal.
 * True if the objects are equal; false otherwise.
 
 ### equals
-    public boolean equals(CBORObject obj)
+    public boolean equals(CBORObject other)
 Compares the equality of two CBOR objects.
 
 **Parameters:**
 
-* <code>obj</code> - The object to compare
+* <code>other</code> - The object to compare
 
 
 **Returns:**
@@ -1048,9 +1048,7 @@ Writes a 64-bit floating-point number in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
-
-* <code>stream</code> - A InputStream object.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -1450,8 +1448,6 @@ Generates a CBOR object from a map of objects.
 
 * <code>dic</code> - A map of CBOR objects.
 
-* <code>IDictionary<tkey< code=""> - A IDictionary&lt;TKey object.</tkey<></code>
-
 
 **Returns:**
 
@@ -1503,14 +1499,14 @@ Generates a CBOR object from an arbitrary object and gives the resulting
  greater than 2^64-1, or "o"'s type is unsupported.
 
 ### FromObjectAndTag
-    public static CBORObject FromObjectAndTag(Object value,
+    public static CBORObject FromObjectAndTag(Object obValue,
                           int smallTag)
 Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 
 **Parameters:**
 
-* <code>value</code> - An arbitrary object.
+* <code>obValue</code> - An arbitrary object.
 
 * <code>smallTag</code> - A 32-bit integer that specifies a tag number.
 
@@ -1523,7 +1519,7 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "smallTag" is less than 0 or "value"'s
+* <code>IllegalArgumentException</code> - "smallTag" is less than 0 or "obValue"'s
  type is unsupported.
 
 ### toString

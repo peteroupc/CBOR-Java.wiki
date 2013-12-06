@@ -2,6 +2,9 @@
 
     public enum Rounding extends Enum<Rounding>
 
+Specifies the mode to use when "shortening" numbers that otherwise
+ can't fit a given number of digits, so that the shortened number has
+ about the same value. This "shortening" is known as rounding.
 ## Enum Constants
 
 * `Ceiling`<br>
@@ -74,7 +77,9 @@ If there is a fractional part, the number is rounded to the lowest representable
 If there is a fractional part and if the last digit before rounding
  is 0 or 5, the number is rounded to the closest representable number
  away from zero; otherwise the fractional part is discarded. In overflow,
- the fractional part is always discarded.
+ the fractional part is always discarded. This rounding mode is useful
+ for rounding intermediate results at a slightly higher precision
+ than the final precision.
 ### Unnecessary
     public static final Rounding Unnecessary
 Indicates that rounding will not be used. If rounding is required,

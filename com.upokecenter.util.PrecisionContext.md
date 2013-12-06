@@ -6,6 +6,9 @@ Contains parameters for controlling the precision, rounding, and
  exponent range of arbitrary-precision numbers.
 ## Fields
 
+* `static PrecisionContext CliDecimal`<br>
+  Precision context for the Common Language Infrastructure (.NET
+ Framework) decimal format, 96 bits precision.
 * `static PrecisionContext Decimal128`<br>
   Precision context for the IEEE-754-2008 decimal128 format.
 * `static PrecisionContext Decimal32`<br>
@@ -101,7 +104,7 @@ Contains parameters for controlling the precision, rounding, and
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
 * `PrecisionContext WithPrecision(long precision)`<br>
-  Copies this PrecisionContext with an unlimited exponent range.
+  Copies this PrecisionContext with a particular precision.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
   Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
@@ -136,7 +139,7 @@ Signals that the result is non-zero and the exponent is higher than
 Signals that the exponent was adjusted to fit the exponent range.
 ### Unlimited
     public static final PrecisionContext Unlimited
-Unlimited precision context.
+Unlimited precision context. Rounding mode HalfUp.
 ### Decimal32
     public static final PrecisionContext Decimal32
 Precision context for the IEEE-754-2008 decimal32 format.
@@ -146,6 +149,11 @@ Precision context for the IEEE-754-2008 decimal64 format.
 ### Decimal128
     public static final PrecisionContext Decimal128
 Precision context for the IEEE-754-2008 decimal128 format.
+### CliDecimal
+    public static final PrecisionContext CliDecimal
+Precision context for the Common Language Infrastructure (.NET
+ Framework) decimal format, 96 bits precision. Use RoundToBinaryPrecision
+ to round a decimal fraction to this format.
 ## Method Details
 
 ### getEMax
@@ -224,9 +232,9 @@ Copies this PrecisionContext with HasFlags set to false and a Flags
 Copies this PrecisionContext with an unlimited exponent range.
 ### WithPrecision
     public PrecisionContext WithPrecision(long precision)
-Copies this PrecisionContext with an unlimited exponent range.
+Copies this PrecisionContext with a particular precision.
 
 **Parameters:**
 
-* <code>precision</code> - A 64-bit signed integer.
+* <code>precision</code> - Desired precision. 0 means unlimited precision.
 

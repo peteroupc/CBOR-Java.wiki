@@ -33,13 +33,13 @@ Represents an arbitrary-precision binary floating-point number.
   Gets the absolute value of this object.
 * `BigFloat Abs(PrecisionContext context)`<br>
 * `BigFloat Add(BigFloat decfrac)`<br>
-* `BigFloat Add(BigFloat op,
+* `BigFloat Add(BigFloat decfrac,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
-* `int compareTo(BigFloat op)`<br>
+* `int compareTo(BigFloat other)`<br>
   Compares the mathematical values of this object and another object.
 * `BigFloat Divide(BigFloat divisor)`<br>
-  Divides this object by another bigfloat and returns the result.
+  Divides this object by another bigfloat and returns the exact result.
 * `BigFloat Divide(BigFloat divisor,
       BigInteger exponent,
       PrecisionContext ctx)`<br>
@@ -48,7 +48,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Divide(BigFloat divisor,
       BigInteger desiredExponent,
       Rounding rounding)`<br>
-  Divides two BigFloat objects.
+  Divides two BigFloat objects, and gives a particular exponent to
+ the result.
 * `BigFloat Divide(BigFloat divisor,
       long desiredExponentSmall,
       PrecisionContext ctx)`<br>
@@ -57,7 +58,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Divide(BigFloat divisor,
       long desiredExponentSmall,
       Rounding rounding)`<br>
-  Divides two BigFloat objects.
+  Divides two BigFloat objects, and gives a particular exponent to
+ the result.
 * `BigFloat Divide(BigFloat divisor,
       PrecisionContext ctx)`<br>
   Divides this BigFloat object by another BigFloat object.
@@ -67,8 +69,8 @@ Represents an arbitrary-precision binary floating-point number.
  the same exponent as this object (the dividend).
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor)`<br>
   Divides two BigFloat objects, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ result, rounded down, with the preferred exponent set to this value's
+ exponent minus the divisor's exponent.
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor,
                            PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
@@ -78,7 +80,7 @@ Represents an arbitrary-precision binary floating-point number.
                         PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
  of the result, with the exponent set to 0.
-* `boolean equals(BigFloat obj)`<br>
+* `boolean equals(BigFloat other)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
 * `boolean equals(Object obj)`<br>
@@ -118,18 +120,33 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat MultiplyAndAdd(BigFloat multiplicand,
               BigFloat augend)`<br>
   Multiplies by one bigfloat, and then adds another bigfloat.
-* `BigFloat MultiplyAndAdd(BigFloat op,
+* `BigFloat MultiplyAndAdd(BigFloat multiplicand,
               BigFloat augend,
               PrecisionContext ctx)`<br>
   Multiplies by one value, and then adds another value.
 * `BigFloat Negate()`<br>
   Gets an object with the same value as this one, but with the sign reversed.
 * `BigFloat Negate(PrecisionContext context)`<br>
-* `BigFloat Quantize(BigFloat op,
+* `BigFloat NextMinus(PrecisionContext ctx)`<br>
+  Gets the largest value that's smaller than the given value.
+* `BigFloat NextPlus(PrecisionContext ctx)`<br>
+  Gets the smallest value that's greater than the given value.
+* `BigFloat NextToward(BigFloat otherValue,
+          PrecisionContext ctx)`<br>
+* `BigFloat Quantize(BigFloat otherValue,
         PrecisionContext ctx)`<br>
   Returns a decimal fraction with the same value but a new exponent.
 * `BigFloat Reduce(PrecisionContext ctx)`<br>
+  Removes trailing zeros from this object's mantissa.
+* `BigFloat Remainder(BigFloat divisor,
+         PrecisionContext ctx)`<br>
+  Finds the remainder that results when dividing two BigFloat objects.
 * `BigFloat RemainderNaturalScale(BigFloat divisor)`<br>
+* `BigFloat RemainderNear(BigFloat divisor,
+             PrecisionContext ctx)`<br>
+* `BigFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
+  Rounds this object's value to a given maximum bit length, using the
+ given rounding mode and range of exponent.
 * `BigFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
 * `BigFloat RoundToIntegralValue(PrecisionContext ctx)`<br>
 * `BigFloat RoundToPrecision(PrecisionContext ctx)`<br>
@@ -180,13 +197,13 @@ Gets this object's exponent. This object's value will be an integer
     public BigInteger getMantissa()
 Gets this object's unscaled value.
 ### equals
-    public boolean equals(BigFloat obj)
+    public boolean equals(BigFloat other)
 Determines whether this object's mantissa and exponent are equal
  to those of another object.
 
 **Parameters:**
 
-* <code>obj</code> - A BigFloat object.
+* <code>other</code> - A BigFloat object.
 
 ### equals
     public boolean equals(Object obj)
@@ -330,7 +347,7 @@ Gets the absolute value of this object.
 Gets an object with the same value as this one, but with the sign reversed.
 ### Divide
     public BigFloat Divide(BigFloat divisor)
-Divides this object by another bigfloat and returns the result.
+Divides this object by another bigfloat and returns the exact result.
 
 **Parameters:**
 
@@ -378,8 +395,8 @@ Divides this object by another bigfloat and returns a result with
 ### DivideToIntegerNaturalScale
     public BigFloat DivideToIntegerNaturalScale(BigFloat divisor)
 Divides two BigFloat objects, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ result, rounded down, with the preferred exponent set to this value's
+ exponent minus the divisor's exponent.
 
 **Parameters:**
 
@@ -440,39 +457,63 @@ Divides two BigFloat objects, and gives a particular exponent to
     public BigFloat Divide(BigFloat divisor,
               long desiredExponentSmall,
               Rounding rounding)
-Divides two BigFloat objects.
+Divides two BigFloat objects, and gives a particular exponent to
+ the result.
 
 **Parameters:**
 
 * <code>divisor</code> - A BigFloat object.
 
-* <code>desiredExponentSmall</code> - A 64-bit signed integer.
+* <code>desiredExponentSmall</code> - The desired exponent. A negative number
+ places the cutoff point to the right of the usual decimal point. A positive
+ number places the cutoff point to the left of the usual decimal point.
 
-* <code>rounding</code> - A Rounding object.
+* <code>rounding</code> - The rounding mode to use if the result must be scaled
+ down to fit the desired exponent.
 
 
 **Returns:**
 
 * The quotient of the two objects.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### Divide
     public BigFloat Divide(BigFloat divisor,
               BigInteger desiredExponent,
               Rounding rounding)
-Divides two BigFloat objects.
+Divides two BigFloat objects, and gives a particular exponent to
+ the result.
 
 **Parameters:**
 
 * <code>divisor</code> - A BigFloat object.
 
-* <code>rounding</code> - A Rounding object.
+* <code>desiredExponent</code> - The desired exponent. A negative number
+ places the cutoff point to the right of the usual decimal point. A positive
+ number places the cutoff point to the left of the usual decimal point.
 
-* <code>desiredExponent</code> - A BigInteger object.
+* <code>rounding</code> - The rounding mode to use if the result must be scaled
+ down to fit the desired exponent.
 
 
 **Returns:**
 
 * The quotient of the two objects.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### Abs
     public BigFloat Abs(PrecisionContext context)
@@ -600,9 +641,9 @@ Divides this object by another object, and returns the integer part
 * <code>divisor</code> - The divisor.
 
 * <code>ctx</code> - A precision context object to control the precision. The
- rounding and exponent range settings of thisValue context are ignored.
- No flags will be set from thisValue operation even if HasFlags of the
- context is true. Can be null.
+ rounding and exponent range settings of this context are ignored.
+ No flags will be set from this operation even if HasFlags of the context
+ is true. Can be null.
 
 
 **Returns:**
@@ -616,6 +657,32 @@ Divides this object by another object, and returns the integer part
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
 * <code>ArithmeticException</code> - The result doesn't fit the given precision.
+
+### Remainder
+    public BigFloat Remainder(BigFloat divisor,
+                 PrecisionContext ctx)
+Finds the remainder that results when dividing two BigFloat objects.
+
+**Parameters:**
+
+* <code>divisor</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The remainder of the two objects.
+
+### RemainderNear
+    public BigFloat RemainderNear(BigFloat divisor,
+                     PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>divisor</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
 
 ### Divide
     public BigFloat Divide(BigFloat divisor,
@@ -664,9 +731,9 @@ Divides this object by another object, and gives a particular exponent
 * <code>divisor</code> - The divisor.
 
 * <code>ctx</code> - A precision context object to control the rounding mode.
- The precision and exponent range settings of thisValue context are
- ignored. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the pre-existing
+ The precision and exponent range settings of this context are ignored.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
  flags). Can be null, in which case the default rounding mode is HalfEven.
 
 * <code>exponent</code> - A BigInteger object.
@@ -674,7 +741,11 @@ Divides this object by another object, and gives a particular exponent
 
 **Returns:**
 
-* The quotient of the two objects.
+* The quotient of the two objects. Returns null if the return
+ value would overflow the exponent range. A caller can handle a null
+ return value by treating it as positive infinity if both operands
+ have the same sign or as negative infinity if both operands have different
+ signs.
 
 
 **Throws:**
@@ -741,7 +812,7 @@ Gets the lesser value between two values, ignoring their signs. If
 * <code>b</code> - A BigFloat object.
 
 ### compareTo
-    public int compareTo(BigFloat op)
+    public int compareTo(BigFloat other)
 Compares the mathematical values of this object and another object.
  <p> This method is not consistent with the Equals method because two
  different decimal fractions with the same mathematical value, but
@@ -754,7 +825,7 @@ Compares the mathematical values of this object and another object.
 
 **Parameters:**
 
-* <code>op</code> - A BigFloat object.
+* <code>other</code> - A BigFloat object to compare with.
 
 
 **Returns:**
@@ -764,7 +835,7 @@ Compares the mathematical values of this object and another object.
  or if "other" is null, or 0 if both values are equal.
 
 ### Add
-    public BigFloat Add(BigFloat op,
+    public BigFloat Add(BigFloat decfrac,
            PrecisionContext ctx)
 Finds the sum of this object and another object. The result's exponent
  is set to the lower of the exponents of the two operands.
@@ -778,8 +849,6 @@ Finds the sum of this object and another object. The result's exponent
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-* <code>op</code> - A BigFloat object.
-
 
 **Returns:**
 
@@ -787,7 +856,7 @@ Finds the sum of this object and another object. The result's exponent
  the result would overflow the exponent range.
 
 ### Quantize
-    public BigFloat Quantize(BigFloat op,
+    public BigFloat Quantize(BigFloat otherValue,
                 PrecisionContext ctx)
 Returns a decimal fraction with the same value but a new exponent.
 
@@ -801,8 +870,6 @@ Returns a decimal fraction with the same value but a new exponent.
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags), except that this method will
  never set FlagOverflow. Can be null.
-
-* <code>op</code> - A BigFloat object.
 
 
 **Returns:**
@@ -832,8 +899,80 @@ Returns a decimal fraction with the same value but a new exponent.
 
 ### Reduce
     public BigFloat Reduce(PrecisionContext ctx)
+Removes trailing zeros from this object's mantissa. For example,
+ 1.000 becomes 1.
 
 **Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* This value with trailing zeros removed. Note that if the value
+ has a very high exponent and the context says to clamp high exponents,
+ there may still be some trailing zeros in the mantissa. If a precision
+ context is given, returns null if the result of rounding would cause
+ an overflow. The caller can handle a null return value by treating
+ it as positive or negative infinity depending on the sign of this object's
+ value.
+
+### NextMinus
+    public BigFloat NextMinus(PrecisionContext ctx)
+Gets the largest value that's smaller than the given value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context object to control the precision and
+ exponent range of the result. The rounding mode from this context
+ is ignored. No flags will be set from this operation even if HasFlags
+ of the context is true.
+
+
+**Returns:**
+
+* Returns the largest value that's smaller than the given value.
+ Returns null if the result is negative infinity.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null, the precision
+ is 0, or "ctx" has an unlimited exponent range.
+
+### NextPlus
+    public BigFloat NextPlus(PrecisionContext ctx)
+Gets the smallest value that's greater than the given value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context object to control the precision and
+ exponent range of the result. The rounding mode from this context
+ is ignored. No flags will be set from this operation even if HasFlags
+ of the context is true.
+
+
+**Returns:**
+
+* Returns the smallest value that's greater than the given
+ value. Returns null if the result is positive infinity.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null, the precision
+ is 0, or "ctx" has an unlimited exponent range.
+
+### NextToward
+    public BigFloat NextToward(BigFloat otherValue,
+                  PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>otherValue</code> - A BigFloat object.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -851,10 +990,14 @@ Multiplies two BigFloat objects.
 
 **Returns:**
 
-* The product of the two objects.
+* The product of the two objects. Returns null if the return
+ value would overflow the exponent range. A caller can handle a null
+ return value by treating it as positive infinity if both operands
+ have the same sign or as negative infinity if both operands have different
+ signs.
 
 ### MultiplyAndAdd
-    public BigFloat MultiplyAndAdd(BigFloat op,
+    public BigFloat MultiplyAndAdd(BigFloat multiplicand,
                       BigFloat augend,
                       PrecisionContext ctx)
 Multiplies by one value, and then adds another value.
@@ -870,16 +1013,12 @@ Multiplies by one value, and then adds another value.
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-* <code>op</code> - A BigFloat object.
-
 
 **Returns:**
 
 * The result thisValue * multiplicand + augend. If a precision
  context is given, returns null if the result of rounding would cause
- an overflow. The caller can handle a null return value by treating
- it as positive or negative infinity depending on the sign of this object's
- value.
+ an overflow.
 
 ### RoundToPrecision
     public BigFloat RoundToPrecision(PrecisionContext ctx)
@@ -888,10 +1027,29 @@ Rounds this object's value to a given precision, using the given rounding
 
 **Parameters:**
 
-* <code>context</code> - A context for controlling the precision, rounding
- mode, and exponent range. Can be null.
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. Can be null.
 
-* <code>ctx</code> - A PrecisionContext object.
+
+**Returns:**
+
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if "context" is null
+ or the precision and exponent range are unlimited. Returns null if
+ the result of the rounding would cause an overflow. The caller can
+ handle a null return value by treating it as positive or negative infinity
+ depending on the sign of this object's value.
+
+### RoundToBinaryPrecision
+    public BigFloat RoundToBinaryPrecision(PrecisionContext ctx)
+Rounds this object's value to a given maximum bit length, using the
+ given rounding mode and range of exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. The precision is interpreted as the maximum bit
+ length of the mantissa. Can be null.
 
 
 **Returns:**
