@@ -12,11 +12,6 @@ An arbitrary-precision integer.
 * `static BigInteger ZERO`<br>
   BigInteger object for the number zero.
 
-## Constructors
-
-* `BigInteger(byte[] bytes)`<br>
-  Initializes a BigInteger object from an array of bytes.
-
 ## Methods
 
 * `BigInteger abs()`<br>
@@ -27,9 +22,12 @@ An arbitrary-precision integer.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
   Divides this instance by the value of a BigInteger object.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
-* `boolean equals(BigInteger other)`<br>
 * `boolean equals(Object obj)`<br>
   Determines whether this object and another object are equal.
+* `static BigInteger fromByteArray(byte[] bytes,
+             boolean littleEndian)`<br>
+  Initializes a BigInteger object from an array of bytes.
+* `static BigInteger fromString(String str)`<br>
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
   Returns the greatest common divisor of two integers.
 * `int hashCode()`<br>
@@ -43,16 +41,11 @@ An arbitrary-precision integer.
       BigInteger mod)`<br>
   Calculates the remainder when a BigInteger raised to a certain power
  is divided by another BigInteger.
-* `static BigInteger ModPow(BigInteger bigintValue,
-      BigInteger pow,
-      BigInteger mod)`<br>
-  Calculates the remainder when a BigInteger raised to a certain power
- is divided by another BigInteger.
 * `BigInteger multiply(BigInteger bigintMult)`<br>
   Multiplies this instance by the value of a BigInteger object.
 * `BigInteger negate()`<br>
-* `BigInteger pow(BigInteger power)`<br>
 * `BigInteger pow(int powerSmall)`<br>
+* `BigInteger PowBigIntVar(BigInteger power)`<br>
 * `BigInteger remainder(BigInteger divisor)`<br>
   Finds the remainder that results when this instance is divided by
  the value of a BigInteger object.
@@ -63,11 +56,11 @@ An arbitrary-precision integer.
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
-* `byte[] toByteArray()`<br>
+* `byte[] toByteArray(boolean littleEndian)`<br>
   Returns a byte array of this object's value.
 * `String toString()`<br>
   Converts this object to a text string.
-* `static BigInteger valueOf(long numberValue)`<br>
+* `static BigInteger valueOf(long longerValue)`<br>
 
 ## Field Details
 
@@ -82,6 +75,17 @@ BigInteger object for the number one.
 BigInteger object for the number ten.
 ## Method Details
 
+### fromByteArray
+    public static BigInteger fromByteArray(byte[] bytes,
+                       boolean littleEndian)
+Initializes a BigInteger object from an array of bytes.
+
+**Parameters:**
+
+* <code>bytes</code> - A byte[] object.
+
+* <code>littleEndian</code> - A Boolean object.
+
 ### testBit
     public boolean testBit(int index)
 
@@ -90,8 +94,13 @@ BigInteger object for the number ten.
 * <code>index</code> - A 32-bit unsigned integer.
 
 ### toByteArray
-    public byte[] toByteArray()
+    public byte[] toByteArray(boolean littleEndian)
 Returns a byte array of this object's value.
+
+**Parameters:**
+
+* <code>littleEndian</code> - A Boolean object.
+
 
 **Returns:**
 
@@ -112,18 +121,18 @@ Returns a byte array of this object's value.
 * <code>n</code> - A 32-bit signed integer.
 
 ### valueOf
-    public static BigInteger valueOf(long numberValue)
+    public static BigInteger valueOf(long longerValue)
 
 **Parameters:**
 
-* <code>numberValue</code> - A 64-bit signed integer.
+* <code>longerValue</code> - A 64-bit signed integer.
 
 ### intValue
     public int intValue()
 ### longValue
     public long longValue()
-### pow
-    public BigInteger pow(BigInteger power)
+### PowBigIntVar
+    public BigInteger PowBigIntVar(BigInteger power)
 
 **Parameters:**
 
@@ -153,6 +162,13 @@ Converts this object to a text string.
 
 * A string representation of this object.
 
+### fromString
+    public static BigInteger fromString(String str)
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
 Returns the greatest common divisor of two integers.
@@ -160,26 +176,6 @@ Returns the greatest common divisor of two integers.
 **Parameters:**
 
 * <code>bigintSecond</code> - A BigInteger object.
-
-### ModPow
-    public static BigInteger ModPow(BigInteger bigintValue,
-                BigInteger pow,
-                BigInteger mod)
-Calculates the remainder when a BigInteger raised to a certain power
- is divided by another BigInteger.
-
-**Parameters:**
-
-* <code>bigintValue</code> - A BigInteger object.
-
-* <code>pow</code> - A BigInteger object.
-
-* <code>mod</code> - A BigInteger object.
-
-
-**Returns:**
-
-* (bigintValue^pow).remainder(mod)
 
 ### ModPow
     public BigInteger ModPow(BigInteger pow,
@@ -339,10 +335,3 @@ Compares a BigInteger object with this instance.
 ### isEven
     public boolean isEven()
 Gets whether this value is even.
-### equals
-    public boolean equals(BigInteger other)
-
-**Parameters:**
-
-* <code>other</code> - A BigInteger object.
-
