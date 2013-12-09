@@ -50,6 +50,7 @@ An arbitrary-precision integer.
   Finds the remainder that results when this instance is divided by
  the value of a BigInteger object.
 * `BigInteger shiftLeft(int n)`<br>
+  Shifts this object's value by a number of bits.
 * `BigInteger shiftRight(int n)`<br>
 * `int signum()`<br>
 * `BigInteger Sqrt(BigInteger bi)`<br>
@@ -108,10 +109,14 @@ Returns a byte array of this object's value.
 
 ### shiftLeft
     public BigInteger shiftLeft(int n)
+Shifts this object's value by a number of bits. A value of 1 doubles
+ this value, a value of 2 multiplies it by 4, a value of 3 by 8, a value of
+ 4 by 16, and so on.
 
 **Parameters:**
 
-* <code>n</code> - A 32-bit signed integer.
+* <code>n</code> - The number of bits to shift. Can be negative, in which case
+ this is the same as shiftRight with the absolute value of n.
 
 ### shiftRight
     public BigInteger shiftRight(int n)
@@ -291,7 +296,8 @@ Divides this instance by the value of a BigInteger object. The result
 ### remainder
     public BigInteger remainder(BigInteger divisor)
 Finds the remainder that results when this instance is divided by
- the value of a BigInteger object.
+ the value of a BigInteger object. The remainder will have the same
+ sign as the dividend.
 
 **Parameters:**
 
