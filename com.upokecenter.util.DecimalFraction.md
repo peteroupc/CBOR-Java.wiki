@@ -39,6 +39,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets the absolute value of this object.
 * `DecimalFraction Abs(PrecisionContext context)`<br>
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
+  Adds this object and another decimal fraction and returns the result.
 * `DecimalFraction Add(DecimalFraction decfrac,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
@@ -81,8 +82,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
                            PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to thisValue value's
- exponent minus the divisor's exponent.
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
 * `DecimalFraction DivideToIntegerZeroScale(DecimalFraction divisor,
                         PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
@@ -146,6 +147,8 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds the smallest value that's greater than the given value.
 * `DecimalFraction NextToward(DecimalFraction otherValue,
           PrecisionContext ctx)`<br>
+  Finds the next value that is closer to the other object's value than
+ this object's value.
 * `DecimalFraction Quantize(DecimalFraction otherValue,
         PrecisionContext ctx)`<br>
   Returns a decimal fraction with the same value but a new exponent.
@@ -170,7 +173,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
-  Subtracts a DecimalFraction object from this instance.
+  Subtracts a DecimalFraction object from this instance and returns
+ the result..
 * `DecimalFraction Subtract(DecimalFraction decfrac,
         PrecisionContext ctx)`<br>
   Subtracts a DecimalFraction object from this instance.
@@ -650,14 +654,21 @@ Returns a decimal fraction with the same value as this object but with
 
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac)
+Adds this object and another decimal fraction and returns the result.
 
 **Parameters:**
 
 * <code>decfrac</code> - A DecimalFraction object.
 
+
+**Returns:**
+
+* The sum of the two objects.
+
 ### Subtract
     public DecimalFraction Subtract(DecimalFraction decfrac)
-Subtracts a DecimalFraction object from this instance.
+Subtracts a DecimalFraction object from this instance and returns
+ the result..
 
 **Parameters:**
 
@@ -685,7 +696,8 @@ Subtracts a DecimalFraction object from this instance.
 
 **Returns:**
 
-* The difference of the two objects.
+* The difference of the two objects. If a precision context
+ is given, returns null if the result of rounding would cause an overflow.
 
 ### Multiply
     public DecimalFraction Multiply(DecimalFraction decfrac)
@@ -701,6 +713,9 @@ Multiplies two decimal fractions. The resulting scale will be the
 
 * The product of the two decimal fractions. If a precision context
  is given, returns null if the result of rounding would cause an overflow.
+ A caller can handle a null return value by treating it as positive infinity
+ if both operands have the same sign or as negative infinity if both
+ operands have different signs
 
 ### MultiplyAndAdd
     public DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
@@ -723,8 +738,8 @@ Multiplies by one decimal fraction, and then adds another decimal
     public DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
                                           PrecisionContext ctx)
 Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to thisValue value's
- exponent minus the divisor's exponent.
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
 
 **Parameters:**
 
@@ -899,6 +914,8 @@ Finds the smallest value that's greater than the given value.
 ### NextToward
     public DecimalFraction NextToward(DecimalFraction otherValue,
                          PrecisionContext ctx)
+Finds the next value that is closer to the other object's value than
+ this object's value.
 
 **Parameters:**
 
@@ -908,6 +925,18 @@ Finds the smallest value that's greater than the given value.
  exponent range of the result. The rounding mode from this context
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
+
+
+**Returns:**
+
+* Returns the next value that is closer to the other object's
+ value than this object's value. Returns null if the result is infinity.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null, the precision
+ is 0, or "ctx" has an unlimited exponent range.
 
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor,

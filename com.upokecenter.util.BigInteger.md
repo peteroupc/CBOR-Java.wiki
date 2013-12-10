@@ -296,8 +296,10 @@ Divides this instance by the value of a BigInteger object. The result
 ### remainder
     public BigInteger remainder(BigInteger divisor)
 Finds the remainder that results when this instance is divided by
- the value of a BigInteger object. The remainder will have the same
- sign as the dividend.
+ the value of a BigInteger object. The remainder is the value that remains
+ when the absolute value of this object is divided by the absolute value
+ of the other object; the remainder has the same sign (positive or negative)
+ as this object.
 
 **Parameters:**
 
