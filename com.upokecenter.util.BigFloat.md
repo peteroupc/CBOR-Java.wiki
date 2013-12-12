@@ -108,7 +108,7 @@ Represents an arbitrary-precision binary floating-point number.
   Gets the greater value between two values, ignoring their signs.
 * `static BigFloat Min(BigFloat a,
    BigFloat b)`<br>
-  Gets the lesser value between two decimal fractions.
+  Gets the lesser value between two bigfloats.
 * `static BigFloat MinMagnitude(BigFloat a,
             BigFloat b)`<br>
   Gets the lesser value between two values, ignoring their signs.
@@ -135,7 +135,14 @@ Represents an arbitrary-precision binary floating-point number.
           PrecisionContext ctx)`<br>
 * `BigFloat Quantize(BigFloat otherValue,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value but a new exponent.
+  Returns a bigfloat with the same value as this object but with the same
+ exponent as another bigfloat.
+* `BigFloat Quantize(BigInteger desiredExponent,
+        PrecisionContext ctx)`<br>
+  Returns a bigfloat with the same value but a new exponent.
+* `BigFloat Quantize(int desiredExponentInteger,
+        PrecisionContext ctx)`<br>
+  Returns a bigfloat with the same value but a new exponent.
 * `BigFloat Reduce(PrecisionContext ctx)`<br>
   Removes trailing zeros from this object's mantissa.
 * `BigFloat Remainder(BigFloat divisor,
@@ -240,8 +247,8 @@ Calculates this object's hash code.
 ### FromDecimalFraction
     public static BigFloat FromDecimalFraction(DecimalFraction decfrac)
 Creates a bigfloat from an arbitrary-precision decimal fraction.
- Note that if the decimal fraction contains a negative exponent, the
- resulting value might not be exact.
+ Note that if the bigfloat contains a negative exponent, the resulting
+ value might not be exact.
 
 **Parameters:**
 
@@ -774,7 +781,7 @@ Gets the greater value between two bigfloats.
 ### Min
     public static BigFloat Min(BigFloat a,
            BigFloat b)
-Gets the lesser value between two decimal fractions.
+Gets the lesser value between two bigfloats.
 
 **Parameters:**
 
@@ -815,8 +822,8 @@ Gets the lesser value between two values, ignoring their signs. If
     public int compareTo(BigFloat other)
 Compares the mathematical values of this object and another object.
  <p> This method is not consistent with the Equals method because two
- different decimal fractions with the same mathematical value, but
- different exponents, will compare as equal.</p>
+ different bigfloats with the same mathematical value, but different
+ exponents, will compare as equal.</p>
 
 **Specified by:**
 
@@ -856,32 +863,105 @@ Finds the sum of this object and another object. The result's exponent
  the result would overflow the exponent range.
 
 ### Quantize
-    public BigFloat Quantize(BigFloat otherValue,
+    public BigFloat Quantize(BigInteger desiredExponent,
                 PrecisionContext ctx)
-Returns a decimal fraction with the same value but a new exponent.
+Returns a bigfloat with the same value but a new exponent.
 
 **Parameters:**
 
-* <code>otherValue</code> - A decimal fraction containing the desired exponent
- of the result. The mantissa is ignored.
+* <code>desiredExponent</code> - The desired exponent of the result.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true, will
- also store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags), except that this method will
- never set FlagOverflow. Can be null.
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
 
 
 **Returns:**
 
-* A decimal fraction with the same value as this object but with
- the exponent changed.
+* A bigfloat with the same value as this object but with the exponent
+ changed. Note that if the precision context defines an exponent range
+ and the desired exponent is very close to the minimum exponent allowed,
+ the result's exponent may not be the ((same instanceof the desired
+ exponent) ? (the desired exponent)same : null), as long as the result's
+ value remains the same as this object's value.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The result would require a greater
- precision (digit length) than specified in the precision context.
+* <code>ArithmeticException</code> - An overflow error occurred, or the
+ result can't fit the given precision without rounding
+
+* <code>IllegalArgumentException</code> - The exponent is outside of the
+ valid range of the precision context, if it defines an exponent range.
+
+### Quantize
+    public BigFloat Quantize(int desiredExponentInteger,
+                PrecisionContext ctx)
+Returns a bigfloat with the same value but a new exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+* <code>desiredExponentInteger</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* A bigfloat with the same value as this object but with the exponent
+ changed. Note that if the precision context defines an exponent range
+ and the desired exponent is very close to the minimum exponent allowed,
+ the result's exponent may not be the ((same instanceof the desired
+ exponent) ? (the desired exponent)same : null), as long as the result's
+ value remains the same as this object's value.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - An overflow error occurred, or the
+ result can't fit the given precision without rounding
+
+* <code>IllegalArgumentException</code> - The exponent is outside of the
+ valid range of the precision context, if it defines an exponent range.
+
+### Quantize
+    public BigFloat Quantize(BigFloat otherValue,
+                PrecisionContext ctx)
+Returns a bigfloat with the same value as this object but with the same
+ exponent as another bigfloat.
+
+**Parameters:**
+
+* <code>otherValue</code> - A bigfloat containing the desired exponent of
+ the result. The mantissa is ignored.
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A bigfloat with the same value as this object but with the exponent
+ changed. Note that if the precision context defines an exponent range
+ and the desired exponent is very close to the minimum exponent allowed,
+ the result's exponent may not be the ((same instanceof the desired
+ exponent) ? (the desired exponent)same : null), as long as the result's
+ value remains the same as this object's value.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - An overflow error occurred, or the
+ result can't fit the given precision without rounding.
 
 ### RoundToIntegralExact
     public BigFloat RoundToIntegralExact(PrecisionContext ctx)

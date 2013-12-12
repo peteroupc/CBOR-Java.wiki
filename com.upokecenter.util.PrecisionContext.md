@@ -72,6 +72,7 @@ Contains parameters for controlling the precision, rounding, and
 
 ## Methods
 
+* `boolean ExponentWithinRange(BigInteger exponent)`<br>
 * `boolean getClampNormalExponents()`<br>
   If true, a converted number's Exponent property will not be higher
  than EMax + 1 - Precision.
@@ -209,6 +210,13 @@ Sets the flags that occur from converting numbers according to this
 **Throws:**
 
 * <code>IllegalStateException</code> - HasFlags is false.
+
+### ExponentWithinRange
+    public boolean ExponentWithinRange(BigInteger exponent)
+
+**Parameters:**
+
+* <code>exponent</code> - A BigInteger object.
 
 ### WithRounding
     public PrecisionContext WithRounding(Rounding rounding)

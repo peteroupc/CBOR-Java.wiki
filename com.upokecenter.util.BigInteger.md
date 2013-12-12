@@ -37,6 +37,9 @@ An arbitrary-precision integer.
   Gets whether this value is even.
 * `boolean isZero()`<br>
 * `long longValue()`<br>
+* `BigInteger mod(BigInteger divisor)`<br>
+  Finds the modulus remainder that results when this instance is divided
+ by the value of a BigInteger object.
 * `BigInteger ModPow(BigInteger pow,
       BigInteger mod)`<br>
   Calculates the remainder when a BigInteger raised to a certain power
@@ -292,6 +295,19 @@ Divides this instance by the value of a BigInteger object. The result
 **Parameters:**
 
 * <code>divisor</code> - A BigInteger object.
+
+### mod
+    public BigInteger mod(BigInteger divisor)
+Finds the modulus remainder that results when this instance is divided
+ by the value of a BigInteger object. The modulus remainder is the ((same
+ instanceof the normal remainder if the normal remainder is positive)
+ ? (the normal remainder if the normal remainder is positive)same
+ : null), and equals divisor minus normal remainder if the normal remainder
+ is negative.
+
+**Parameters:**
+
+* <code>divisor</code> - A divisor greater than 0.
 
 ### remainder
     public BigInteger remainder(BigInteger divisor)
