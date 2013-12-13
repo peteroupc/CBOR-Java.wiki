@@ -536,8 +536,9 @@ Divides two DecimalFraction objects, and gives a particular exponent
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
-* <code>The</code> - exponent is outside of the valid range of the precision
- context, if it defines an exponent range.
+* <code>ArithmeticException</code> - The desired exponent is outside of
+ the valid range of the precision context, if it defines an exponent
+ range.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
@@ -605,8 +606,9 @@ Divides two DecimalFraction objects, and gives a particular exponent
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
-* <code>The</code> - exponent is outside of the valid range of the precision
- context, if it defines an exponent range.
+* <code>ArithmeticException</code> - The desired exponent is outside of
+ the valid range of the precision context, if it defines an exponent
+ range.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
