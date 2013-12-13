@@ -38,28 +38,28 @@ Contains parameters for controlling the precision, rounding, and
 
 ## Constructors
 
-* `PrecisionContext(long precision)`<br>
+* `PrecisionContext(int precision)`<br>
   Initializes a new PrecisionContext from a desired maximum precision.
-* `PrecisionContext(long precision,
+* `PrecisionContext(int precision,
                 Rounding rounding)`<br>
   Initializes a new PrecisionContext.
-* `PrecisionContext(long precision,
+* `PrecisionContext(int precision,
                 Rounding rounding,
                 BigInteger eMin,
                 BigInteger eMax)`<br>
   Initializes a new PrecisionContext.
-* `PrecisionContext(long precision,
+* `PrecisionContext(int precision,
                 Rounding rounding,
                 BigInteger eMin,
                 BigInteger eMax,
                 boolean clampNormalExponents)`<br>
   Initializes a new PrecisionContext.
-* `PrecisionContext(long precision,
+* `PrecisionContext(int precision,
                 Rounding rounding,
                 int eMinSmall,
                 int eMaxSmall)`<br>
   Initializes a new PrecisionContext.
-* `PrecisionContext(long precision,
+* `PrecisionContext(int precision,
                 Rounding rounding,
                 int eMinSmall,
                 int eMaxSmall,
@@ -89,7 +89,7 @@ Contains parameters for controlling the precision, rounding, and
   Gets whether this context defines a minimum and maximum exponent.
 * `boolean getHasFlags()`<br>
   Returns whether this context has a mutable Flags field.
-* `long getPrecision()`<br>
+* `BigInteger getPrecision()`<br>
   Gets the maximum length of a converted number in digits, ignoring
  the decimal point and exponent.
 * `Rounding getRounding()`<br>
@@ -104,7 +104,8 @@ Contains parameters for controlling the precision, rounding, and
 * `PrecisionContext WithNoFlags()`<br>
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
-* `PrecisionContext WithPrecision(long precision)`<br>
+* `PrecisionContext WithPrecision(BigInteger bigintPrecision)`<br>
+* `PrecisionContext WithPrecision(int precision)`<br>
   Copies this PrecisionContext with a particular precision.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
   Copies this PrecisionContext with HasFlags set to true and a Flags
@@ -178,7 +179,7 @@ Gets the lowest exponent possible when a converted number is expressed
  Exponent property.) If HasExponentRange is false, this value will
  be 0.
 ### getPrecision
-    public long getPrecision()
+    public BigInteger getPrecision()
 Gets the maximum length of a converted number in digits, ignoring
  the decimal point and exponent. For example, if precision is 3, a converted
  number's mantissa can range from 0 to 999 (up to three digits long).
@@ -239,10 +240,17 @@ Copies this PrecisionContext with HasFlags set to false and a Flags
     public PrecisionContext WithUnlimitedExponents()
 Copies this PrecisionContext with an unlimited exponent range.
 ### WithPrecision
-    public PrecisionContext WithPrecision(long precision)
+    public PrecisionContext WithPrecision(int precision)
 Copies this PrecisionContext with a particular precision.
 
 **Parameters:**
 
 * <code>precision</code> - Desired precision. 0 means unlimited precision.
+
+### WithPrecision
+    public PrecisionContext WithPrecision(BigInteger bigintPrecision)
+
+**Parameters:**
+
+* <code>bigintPrecision</code> - A BigInteger object.
 
