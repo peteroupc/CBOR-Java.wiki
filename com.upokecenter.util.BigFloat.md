@@ -881,11 +881,7 @@ Returns a bigfloat with the same value but a new exponent.
 **Returns:**
 
 * A bigfloat with the same value as this object but with the exponent
- changed. Note that if the precision context defines an exponent range
- and the desired exponent is very close to the minimum exponent allowed,
- the result's exponent may not be the ((same instanceof the desired
- exponent) ? (the desired exponent)same : null), as long as the result's
- value remains the same as this object's value.
+ changed.
 
 
 **Throws:**
@@ -915,11 +911,7 @@ Returns a bigfloat with the same value but a new exponent.
 **Returns:**
 
 * A bigfloat with the same value as this object but with the exponent
- changed. Note that if the precision context defines an exponent range
- and the desired exponent is very close to the minimum exponent allowed,
- the result's exponent may not be the ((same instanceof the desired
- exponent) ? (the desired exponent)same : null), as long as the result's
- value remains the same as this object's value.
+ changed.
 
 
 **Throws:**
@@ -951,11 +943,7 @@ Returns a bigfloat with the same value as this object but with the same
 **Returns:**
 
 * A bigfloat with the same value as this object but with the exponent
- changed. Note that if the precision context defines an exponent range
- and the desired exponent is very close to the minimum exponent allowed,
- the result's exponent may not be the ((same instanceof the desired
- exponent) ? (the desired exponent)same : null), as long as the result's
- value remains the same as this object's value.
+ changed.
 
 
 **Throws:**

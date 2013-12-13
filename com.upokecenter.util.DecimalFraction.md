@@ -1114,11 +1114,7 @@ Returns a decimal fraction with the same value but a new exponent.
 **Returns:**
 
 * A decimal fraction with the same value as this object but with
- the exponent changed. Note that if the precision context defines
- an exponent range and the desired exponent is very close to the minimum
- exponent allowed, the result's exponent may not be the same as the
- desired exponent, as long as the result's value remains the same as
- this object's value.
+ the exponent changed.
 
 
 **Throws:**
@@ -1148,11 +1144,7 @@ Returns a decimal fraction with the same value but a new exponent.
 **Returns:**
 
 * A decimal fraction with the same value as this object but with
- the exponent changed. Note that if the precision context defines
- an exponent range and the desired exponent is very close to the minimum
- exponent allowed, the result's exponent may not be the same as the
- desired exponent, as long as the result's value remains the same as
- this object's value.
+ the exponent changed.
 
 
 **Throws:**
@@ -1184,11 +1176,7 @@ Returns a decimal fraction with the same value as this object but with
 **Returns:**
 
 * A decimal fraction with the same value as this object but with
- the exponent changed. Note that if the precision context defines
- an exponent range and the desired exponent is very close to the minimum
- exponent allowed, the result's exponent may not be the same as the
- desired exponent, as long as the result's value remains the same as
- this object's value.
+ the exponent changed.
 
 
 **Throws:**
