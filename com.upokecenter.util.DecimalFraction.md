@@ -99,6 +99,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
   Creates a decimal fraction from an arbitrary-precision binary floating-point
  number.
+* `static DecimalFraction FromBigInteger(BigInteger bigint)`<br>
 * `static DecimalFraction FromDouble(double dbl)`<br>
   Creates a decimal fraction from a 64-bit floating-point number.
 * `static DecimalFraction FromSingle(float flt)`<br>
@@ -330,6 +331,8 @@ Creates a decimal fraction from a 32-bit floating-point number.
 
 * <code>ArithmeticException</code> - "flt" is infinity or not-a-number.
 
+### FromBigInteger
+    public static DecimalFraction FromBigInteger(BigInteger bigint)
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
 Creates a decimal fraction from a 64-bit floating-point number.

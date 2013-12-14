@@ -16,8 +16,6 @@ Represents an arbitrary-precision binary floating-point number.
 
 ## Constructors
 
-* `BigFloat(BigInteger mantissa)`<br>
-  Creates a bigfloat with the given mantissa and an exponent of 0.
 * `BigFloat(BigInteger mantissa,
         BigInteger exponent)`<br>
   Creates a bigfloat with the value exponent*2^mantissa.
@@ -86,6 +84,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `boolean equals(Object obj)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object and that object is a Bigfloat.
+* `static BigFloat FromBigInteger(BigInteger bigint)`<br>
 * `static BigFloat FromDecimalFraction(DecimalFraction decfrac)`<br>
   Creates a bigfloat from an arbitrary-precision decimal fraction.
 * `static BigFloat FromDouble(double dbl)`<br>
@@ -244,6 +243,8 @@ Calculates this object's hash code.
 
 * This object's hash code.
 
+### FromBigInteger
+    public static BigFloat FromBigInteger(BigInteger bigint)
 ### FromDecimalFraction
     public static BigFloat FromDecimalFraction(DecimalFraction decfrac)
 Creates a bigfloat from an arbitrary-precision decimal fraction.
