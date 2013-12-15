@@ -50,33 +50,29 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction Divide(DecimalFraction divisor)`<br>
   Divides this object by another decimal fraction and returns the result.
 * `DecimalFraction Divide(DecimalFraction divisor,
-      BigInteger exponent,
-      PrecisionContext ctx)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
-* `DecimalFraction Divide(DecimalFraction divisor,
-      BigInteger desiredExponent,
-      Rounding rounding)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
-* `DecimalFraction Divide(DecimalFraction divisor,
-      long desiredExponentSmall,
-      PrecisionContext ctx)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
-* `DecimalFraction Divide(DecimalFraction divisor,
-      long desiredExponentSmall,
-      Rounding rounding)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
-* `DecimalFraction Divide(DecimalFraction divisor,
       PrecisionContext ctx)`<br>
   Divides this DecimalFraction object by another DecimalFraction
  object.
-* `DecimalFraction Divide(DecimalFraction divisor,
-      Rounding rounding)`<br>
-  Divides this object by another decimal fraction and returns a result
- with the same exponent as this object (the dividend).
+* `DecimalFraction DivideToExponent(DecimalFraction divisor,
+                BigInteger exponent,
+                PrecisionContext ctx)`<br>
+  Divides two DecimalFraction objects, and gives a particular exponent
+ to the result.
+* `DecimalFraction DivideToExponent(DecimalFraction divisor,
+                BigInteger desiredExponent,
+                Rounding rounding)`<br>
+  Divides two DecimalFraction objects, and gives a particular exponent
+ to the result.
+* `DecimalFraction DivideToExponent(DecimalFraction divisor,
+                long desiredExponentSmall,
+                PrecisionContext ctx)`<br>
+  Divides two DecimalFraction objects, and gives a particular exponent
+ to the result.
+* `DecimalFraction DivideToExponent(DecimalFraction divisor,
+                long desiredExponentSmall,
+                Rounding rounding)`<br>
+  Divides two DecimalFraction objects, and gives a particular exponent
+ to the result.
 * `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor)`<br>
   Divides two DecimalFraction objects, and returns the integer part
  of the result, rounded down, with the preferred exponent set to this
@@ -90,12 +86,17 @@ Represents an arbitrary-precision decimal floating-point number.
                         PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
  of the result, with the exponent set to 0.
+* `DecimalFraction DivideToSameExponent(DecimalFraction divisor,
+                    Rounding rounding)`<br>
+  Divides this object by another decimal fraction and returns a result
+ with the same exponent as this object (the dividend).
 * `boolean equals(DecimalFraction other)`<br>
-  Determines whether this object's mantissa and exponent are equal
- to those of another object.
 * `boolean equals(Object obj)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object and that other object is a decimal fraction.
+* `boolean EqualsInternal(DecimalFraction other)`<br>
+  Determines whether this object's mantissa and exponent are equal
+ to those of another object.
 * `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
   Creates a decimal fraction from an arbitrary-precision binary floating-point
  number.
@@ -227,10 +228,17 @@ Gets this object's exponent. This object's value will be an integer
 ### getMantissa
     public BigInteger getMantissa()
 Gets this object's unscaled value.
-### equals
-    public boolean equals(DecimalFraction other)
+### EqualsInternal
+    public boolean EqualsInternal(DecimalFraction other)
 Determines whether this object's mantissa and exponent are equal
  to those of another object.
+
+**Parameters:**
+
+* <code>other</code> - A DecimalFraction object.
+
+### equals
+    public boolean equals(DecimalFraction other)
 
 **Parameters:**
 
@@ -421,9 +429,9 @@ Divides this object by another decimal fraction and returns the result.
 * <code>ArithmeticException</code> - The result would have a nonterminating
  decimal expansion.
 
-### Divide
-    public DecimalFraction Divide(DecimalFraction divisor,
-                     Rounding rounding)
+### DivideToSameExponent
+    public DecimalFraction DivideToSameExponent(DecimalFraction divisor,
+                                   Rounding rounding)
 Divides this object by another decimal fraction and returns a result
  with the same exponent as this object (the dividend).
 
@@ -507,10 +515,10 @@ Removes trailing zeros from this object's mantissa. For example,
 
 * <code>ctx</code> - A PrecisionContext object.
 
-### Divide
-    public DecimalFraction Divide(DecimalFraction divisor,
-                     long desiredExponentSmall,
-                     PrecisionContext ctx)
+### DivideToExponent
+    public DecimalFraction DivideToExponent(DecimalFraction divisor,
+                               long desiredExponentSmall,
+                               PrecisionContext ctx)
 Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 
@@ -546,10 +554,10 @@ Divides two DecimalFraction objects, and gives a particular exponent
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
-### Divide
-    public DecimalFraction Divide(DecimalFraction divisor,
-                     long desiredExponentSmall,
-                     Rounding rounding)
+### DivideToExponent
+    public DecimalFraction DivideToExponent(DecimalFraction divisor,
+                               long desiredExponentSmall,
+                               Rounding rounding)
 Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 
@@ -577,10 +585,10 @@ Divides two DecimalFraction objects, and gives a particular exponent
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
-### Divide
-    public DecimalFraction Divide(DecimalFraction divisor,
-                     BigInteger exponent,
-                     PrecisionContext ctx)
+### DivideToExponent
+    public DecimalFraction DivideToExponent(DecimalFraction divisor,
+                               BigInteger exponent,
+                               PrecisionContext ctx)
 Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 
@@ -616,10 +624,10 @@ Divides two DecimalFraction objects, and gives a particular exponent
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
-### Divide
-    public DecimalFraction Divide(DecimalFraction divisor,
-                     BigInteger desiredExponent,
-                     Rounding rounding)
+### DivideToExponent
+    public DecimalFraction DivideToExponent(DecimalFraction divisor,
+                               BigInteger desiredExponent,
+                               Rounding rounding)
 Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 

@@ -19,11 +19,6 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat(BigInteger mantissa,
         BigInteger exponent)`<br>
   Creates a bigfloat with the value exponent*2^mantissa.
-* `BigFloat(BigInteger mantissa,
-        long exponentSmall)`<br>
-  Creates a bigfloat with the value exponentSmall*2^mantissa.
-* `BigFloat(long mantissaSmall)`<br>
-  Creates a bigfloat with the given mantissa and an exponent of 0.
 
 ## Methods
 
@@ -39,32 +34,28 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Divide(BigFloat divisor)`<br>
   Divides this object by another bigfloat and returns the exact result.
 * `BigFloat Divide(BigFloat divisor,
-      BigInteger exponent,
-      PrecisionContext ctx)`<br>
-  Divides this object by another object, and gives a particular exponent
- to the result.
-* `BigFloat Divide(BigFloat divisor,
-      BigInteger desiredExponent,
-      Rounding rounding)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
- the result.
-* `BigFloat Divide(BigFloat divisor,
-      long desiredExponentSmall,
-      PrecisionContext ctx)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
- the result.
-* `BigFloat Divide(BigFloat divisor,
-      long desiredExponentSmall,
-      Rounding rounding)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
- the result.
-* `BigFloat Divide(BigFloat divisor,
       PrecisionContext ctx)`<br>
   Divides this BigFloat object by another BigFloat object.
-* `BigFloat Divide(BigFloat divisor,
-      Rounding rounding)`<br>
-  Divides this object by another bigfloat and returns a result with
- the same exponent as this object (the dividend).
+* `BigFloat DivideToExponent(BigFloat divisor,
+                BigInteger exponent,
+                PrecisionContext ctx)`<br>
+  Divides this object by another object, and gives a particular exponent
+ to the result.
+* `BigFloat DivideToExponent(BigFloat divisor,
+                BigInteger desiredExponent,
+                Rounding rounding)`<br>
+  Divides two BigFloat objects, and gives a particular exponent to
+ the result.
+* `BigFloat DivideToExponent(BigFloat divisor,
+                long desiredExponentSmall,
+                PrecisionContext ctx)`<br>
+  Divides two BigFloat objects, and gives a particular exponent to
+ the result.
+* `BigFloat DivideToExponent(BigFloat divisor,
+                long desiredExponentSmall,
+                Rounding rounding)`<br>
+  Divides two BigFloat objects, and gives a particular exponent to
+ the result.
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor)`<br>
   Divides two BigFloat objects, and returns the integer part of the
  result, rounded down, with the preferred exponent set to this value's
@@ -72,15 +63,17 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor,
                            PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to thisValue value's
- exponent minus the divisor's exponent.
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
 * `BigFloat DivideToIntegerZeroScale(BigFloat divisor,
                         PrecisionContext ctx)`<br>
   Divides this object by another object, and returns the integer part
  of the result, with the exponent set to 0.
+* `BigFloat DivideToSameExponent(BigFloat divisor,
+                    Rounding rounding)`<br>
+  Divides this object by another bigfloat and returns a result with
+ the same exponent as this object (the dividend).
 * `boolean equals(BigFloat other)`<br>
-  Determines whether this object's mantissa and exponent are equal
- to those of another object.
 * `boolean equals(Object obj)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object and that object is a Bigfloat.
@@ -89,6 +82,7 @@ Represents an arbitrary-precision binary floating-point number.
   Creates a bigfloat from an arbitrary-precision decimal fraction.
 * `static BigFloat FromDouble(double dbl)`<br>
   Creates a bigfloat from a 64-bit floating-point number.
+* `static BigFloat FromInt64(long numberValue)`<br>
 * `static BigFloat FromSingle(float flt)`<br>
   Creates a bigfloat from a 32-bit floating-point number.
 * `BigInteger getExponent()`<br>
@@ -148,6 +142,8 @@ Represents an arbitrary-precision binary floating-point number.
          PrecisionContext ctx)`<br>
   Finds the remainder that results when dividing two BigFloat objects.
 * `BigFloat RemainderNaturalScale(BigFloat divisor)`<br>
+* `BigFloat RemainderNaturalScale(BigFloat divisor,
+                     PrecisionContext ctx)`<br>
 * `BigFloat RemainderNear(BigFloat divisor,
              PrecisionContext ctx)`<br>
 * `BigFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
@@ -204,8 +200,6 @@ Gets this object's exponent. This object's value will be an integer
 Gets this object's unscaled value.
 ### equals
     public boolean equals(BigFloat other)
-Determines whether this object's mantissa and exponent are equal
- to those of another object.
 
 **Parameters:**
 
@@ -245,6 +239,8 @@ Calculates this object's hash code.
 
 ### FromBigInteger
     public static BigFloat FromBigInteger(BigInteger bigint)
+### FromInt64
+    public static BigFloat FromInt64(long numberValue)
 ### FromDecimalFraction
     public static BigFloat FromDecimalFraction(DecimalFraction decfrac)
 Creates a bigfloat from an arbitrary-precision decimal fraction.
@@ -374,9 +370,9 @@ Divides this object by another bigfloat and returns the exact result.
 * <code>ArithmeticException</code> - The result would have a nonterminating
  decimal expansion.
 
-### Divide
-    public BigFloat Divide(BigFloat divisor,
-              Rounding rounding)
+### DivideToSameExponent
+    public BigFloat DivideToSameExponent(BigFloat divisor,
+                            Rounding rounding)
 Divides this object by another bigfloat and returns a result with
  the same exponent as this object (the dividend).
 
@@ -427,10 +423,20 @@ Divides two BigFloat objects, and returns the integer part of the
 
 * <code>divisor</code> - A BigFloat object.
 
-### Divide
-    public BigFloat Divide(BigFloat divisor,
-              long desiredExponentSmall,
-              PrecisionContext ctx)
+### RemainderNaturalScale
+    public BigFloat RemainderNaturalScale(BigFloat divisor,
+                             PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>divisor</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### DivideToExponent
+    public BigFloat DivideToExponent(BigFloat divisor,
+                        long desiredExponentSmall,
+                        PrecisionContext ctx)
 Divides two BigFloat objects, and gives a particular exponent to
  the result.
 
@@ -461,10 +467,10 @@ Divides two BigFloat objects, and gives a particular exponent to
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
-### Divide
-    public BigFloat Divide(BigFloat divisor,
-              long desiredExponentSmall,
-              Rounding rounding)
+### DivideToExponent
+    public BigFloat DivideToExponent(BigFloat divisor,
+                        long desiredExponentSmall,
+                        Rounding rounding)
 Divides two BigFloat objects, and gives a particular exponent to
  the result.
 
@@ -492,10 +498,10 @@ Divides two BigFloat objects, and gives a particular exponent to
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
-### Divide
-    public BigFloat Divide(BigFloat divisor,
-              BigInteger desiredExponent,
-              Rounding rounding)
+### DivideToExponent
+    public BigFloat DivideToExponent(BigFloat divisor,
+                        BigInteger desiredExponent,
+                        Rounding rounding)
 Divides two BigFloat objects, and gives a particular exponent to
  the result.
 
@@ -608,8 +614,8 @@ Multiplies by one bigfloat, and then adds another bigfloat.
     public BigFloat DivideToIntegerNaturalScale(BigFloat divisor,
                                    PrecisionContext ctx)
 Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to thisValue value's
- exponent minus the divisor's exponent.
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
 
 **Parameters:**
 
@@ -727,10 +733,10 @@ Divides this BigFloat object by another BigFloat object. The preferred
  or, the rounding mode is Rounding.Unnecessary and the result is not
  exact.
 
-### Divide
-    public BigFloat Divide(BigFloat divisor,
-              BigInteger exponent,
-              PrecisionContext ctx)
+### DivideToExponent
+    public BigFloat DivideToExponent(BigFloat divisor,
+                        BigInteger exponent,
+                        PrecisionContext ctx)
 Divides this object by another object, and gives a particular exponent
  to the result.
 
