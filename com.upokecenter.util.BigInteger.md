@@ -299,11 +299,9 @@ Divides this instance by the value of a BigInteger object. The result
 ### mod
     public BigInteger mod(BigInteger divisor)
 Finds the modulus remainder that results when this instance is divided
- by the value of a BigInteger object. The modulus remainder is the ((same
- instanceof the normal remainder if the normal remainder is positive)
- ? (the normal remainder if the normal remainder is positive)same
- : null), and equals divisor minus normal remainder if the normal remainder
- is negative.
+ by the value of a BigInteger object. The modulus remainder is the same
+ as the normal remainder if the normal remainder is positive, and equals
+ divisor minus normal remainder if the normal remainder is negative.
 
 **Parameters:**
 

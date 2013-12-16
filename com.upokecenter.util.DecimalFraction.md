@@ -16,22 +16,9 @@ Represents an arbitrary-precision decimal floating-point number.
 
 ## Constructors
 
-* `DecimalFraction(BigInteger mantissa)`<br>
-  Creates a decimal fraction with the given mantissa and an exponent
- of 0.
 * `DecimalFraction(BigInteger mantissa,
                BigInteger exponent)`<br>
   Creates a decimal fraction with the value exponent*10^mantissa.
-* `DecimalFraction(BigInteger mantissa,
-               long exponentSmall)`<br>
-  Creates a decimal fraction with the value exponentSmall*10^mantissa.
-* `DecimalFraction(long mantissaSmall)`<br>
-  Creates a decimal fraction with the given mantissa and an exponent
- of 0.
-* `DecimalFraction(long mantissaSmall,
-               long exponentSmall)`<br>
-  Creates a decimal fraction with the given mantissa and an exponent
- of 0.
 
 ## Methods
 
@@ -103,6 +90,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static DecimalFraction FromBigInteger(BigInteger bigint)`<br>
 * `static DecimalFraction FromDouble(double dbl)`<br>
   Creates a decimal fraction from a 64-bit floating-point number.
+* `static DecimalFraction FromInt64(long valueLong)`<br>
 * `static DecimalFraction FromSingle(float flt)`<br>
   Creates a decimal fraction from a 32-bit floating-point number.
 * `static DecimalFraction FromString(String str)`<br>
@@ -180,8 +168,21 @@ Represents an arbitrary-precision decimal floating-point number.
 * `DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)`<br>
   Rounds this object's value to a given maximum bit length, using the
  given rounding mode and range of exponent.
+* `DecimalFraction RoundToExponent(BigInteger exponent,
+               PrecisionContext ctx)`<br>
+  Returns a decimal fraction with the same value as this object but rounded
+ to a given exponent, without throwing an exception if the result overflows
+ or doesn't fit the precision range.
+* `DecimalFraction RoundToExponentExact(BigInteger exponent,
+                    PrecisionContext ctx)`<br>
+  Returns a decimal fraction with the same value as this object but rounded
+ to a given exponent.
 * `DecimalFraction RoundToIntegralExact(PrecisionContext ctx)`<br>
-* `DecimalFraction RoundToIntegralValue(PrecisionContext ctx)`<br>
+  Returns a decimal fraction with the same value as this object but rounded
+ to an integer.
+* `DecimalFraction RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
+  Returns a decimal fraction with the same value as this object but rounded
+ to an integer, without adding the FlagInexact or FlagRounded flags.
 * `DecimalFraction RoundToPrecision(PrecisionContext ctx)`<br>
   Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent.
@@ -341,6 +342,8 @@ Creates a decimal fraction from a 32-bit floating-point number.
 
 ### FromBigInteger
     public static DecimalFraction FromBigInteger(BigInteger bigint)
+### FromInt64
+    public static DecimalFraction FromInt64(long valueLong)
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
 Creates a decimal fraction from a 64-bit floating-point number.
@@ -874,16 +877,18 @@ Finds the distance to the closest multiple of the given divisor, based
  result has the opposite sign of this object if the quotient, rounded
  down, is odd, and has the same sign as this object if the quotient, rounded
  down, is even, and the result's absolute value is half of the divisor's
- absolute value.</li> </ul>
+ absolute value.</li> </ul> This function is also known as the "IEEE
+ Remainder" function.
 
 **Parameters:**
 
 * <code>divisor</code> - The divisor.
 
 * <code>ctx</code> - A precision context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- No flags will be set from this operation even if HasFlags of the context
- is true. Can be null.
+ rounding and exponent range settings of this context are ignored
+ (the rounding mode is always ((treated instanceof HalfEven) ? (HalfEven)treated
+ : null)). No flags will be set from this operation even if HasFlags
+ of the context is true. Can be null.
 
 
 **Returns:**
@@ -1195,19 +1200,144 @@ Returns a decimal fraction with the same value as this object but with
 * <code>ArithmeticException</code> - An overflow error occurred, or the
  result can't fit the given precision without rounding.
 
+* <code>IllegalArgumentException</code> - The new exponent is outside of
+ the valid range of the precision context, if it defines an exponent
+ range.
+
 ### RoundToIntegralExact
     public DecimalFraction RoundToIntegralExact(PrecisionContext ctx)
+Returns a decimal fraction with the same value as this object but rounded
+ to an integer.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
 
-### RoundToIntegralValue
-    public DecimalFraction RoundToIntegralValue(PrecisionContext ctx)
+
+**Returns:**
+
+* A decimal fraction with the same value as this object but rounded
+ to an integer.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - An overflow error occurred, or the
+ result can't fit the given precision without rounding.
+
+* <code>IllegalArgumentException</code> - The new exponent must be changed
+ to 0 when rounding and 0 is outside of the valid range of the precision
+ context, if it defines an exponent range.
+
+### RoundToIntegralNoRoundedFlag
+    public DecimalFraction RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
+Returns a decimal fraction with the same value as this object but rounded
+ to an integer, without adding the FlagInexact or FlagRounded flags.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags), except that this function will never add the
+ FlagRounded and FlagInexact flags (the only difference between
+ this and RoundToExponentExact). Can be null, in which case the default
+ rounding mode is HalfEven.
+
+
+**Returns:**
+
+* A decimal fraction with the same value as this object but rounded
+ to an integer.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - An overflow error occurred, or the
+ result can't fit the given precision without rounding.
+
+* <code>IllegalArgumentException</code> - The new exponent must be changed
+ to 0 when rounding and 0 is outside of the valid range of the precision
+ context, if it defines an exponent range.
+
+### RoundToExponentExact
+    public DecimalFraction RoundToExponentExact(BigInteger exponent,
+                                   PrecisionContext ctx)
+Returns a decimal fraction with the same value as this object but rounded
+ to a given exponent.
+
+**Parameters:**
+
+* <code>exponent</code> - The minimum exponent the result can have. This is
+ the maximum number of fractional digits in the result, expressed
+ as a negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3), and 3 means round to the thousand (10^3). A value of 0 rounds
+ the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A decimal fraction rounded to the given exponent.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - An overflow error occurred, or the
+ result can't fit the given precision without rounding.
+
+* <code>IllegalArgumentException</code> - The new exponent must be changed
+ when rounding and the new exponent is outside of the valid range of
+ the precision context, if it defines an exponent range.
+
+### RoundToExponent
+    public DecimalFraction RoundToExponent(BigInteger exponent,
+                              PrecisionContext ctx)
+Returns a decimal fraction with the same value as this object but rounded
+ to a given exponent, without throwing an exception if the result overflows
+ or doesn't fit the precision range.
+
+**Parameters:**
+
+* <code>exponent</code> - The minimum exponent the result can have. This is
+ the maximum number of fractional digits in the result, expressed
+ as a negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+
+**Returns:**
+
+* A decimal fraction rounded to the closest value representable
+ in the given precision, meaning if the result can't fit the precision,
+ additional digits are discarded to make it fit. Returns null if the
+ result of the rounding would cause an overflow. The caller can handle
+ a null return value by treating it as positive or negative infinity
+ depending on the sign of this object's value.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The new exponent must be changed
+ when rounding and the new exponent is outside of the valid range of
+ the precision context, if it defines an exponent range.
 
 ### Multiply
     public DecimalFraction Multiply(DecimalFraction op,

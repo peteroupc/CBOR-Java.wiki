@@ -38,41 +38,22 @@ Contains parameters for controlling the precision, rounding, and
 
 ## Constructors
 
-* `PrecisionContext(int precision)`<br>
-  Initializes a new PrecisionContext from a desired maximum precision.
-* `PrecisionContext(int precision,
-                Rounding rounding)`<br>
-  Initializes a new PrecisionContext.
-* `PrecisionContext(int precision,
-                Rounding rounding,
-                BigInteger eMin,
-                BigInteger eMax)`<br>
-  Initializes a new PrecisionContext.
-* `PrecisionContext(int precision,
-                Rounding rounding,
-                BigInteger eMin,
-                BigInteger eMax,
-                boolean clampNormalExponents)`<br>
-  Initializes a new PrecisionContext.
-* `PrecisionContext(int precision,
-                Rounding rounding,
-                int eMinSmall,
-                int eMaxSmall)`<br>
-  Initializes a new PrecisionContext.
 * `PrecisionContext(int precision,
                 Rounding rounding,
                 int eMinSmall,
                 int eMaxSmall,
                 boolean clampNormalExponents)`<br>
   Initializes a new PrecisionContext.
-* `PrecisionContext(PrecisionContext pc)`<br>
-  Initializes a new PrecisionContext that is a copy of another PrecisionContext.
-* `PrecisionContext(Rounding rounding)`<br>
-  Initializes a new PrecisionContext from a desired rounding mode.
 
 ## Methods
 
+* `PrecisionContext Copy()`<br>
+  Initializes a new PrecisionContext that is a copy of another PrecisionContext.
 * `boolean ExponentWithinRange(BigInteger exponent)`<br>
+* `static PrecisionContext ForPrecision(int precision)`<br>
+* `static PrecisionContext ForPrecisionAndRounding(int precision,
+                       Rounding rounding)`<br>
+* `static PrecisionContext ForRounding(Rounding rounding)`<br>
 * `boolean getClampNormalExponents()`<br>
   If true, a converted number's Exponent property will not be higher
  than EMax + 1 - Precision.
@@ -98,13 +79,16 @@ Contains parameters for controlling the precision, rounding, and
 * `void setFlags(int value)`<br>
   Sets the flags that occur from converting numbers according to this
  precision context.
+* `PrecisionContext WithBigPrecision(BigInteger bigintPrecision)`<br>
 * `PrecisionContext WithBlankFlags()`<br>
   Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
+* `PrecisionContext WithExponentClamp(boolean clamp)`<br>
+* `PrecisionContext WithExponentRange(BigInteger eMin,
+                 BigInteger eMax)`<br>
 * `PrecisionContext WithNoFlags()`<br>
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
-* `PrecisionContext WithPrecision(BigInteger bigintPrecision)`<br>
 * `PrecisionContext WithPrecision(int precision)`<br>
   Copies this PrecisionContext with a particular precision.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
@@ -232,6 +216,23 @@ Copies this PrecisionContext with HasFlags set to true and a Flags
     public PrecisionContext WithBlankFlags()
 Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
+### WithExponentClamp
+    public PrecisionContext WithExponentClamp(boolean clamp)
+
+**Parameters:**
+
+* <code>clamp</code> - A Boolean object.
+
+### WithExponentRange
+    public PrecisionContext WithExponentRange(BigInteger eMin,
+                                 BigInteger eMax)
+
+**Parameters:**
+
+* <code>eMin</code> - A BigInteger object.
+
+* <code>eMax</code> - A BigInteger object.
+
 ### WithNoFlags
     public PrecisionContext WithNoFlags()
 Copies this PrecisionContext with HasFlags set to false and a Flags
@@ -247,10 +248,20 @@ Copies this PrecisionContext with a particular precision.
 
 * <code>precision</code> - Desired precision. 0 means unlimited precision.
 
-### WithPrecision
-    public PrecisionContext WithPrecision(BigInteger bigintPrecision)
+### WithBigPrecision
+    public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
 
 **Parameters:**
 
 * <code>bigintPrecision</code> - A BigInteger object.
 
+### Copy
+    public PrecisionContext Copy()
+Initializes a new PrecisionContext that is a copy of another PrecisionContext.
+### ForPrecision
+    public static PrecisionContext ForPrecision(int precision)
+### ForRounding
+    public static PrecisionContext ForRounding(Rounding rounding)
+### ForPrecisionAndRounding
+    public static PrecisionContext ForPrecisionAndRounding(int precision,
+                                       Rounding rounding)

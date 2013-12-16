@@ -150,7 +150,7 @@ Represents an arbitrary-precision binary floating-point number.
   Rounds this object's value to a given maximum bit length, using the
  given rounding mode and range of exponent.
 * `BigFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
-* `BigFloat RoundToIntegralValue(PrecisionContext ctx)`<br>
+* `BigFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
 * `BigFloat RoundToPrecision(PrecisionContext ctx)`<br>
   Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent.
@@ -169,9 +169,7 @@ Represents an arbitrary-precision binary floating-point number.
   Same as toString(), except that when an exponent is used it will be
  a multiple of 3.
 * `String ToPlainString()`<br>
-  Converts this value to a string, but without an exponent part.getThe()
- format of the return value follows the format of the java.math.BigDecimal.toPlainString()
- method.
+  Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
@@ -334,7 +332,7 @@ Same as toString(), except that when an exponent is used it will be
  the java.math.BigDecimal.toEngineeringString() method.
 ### ToPlainString
     public String ToPlainString()
-Converts this value to a string, but without an exponent part.getThe()
+Converts this value to a string, but without an exponent part. The
  format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
 ### signum
@@ -965,8 +963,8 @@ Returns a bigfloat with the same value as this object but with the same
 
 * <code>ctx</code> - A PrecisionContext object.
 
-### RoundToIntegralValue
-    public BigFloat RoundToIntegralValue(PrecisionContext ctx)
+### RoundToIntegralNoRoundedFlag
+    public BigFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
 
 **Parameters:**
 
