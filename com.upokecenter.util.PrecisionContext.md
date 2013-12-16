@@ -40,8 +40,8 @@ Contains parameters for controlling the precision, rounding, and
 
 * `PrecisionContext(int precision,
                 Rounding rounding,
-                int eMinSmall,
-                int eMaxSmall,
+                int exponentMinSmall,
+                int exponentMaxSmall,
                 boolean clampNormalExponents)`<br>
   Initializes a new PrecisionContext.
 
@@ -84,8 +84,8 @@ Contains parameters for controlling the precision, rounding, and
   Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
 * `PrecisionContext WithExponentClamp(boolean clamp)`<br>
-* `PrecisionContext WithExponentRange(BigInteger eMin,
-                 BigInteger eMax)`<br>
+* `PrecisionContext WithExponentRange(BigInteger exponentMin,
+                 BigInteger exponentMax)`<br>
 * `PrecisionContext WithNoFlags()`<br>
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
@@ -224,14 +224,14 @@ Copies this PrecisionContext with HasFlags set to true and a Flags
 * <code>clamp</code> - A Boolean object.
 
 ### WithExponentRange
-    public PrecisionContext WithExponentRange(BigInteger eMin,
-                                 BigInteger eMax)
+    public PrecisionContext WithExponentRange(BigInteger exponentMin,
+                                 BigInteger exponentMax)
 
 **Parameters:**
 
-* <code>eMin</code> - A BigInteger object.
+* <code>exponentMin</code> - A BigInteger object.
 
-* <code>eMax</code> - A BigInteger object.
+* <code>exponentMax</code> - A BigInteger object.
 
 ### WithNoFlags
     public PrecisionContext WithNoFlags()

@@ -90,7 +90,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static DecimalFraction FromBigInteger(BigInteger bigint)`<br>
 * `static DecimalFraction FromDouble(double dbl)`<br>
   Creates a decimal fraction from a 64-bit floating-point number.
-* `static DecimalFraction FromInt64(long valueLong)`<br>
+* `static DecimalFraction FromInt64(long valueSmall)`<br>
 * `static DecimalFraction FromSingle(float flt)`<br>
   Creates a decimal fraction from a 32-bit floating-point number.
 * `static DecimalFraction FromString(String str)`<br>
@@ -103,17 +103,17 @@ Represents an arbitrary-precision decimal floating-point number.
   Calculates this object's hash code.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
-* `static DecimalFraction Max(DecimalFraction a,
-   DecimalFraction b)`<br>
+* `static DecimalFraction Max(DecimalFraction first,
+   DecimalFraction second)`<br>
   Gets the greater value between two decimal fractions.
-* `static DecimalFraction MaxMagnitude(DecimalFraction a,
-            DecimalFraction b)`<br>
+* `static DecimalFraction MaxMagnitude(DecimalFraction first,
+            DecimalFraction second)`<br>
   Gets the greater value between two values, ignoring their signs.
-* `static DecimalFraction Min(DecimalFraction a,
-   DecimalFraction b)`<br>
+* `static DecimalFraction Min(DecimalFraction first,
+   DecimalFraction second)`<br>
   Gets the lesser value between two decimal fractions.
-* `static DecimalFraction MinMagnitude(DecimalFraction a,
-            DecimalFraction b)`<br>
+* `static DecimalFraction MinMagnitude(DecimalFraction first,
+            DecimalFraction second)`<br>
   Gets the lesser value between two values, ignoring their signs.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
   Multiplies two decimal fractions.
@@ -148,7 +148,7 @@ Represents an arbitrary-precision decimal floating-point number.
         PrecisionContext ctx)`<br>
   Returns a decimal fraction with the same value as this object but with
  the same exponent as another decimal fraction.
-* `DecimalFraction Quantize(int desiredExponentInteger,
+* `DecimalFraction Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
   Returns a decimal fraction with the same value but a new exponent.
 * `DecimalFraction Reduce(PrecisionContext ctx)`<br>
@@ -343,7 +343,7 @@ Creates a decimal fraction from a 32-bit floating-point number.
 ### FromBigInteger
     public static DecimalFraction FromBigInteger(BigInteger bigint)
 ### FromInt64
-    public static DecimalFraction FromInt64(long valueLong)
+    public static DecimalFraction FromInt64(long valueSmall)
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
 Creates a decimal fraction from a 64-bit floating-point number.
@@ -1012,15 +1012,15 @@ Divides this DecimalFraction object by another DecimalFraction
  exact.
 
 ### Max
-    public static DecimalFraction Max(DecimalFraction a,
-                  DecimalFraction b)
+    public static DecimalFraction Max(DecimalFraction first,
+                  DecimalFraction second)
 Gets the greater value between two decimal fractions.
 
 **Parameters:**
 
-* <code>a</code> - A DecimalFraction object.
+* <code>first</code> - A DecimalFraction object.
 
-* <code>b</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object.
 
 
 **Returns:**
@@ -1028,15 +1028,15 @@ Gets the greater value between two decimal fractions.
 * The larger value of the two objects.
 
 ### Min
-    public static DecimalFraction Min(DecimalFraction a,
-                  DecimalFraction b)
+    public static DecimalFraction Min(DecimalFraction first,
+                  DecimalFraction second)
 Gets the lesser value between two decimal fractions.
 
 **Parameters:**
 
-* <code>a</code> - A DecimalFraction object.
+* <code>first</code> - A DecimalFraction object.
 
-* <code>b</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object.
 
 
 **Returns:**
@@ -1044,28 +1044,28 @@ Gets the lesser value between two decimal fractions.
 * The smaller value of the two objects.
 
 ### MaxMagnitude
-    public static DecimalFraction MaxMagnitude(DecimalFraction a,
-                           DecimalFraction b)
+    public static DecimalFraction MaxMagnitude(DecimalFraction first,
+                           DecimalFraction second)
 Gets the greater value between two values, ignoring their signs.
  If the absolute values are equal, has the same effect as Max.
 
 **Parameters:**
 
-* <code>a</code> - A DecimalFraction object.
+* <code>first</code> - A DecimalFraction object.
 
-* <code>b</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object.
 
 ### MinMagnitude
-    public static DecimalFraction MinMagnitude(DecimalFraction a,
-                           DecimalFraction b)
+    public static DecimalFraction MinMagnitude(DecimalFraction first,
+                           DecimalFraction second)
 Gets the lesser value between two values, ignoring their signs. If
  the absolute values are equal, has the same effect as Min.
 
 **Parameters:**
 
-* <code>a</code> - A DecimalFraction object.
+* <code>first</code> - A DecimalFraction object.
 
-* <code>b</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object.
 
 ### compareTo
     public int compareTo(DecimalFraction other)
@@ -1142,7 +1142,7 @@ Returns a decimal fraction with the same value but a new exponent.
  valid range of the precision context, if it defines an exponent range.
 
 ### Quantize
-    public DecimalFraction Quantize(int desiredExponentInteger,
+    public DecimalFraction Quantize(int desiredExponentSmall,
                        PrecisionContext ctx)
 Returns a decimal fraction with the same value but a new exponent.
 
@@ -1154,7 +1154,7 @@ Returns a decimal fraction with the same value but a new exponent.
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-* <code>desiredExponentInteger</code> - A 32-bit signed integer.
+* <code>desiredExponentSmall</code> - A 32-bit signed integer.
 
 
 **Returns:**

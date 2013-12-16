@@ -32,8 +32,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `void Add(String key,
    CBORObject value)`<br>
   Adds a new object to this map.
-* `static CBORObject Addition(CBORObject a,
-        CBORObject b)`<br>
+* `static CBORObject Addition(CBORObject first,
+        CBORObject second)`<br>
   Finds the sum of two CBOR number objects.
 * `BigFloat AsBigFloat()`<br>
   Converts this object to an arbitrary-precision binary floating
@@ -205,25 +205,25 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `String toString()`<br>
   Returns this CBOR object in string form.
 * `static void Write(BigFloat bignum,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(BigInteger bigint,
      OutputStream s)`<br>
   Writes a big integer in CBOR format to a data stream.
 * `static void Write(boolean value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a Boolean value in CBOR format to a data stream.
 * `static void Write(byte value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a byte (0 to 255) in CBOR format to a data stream.
 * `static void Write(CBORObject value,
      OutputStream s)`<br>
   Writes a CBOR object to a CBOR data stream.
 * `static void Write(char value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a Unicode character as a string in CBOR format to a data stream.
 * `static void Write(DecimalFraction bignum,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(double value,
      OutputStream stream)`<br>
@@ -826,20 +826,20 @@ Writes a string in CBOR format to a data stream.
 
 ### Write
     public static void Write(BigFloat bignum,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a bigfloat in CBOR format to a data stream.
 
 **Parameters:**
 
-* <code>s</code> - InputStream to write to.
+* <code>stream</code> - InputStream to write to.
 
 * <code>bignum</code> - A BigFloat object.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - s is null.
+* <code>NullPointerException</code> - stream is null.
 
 * <code>IllegalArgumentException</code> - The value's exponent is less
  than -(2^64) or greater than (2^64-1).
@@ -848,7 +848,7 @@ Writes a bigfloat in CBOR format to a data stream.
 
 ### Write
     public static void Write(DecimalFraction bignum,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a bigfloat in CBOR format to a data stream.
 
@@ -856,12 +856,12 @@ Writes a bigfloat in CBOR format to a data stream.
 
 * <code>bignum</code> - Decimal fraction to write.
 
-* <code>s</code> - InputStream to write to.
+* <code>stream</code> - InputStream to write to.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - s is null.
+* <code>NullPointerException</code> - stream is null.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -962,7 +962,7 @@ Writes a 16-bit signed integer in CBOR format to a data stream.
 
 ### Write
     public static void Write(char value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a Unicode character as a string in CBOR format to a data stream.
 
@@ -970,7 +970,7 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A InputStream object.
 
 
 **Throws:**
@@ -983,7 +983,7 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 
 ### Write
     public static void Write(boolean value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a Boolean value in CBOR format to a data stream.
 
@@ -991,7 +991,7 @@ Writes a Boolean value in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A InputStream object.
 
 
 **Throws:**
@@ -1002,7 +1002,7 @@ Writes a Boolean value in CBOR format to a data stream.
 
 ### Write
     public static void Write(byte value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a byte (0 to 255) in CBOR format to a data stream.
 
@@ -1010,7 +1010,7 @@ Writes a byte (0 to 255) in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A InputStream object.
 
 
 **Throws:**
@@ -1142,15 +1142,15 @@ Converts this object to a JSON string. This function works not only
  with arrays and maps (the only proper JSON objects under RFC 4627),
  but also integers, strings, byte arrays, and other JSON data types.
 ### Addition
-    public static CBORObject Addition(CBORObject a,
-                  CBORObject b)
+    public static CBORObject Addition(CBORObject first,
+                  CBORObject second)
 Finds the sum of two CBOR number objects.
 
 **Parameters:**
 
-* <code>a</code> - A CBORObject object.
+* <code>first</code> - A CBORObject object.
 
-* <code>b</code> - A CBORObject object.
+* <code>second</code> - A CBORObject object.
 
 
 **Throws:**
