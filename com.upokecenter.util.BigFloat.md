@@ -93,17 +93,17 @@ Represents an arbitrary-precision binary floating-point number.
   Calculates this object's hash code.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
-* `static BigFloat Max(BigFloat a,
-   BigFloat b)`<br>
+* `static BigFloat Max(BigFloat first,
+   BigFloat second)`<br>
   Gets the greater value between two bigfloats.
-* `static BigFloat MaxMagnitude(BigFloat a,
-            BigFloat b)`<br>
+* `static BigFloat MaxMagnitude(BigFloat first,
+            BigFloat second)`<br>
   Gets the greater value between two values, ignoring their signs.
-* `static BigFloat Min(BigFloat a,
-   BigFloat b)`<br>
+* `static BigFloat Min(BigFloat first,
+   BigFloat second)`<br>
   Gets the lesser value between two bigfloats.
-* `static BigFloat MinMagnitude(BigFloat a,
-            BigFloat b)`<br>
+* `static BigFloat MinMagnitude(BigFloat first,
+            BigFloat second)`<br>
   Gets the lesser value between two values, ignoring their signs.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
   Multiplies two bigfloats.
@@ -133,7 +133,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `BigFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a bigfloat with the same value but a new exponent.
-* `BigFloat Quantize(int desiredExponentInteger,
+* `BigFloat Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
   Returns a bigfloat with the same value but a new exponent.
 * `BigFloat Reduce(PrecisionContext ctx)`<br>
@@ -768,15 +768,15 @@ Divides this object by another object, and gives a particular exponent
  and the result is not exact.
 
 ### Max
-    public static BigFloat Max(BigFloat a,
-           BigFloat b)
+    public static BigFloat Max(BigFloat first,
+           BigFloat second)
 Gets the greater value between two bigfloats.
 
 **Parameters:**
 
-* <code>a</code> - A BigFloat object.
+* <code>first</code> - A BigFloat object.
 
-* <code>b</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object.
 
 
 **Returns:**
@@ -784,15 +784,15 @@ Gets the greater value between two bigfloats.
 * The larger value of the two objects.
 
 ### Min
-    public static BigFloat Min(BigFloat a,
-           BigFloat b)
+    public static BigFloat Min(BigFloat first,
+           BigFloat second)
 Gets the lesser value between two bigfloats.
 
 **Parameters:**
 
-* <code>a</code> - A BigFloat object.
+* <code>first</code> - A BigFloat object.
 
-* <code>b</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object.
 
 
 **Returns:**
@@ -800,28 +800,28 @@ Gets the lesser value between two bigfloats.
 * The smaller value of the two objects.
 
 ### MaxMagnitude
-    public static BigFloat MaxMagnitude(BigFloat a,
-                    BigFloat b)
+    public static BigFloat MaxMagnitude(BigFloat first,
+                    BigFloat second)
 Gets the greater value between two values, ignoring their signs.
  If the absolute values are equal, has the same effect as Max.
 
 **Parameters:**
 
-* <code>a</code> - A BigFloat object.
+* <code>first</code> - A BigFloat object.
 
-* <code>b</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object.
 
 ### MinMagnitude
-    public static BigFloat MinMagnitude(BigFloat a,
-                    BigFloat b)
+    public static BigFloat MinMagnitude(BigFloat first,
+                    BigFloat second)
 Gets the lesser value between two values, ignoring their signs. If
  the absolute values are equal, has the same effect as Min.
 
 **Parameters:**
 
-* <code>a</code> - A BigFloat object.
+* <code>first</code> - A BigFloat object.
 
-* <code>b</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object.
 
 ### compareTo
     public int compareTo(BigFloat other)
@@ -898,7 +898,7 @@ Returns a bigfloat with the same value but a new exponent.
  valid range of the precision context, if it defines an exponent range.
 
 ### Quantize
-    public BigFloat Quantize(int desiredExponentInteger,
+    public BigFloat Quantize(int desiredExponentSmall,
                 PrecisionContext ctx)
 Returns a bigfloat with the same value but a new exponent.
 
@@ -910,7 +910,7 @@ Returns a bigfloat with the same value but a new exponent.
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-* <code>desiredExponentInteger</code> - A 32-bit signed integer.
+* <code>desiredExponentSmall</code> - A 32-bit signed integer.
 
 
 **Returns:**
