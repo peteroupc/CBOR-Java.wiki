@@ -52,9 +52,9 @@ An arbitrary-precision integer.
 * `BigInteger remainder(BigInteger divisor)`<br>
   Finds the remainder that results when this instance is divided by
  the value of a BigInteger object.
-* `BigInteger shiftLeft(int numBits)`<br>
+* `BigInteger shiftLeft(int numberBits)`<br>
   Shifts this object's value by a number of bits.
-* `BigInteger shiftRight(int numBits)`<br>
+* `BigInteger shiftRight(int numberBits)`<br>
 * `int signum()`<br>
 * `BigInteger Sqrt(BigInteger bi)`<br>
 * `BigInteger subtract(BigInteger subtrahend)`<br>
@@ -111,22 +111,23 @@ Returns a byte array of this object's value.
 * A byte array that represents the value of this object.
 
 ### shiftLeft
-    public BigInteger shiftLeft(int numBits)
+    public BigInteger shiftLeft(int numberBits)
 Shifts this object's value by a number of bits. A value of 1 doubles
  this value, a value of 2 multiplies it by 4, a value of 3 by 8, a value of
  4 by 16, and so on.
 
 **Parameters:**
 
-* <code>numBits</code> - The number of bits to shift. Can be negative, in which
- case this is the same as shiftRight with the absolute value of numBits.
+* <code>numberBits</code> - The number of bits to shift. Can be negative, in
+ which case this is the same as shiftRight with the absolute value of
+ numberBits.
 
 ### shiftRight
-    public BigInteger shiftRight(int numBits)
+    public BigInteger shiftRight(int numberBits)
 
 **Parameters:**
 
-* <code>numBits</code> - A 32-bit signed integer.
+* <code>numberBits</code> - A 32-bit signed integer.
 
 ### valueOf
     public static BigInteger valueOf(long longerValue)

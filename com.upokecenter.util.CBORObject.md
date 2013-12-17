@@ -165,8 +165,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets whether this value is a CBOR undefined value.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
-* `static CBORObject Multiply(CBORObject a,
-        CBORObject b)`<br>
+* `static CBORObject Multiply(CBORObject first,
+        CBORObject second)`<br>
   Multiplies two CBOR number objects.
 * `CBORObject Negate()`<br>
   Gets this object's value with the sign reversed.
@@ -197,8 +197,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `int size()`<br>
   Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
-* `static CBORObject Subtract(CBORObject a,
-        CBORObject b)`<br>
+* `static CBORObject Subtract(CBORObject first,
+        CBORObject second)`<br>
   Finds the difference between two CBOR number objects.
 * `String ToJSONString()`<br>
   Converts this object to a JSON string.
@@ -208,7 +208,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
      OutputStream stream)`<br>
   Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(BigInteger bigint,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a big integer in CBOR format to a data stream.
 * `static void Write(boolean value,
      OutputStream stream)`<br>
@@ -217,7 +217,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
      OutputStream stream)`<br>
   Writes a byte (0 to 255) in CBOR format to a data stream.
 * `static void Write(CBORObject value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a CBOR object to a CBOR data stream.
 * `static void Write(char value,
      OutputStream stream)`<br>
@@ -232,21 +232,21 @@ Represents an object in Concise Binary Object Representation (CBOR)
      OutputStream s)`<br>
   Writes a 32-bit floating-point number in CBOR format to a data stream.
 * `static void Write(int value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a 32-bit signed integer in CBOR format to a data stream.
 * `static void Write(long value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a 64-bit unsigned integer in CBOR format to a data stream.
 * `static void Write(Object objValue,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes an arbitrary object to a CBOR data stream.
 * `static void Write(short value,
-     OutputStream s)`<br>
+     OutputStream stream)`<br>
   Writes a 16-bit signed integer in CBOR format to a data stream.
 * `static void Write(String str,
      OutputStream stream)`<br>
   Writes a string in CBOR format to a data stream.
-* `void WriteTo(OutputStream s)`<br>
+* `void WriteTo(OutputStream stream)`<br>
   Writes this CBOR object to a data stream.
 
 ## Field Details
@@ -870,7 +870,7 @@ Writes a bigfloat in CBOR format to a data stream.
 
 ### Write
     public static void Write(BigInteger bigint,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a big integer in CBOR format to a data stream.
 
@@ -878,7 +878,7 @@ Writes a big integer in CBOR format to a data stream.
 
 * <code>bigint</code> - Big integer to write.
 
-* <code>s</code> - InputStream to write to.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -888,13 +888,13 @@ Writes a big integer in CBOR format to a data stream.
 * <code>IOException</code> - An I/O error occurred.
 
 ### WriteTo
-    public void WriteTo(OutputStream s)
+    public void WriteTo(OutputStream stream)
              throws IOException
 Writes this CBOR object to a data stream.
 
 **Parameters:**
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -905,7 +905,7 @@ Writes this CBOR object to a data stream.
 
 ### Write
     public static void Write(long value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a 64-bit unsigned integer in CBOR format to a data stream.
 
@@ -913,7 +913,7 @@ Writes a 64-bit unsigned integer in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -924,7 +924,7 @@ Writes a 64-bit unsigned integer in CBOR format to a data stream.
 
 ### Write
     public static void Write(int value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a 32-bit signed integer in CBOR format to a data stream.
 
@@ -932,7 +932,7 @@ Writes a 32-bit signed integer in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -943,7 +943,7 @@ Writes a 32-bit signed integer in CBOR format to a data stream.
 
 ### Write
     public static void Write(short value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a 16-bit signed integer in CBOR format to a data stream.
 
@@ -951,7 +951,7 @@ Writes a 16-bit signed integer in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -1067,7 +1067,7 @@ Gets the binary representation of this data item.
 
 ### Write
     public static void Write(CBORObject value,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes a CBOR object to a CBOR data stream.
 
@@ -1075,7 +1075,7 @@ Writes a CBOR object to a CBOR data stream.
 
 * <code>value</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -1084,7 +1084,7 @@ Writes a CBOR object to a CBOR data stream.
 
 ### Write
     public static void Write(Object objValue,
-         OutputStream s)
+         OutputStream stream)
                   throws IOException
 Writes an arbitrary object to a CBOR data stream.
 
@@ -1092,7 +1092,7 @@ Writes an arbitrary object to a CBOR data stream.
 
 * <code>objValue</code> - The value to write
 
-* <code>s</code> - A writable data stream.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -1159,15 +1159,15 @@ Finds the sum of two CBOR number objects.
  numbers (as opposed to Not-a-Number, NaN).
 
 ### Subtract
-    public static CBORObject Subtract(CBORObject a,
-                  CBORObject b)
+    public static CBORObject Subtract(CBORObject first,
+                  CBORObject second)
 Finds the difference between two CBOR number objects.
 
 **Parameters:**
 
-* <code>a</code> - A CBORObject object.
+* <code>first</code> - A CBORObject object.
 
-* <code>b</code> - A CBORObject object.
+* <code>second</code> - A CBORObject object.
 
 
 **Returns:**
@@ -1181,15 +1181,15 @@ Finds the difference between two CBOR number objects.
  numbers (as opposed to Not-a-Number, NaN).
 
 ### Multiply
-    public static CBORObject Multiply(CBORObject a,
-                  CBORObject b)
+    public static CBORObject Multiply(CBORObject first,
+                  CBORObject second)
 Multiplies two CBOR number objects.
 
 **Parameters:**
 
-* <code>a</code> - A CBORObject object.
+* <code>first</code> - A CBORObject object.
 
-* <code>b</code> - A CBORObject object.
+* <code>second</code> - A CBORObject object.
 
 
 **Returns:**
