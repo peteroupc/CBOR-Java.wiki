@@ -750,7 +750,7 @@ Multiplies two decimal fractions. The resulting scale will be the
  is given, returns null if the result of rounding would cause an overflow.
  A caller can handle a null return value by treating it as positive infinity
  if both operands have the same sign or as negative infinity if both
- operands have different signs
+ operands have different signs.
 
 ### MultiplyAndAdd
     public DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
