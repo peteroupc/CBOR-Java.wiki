@@ -34,6 +34,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds the sum of this object and another object.
 * `int compareTo(DecimalFraction other)`<br>
   Compares the mathematical values of this object and another object.
+* `DecimalFraction CompareToSignal(DecimalFraction other,
+               PrecisionContext ctx)`<br>
+* `DecimalFraction CompareToWithContext(DecimalFraction other,
+                    PrecisionContext ctx)`<br>
 * `DecimalFraction Divide(DecimalFraction divisor)`<br>
   Divides this object by another decimal fraction and returns the result.
 * `DecimalFraction Divide(DecimalFraction divisor,
@@ -1089,6 +1093,26 @@ Compares the mathematical values of this object and another object.
 * Less than 0 if this object's value is less than the other value,
  or greater than 0 if this object's value is greater than the other value
  or if "other" is null, or 0 if both values are equal.
+
+### CompareToWithContext
+    public DecimalFraction CompareToWithContext(DecimalFraction other,
+                                   PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>other</code> - A DecimalFraction object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### CompareToSignal
+    public DecimalFraction CompareToSignal(DecimalFraction other,
+                              PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>other</code> - A DecimalFraction object.
+
+* <code>ctx</code> - A PrecisionContext object.
 
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac,

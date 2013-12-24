@@ -95,15 +95,31 @@ Represents an arbitrary-precision binary floating-point number.
   Gets whether this object's value equals 0.
 * `static BigFloat Max(BigFloat first,
    BigFloat second)`<br>
-  Gets the greater value between two bigfloats.
+  Gets the greater value between two decimal fractions.
+* `static BigFloat Max(BigFloat first,
+   BigFloat second,
+   PrecisionContext ctx)`<br>
+  Gets the greater value between two decimal fractions.
 * `static BigFloat MaxMagnitude(BigFloat first,
             BigFloat second)`<br>
   Gets the greater value between two values, ignoring their signs.
+* `static BigFloat MaxMagnitude(BigFloat first,
+            BigFloat second,
+            PrecisionContext ctx)`<br>
+  Gets the greater value between two values, ignoring their signs.
 * `static BigFloat Min(BigFloat first,
    BigFloat second)`<br>
-  Gets the lesser value between two bigfloats.
+  Gets the lesser value between two decimal fractions.
+* `static BigFloat Min(BigFloat first,
+   BigFloat second,
+   PrecisionContext ctx)`<br>
+  Gets the lesser value between two decimal fractions.
 * `static BigFloat MinMagnitude(BigFloat first,
             BigFloat second)`<br>
+  Gets the lesser value between two values, ignoring their signs.
+* `static BigFloat MinMagnitude(BigFloat first,
+            BigFloat second,
+            PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
   Multiplies two bigfloats.
@@ -237,8 +253,18 @@ Calculates this object's hash code.
 
 ### FromBigInteger
     public static BigFloat FromBigInteger(BigInteger bigint)
+
+**Parameters:**
+
+* <code>bigint</code> - A BigInteger object.
+
 ### FromInt64
     public static BigFloat FromInt64(long numberValue)
+
+**Parameters:**
+
+* <code>numberValue</code> - A 64-bit signed integer.
+
 ### FromDecimalFraction
     public static BigFloat FromDecimalFraction(DecimalFraction decfrac)
 Creates a bigfloat from an arbitrary-precision decimal fraction.
@@ -769,8 +795,76 @@ Divides this object by another object, and gives a particular exponent
 
 ### Max
     public static BigFloat Max(BigFloat first,
+           BigFloat second,
+           PrecisionContext ctx)
+Gets the greater value between two decimal fractions.
+
+**Parameters:**
+
+* <code>first</code> - A BigFloat object.
+
+* <code>second</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The larger value of the two objects.
+
+### Min
+    public static BigFloat Min(BigFloat first,
+           BigFloat second,
+           PrecisionContext ctx)
+Gets the lesser value between two decimal fractions.
+
+**Parameters:**
+
+* <code>first</code> - A BigFloat object.
+
+* <code>second</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The smaller value of the two objects.
+
+### MaxMagnitude
+    public static BigFloat MaxMagnitude(BigFloat first,
+                    BigFloat second,
+                    PrecisionContext ctx)
+Gets the greater value between two values, ignoring their signs.
+ If the absolute values are equal, has the same effect as Max.
+
+**Parameters:**
+
+* <code>first</code> - A BigFloat object.
+
+* <code>second</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### MinMagnitude
+    public static BigFloat MinMagnitude(BigFloat first,
+                    BigFloat second,
+                    PrecisionContext ctx)
+Gets the lesser value between two values, ignoring their signs. If
+ the absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>first</code> - A BigFloat object.
+
+* <code>second</code> - A BigFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+### Max
+    public static BigFloat Max(BigFloat first,
            BigFloat second)
-Gets the greater value between two bigfloats.
+Gets the greater value between two decimal fractions.
 
 **Parameters:**
 
@@ -786,7 +880,7 @@ Gets the greater value between two bigfloats.
 ### Min
     public static BigFloat Min(BigFloat first,
            BigFloat second)
-Gets the lesser value between two bigfloats.
+Gets the lesser value between two decimal fractions.
 
 **Parameters:**
 

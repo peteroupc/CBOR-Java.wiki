@@ -31,6 +31,10 @@ Contains methods useful for reading and writing strings.
 Represents an arbitrary-precision decimal floating-point number.
 
 
+* [com.upokecenter.util.ExtendedDecimal](wiki/com.upokecenter.util.ExtendedDecimal) - 
+Represents an arbitrary-precision decimal floating-point number.
+
+
 * [com.upokecenter.util.PrecisionContext](wiki/com.upokecenter.util.PrecisionContext) - 
 Contains parameters for controlling the precision, rounding, and
  exponent range of arbitrary-precision numbers.

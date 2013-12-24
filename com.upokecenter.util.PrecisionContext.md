@@ -17,9 +17,11 @@ Contains parameters for controlling the precision, rounding, and
   Precision context for the IEEE-754-2008 decimal64 format.
 * `static int FlagClamped`<br>
   Signals that the exponent was adjusted to fit the exponent range.
+* `static int FlagDivideByZero`<br>
 * `static int FlagInexact`<br>
   Signals that the result was rounded to a different mathematical value,
  but as close as possible to the original.
+* `static int FlagInvalid`<br>
 * `static int FlagOverflow`<br>
   Signals that the result is non-zero and the exponent is higher than
  the highest exponent allowed.
@@ -123,6 +125,10 @@ Signals that the result is non-zero and the exponent is higher than
 ### FlagClamped
     public static final int FlagClamped
 Signals that the exponent was adjusted to fit the exponent range.
+### FlagInvalid
+    public static final int FlagInvalid
+### FlagDivideByZero
+    public static final int FlagDivideByZero
 ### Unlimited
     public static final PrecisionContext Unlimited
 Unlimited precision context. Rounding mode HalfUp.
