@@ -199,6 +199,8 @@ Represents an arbitrary-precision decimal floating-point number.
   Removes trailing zeros from this object's mantissa.
 * `ExtendedDecimal Remainder(ExtendedDecimal divisor,
          PrecisionContext ctx)`<br>
+  Finds the remainder that results when dividing two ExtendedDecimal
+ objects.
 * `ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor)`<br>
 * `ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor,
                      PrecisionContext ctx)`<br>
@@ -997,6 +999,20 @@ Divides this object by another object, and returns the integer part
 ### Remainder
     public ExtendedDecimal Remainder(ExtendedDecimal divisor,
                         PrecisionContext ctx)
+Finds the remainder that results when dividing two ExtendedDecimal
+ objects.
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedDecimal object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The remainder of the two objects.
+
 ### RemainderNear
     public ExtendedDecimal RemainderNear(ExtendedDecimal divisor,
                             PrecisionContext ctx)
