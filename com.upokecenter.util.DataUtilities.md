@@ -173,12 +173,12 @@ Compares two strings in Unicode code point order. Unpairedsurrogates
 
 **Returns:**
 
-* A value indicating which string is "less" or "greater". 0:
- Both strings are equal or null. Less than 0: a is null and b isn't; or
- the first code point that's different is less in A than in B; or b starts
- with a and is longer than a. Greater than 0: b is null and a isn't; or the
- first code point that's different is greater in A than in B; or a starts
- with b and is longer than b.
+* A value indicating which string is "less" or "greater".
+ 0: Both strings are equal or null. Less than 0: a is null and b isn't;
+ or the first code point that's different is less in A than in B;
+ or b starts with a and is longer than a. Greater than 0: b is null and a
+ isn't; or the first code point that's different is greater
+ in A than in B; or a starts with b and is longer than b.
 
 ### WriteUtf8
     public static int WriteUtf8(String str,
@@ -319,9 +319,9 @@ Reads a string in UTF-8 encoding from a data stream.
 **Returns:**
 
 * 0 if the entire string was read without errors, -1 if the string
- is not valid UTF-8 and "replace" is false (even if the end of the stream
- is reached), or -2 if the end of the stream was reached before the entire
- string was read.
+ is not valid UTF-8 and "replace" is false (even if the end
+ of the stream is reached), or -2 if the end of the stream was reached
+ before the entire string was read.
 
 
 **Throws:**

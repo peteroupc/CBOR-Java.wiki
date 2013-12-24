@@ -242,12 +242,22 @@ Determines whether this object's mantissa and exponent are equal
 
 * <code>other</code> - A DecimalFraction object.
 
+
+**Returns:**
+
+* A Boolean object.
+
 ### equals
     public boolean equals(DecimalFraction other)
 
 **Parameters:**
 
 * <code>other</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* A Boolean object.
 
 ### equals
     public boolean equals(Object obj)
@@ -261,7 +271,7 @@ Determines whether this object's mantissa and exponent are equal
 
 **Parameters:**
 
-* <code>obj</code> - A object object.
+* <code>obj</code> - An arbitrary object.
 
 
 **Returns:**
@@ -297,10 +307,20 @@ Creates a decimal fraction from a string that represents a number.
 
 * <code>str</code> - A string that represents a number.
 
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### ToBigInteger
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
  part in this value will be discarded when converting to a big integer.
+
+**Returns:**
+
+* A BigInteger object.
+
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-even
@@ -378,6 +398,11 @@ Creates a decimal fraction from an arbitrary-precision binary floating-point
 
 * <code>bigfloat</code> - A bigfloat.
 
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### toString
     public String toString()
 Converts this value to a string.The format of the return value is exactly
@@ -397,11 +422,21 @@ Converts this value to a string.The format of the return value is exactly
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
  the java.math.BigDecimal.toEngineeringString() method.
+
+**Returns:**
+
+* A string object.
+
 ### ToPlainString
     public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
  format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
+
+**Returns:**
+
+* A string object.
+
 ### signum
     public int signum()
 Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
@@ -411,9 +446,19 @@ Gets whether this object's value equals 0.
 ### Abs
     public DecimalFraction Abs()
 Gets the absolute value of this object.
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### Negate
     public DecimalFraction Negate()
 Gets an object with the same value as this one, but with the sign reversed.
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor)
 Divides this object by another decimal fraction and returns the result.
@@ -512,6 +557,11 @@ Removes trailing zeros from this object's mantissa. For example,
 
 * <code>divisor</code> - A DecimalFraction object.
 
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### RemainderNaturalScale
     public DecimalFraction RemainderNaturalScale(DecimalFraction divisor,
                                     PrecisionContext ctx)
@@ -521,6 +571,11 @@ Removes trailing zeros from this object's mantissa. For example,
 * <code>divisor</code> - A DecimalFraction object.
 
 * <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* A DecimalFraction object.
 
 ### DivideToExponent
     public DecimalFraction DivideToExponent(DecimalFraction divisor,
@@ -691,6 +746,11 @@ Returns a decimal fraction with the same value as this object but with
  will also store the flags resulting from the operation (the flags
  are in addition to the pre-existing flags). Can be null.
 
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac)
 Adds this object and another decimal fraction and returns the result.
@@ -786,9 +846,9 @@ Divides this object by another object, and returns the integer part
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
- set on the given context only if the context's HasFlags is true and
- the integer part of the result doesn't fit the precision and exponent
- range without rounding.
+ set on the given context only if the context's HasFlags is true
+ and the integer part of the result doesn't fit the precision
+ and exponent range without rounding.
 
 
 **Returns:**
@@ -921,8 +981,8 @@ Finds the largest value that's smaller than the given value.
 
 **Returns:**
 
-* Returns the largest value that's less than the given value.
- Returns null if the result is negative infinity.
+* Returns the largest value that's less than the given
+ value. Returns null if the result is negative infinity.
 
 
 **Throws:**
@@ -944,8 +1004,8 @@ Finds the smallest value that's greater than the given value.
 
 **Returns:**
 
-* Returns the smallest value that's greater than the given
- value. Returns null if the result is positive infinity.
+* Returns the smallest value that's greater than the
+ given value. Returns null if the result is positive infinity.
 
 
 **Throws:**
@@ -972,7 +1032,8 @@ Finds the next value that is closer to the other object's value than
 **Returns:**
 
 * Returns the next value that is closer to the other object's
- value than this object's value. Returns null if the result is infinity.
+ value than this object's value. Returns null if the result is
+ infinity.
 
 
 **Throws:**
@@ -1059,6 +1120,11 @@ Gets the greater value between two values, ignoring their signs.
 
 * <code>second</code> - A DecimalFraction object.
 
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### MinMagnitude
     public static DecimalFraction MinMagnitude(DecimalFraction first,
                            DecimalFraction second)
@@ -1070,6 +1136,11 @@ Gets the lesser value between two values, ignoring their signs. If
 * <code>first</code> - A DecimalFraction object.
 
 * <code>second</code> - A DecimalFraction object.
+
+
+**Returns:**
+
+* A DecimalFraction object.
 
 ### compareTo
     public int compareTo(DecimalFraction other)
@@ -1090,9 +1161,10 @@ Compares the mathematical values of this object and another object.
 
 **Returns:**
 
-* Less than 0 if this object's value is less than the other value,
- or greater than 0 if this object's value is greater than the other value
- or if "other" is null, or 0 if both values are equal.
+* Less than 0 if this object's value is less than the other
+ value, or greater than 0 if this object's value is greater than
+ the other value or if "other" is null, or 0 if both values
+ are equal.
 
 ### CompareToWithContext
     public DecimalFraction CompareToWithContext(DecimalFraction other,
@@ -1104,6 +1176,11 @@ Compares the mathematical values of this object and another object.
 
 * <code>ctx</code> - A PrecisionContext object.
 
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### CompareToSignal
     public DecimalFraction CompareToSignal(DecimalFraction other,
                               PrecisionContext ctx)
@@ -1113,6 +1190,11 @@ Compares the mathematical values of this object and another object.
 * <code>other</code> - A DecimalFraction object.
 
 * <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* A DecimalFraction object.
 
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac,
@@ -1428,12 +1510,13 @@ Rounds this object's value to a given precision, using the given rounding
 
 **Returns:**
 
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if "context" is null
- or the precision and exponent range are unlimited. Returns null if
- the result of the rounding would cause an overflow. The caller can
- handle a null return value by treating it as positive or negative infinity
- depending on the sign of this object's value.
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited. Returns null if the result of the rounding would cause
+ an overflow. The caller can handle a null return value by treating
+ it as positive or negative infinity depending on the sign of this object's
+ value.
 
 ### RoundToBinaryPrecision
     public DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)
@@ -1449,10 +1532,11 @@ Rounds this object's value to a given maximum bit length, using the
 
 **Returns:**
 
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if "context" is null
- or the precision and exponent range are unlimited. Returns null if
- the result of the rounding would cause an overflow. The caller can
- handle a null return value by treating it as positive or negative infinity
- depending on the sign of this object's value.
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited. Returns null if the result of the rounding would cause
+ an overflow. The caller can handle a null return value by treating
+ it as positive or negative infinity depending on the sign of this object's
+ value.
 

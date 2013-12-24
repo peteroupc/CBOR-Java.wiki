@@ -287,6 +287,11 @@ Gets whether this object's value equals 0.
     public CBORObject Negate()
 Gets this object's value with the sign reversed.
 
+**Returns:**
+
+* A CBORObject object.
+
+
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
@@ -304,13 +309,28 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
 Gets whether this CBOR object represents positive infinity.
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
 Gets whether this CBOR object represents negative infinity.
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsNaN
     public boolean IsNaN()
 Gets whether this CBOR object represents a not-a-number value (as
  opposed to whether this object's type is not a number type).
+
+**Returns:**
+
+* A Boolean object.
+
 ### compareTo
     public int compareTo(CBORObject other)
 Compares two CBOR objects. <p> In this implementation:</p> <ul>
@@ -355,7 +375,7 @@ Determines whether this object and another object are equal.
 
 **Parameters:**
 
-* <code>obj</code> - A object object.
+* <code>obj</code> - An arbitrary object.
 
 
 **Returns:**
@@ -420,6 +440,11 @@ Gets whether this data item has at least one tag.
     public byte[] GetByteString()
 Gets the byte array used in this object, if this object is a byte string.
 
+**Returns:**
+
+* A byte[] object.
+
+
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not a byte string.
@@ -427,6 +452,11 @@ Gets the byte array used in this object, if this object is a byte string.
 ### GetTags
     public BigInteger[] GetTags()
 Gets a list of all tags, from outermost to innermost.
+
+**Returns:**
+
+* A BigInteger[] object.
+
 ### getInnermostTag
     public BigInteger getInnermostTag()
 Gets the last defined tag for this CBOR data item, or 0 if the item is
@@ -671,7 +701,8 @@ Converts this object to a 32-bit floating point number.
 
 * The closest 32-bit floating point number to this object.
  The return value can be positive infinity or negative infinity if
- this object's value exceeds the range of a 32-bit floating point number.
+ this object's value exceeds the range of a 32-bit floating point
+ number.
 
 
 **Throws:**
@@ -698,6 +729,11 @@ Converts this object to an arbitrary-precision integer. Fractional
     public boolean AsBoolean()
 Returns false if this object is False, Null, or Undefined; otherwise,
  true.
+
+**Returns:**
+
+* A Boolean object.
+
 ### AsInt16
     public short AsInt16()
 Converts this object to a 16-bit signed integer. Floating point values
@@ -970,7 +1006,7 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>stream</code> - A InputStream object.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -991,7 +1027,7 @@ Writes a Boolean value in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>stream</code> - A InputStream object.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -1010,7 +1046,7 @@ Writes a byte (0 to 255) in CBOR format to a data stream.
 
 * <code>value</code> - The value to write
 
-* <code>stream</code> - A InputStream object.
+* <code>stream</code> - A writable data stream.
 
 
 **Throws:**
@@ -1109,6 +1145,11 @@ Generates a CBOR object from a string in JavaScript Object Notation
 * <code>str</code> - A string in JSON format.
 
 
+**Returns:**
+
+* A CBORObject object.
+
+
 **Throws:**
 
 * <code>NullPointerException</code> - "str" is null.
@@ -1127,6 +1168,11 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 * <code>stream</code> - A readable data stream.
 
 
+**Returns:**
+
+* A CBORObject object.
+
+
 **Throws:**
 
 * <code>NullPointerException</code> - "stream" is null.
@@ -1141,6 +1187,11 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 Converts this object to a JSON string. This function works not only
  with arrays and maps (the only proper JSON objects under RFC 4627),
  but also integers, strings, byte arrays, and other JSON data types.
+
+**Returns:**
+
+* A string object.
+
 ### Addition
     public static CBORObject Addition(CBORObject first,
                   CBORObject second)
@@ -1151,6 +1202,11 @@ Finds the sum of two CBOR number objects.
 * <code>first</code> - A CBORObject object.
 
 * <code>second</code> - A CBORObject object.
+
+
+**Returns:**
+
+* A CBORObject object.
 
 
 **Throws:**
@@ -1226,6 +1282,11 @@ Generates a CBOR object from a 64-bit signed integer.
 
 * <code>value</code> - A 64-bit signed integer.
 
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObject
     public static CBORObject FromObject(CBORObject value)
 Generates a CBOR object from a CBOR object.
@@ -1237,7 +1298,8 @@ Generates a CBOR object from a CBOR object.
 
 **Returns:**
 
-* Same as "value", or CBORObject.Null if "value" is null.
+* Same as "value", or CBORObject.Null if "value"
+ is null.
 
 ### FromObject
     public static CBORObject FromObject(BigInteger bigintValue)
@@ -1320,13 +1382,23 @@ Generates a CBOR object from a 32-bit signed integer.
 
 * <code>value</code> - A 32-bit signed integer.
 
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObject
     public static CBORObject FromObject(short value)
 Generates a CBOR object from a 16-bit signed integer.
 
 **Parameters:**
 
-* <code>value</code> - A Int16 object.
+* <code>value</code> - An Int16 object.
+
+
+**Returns:**
+
+* A CBORObject object.
 
 ### FromObject
     public static CBORObject FromObject(char value)
@@ -1336,6 +1408,11 @@ Generates a CBOR string object from a Unicode character.
 
 * <code>value</code> - A char object.
 
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObject
     public static CBORObject FromObject(boolean value)
 Returns the CBOR true value or false value, depending on "value".
@@ -1343,6 +1420,11 @@ Returns the CBOR true value or false value, depending on "value".
 **Parameters:**
 
 * <code>value</code> - A Boolean object.
+
+
+**Returns:**
+
+* A CBORObject object.
 
 ### FromObject
     public static CBORObject FromObject(byte value)
@@ -1352,6 +1434,11 @@ Generates a CBOR object from a byte (0 to 255).
 
 * <code>value</code> - A Byte object.
 
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObject
     public static CBORObject FromObject(float value)
 Generates a CBOR object from a 32-bit floating-point number.
@@ -1360,6 +1447,11 @@ Generates a CBOR object from a 32-bit floating-point number.
 
 * <code>value</code> - A 32-bit floating-point number.
 
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObject
     public static CBORObject FromObject(double value)
 Generates a CBOR object from a 64-bit floating-point number.
@@ -1367,6 +1459,11 @@ Generates a CBOR object from a 64-bit floating-point number.
 **Parameters:**
 
 * <code>value</code> - A 64-bit floating-point number.
+
+
+**Returns:**
+
+* A CBORObject object.
 
 ### FromObject
     public static CBORObject FromObject(byte[] bytes)
@@ -1381,7 +1478,8 @@ Generates a CBOR object from a byte array. The byte array is copied
 **Returns:**
 
 * A CBOR byte string object where each byte of the given byte
- array is copied to a new array, or CBORObject.Null if "bytes" is null.
+ array is copied to a new array, or CBORObject.Null if "bytes"
+ is null.
 
 ### FromObject
     public static CBORObject FromObject(CBORObject[] array)
@@ -1409,7 +1507,8 @@ Generates a CBOR object from an array of 32-bit integers.
 **Returns:**
 
 * A CBOR array object where each element of the given array is
- copied to a new array, or CBORObject.Null if "array" is null.
+ copied to a new array, or CBORObject.Null if "array" is
+ null.
 
 ### FromObject
     public static CBORObject FromObject(long[] array)
@@ -1423,7 +1522,8 @@ Generates a CBOR object from an array of 64-bit integers.
 **Returns:**
 
 * A CBOR array object where each element of the given array is
- copied to a new array, or CBORObject.Null if "array" is null.
+ copied to a new array, or CBORObject.Null if "array" is
+ null.
 
 ### FromObject
     public static <T> CBORObject FromObject(List<T> value)
@@ -1461,7 +1561,7 @@ Generates a CBORObject from an arbitrary object.
 
 **Parameters:**
 
-* <code>obj</code> - A object object.
+* <code>obj</code> - An arbitrary object.
 
 
 **Returns:**
@@ -1489,8 +1589,8 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Returns:**
 
-* a CBOR object where the object "o" is converted to a CBOR object
- and given the tag "bigintTag".
+* a CBOR object where the object "o" is converted
+ to a CBOR object and given the tag "bigintTag".
 
 
 **Throws:**
@@ -1513,8 +1613,8 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Returns:**
 
-* a CBOR object where the object "value" is converted to a CBOR
- object and given the tag "smallTag".
+* a CBOR object where the object "value" is converted
+ to a CBOR object and given the tag "smallTag".
 
 
 **Throws:**

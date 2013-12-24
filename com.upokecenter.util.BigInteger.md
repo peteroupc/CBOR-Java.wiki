@@ -90,12 +90,22 @@ Initializes a BigInteger object from an array of bytes.
 
 * <code>littleEndian</code> - A Boolean object.
 
+
+**Returns:**
+
+* A BigInteger object.
+
 ### testBit
     public boolean testBit(int index)
 
 **Parameters:**
 
 * <code>index</code> - A 32-bit unsigned integer.
+
+
+**Returns:**
+
+* A Boolean object.
 
 ### toByteArray
     public byte[] toByteArray(boolean littleEndian)
@@ -122,12 +132,22 @@ Shifts this object's value by a number of bits. A value of 1 doubles
  which case this is the same as shiftRight with the absolute value of
  numberBits.
 
+
+**Returns:**
+
+* A BigInteger object.
+
 ### shiftRight
     public BigInteger shiftRight(int numberBits)
 
 **Parameters:**
 
 * <code>numberBits</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* A BigInteger object.
 
 ### valueOf
     public static BigInteger valueOf(long longerValue)
@@ -136,16 +156,36 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 * <code>longerValue</code> - A 64-bit signed integer.
 
+
+**Returns:**
+
+* A BigInteger object.
+
 ### intValue
     public int intValue()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
 ### longValue
     public long longValue()
+
+**Returns:**
+
+* A 64-bit signed integer.
+
 ### PowBigIntVar
     public BigInteger PowBigIntVar(BigInteger power)
 
 **Parameters:**
 
 * <code>power</code> - A BigInteger object.
+
+
+**Returns:**
+
+* A BigInteger object.
 
 ### pow
     public BigInteger pow(int powerSmall)
@@ -154,10 +194,25 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 * <code>powerSmall</code> - A 32-bit signed integer.
 
+
+**Returns:**
+
+* A BigInteger object.
+
 ### negate
     public BigInteger negate()
+
+**Returns:**
+
+* A BigInteger object.
+
 ### abs
     public BigInteger abs()
+
+**Returns:**
+
+* A BigInteger object.
+
 ### toString
     public String toString()
 Converts this object to a text string.
@@ -178,6 +233,11 @@ Converts this object to a text string.
 
 * <code>str</code> - A string object.
 
+
+**Returns:**
+
+* A BigInteger object.
+
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
 Returns the greatest common divisor of two integers.
@@ -185,6 +245,11 @@ Returns the greatest common divisor of two integers.
 **Parameters:**
 
 * <code>bigintSecond</code> - A BigInteger object.
+
+
+**Returns:**
+
+* A BigInteger object.
 
 ### ModPow
     public BigInteger ModPow(BigInteger pow,
@@ -197,6 +262,11 @@ Calculates the remainder when a BigInteger raised to a certain power
 * <code>pow</code> - A BigInteger object.
 
 * <code>mod</code> - A BigInteger object.
+
+
+**Returns:**
+
+* A BigInteger object.
 
 ### equals
     public boolean equals(Object obj)
@@ -297,6 +367,11 @@ Divides this instance by the value of a BigInteger object. The result
 
 * <code>divisor</code> - A BigInteger object.
 
+
+**Returns:**
+
+* A BigInteger[] object.
+
 ### mod
     public BigInteger mod(BigInteger divisor)
 Finds the modulus remainder that results when this instance is divided
@@ -307,6 +382,11 @@ Finds the modulus remainder that results when this instance is divided
 **Parameters:**
 
 * <code>divisor</code> - A divisor greater than 0.
+
+
+**Returns:**
+
+* A BigInteger object.
 
 ### remainder
     public BigInteger remainder(BigInteger divisor)
@@ -354,6 +434,11 @@ Compares a BigInteger object with this instance.
 **Parameters:**
 
 * <code>bi</code> - A BigInteger object.
+
+
+**Returns:**
+
+* A BigInteger object.
 
 ### isEven
     public boolean isEven()

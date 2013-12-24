@@ -209,6 +209,11 @@ Sets the flags that occur from converting numbers according to this
 
 * <code>exponent</code> - A BigInteger object.
 
+
+**Returns:**
+
+* A Boolean object.
+
 ### WithRounding
     public PrecisionContext WithRounding(Rounding rounding)
 Copies this PrecisionContext with HasFlags set to true and a Flags
@@ -218,16 +223,31 @@ Copies this PrecisionContext with HasFlags set to true and a Flags
 
 * <code>rounding</code> - A Rounding object.
 
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### WithBlankFlags
     public PrecisionContext WithBlankFlags()
 Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### WithExponentClamp
     public PrecisionContext WithExponentClamp(boolean clamp)
 
 **Parameters:**
 
 * <code>clamp</code> - A Boolean object.
+
+
+**Returns:**
+
+* A PrecisionContext object.
 
 ### WithExponentRange
     public PrecisionContext WithExponentRange(BigInteger exponentMin,
@@ -239,13 +259,28 @@ Copies this PrecisionContext with HasFlags set to true and a Flags
 
 * <code>exponentMax</code> - A BigInteger object.
 
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### WithNoFlags
     public PrecisionContext WithNoFlags()
 Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### WithUnlimitedExponents
     public PrecisionContext WithUnlimitedExponents()
 Copies this PrecisionContext with an unlimited exponent range.
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### WithPrecision
     public PrecisionContext WithPrecision(int precision)
 Copies this PrecisionContext with a particular precision.
@@ -254,6 +289,11 @@ Copies this PrecisionContext with a particular precision.
 
 * <code>precision</code> - Desired precision. 0 means unlimited precision.
 
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### WithBigPrecision
     public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
 
@@ -261,9 +301,19 @@ Copies this PrecisionContext with a particular precision.
 
 * <code>bigintPrecision</code> - A BigInteger object.
 
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### Copy
     public PrecisionContext Copy()
 Initializes a new PrecisionContext that is a copy of another PrecisionContext.
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### ForPrecision
     public static PrecisionContext ForPrecision(int precision)
 ### ForRounding

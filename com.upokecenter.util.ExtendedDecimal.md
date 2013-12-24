@@ -296,12 +296,22 @@ Determines whether this object's mantissa and exponent are equal
 
 * <code>otherValue</code> - An ExtendedDecimal object.
 
+
+**Returns:**
+
+* A Boolean object.
+
 ### equals
     public boolean equals(ExtendedDecimal other)
 
 **Parameters:**
 
-* <code>other</code> - A ExtendedDecimal object.
+* <code>other</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* A Boolean object.
 
 ### equals
     public boolean equals(Object obj)
@@ -315,7 +325,7 @@ Determines whether this object's mantissa and exponent are equal
 
 **Parameters:**
 
-* <code>obj</code> - A object object.
+* <code>obj</code> - An arbitrary object.
 
 
 **Returns:**
@@ -354,12 +364,27 @@ Creates a decimal fraction from a string that represents a number.
 
 * <code>str</code> - A string that represents a number.
 
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### ToDecimalFraction
     public DecimalFraction ToDecimalFraction()
+
+**Returns:**
+
+* A DecimalFraction object.
+
 ### ToBigInteger
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
  part in this value will be discarded when converting to a big integer.
+
+**Returns:**
+
+* A BigInteger object.
+
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-even
@@ -437,6 +462,11 @@ Creates a decimal fraction from an arbitrary-precision binary floating-point
 
 * <code>bigfloat</code> - A bigfloat.
 
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### toString
     public String toString()
 Converts this value to a string.The format of the return value is exactly
@@ -456,25 +486,65 @@ Converts this value to a string.The format of the return value is exactly
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
  the java.math.BigDecimal.toEngineeringString() method.
+
+**Returns:**
+
+* A string object.
+
 ### ToPlainString
     public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
  format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
+
+**Returns:**
+
+* A string object.
+
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsNaN
     public boolean IsNaN()
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsInfinity
     public boolean IsInfinity()
+
+**Returns:**
+
+* A Boolean object.
+
 ### isNegative
     public boolean isNegative()
 ### IsQuietNaN
     public boolean IsQuietNaN()
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
+
+**Returns:**
+
+* A Boolean object.
+
 ### signum
     public int signum()
 Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
@@ -484,9 +554,19 @@ Gets whether this object's value equals 0.
 ### Abs
     public ExtendedDecimal Abs()
 Gets the absolute value of this object.
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### Negate
     public ExtendedDecimal Negate()
 Gets an object with the same value as this one, but with the sign reversed.
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor)
 Divides this object by another decimal fraction and returns the result.
@@ -579,7 +659,12 @@ Removes trailing zeros from this object's mantissa. For example,
 
 **Parameters:**
 
-* <code>divisor</code> - A ExtendedDecimal object.
+* <code>divisor</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### RemainderNaturalScale
     public ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor,
@@ -587,9 +672,14 @@ Removes trailing zeros from this object's mantissa. For example,
 
 **Parameters:**
 
-* <code>divisor</code> - A ExtendedDecimal object.
+* <code>divisor</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
@@ -600,7 +690,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Parameters:**
 
-* <code>divisor</code> - A ExtendedDecimal object.
+* <code>divisor</code> - An ExtendedDecimal object.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number
  places the cutoff point to the right of the usual decimal point. A positive
@@ -639,7 +729,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Parameters:**
 
-* <code>divisor</code> - A ExtendedDecimal object.
+* <code>divisor</code> - An ExtendedDecimal object.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number
  places the cutoff point to the right of the usual decimal point. A positive
@@ -670,7 +760,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Parameters:**
 
-* <code>divisor</code> - A ExtendedDecimal object.
+* <code>divisor</code> - An ExtendedDecimal object.
 
 * <code>exponent</code> - The desired exponent. A negative number places the
  cutoff point to the right of the usual decimal point. A positive number
@@ -709,7 +799,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Parameters:**
 
-* <code>divisor</code> - A ExtendedDecimal object.
+* <code>divisor</code> - An ExtendedDecimal object.
 
 * <code>desiredExponent</code> - The desired exponent. A negative number
  places the cutoff point to the right of the usual decimal point. A positive
@@ -760,13 +850,18 @@ Returns a decimal fraction with the same value as this object but with
  will also store the flags resulting from the operation (the flags
  are in addition to the pre-existing flags). Can be null.
 
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### Add
     public ExtendedDecimal Add(ExtendedDecimal decfrac)
 Adds this object and another decimal fraction and returns the result.
 
 **Parameters:**
 
-* <code>decfrac</code> - A ExtendedDecimal object.
+* <code>decfrac</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -780,7 +875,7 @@ Subtracts a ExtendedDecimal object from this instance and returns
 
 **Parameters:**
 
-* <code>decfrac</code> - A ExtendedDecimal object.
+* <code>decfrac</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -794,7 +889,7 @@ Subtracts a ExtendedDecimal object from this instance.
 
 **Parameters:**
 
-* <code>decfrac</code> - A ExtendedDecimal object.
+* <code>decfrac</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -850,9 +945,9 @@ Divides this object by another object, and returns the integer part
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
- set on the given context only if the context's HasFlags is true and
- the integer part of the result doesn't fit the precision and exponent
- range without rounding.
+ set on the given context only if the context's HasFlags is true
+ and the integer part of the result doesn't fit the precision
+ and exponent range without rounding.
 
 
 **Returns:**
@@ -958,8 +1053,8 @@ Finds the largest value that's smaller than the given value.
 
 **Returns:**
 
-* Returns the largest value that's less than the given value.
- Returns negative infinity if the result is negative infinity.
+* Returns the largest value that's less than the given
+ value. Returns negative infinity if the result is negative infinity.
 
 
 **Throws:**
@@ -981,8 +1076,8 @@ Finds the smallest value that's greater than the given value.
 
 **Returns:**
 
-* Returns the smallest value that's greater than the given
- value.
+* Returns the smallest value that's greater than the
+ given value.
 
 
 **Throws:**
@@ -998,7 +1093,7 @@ Finds the next value that is closer to the other object's value than
 
 **Parameters:**
 
-* <code>otherValue</code> - A ExtendedDecimal object.
+* <code>otherValue</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A precision context object to control the precision and
  exponent range of the result. The rounding mode from this context
@@ -1056,9 +1151,9 @@ Gets the greater value between two decimal fractions.
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1075,9 +1170,9 @@ Gets the lesser value between two decimal fractions.
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1095,11 +1190,16 @@ Gets the greater value between two values, ignoring their signs.
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### MinMagnitude
     public static ExtendedDecimal MinMagnitude(ExtendedDecimal first,
@@ -1110,11 +1210,16 @@ Gets the lesser value between two values, ignoring their signs. If
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### Max
     public static ExtendedDecimal Max(ExtendedDecimal first,
@@ -1123,9 +1228,9 @@ Gets the greater value between two decimal fractions.
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -1139,9 +1244,9 @@ Gets the lesser value between two decimal fractions.
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -1156,9 +1261,14 @@ Gets the greater value between two values, ignoring their signs.
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### MinMagnitude
     public static ExtendedDecimal MinMagnitude(ExtendedDecimal first,
@@ -1168,9 +1278,14 @@ Gets the lesser value between two values, ignoring their signs. If
 
 **Parameters:**
 
-* <code>first</code> - A ExtendedDecimal object.
+* <code>first</code> - An ExtendedDecimal object.
 
-* <code>second</code> - A ExtendedDecimal object.
+* <code>second</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### compareTo
     public int compareTo(ExtendedDecimal other)
@@ -1186,14 +1301,15 @@ Compares the mathematical values of this object and another object.
 
 **Parameters:**
 
-* <code>other</code> - A ExtendedDecimal object.
+* <code>other</code> - An ExtendedDecimal object.
 
 
 **Returns:**
 
-* Less than 0 if this object's value is less than the other value,
- or greater than 0 if this object's value is greater than the other value
- or if "other" is null, or 0 if both values are equal.
+* Less than 0 if this object's value is less than the other
+ value, or greater than 0 if this object's value is greater than
+ the other value or if "other" is null, or 0 if both values
+ are equal.
 
 ### CompareToWithContext
     public ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
@@ -1411,6 +1527,18 @@ Returns a decimal fraction with the same value as this object but rounded
 ### RoundToExponentExact
     public ExtendedDecimal RoundToExponentExact(BigInteger exponent,
                                    PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>exponent</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### RoundToExponent
     public ExtendedDecimal RoundToExponent(BigInteger exponent,
                               PrecisionContext ctx)
@@ -1504,6 +1632,11 @@ Multiplies by one value, and then adds another value.
 
 * <code>ctx</code> - A PrecisionContext object.
 
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### RoundToPrecision
     public ExtendedDecimal RoundToPrecision(PrecisionContext ctx)
 Rounds this object's value to a given precision, using the given rounding
@@ -1517,9 +1650,10 @@ Rounds this object's value to a given precision, using the given rounding
 
 **Returns:**
 
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if "context" is null
- or the precision and exponent range are unlimited.
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited.
 
 ### Plus
     public ExtendedDecimal Plus(PrecisionContext ctx)
@@ -1527,6 +1661,11 @@ Rounds this object's value to a given precision, using the given rounding
 **Parameters:**
 
 * <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### RoundToBinaryPrecision
     public ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)
@@ -1542,7 +1681,8 @@ Rounds this object's value to a given maximum bit length, using the
 
 **Returns:**
 
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if "context" is null
- or the precision and exponent range are unlimited.
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited.
 
