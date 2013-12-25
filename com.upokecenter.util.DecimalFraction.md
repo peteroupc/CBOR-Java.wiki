@@ -36,8 +36,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Compares the mathematical values of this object and another object.
 * `DecimalFraction CompareToSignal(DecimalFraction other,
                PrecisionContext ctx)`<br>
+  Compares a DecimalFraction object with this instance.
 * `DecimalFraction CompareToWithContext(DecimalFraction other,
                     PrecisionContext ctx)`<br>
+  Compares a DecimalFraction object with this instance.
 * `DecimalFraction Divide(DecimalFraction divisor)`<br>
   Divides this object by another decimal fraction and returns the result.
 * `DecimalFraction Divide(DecimalFraction divisor,
@@ -194,7 +196,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
   Subtracts a DecimalFraction object from this instance and returns
- the result..
+ the result.
 * `DecimalFraction Subtract(DecimalFraction decfrac,
         PrecisionContext ctx)`<br>
   Subtracts a DecimalFraction object from this instance.
@@ -545,10 +547,8 @@ Removes trailing zeros from this object's mantissa. For example,
 * This value with trailing zeros removed. Note that if the result
  has a very high exponent and the context says to clamp high exponents,
  there may still be some trailing zeros in the mantissa. If a precision
- context is given, returns null if the result of rounding would cause
- an overflow. The caller can handle a null return value by treating
- it as positive or negative infinity depending on the sign of this object's
- value.
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 ### RemainderNaturalScale
     public DecimalFraction RemainderNaturalScale(DecimalFraction divisor)
@@ -767,7 +767,7 @@ Adds this object and another decimal fraction and returns the result.
 ### Subtract
     public DecimalFraction Subtract(DecimalFraction decfrac)
 Subtracts a DecimalFraction object from this instance and returns
- the result..
+ the result.
 
 **Parameters:**
 
@@ -796,7 +796,8 @@ Subtracts a DecimalFraction object from this instance.
 **Returns:**
 
 * The difference of the two objects. If a precision context
- is given, returns null if the result of rounding would cause an overflow.
+ is given, returns null if the result of the rounding overflowed the
+ exponent range.
 
 ### Multiply
     public DecimalFraction Multiply(DecimalFraction decfrac)
@@ -811,10 +812,8 @@ Multiplies two decimal fractions. The resulting scale will be the
 **Returns:**
 
 * The product of the two decimal fractions. If a precision context
- is given, returns null if the result of rounding would cause an overflow.
- A caller can handle a null return value by treating it as positive infinity
- if both operands have the same sign or as negative infinity if both
- operands have different signs.
+ is given, returns null if the result of the rounding overflowed the
+ exponent range.
 
 ### MultiplyAndAdd
     public DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
@@ -853,11 +852,9 @@ Divides this object by another object, and returns the integer part
 
 **Returns:**
 
-* The integer part of the quotient of the two objects. Returns
- null if the return value would overflow the exponent range. A caller
- can handle a null return value by treating it as positive infinity
- if both operands have the same sign or as negative infinity if both
- operands have different signs.
+* The integer part of the quotient of the two objects. If a precision
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 
 **Throws:**
@@ -1060,11 +1057,9 @@ Divides this DecimalFraction object by another DecimalFraction
 
 **Returns:**
 
-* The quotient of the two objects. Returns null if the return
- value would overflow the exponent range. A caller can handle a null
- return value by treating it as positive infinity if both operands
- have the same sign or as negative infinity if both operands have different
- signs.
+* The quotient of the two objects. If a precision context is
+ given, returns null if the result of the rounding overflowed the exponent
+ range.
 
 
 **Throws:**
@@ -1169,6 +1164,7 @@ Compares the mathematical values of this object and another object.
 ### CompareToWithContext
     public DecimalFraction CompareToWithContext(DecimalFraction other,
                                    PrecisionContext ctx)
+Compares a DecimalFraction object with this instance.
 
 **Parameters:**
 
@@ -1184,6 +1180,7 @@ Compares the mathematical values of this object and another object.
 ### CompareToSignal
     public DecimalFraction CompareToSignal(DecimalFraction other,
                               PrecisionContext ctx)
+Compares a DecimalFraction object with this instance.
 
 **Parameters:**
 
@@ -1214,8 +1211,9 @@ Finds the sum of this object and another object. The result's exponent
 
 **Returns:**
 
-* The sum of thisValue and the other object. Returns null if
- the result would overflow the exponent range.
+* The sum of thisValue and the other object. If a precision context
+ is given, returns null if the result of the rounding overflowed the
+ exponent range.
 
 ### Quantize
     public DecimalFraction Quantize(BigInteger desiredExponent,
@@ -1433,10 +1431,9 @@ Returns a decimal fraction with the same value as this object but rounded
 
 * A decimal fraction rounded to the closest value representable
  in the given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Returns null if the
- result of the rounding would cause an overflow. The caller can handle
- a null return value by treating it as positive or negative infinity
- depending on the sign of this object's value.
+ additional digits are discarded to make it fit. If a precision context
+ is given, returns null if the result of the rounding overflowed the
+ exponent range.
 
 
 **Throws:**
@@ -1464,11 +1461,8 @@ Multiplies two decimal fractions. The resulting scale will be the
 **Returns:**
 
 * The product of the two decimal fractions. If a precision context
- is given, returns null if the result of rounding would cause an overflow.
- The caller can handle a null return value by treating it as negative
- infinity if this value and the other value have different signs, or
- as positive infinity if this value and the other value have the same
- sign.
+ is given, returns null if the result of the rounding overflowed the
+ exponent range.
 
 ### MultiplyAndAdd
     public DecimalFraction MultiplyAndAdd(DecimalFraction op,
@@ -1491,11 +1485,8 @@ Multiplies by one value, and then adds another value.
 **Returns:**
 
 * The result thisValue * multiplicand + augend. If a precision
- context is given, returns null if the result of rounding would cause
- an overflow. The caller can handle a null return value by treating
- it as negative infinity if this value and the other value have different
- signs, or as positive infinity if this value and the other value have
- the same sign.
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 ### RoundToPrecision
     public DecimalFraction RoundToPrecision(PrecisionContext ctx)
@@ -1513,10 +1504,8 @@ Rounds this object's value to a given precision, using the given rounding
 * The closest value to this object's value, rounded to
  the specified precision. Returns the same value as this object if
  "context" is null or the precision and exponent range
- are unlimited. Returns null if the result of the rounding would cause
- an overflow. The caller can handle a null return value by treating
- it as positive or negative infinity depending on the sign of this object's
- value.
+ are unlimited. If a precision context is given, returns null if the
+ result of the rounding overflowed the exponent range.
 
 ### RoundToBinaryPrecision
     public DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)
@@ -1535,8 +1524,6 @@ Rounds this object's value to a given maximum bit length, using the
 * The closest value to this object's value, rounded to
  the specified precision. Returns the same value as this object if
  "context" is null or the precision and exponent range
- are unlimited. Returns null if the result of the rounding would cause
- an overflow. The caller can handle a null return value by treating
- it as positive or negative infinity depending on the sign of this object's
- value.
+ are unlimited. Returns null if the result of the rounding overflowed
+ the exponent range.
 

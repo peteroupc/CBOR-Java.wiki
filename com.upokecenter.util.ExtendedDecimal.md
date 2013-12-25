@@ -48,8 +48,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Compares the mathematical values of this object and another object.
 * `ExtendedDecimal CompareToSignal(ExtendedDecimal other,
                PrecisionContext ctx)`<br>
+  Compares a ExtendedDecimal object with this instance.
 * `ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
                     PrecisionContext ctx)`<br>
+  Compares a ExtendedDecimal object with this instance.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
   Divides this object by another decimal fraction and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -1330,6 +1332,7 @@ Compares the mathematical values of this object and another object.
 ### CompareToWithContext
     public ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
                                    PrecisionContext ctx)
+Compares a ExtendedDecimal object with this instance.
 
 **Parameters:**
 
@@ -1350,6 +1353,7 @@ Compares the mathematical values of this object and another object.
 ### CompareToSignal
     public ExtendedDecimal CompareToSignal(ExtendedDecimal other,
                               PrecisionContext ctx)
+Compares a ExtendedDecimal object with this instance.
 
 **Parameters:**
 
