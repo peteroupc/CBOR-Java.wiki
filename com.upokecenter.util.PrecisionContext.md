@@ -86,16 +86,18 @@ Contains parameters for controlling the precision, rounding, and
   Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
 * `PrecisionContext WithExponentClamp(boolean clamp)`<br>
+  Copies this precision context and sets the copy's "ClampNormalExponents"
+ flag to the given value.
 * `PrecisionContext WithExponentRange(BigInteger exponentMin,
                  BigInteger exponentMax)`<br>
 * `PrecisionContext WithNoFlags()`<br>
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
 * `PrecisionContext WithPrecision(int precision)`<br>
-  Copies this PrecisionContext with a particular precision.
+  Copies this PrecisionContext and gives it a particular precision
+ value.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
-  Copies this PrecisionContext with HasFlags set to true and a Flags
- value of 0.
+  Copies this PrecisionContext with the specified rounding mode.
 * `PrecisionContext WithUnlimitedExponents()`<br>
   Copies this PrecisionContext with an unlimited exponent range.
 
@@ -216,8 +218,7 @@ Sets the flags that occur from converting numbers according to this
 
 ### WithRounding
     public PrecisionContext WithRounding(Rounding rounding)
-Copies this PrecisionContext with HasFlags set to true and a Flags
- value of 0.
+Copies this PrecisionContext with the specified rounding mode.
 
 **Parameters:**
 
@@ -239,6 +240,8 @@ Copies this PrecisionContext with HasFlags set to true and a Flags
 
 ### WithExponentClamp
     public PrecisionContext WithExponentClamp(boolean clamp)
+Copies this precision context and sets the copy's "ClampNormalExponents"
+ flag to the given value.
 
 **Parameters:**
 
@@ -283,7 +286,8 @@ Copies this PrecisionContext with an unlimited exponent range.
 
 ### WithPrecision
     public PrecisionContext WithPrecision(int precision)
-Copies this PrecisionContext with a particular precision.
+Copies this PrecisionContext and gives it a particular precision
+ value.
 
 **Parameters:**
 

@@ -30,7 +30,7 @@ Represents an arbitrary-precision decimal floating-point number.
 
 * `ExtendedDecimal(BigInteger mantissa,
                BigInteger exponent)`<br>
-  Creates a decimal fraction with the value exponent*10^mantissa.
+  Creates a decimal number with the value exponent*10^mantissa.
 
 ## Methods
 
@@ -40,7 +40,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds the absolute value of this object (if it's negative, it becomes
  positive).
 * `ExtendedDecimal Add(ExtendedDecimal decfrac)`<br>
-  Adds this object and another decimal fraction and returns the result.
+  Adds this object and another decimal number and returns the result.
 * `ExtendedDecimal Add(ExtendedDecimal decfrac,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
@@ -53,7 +53,7 @@ Represents an arbitrary-precision decimal floating-point number.
                     PrecisionContext ctx)`<br>
   Compares a ExtendedDecimal object with this instance.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
-  Divides this object by another decimal fraction and returns the result.
+  Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
       PrecisionContext ctx)`<br>
   Divides this ExtendedDecimal object by another ExtendedDecimal
@@ -93,7 +93,7 @@ Represents an arbitrary-precision decimal floating-point number.
  of the result, with the exponent set to 0.
 * `ExtendedDecimal DivideToSameExponent(ExtendedDecimal divisor,
                     Rounding rounding)`<br>
-  Divides this object by another decimal fraction and returns a result
+  Divides this object by another decimal number and returns a result
  with the same exponent as this object (the dividend).
 * `boolean equals(ExtendedDecimal other)`<br>
 * `boolean equals(Object obj)`<br>
@@ -103,39 +103,44 @@ Represents an arbitrary-precision decimal floating-point number.
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
 * `static ExtendedDecimal FromBigFloat(BigFloat bigfloat)`<br>
-  Creates a decimal fraction from an arbitrary-precision binary floating-point
+  Creates a decimal number from an arbitrary-precision binary floating-point
  number.
 * `static ExtendedDecimal FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedDecimal FromDouble(double dbl)`<br>
-  Creates a decimal fraction from a 64-bit floating-point number.
+  Creates a decimal number from a 64-bit floating-point number.
 * `static ExtendedDecimal FromInt64(long valueSmall)`<br>
 * `static ExtendedDecimal FromSingle(float flt)`<br>
-  Creates a decimal fraction from a 32-bit floating-point number.
+  Creates a decimal number from a 32-bit floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
-  Creates a decimal fraction from a string that represents a number.
+  Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
   Gets this object's unscaled value.
-* `BigInteger getSignedMantissa()`<br>
+* `BigInteger getUnsignedMantissa()`<br>
+  Gets the absolute value of this object's unscaled value.
 * `int hashCode()`<br>
   Calculates this object's hash code.
 * `boolean IsInfinity()`<br>
+  Gets whether this object is positive or negative infinity.
 * `boolean IsNaN()`<br>
 * `boolean isNegative()`<br>
+  Gets whether this object is negative, including negative zero.
 * `boolean IsNegativeInfinity()`<br>
 * `boolean IsPositiveInfinity()`<br>
 * `boolean IsQuietNaN()`<br>
+  Gets whether this object is a quiet not-a-number value.
 * `boolean IsSignalingNaN()`<br>
+  Gets whether this object is a signaling not-a-number value.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
 * `static ExtendedDecimal Max(ExtendedDecimal first,
    ExtendedDecimal second)`<br>
-  Gets the greater value between two decimal fractions.
+  Gets the greater value between two decimal numbers.
 * `static ExtendedDecimal Max(ExtendedDecimal first,
    ExtendedDecimal second,
    PrecisionContext ctx)`<br>
-  Gets the greater value between two decimal fractions.
+  Gets the greater value between two decimal numbers.
 * `static ExtendedDecimal MaxMagnitude(ExtendedDecimal first,
             ExtendedDecimal second)`<br>
   Gets the greater value between two values, ignoring their signs.
@@ -145,11 +150,11 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets the greater value between two values, ignoring their signs.
 * `static ExtendedDecimal Min(ExtendedDecimal first,
    ExtendedDecimal second)`<br>
-  Gets the lesser value between two decimal fractions.
+  Gets the lesser value between two decimal numbers.
 * `static ExtendedDecimal Min(ExtendedDecimal first,
    ExtendedDecimal second,
    PrecisionContext ctx)`<br>
-  Gets the lesser value between two decimal fractions.
+  Gets the lesser value between two decimal numbers.
 * `static ExtendedDecimal MinMagnitude(ExtendedDecimal first,
             ExtendedDecimal second)`<br>
   Gets the lesser value between two values, ignoring their signs.
@@ -158,14 +163,13 @@ Represents an arbitrary-precision decimal floating-point number.
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
 * `ExtendedDecimal Multiply(ExtendedDecimal decfrac)`<br>
-  Multiplies two decimal fractions.
+  Multiplies two decimal numbers.
 * `ExtendedDecimal Multiply(ExtendedDecimal op,
         PrecisionContext ctx)`<br>
-  Multiplies two decimal fractions.
+  Multiplies two decimal numbers.
 * `ExtendedDecimal MultiplyAndAdd(ExtendedDecimal multiplicand,
               ExtendedDecimal augend)`<br>
-  Multiplies by one decimal fraction, and then adds another decimal
- fraction.
+  Multiplies by one decimal number, and then adds another decimal number.
 * `ExtendedDecimal MultiplyAndAdd(ExtendedDecimal op,
               ExtendedDecimal augend,
               PrecisionContext ctx)`<br>
@@ -176,7 +180,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Negate()`<br>
   Gets an object with the same value as this one, but with the sign reversed.
 * `ExtendedDecimal Negate(PrecisionContext context)`<br>
-  Returns a decimal fraction with the same value as this object but with
+  Returns a decimal number with the same value as this object but with
  the sign reversed.
 * `ExtendedDecimal NextMinus(PrecisionContext ctx)`<br>
   Finds the largest value that's smaller than the given value.
@@ -189,14 +193,13 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Plus(PrecisionContext ctx)`<br>
 * `ExtendedDecimal Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value but a new exponent.
 * `ExtendedDecimal Quantize(ExtendedDecimal otherValue,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but with
- the same exponent as another decimal fraction.
+  Returns a decimal number with the same value as this object but with
+ the same exponent as another decimal number.
 * `ExtendedDecimal Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value but a new exponent.
+  Returns a decimal number with the same value but a new exponent.
 * `ExtendedDecimal Reduce(PrecisionContext ctx)`<br>
   Removes trailing zeros from this object's mantissa.
 * `ExtendedDecimal Remainder(ExtendedDecimal divisor,
@@ -216,16 +219,16 @@ Represents an arbitrary-precision decimal floating-point number.
  given rounding mode and range of exponent.
 * `ExtendedDecimal RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Returns a decimal number with the same value as this object but rounded
  to a given exponent, without throwing an exception if the result overflows
  or doesn't fit the precision range.
 * `ExtendedDecimal RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
 * `ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Returns a decimal number with the same value as this object but rounded
  to an integer.
 * `ExtendedDecimal RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Returns a decimal number with the same value as this object but rounded
  to an integer, without adding the FlagInexact or FlagRounded flags.
 * `ExtendedDecimal RoundToPrecision(PrecisionContext ctx)`<br>
   Rounds this object's value to a given precision, using the given rounding
@@ -251,8 +254,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
-  Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+  Converts this value to a string.
 
 ## Field Details
 
@@ -286,11 +288,12 @@ Negative infinity, less than any other number.
     public BigInteger getExponent()
 Gets this object's exponent. This object's value will be an integer
  if the exponent is positive or zero.
+### getUnsignedMantissa
+    public BigInteger getUnsignedMantissa()
+Gets the absolute value of this object's unscaled value.
 ### getMantissa
     public BigInteger getMantissa()
 Gets this object's unscaled value.
-### getSignedMantissa
-    public BigInteger getSignedMantissa()
 ### EqualsInternal
     public boolean EqualsInternal(ExtendedDecimal otherValue)
 Determines whether this object's mantissa and exponent are equal
@@ -351,8 +354,8 @@ Calculates this object's hash code.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
-Creates a decimal fraction from a string that represents a number.
- <p> The format of the string generally consists of:</p><ul> <li> An optional
+Creates a decimal number from a string that represents a number. <p>
+ The format of the string generally consists of:</p><ul> <li> An optional
  '-' or '+' character (if '-', the value is negative.)</li> <li> One
  or more digits, with a single optional decimal point after the first
  digit and before the last digit.</li> <li> Optionally, E+ (positive
@@ -413,10 +416,10 @@ Converts this value to a 64-bit floating-point number. The half-even
 
 ### FromSingle
     public static ExtendedDecimal FromSingle(float flt)
-Creates a decimal fraction from a 32-bit floating-point number.
- This method computes the exact value of the floating point number,
- not an approximation, as is often the case by converting the number
- to a string.
+Creates a decimal number from a 32-bit floating-point number. This
+ method computes the exact value of the floating point number, not
+ an approximation, as is often the case by converting the number to
+ a string.
 
 **Parameters:**
 
@@ -425,7 +428,7 @@ Creates a decimal fraction from a 32-bit floating-point number.
 
 **Returns:**
 
-* A decimal fraction with the same value as "flt".
+* A decimal number with the same value as "flt".
 
 
 **Throws:**
@@ -438,10 +441,10 @@ Creates a decimal fraction from a 32-bit floating-point number.
     public static ExtendedDecimal FromInt64(long valueSmall)
 ### FromDouble
     public static ExtendedDecimal FromDouble(double dbl)
-Creates a decimal fraction from a 64-bit floating-point number.
- This method computes the exact value of the floating point number,
- not an approximation, as is often the case by converting the number
- to a string.
+Creates a decimal number from a 64-bit floating-point number. This
+ method computes the exact value of the floating point number, not
+ an approximation, as is often the case by converting the number to
+ a string.
 
 **Parameters:**
 
@@ -450,7 +453,7 @@ Creates a decimal fraction from a 64-bit floating-point number.
 
 **Returns:**
 
-* A decimal fraction with the same value as "dbl"
+* A decimal number with the same value as "dbl"
 
 
 **Throws:**
@@ -459,7 +462,7 @@ Creates a decimal fraction from a 64-bit floating-point number.
 
 ### FromBigFloat
     public static ExtendedDecimal FromBigFloat(BigFloat bigfloat)
-Creates a decimal fraction from an arbitrary-precision binary floating-point
+Creates a decimal number from an arbitrary-precision binary floating-point
  number.
 
 **Parameters:**
@@ -473,8 +476,7 @@ Creates a decimal fraction from an arbitrary-precision binary floating-point
 
 ### toString
     public String toString()
-Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+Converts this value to a string.
 
 **Overrides:**
 
@@ -528,6 +530,7 @@ Converts this value to a string, but without an exponent part. The
 
 ### IsInfinity
     public boolean IsInfinity()
+Gets whether this object is positive or negative infinity.
 
 **Returns:**
 
@@ -535,8 +538,10 @@ Converts this value to a string, but without an exponent part. The
 
 ### isNegative
     public boolean isNegative()
+Gets whether this object is negative, including negative zero.
 ### IsQuietNaN
     public boolean IsQuietNaN()
+Gets whether this object is a quiet not-a-number value.
 
 **Returns:**
 
@@ -544,6 +549,7 @@ Converts this value to a string, but without an exponent part. The
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
+Gets whether this object is a signaling not-a-number value.
 
 **Returns:**
 
@@ -573,7 +579,7 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor)
-Divides this object by another decimal fraction and returns the result.
+Divides this object by another decimal number and returns the result.
  When possible, the result will be exact.
 
 **Parameters:**
@@ -596,7 +602,7 @@ Divides this object by another decimal fraction and returns the result.
 ### DivideToSameExponent
     public ExtendedDecimal DivideToSameExponent(ExtendedDecimal divisor,
                                    Rounding rounding)
-Divides this object by another decimal fraction and returns a result
+Divides this object by another decimal number and returns a result
  with the same exponent as this object (the dividend).
 
 **Parameters:**
@@ -844,7 +850,7 @@ Finds the absolute value of this object (if it's negative, it becomes
 
 ### Negate
     public ExtendedDecimal Negate(PrecisionContext context)
-Returns a decimal fraction with the same value as this object but with
+Returns a decimal number with the same value as this object but with
  the sign reversed.
 
 **Parameters:**
@@ -861,7 +867,7 @@ Returns a decimal fraction with the same value as this object but with
 
 ### Add
     public ExtendedDecimal Add(ExtendedDecimal decfrac)
-Adds this object and another decimal fraction and returns the result.
+Adds this object and another decimal number and returns the result.
 
 **Parameters:**
 
@@ -907,23 +913,22 @@ Subtracts a ExtendedDecimal object from this instance.
 
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal decfrac)
-Multiplies two decimal fractions. The resulting exponent will be
- the sum of the exponents of the two decimal fractions.
+Multiplies two decimal numbers. The resulting exponent will be the
+ sum of the exponents of the two decimal numbers.
 
 **Parameters:**
 
-* <code>decfrac</code> - Another decimal fraction.
+* <code>decfrac</code> - Another decimal number.
 
 
 **Returns:**
 
-* The product of the two decimal fractions.
+* The product of the two decimal numbers.
 
 ### MultiplyAndAdd
     public ExtendedDecimal MultiplyAndAdd(ExtendedDecimal multiplicand,
                              ExtendedDecimal augend)
-Multiplies by one decimal fraction, and then adds another decimal
- fraction.
+Multiplies by one decimal number, and then adds another decimal number.
 
 **Parameters:**
 
@@ -960,12 +965,12 @@ Divides this object by another object, and returns the integer part
  null if the return value would overflow the exponent range. A caller
  can handle a null return value by treating it as positive infinity
  if both operands have the same sign or as negative infinity if both
- operands have different signs.
+ operands have different signs. Signals FlagDivideByZero and returns
+ infinity if the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
+ and returns NaN if the divisor and the dividend are 0.
 
 
 **Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the integer part of the result is not exact.
@@ -989,12 +994,12 @@ Divides this object by another object, and returns the integer part
 **Returns:**
 
 * The integer part of the quotient of the two objects. The exponent
- will be set to 0.
+ will be set to 0. Signals FlagDivideByZero and returns infinity if
+ the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
+ and returns NaN if the divisor and the dividend are 0.
 
 
 **Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 * <code>ArithmeticException</code> - The result doesn't fit the given precision.
 
@@ -1165,7 +1170,7 @@ Divides this ExtendedDecimal object by another ExtendedDecimal
     public static ExtendedDecimal Max(ExtendedDecimal first,
                   ExtendedDecimal second,
                   PrecisionContext ctx)
-Gets the greater value between two decimal fractions.
+Gets the greater value between two decimal numbers.
 
 **Parameters:**
 
@@ -1173,7 +1178,10 @@ Gets the greater value between two decimal fractions.
 
 * <code>second</code> - An ExtendedDecimal object.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 
 **Returns:**
@@ -1184,7 +1192,7 @@ Gets the greater value between two decimal fractions.
     public static ExtendedDecimal Min(ExtendedDecimal first,
                   ExtendedDecimal second,
                   PrecisionContext ctx)
-Gets the lesser value between two decimal fractions.
+Gets the lesser value between two decimal numbers.
 
 **Parameters:**
 
@@ -1192,7 +1200,10 @@ Gets the lesser value between two decimal fractions.
 
 * <code>second</code> - An ExtendedDecimal object.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 
 **Returns:**
@@ -1212,7 +1223,10 @@ Gets the greater value between two values, ignoring their signs.
 
 * <code>second</code> - An ExtendedDecimal object.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 
 **Returns:**
@@ -1232,7 +1246,10 @@ Gets the lesser value between two values, ignoring their signs. If
 
 * <code>second</code> - An ExtendedDecimal object.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 
 **Returns:**
@@ -1242,7 +1259,7 @@ Gets the lesser value between two values, ignoring their signs. If
 ### Max
     public static ExtendedDecimal Max(ExtendedDecimal first,
                   ExtendedDecimal second)
-Gets the greater value between two decimal fractions.
+Gets the greater value between two decimal numbers.
 
 **Parameters:**
 
@@ -1258,7 +1275,7 @@ Gets the greater value between two decimal fractions.
 ### Min
     public static ExtendedDecimal Min(ExtendedDecimal first,
                   ExtendedDecimal second)
-Gets the lesser value between two decimal fractions.
+Gets the lesser value between two decimal numbers.
 
 **Parameters:**
 
@@ -1309,7 +1326,7 @@ Gets the lesser value between two values, ignoring their signs. If
     public int compareTo(ExtendedDecimal other)
 Compares the mathematical values of this object and another object.
  <p> This method is not consistent with the Equals method because two
- different decimal fractions with the same mathematical value, but
+ different decimal numbers with the same mathematical value, but
  different exponents, will compare as equal.</p>
 
 **Specified by:**
@@ -1394,37 +1411,10 @@ Finds the sum of this object and another object. The result's exponent
 ### Quantize
     public ExtendedDecimal Quantize(BigInteger desiredExponent,
                        PrecisionContext ctx)
-Returns a decimal fraction with the same value but a new exponent.
-
-**Parameters:**
-
-* <code>desiredExponent</code> - The desired exponent of the result.
-
-* <code>ctx</code> - A precision context to control precision and rounding
- of the result. If HasFlags of the context is true, will also store the
- flags resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
-
-
-**Returns:**
-
-* A decimal fraction with the same value as this object but with
- the exponent changed.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding
-
-* <code>IllegalArgumentException</code> - The exponent is outside of the
- valid range of the precision context, if it defines an exponent range.
-
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall,
                        PrecisionContext ctx)
-Returns a decimal fraction with the same value but a new exponent.
+Returns a decimal number with the same value but a new exponent.
 
 **Parameters:**
 
@@ -1439,7 +1429,7 @@ Returns a decimal fraction with the same value but a new exponent.
 
 **Returns:**
 
-* A decimal fraction with the same value as this object but with
+* A decimal number with the same value as this object but with
  the exponent changed.
 
 
@@ -1454,12 +1444,12 @@ Returns a decimal fraction with the same value but a new exponent.
 ### Quantize
     public ExtendedDecimal Quantize(ExtendedDecimal otherValue,
                        PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but with
- the same exponent as another decimal fraction.
+Returns a decimal number with the same value as this object but with
+ the same exponent as another decimal number.
 
 **Parameters:**
 
-* <code>otherValue</code> - A decimal fraction containing the desired exponent
+* <code>otherValue</code> - A decimal number containing the desired exponent
  of the result. The mantissa is ignored.
 
 * <code>ctx</code> - A precision context to control precision and rounding
@@ -1471,7 +1461,7 @@ Returns a decimal fraction with the same value as this object but with
 
 **Returns:**
 
-* A decimal fraction with the same value as this object but with
+* A decimal number with the same value as this object but with
  the exponent changed.
 
 
@@ -1486,7 +1476,7 @@ Returns a decimal fraction with the same value as this object but with
 
 ### RoundToIntegralExact
     public ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
+Returns a decimal number with the same value as this object but rounded
  to an integer.
 
 **Parameters:**
@@ -1500,7 +1490,7 @@ Returns a decimal fraction with the same value as this object but rounded
 
 **Returns:**
 
-* A decimal fraction with the same value as this object but rounded
+* A decimal number with the same value as this object but rounded
  to an integer.
 
 
@@ -1515,7 +1505,7 @@ Returns a decimal fraction with the same value as this object but rounded
 
 ### RoundToIntegralNoRoundedFlag
     public ExtendedDecimal RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
+Returns a decimal number with the same value as this object but rounded
  to an integer, without adding the FlagInexact or FlagRounded flags.
 
 **Parameters:**
@@ -1531,7 +1521,7 @@ Returns a decimal fraction with the same value as this object but rounded
 
 **Returns:**
 
-* A decimal fraction with the same value as this object but rounded
+* A decimal number with the same value as this object but rounded
  to an integer.
 
 
@@ -1562,7 +1552,7 @@ Returns a decimal fraction with the same value as this object but rounded
 ### RoundToExponent
     public ExtendedDecimal RoundToExponent(BigInteger exponent,
                               PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
+Returns a decimal number with the same value as this object but rounded
  to a given exponent, without throwing an exception if the result overflows
  or doesn't fit the precision range.
 
@@ -1584,7 +1574,7 @@ Returns a decimal fraction with the same value as this object but rounded
 
 **Returns:**
 
-* A decimal fraction rounded to the closest value representable
+* A decimal number rounded to the closest value representable
  in the given precision, meaning if the result can't fit the precision,
  additional digits are discarded to make it fit.
 
@@ -1598,14 +1588,14 @@ Returns a decimal fraction with the same value as this object but rounded
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal op,
                        PrecisionContext ctx)
-Multiplies two decimal fractions. The resulting scale will be the
- sum of the scales of the two decimal fractions. The result's sign is
- positive if both operands have the same sign, and negative if they
- have different signs.
+Multiplies two decimal numbers. The resulting scale will be the sum
+ of the scales of the two decimal numbers. The result's sign is positive
+ if both operands have the same sign, and negative if they have different
+ signs.
 
 **Parameters:**
 
-* <code>op</code> - Another decimal fraction.
+* <code>op</code> - Another decimal number.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1615,7 +1605,7 @@ Multiplies two decimal fractions. The resulting scale will be the
 
 **Returns:**
 
-* The product of the two decimal fractions.
+* The product of the two decimal numbers.
 
 ### MultiplyAndAdd
     public ExtendedDecimal MultiplyAndAdd(ExtendedDecimal op,

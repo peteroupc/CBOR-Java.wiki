@@ -45,10 +45,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
  true.
 * `byte AsByte()`<br>
   Converts this object to a byte (0 to 255).
-* `DecimalFraction AsDecimalFraction()`<br>
-  Converts this object to a decimal fraction.
 * `double AsDouble()`<br>
   Converts this object to a 64-bit floating point number.
+* `ExtendedDecimal AsExtendedDecimal()`<br>
+  Converts this object to a decimal fraction.
 * `short AsInt16()`<br>
   Converts this object to a 16-bit signed integer.
 * `int AsInt32()`<br>
@@ -91,10 +91,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from an array of CBOR objects.
 * `static CBORObject FromObject(char value)`<br>
   Generates a CBOR string object from a Unicode character.
-* `static CBORObject FromObject(DecimalFraction decfrac)`<br>
-  Generates a CBOR object from a decimal fraction.
 * `static CBORObject FromObject(double value)`<br>
   Generates a CBOR object from a 64-bit floating-point number.
+* `static CBORObject FromObject(ExtendedDecimal decfrac)`<br>
+  Generates a CBOR object from a decimal fraction.
 * `static CBORObject FromObject(float value)`<br>
   Generates a CBOR object from a 32-bit floating-point number.
 * `static CBORObject FromObject(int value)`<br>
@@ -222,12 +222,12 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(char value,
      OutputStream stream)`<br>
   Writes a Unicode character as a string in CBOR format to a data stream.
-* `static void Write(DecimalFraction bignum,
-     OutputStream stream)`<br>
-  Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(double value,
      OutputStream stream)`<br>
   Writes a 64-bit floating-point number in CBOR format to a data stream.
+* `static void Write(ExtendedDecimal bignum,
+     OutputStream stream)`<br>
+  Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(float value,
      OutputStream s)`<br>
   Writes a 32-bit floating-point number in CBOR format to a data stream.
@@ -661,8 +661,8 @@ Converts this object to a 64-bit floating point number.
 * <code>IllegalStateException</code> - This object's type is
  not a number type.
 
-### AsDecimalFraction
-    public DecimalFraction AsDecimalFraction()
+### AsExtendedDecimal
+    public ExtendedDecimal AsExtendedDecimal()
 Converts this object to a decimal fraction.
 
 **Returns:**
@@ -883,7 +883,7 @@ Writes a bigfloat in CBOR format to a data stream.
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(DecimalFraction bignum,
+    public static void Write(ExtendedDecimal bignum,
          OutputStream stream)
                   throws IOException
 Writes a bigfloat in CBOR format to a data stream.
@@ -1336,7 +1336,7 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
  than -(2^64) or greater than (2^64-1).
 
 ### FromObject
-    public static CBORObject FromObject(DecimalFraction decfrac)
+    public static CBORObject FromObject(ExtendedDecimal decfrac)
 Generates a CBOR object from a decimal fraction.
 
 **Parameters:**
