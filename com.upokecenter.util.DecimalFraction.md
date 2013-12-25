@@ -1,244 +1,247 @@
 # com.upokecenter.util.DecimalFraction
 
-    public final class DecimalFraction extends Object implements Comparable<DecimalFraction>
+    @Deprecated public final class DecimalFraction extends Object implements Comparable<DecimalFraction>
 
-Represents an arbitrary-precision decimal floating-point number.
- Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number is equal to mantissa * 10^exponent.
+<strong>Deprecated.</strong>&nbsp;
+<div class="block"><i>Use ExtendedDecimal instead, which supports more kinds of values than DecimalFraction.</i></div>
+
 ## Fields
 
 * `static DecimalFraction One`<br>
-  Represents the number 1.
+  Deprecated.  Represents the number 1.
 * `static DecimalFraction Ten`<br>
-  Represents the number 10.
+  Deprecated.  Represents the number 10.
 * `static DecimalFraction Zero`<br>
-  Represents the number 0.
+  Deprecated.  Represents the number 0.
 
 ## Constructors
 
 * `DecimalFraction(BigInteger mantissa,
                BigInteger exponent)`<br>
-  Creates a decimal fraction with the value exponent*10^mantissa.
+  Deprecated.  Creates a decimal fraction with the value exponent*10^mantissa.
 
 ## Methods
 
 * `DecimalFraction Abs()`<br>
-  Gets the absolute value of this object.
+  Deprecated.  Gets the absolute value of this object.
 * `DecimalFraction Abs(PrecisionContext context)`<br>
-  Finds the absolute value of this object (if it's negative, it becomes
+  Deprecated.  Finds the absolute value of this object (if it's negative, it becomes
  positive).
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
-  Adds this object and another decimal fraction and returns the result.
+  Deprecated.  Adds this object and another decimal fraction and returns the result.
 * `DecimalFraction Add(DecimalFraction decfrac,
    PrecisionContext ctx)`<br>
-  Finds the sum of this object and another object.
+  Deprecated.  Finds the sum of this object and another object.
 * `int compareTo(DecimalFraction other)`<br>
-  Compares the mathematical values of this object and another object.
+  Deprecated.  Compares the mathematical values of this object and another object.
 * `DecimalFraction CompareToSignal(DecimalFraction other,
                PrecisionContext ctx)`<br>
-  Compares a DecimalFraction object with this instance.
+  Deprecated.  Compares a DecimalFraction object with this instance.
 * `DecimalFraction CompareToWithContext(DecimalFraction other,
                     PrecisionContext ctx)`<br>
-  Compares a DecimalFraction object with this instance.
+  Deprecated.  Compares a DecimalFraction object with this instance.
 * `DecimalFraction Divide(DecimalFraction divisor)`<br>
-  Divides this object by another decimal fraction and returns the result.
+  Deprecated.  Divides this object by another decimal fraction and returns the result.
 * `DecimalFraction Divide(DecimalFraction divisor,
       PrecisionContext ctx)`<br>
-  Divides this DecimalFraction object by another DecimalFraction
+  Deprecated.  Divides this DecimalFraction object by another DecimalFraction
  object.
 * `DecimalFraction DivideToExponent(DecimalFraction divisor,
                 BigInteger exponent,
                 PrecisionContext ctx)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
+  Deprecated.  Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 * `DecimalFraction DivideToExponent(DecimalFraction divisor,
                 BigInteger desiredExponent,
                 Rounding rounding)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
+  Deprecated.  Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 * `DecimalFraction DivideToExponent(DecimalFraction divisor,
                 long desiredExponentSmall,
                 PrecisionContext ctx)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
+  Deprecated.  Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 * `DecimalFraction DivideToExponent(DecimalFraction divisor,
                 long desiredExponentSmall,
                 Rounding rounding)`<br>
-  Divides two DecimalFraction objects, and gives a particular exponent
+  Deprecated.  Divides two DecimalFraction objects, and gives a particular exponent
  to the result.
 * `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor)`<br>
-  Divides two DecimalFraction objects, and returns the integer part
+  Deprecated.  Divides two DecimalFraction objects, and returns the integer part
  of the result, rounded down, with the preferred exponent set to this
  value's exponent minus the divisor's exponent.
 * `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
                            PrecisionContext ctx)`<br>
-  Divides this object by another object, and returns the integer part
+  Deprecated.  Divides this object by another object, and returns the integer part
  of the result, with the preferred exponent set to this value's exponent
  minus the divisor's exponent.
 * `DecimalFraction DivideToIntegerZeroScale(DecimalFraction divisor,
                         PrecisionContext ctx)`<br>
-  Divides this object by another object, and returns the integer part
+  Deprecated.  Divides this object by another object, and returns the integer part
  of the result, with the exponent set to 0.
 * `DecimalFraction DivideToSameExponent(DecimalFraction divisor,
                     Rounding rounding)`<br>
-  Divides this object by another decimal fraction and returns a result
+  Deprecated.  Divides this object by another decimal fraction and returns a result
  with the same exponent as this object (the dividend).
 * `boolean equals(DecimalFraction other)`<br>
+  Deprecated. 
 * `boolean equals(Object obj)`<br>
-  Determines whether this object's mantissa and exponent are equal
+  Deprecated.  Determines whether this object's mantissa and exponent are equal
  to those of another object and that other object is a decimal fraction.
 * `boolean EqualsInternal(DecimalFraction other)`<br>
-  Determines whether this object's mantissa and exponent are equal
+  Deprecated.  Determines whether this object's mantissa and exponent are equal
  to those of another object.
 * `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
-  Creates a decimal fraction from an arbitrary-precision binary floating-point
+  Deprecated.  Creates a decimal fraction from an arbitrary-precision binary floating-point
  number.
 * `static DecimalFraction FromBigInteger(BigInteger bigint)`<br>
+  Deprecated. 
 * `static DecimalFraction FromDouble(double dbl)`<br>
-  Creates a decimal fraction from a 64-bit floating-point number.
+  Deprecated.  Creates a decimal fraction from a 64-bit floating-point number.
 * `static DecimalFraction FromInt64(long valueSmall)`<br>
+  Deprecated. 
 * `static DecimalFraction FromSingle(float flt)`<br>
-  Creates a decimal fraction from a 32-bit floating-point number.
+  Deprecated.  Creates a decimal fraction from a 32-bit floating-point number.
 * `static DecimalFraction FromString(String str)`<br>
-  Creates a decimal fraction from a string that represents a number.
+  Deprecated.  Creates a decimal fraction from a string that represents a number.
 * `BigInteger getExponent()`<br>
-  Gets this object's exponent.
+  Deprecated.  Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
-  Gets this object's unscaled value.
+  Deprecated.  Gets this object's unscaled value.
 * `int hashCode()`<br>
-  Calculates this object's hash code.
+  Deprecated.  Calculates this object's hash code.
 * `boolean isZero()`<br>
-  Gets whether this object's value equals 0.
+  Deprecated.  Gets whether this object's value equals 0.
 * `static DecimalFraction Max(DecimalFraction first,
    DecimalFraction second)`<br>
-  Gets the greater value between two decimal fractions.
+  Deprecated.  Gets the greater value between two decimal fractions.
 * `static DecimalFraction MaxMagnitude(DecimalFraction first,
             DecimalFraction second)`<br>
-  Gets the greater value between two values, ignoring their signs.
+  Deprecated.  Gets the greater value between two values, ignoring their signs.
 * `static DecimalFraction Min(DecimalFraction first,
    DecimalFraction second)`<br>
-  Gets the lesser value between two decimal fractions.
+  Deprecated.  Gets the lesser value between two decimal fractions.
 * `static DecimalFraction MinMagnitude(DecimalFraction first,
             DecimalFraction second)`<br>
-  Gets the lesser value between two values, ignoring their signs.
+  Deprecated.  Gets the lesser value between two values, ignoring their signs.
 * `DecimalFraction Multiply(DecimalFraction decfrac)`<br>
-  Multiplies two decimal fractions.
+  Deprecated.  Multiplies two decimal fractions.
 * `DecimalFraction Multiply(DecimalFraction op,
         PrecisionContext ctx)`<br>
-  Multiplies two decimal fractions.
+  Deprecated.  Multiplies two decimal fractions.
 * `DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
               DecimalFraction augend)`<br>
-  Multiplies by one decimal fraction, and then adds another decimal
+  Deprecated.  Multiplies by one decimal fraction, and then adds another decimal
  fraction.
 * `DecimalFraction MultiplyAndAdd(DecimalFraction op,
               DecimalFraction augend,
               PrecisionContext ctx)`<br>
-  Multiplies by one value, and then adds another value.
+  Deprecated.  Multiplies by one value, and then adds another value.
 * `DecimalFraction Negate()`<br>
-  Gets an object with the same value as this one, but with the sign reversed.
+  Deprecated.  Gets an object with the same value as this one, but with the sign reversed.
 * `DecimalFraction Negate(PrecisionContext context)`<br>
-  Returns a decimal fraction with the same value as this object but with
+  Deprecated.  Returns a decimal fraction with the same value as this object but with
  the sign reversed.
 * `DecimalFraction NextMinus(PrecisionContext ctx)`<br>
-  Finds the largest value that's smaller than the given value.
+  Deprecated.  Finds the largest value that's smaller than the given value.
 * `DecimalFraction NextPlus(PrecisionContext ctx)`<br>
-  Finds the smallest value that's greater than the given value.
+  Deprecated.  Finds the smallest value that's greater than the given value.
 * `DecimalFraction NextToward(DecimalFraction otherValue,
           PrecisionContext ctx)`<br>
-  Finds the next value that is closer to the other object's value than
+  Deprecated.  Finds the next value that is closer to the other object's value than
  this object's value.
 * `DecimalFraction Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value but a new exponent.
+  Deprecated.  Returns a decimal fraction with the same value but a new exponent.
 * `DecimalFraction Quantize(DecimalFraction otherValue,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but with
+  Deprecated.  Returns a decimal fraction with the same value as this object but with
  the same exponent as another decimal fraction.
 * `DecimalFraction Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value but a new exponent.
+  Deprecated.  Returns a decimal fraction with the same value but a new exponent.
 * `DecimalFraction Reduce(PrecisionContext ctx)`<br>
-  Removes trailing zeros from this object's mantissa.
+  Deprecated.  Removes trailing zeros from this object's mantissa.
 * `DecimalFraction Remainder(DecimalFraction divisor,
          PrecisionContext ctx)`<br>
-  Finds the remainder that results when dividing two DecimalFraction
+  Deprecated.  Finds the remainder that results when dividing two DecimalFraction
  objects.
 * `DecimalFraction RemainderNaturalScale(DecimalFraction divisor)`<br>
+  Deprecated. 
 * `DecimalFraction RemainderNaturalScale(DecimalFraction divisor,
                      PrecisionContext ctx)`<br>
+  Deprecated. 
 * `DecimalFraction RemainderNear(DecimalFraction divisor,
              PrecisionContext ctx)`<br>
-  Finds the distance to the closest multiple of the given divisor, based
+  Deprecated.  Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
  value.
 * `DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)`<br>
-  Rounds this object's value to a given maximum bit length, using the
+  Deprecated.  Rounds this object's value to a given maximum bit length, using the
  given rounding mode and range of exponent.
 * `DecimalFraction RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Deprecated.  Returns a decimal fraction with the same value as this object but rounded
  to a given exponent, without throwing an exception if the result overflows
  or doesn't fit the precision range.
 * `DecimalFraction RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Deprecated.  Returns a decimal fraction with the same value as this object but rounded
  to a given exponent.
 * `DecimalFraction RoundToIntegralExact(PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Deprecated.  Returns a decimal fraction with the same value as this object but rounded
  to an integer.
 * `DecimalFraction RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
-  Returns a decimal fraction with the same value as this object but rounded
+  Deprecated.  Returns a decimal fraction with the same value as this object but rounded
  to an integer, without adding the FlagInexact or FlagRounded flags.
 * `DecimalFraction RoundToPrecision(PrecisionContext ctx)`<br>
-  Rounds this object's value to a given precision, using the given rounding
+  Deprecated.  Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent.
 * `int signum()`<br>
-  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+  Deprecated.  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
-  Subtracts a DecimalFraction object from this instance and returns
+  Deprecated.  Subtracts a DecimalFraction object from this instance and returns
  the result.
 * `DecimalFraction Subtract(DecimalFraction decfrac,
         PrecisionContext ctx)`<br>
-  Subtracts a DecimalFraction object from this instance.
+  Deprecated.  Subtracts a DecimalFraction object from this instance.
 * `BigInteger ToBigInteger()`<br>
-  Converts this value to an arbitrary-precision integer.
+  Deprecated.  Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
-  Converts this value to a 64-bit floating-point number.
+  Deprecated.  Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
-  Same as toString(), except that when an exponent is used it will be
+  Deprecated.  Same as toString(), except that when an exponent is used it will be
  a multiple of 3.
 * `String ToPlainString()`<br>
-  Converts this value to a string, but without an exponent part.
+  Deprecated.  Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
-  Converts this value to a 32-bit floating-point number.
+  Deprecated.  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
-  Converts this value to a string.The format of the return value is exactly
+  Deprecated.  Converts this value to a string.The format of the return value is exactly
  the same as that of the java.math.BigDecimal.toString() method.
 
 ## Field Details
 
 ### One
     public static final DecimalFraction One
-Represents the number 1.
+<span class="strong">Deprecated.</span>&nbsp;
 ### Zero
     public static final DecimalFraction Zero
-Represents the number 0.
+<span class="strong">Deprecated.</span>&nbsp;
 ### Ten
     public static final DecimalFraction Ten
-Represents the number 10.
+<span class="strong">Deprecated.</span>&nbsp;
 ## Method Details
 
 ### getExponent
     public BigInteger getExponent()
-Gets this object's exponent. This object's value will be an integer
- if the exponent is positive or zero.
+<span class="strong">Deprecated.</span>&nbsp;
 ### getMantissa
     public BigInteger getMantissa()
-Gets this object's unscaled value.
+<span class="strong">Deprecated.</span>&nbsp;
 ### EqualsInternal
     public boolean EqualsInternal(DecimalFraction other)
-Determines whether this object's mantissa and exponent are equal
- to those of another object.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -251,6 +254,7 @@ Determines whether this object's mantissa and exponent are equal
 
 ### equals
     public boolean equals(DecimalFraction other)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -263,8 +267,7 @@ Determines whether this object's mantissa and exponent are equal
 
 ### equals
     public boolean equals(Object obj)
-Determines whether this object's mantissa and exponent are equal
- to those of another object and that other object is a decimal fraction.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Overrides:**
 
@@ -282,7 +285,7 @@ Determines whether this object's mantissa and exponent are equal
 
 ### hashCode
     public int hashCode()
-Calculates this object's hash code.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Overrides:**
 
@@ -295,15 +298,7 @@ Calculates this object's hash code.
 
 ### FromString
     public static DecimalFraction FromString(String str)
-Creates a decimal fraction from a string that represents a number.
- <p> The format of the string generally consists of:</p><ul> <li> An optional
- '-' or '+' character (if '-', the value is negative.)</li> <li> One
- or more digits, with a single optional decimal point after the first
- digit and before the last digit.</li> <li> Optionally, E+ (positive
- exponent) or E- (negative exponent) plus one or more digits specifying
- the exponent.</li> </ul> <p></p> <p> The format generally follows the
- definition in java.math.BigDecimal(), except that the digits must
- be ASCII digits ('0' through '9').</p>
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -316,8 +311,7 @@ Creates a decimal fraction from a string that represents a number.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
-Converts this value to an arbitrary-precision integer. Any fractional
- part in this value will be discarded when converting to a big integer.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -325,8 +319,7 @@ Converts this value to an arbitrary-precision integer. Any fractional
 
 ### ToSingle
     public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -336,8 +329,7 @@ Converts this value to a 32-bit floating-point number. The half-even
 
 ### ToDouble
     public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -347,10 +339,7 @@ Converts this value to a 64-bit floating-point number. The half-even
 
 ### FromSingle
     public static DecimalFraction FromSingle(float flt)
-Creates a decimal fraction from a 32-bit floating-point number.
- This method computes the exact value of the floating point number,
- not an approximation, as is often the case by converting the number
- to a string.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -368,14 +357,13 @@ Creates a decimal fraction from a 32-bit floating-point number.
 
 ### FromBigInteger
     public static DecimalFraction FromBigInteger(BigInteger bigint)
+<span class="strong">Deprecated.</span>&nbsp;
 ### FromInt64
     public static DecimalFraction FromInt64(long valueSmall)
+<span class="strong">Deprecated.</span>&nbsp;
 ### FromDouble
     public static DecimalFraction FromDouble(double dbl)
-Creates a decimal fraction from a 64-bit floating-point number.
- This method computes the exact value of the floating point number,
- not an approximation, as is often the case by converting the number
- to a string.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -393,8 +381,7 @@ Creates a decimal fraction from a 64-bit floating-point number.
 
 ### FromBigFloat
     public static DecimalFraction FromBigFloat(BigFloat bigfloat)
-Creates a decimal fraction from an arbitrary-precision binary floating-point
- number.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -407,8 +394,7 @@ Creates a decimal fraction from an arbitrary-precision binary floating-point
 
 ### toString
     public String toString()
-Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Overrides:**
 
@@ -421,9 +407,7 @@ Converts this value to a string.The format of the return value is exactly
 
 ### ToEngineeringString
     public String ToEngineeringString()
-Same as toString(), except that when an exponent is used it will be
- a multiple of 3. The format of the return value follows the format of
- the java.math.BigDecimal.toEngineeringString() method.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -431,9 +415,7 @@ Same as toString(), except that when an exponent is used it will be
 
 ### ToPlainString
     public String ToPlainString()
-Converts this value to a string, but without an exponent part. The
- format of the return value follows the format of the java.math.BigDecimal.toPlainString()
- method.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -441,13 +423,13 @@ Converts this value to a string, but without an exponent part. The
 
 ### signum
     public int signum()
-Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+<span class="strong">Deprecated.</span>&nbsp;
 ### isZero
     public boolean isZero()
-Gets whether this object's value equals 0.
+<span class="strong">Deprecated.</span>&nbsp;
 ### Abs
     public DecimalFraction Abs()
-Gets the absolute value of this object.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -455,7 +437,7 @@ Gets the absolute value of this object.
 
 ### Negate
     public DecimalFraction Negate()
-Gets an object with the same value as this one, but with the sign reversed.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -463,8 +445,7 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor)
-Divides this object by another decimal fraction and returns the result.
- When possible, the result will be exact.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -486,8 +467,7 @@ Divides this object by another decimal fraction and returns the result.
 ### DivideToSameExponent
     public DecimalFraction DivideToSameExponent(DecimalFraction divisor,
                                    Rounding rounding)
-Divides this object by another decimal fraction and returns a result
- with the same exponent as this object (the dividend).
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -511,9 +491,7 @@ Divides this object by another decimal fraction and returns a result
 
 ### DivideToIntegerNaturalScale
     public DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor)
-Divides two DecimalFraction objects, and returns the integer part
- of the result, rounded down, with the preferred exponent set to this
- value's exponent minus the divisor's exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -531,8 +509,7 @@ Divides two DecimalFraction objects, and returns the integer part
 
 ### Reduce
     public DecimalFraction Reduce(PrecisionContext ctx)
-Removes trailing zeros from this object's mantissa. For example,
- 1.000 becomes 1.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -552,6 +529,7 @@ Removes trailing zeros from this object's mantissa. For example,
 
 ### RemainderNaturalScale
     public DecimalFraction RemainderNaturalScale(DecimalFraction divisor)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -565,6 +543,7 @@ Removes trailing zeros from this object's mantissa. For example,
 ### RemainderNaturalScale
     public DecimalFraction RemainderNaturalScale(DecimalFraction divisor,
                                     PrecisionContext ctx)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -581,8 +560,7 @@ Removes trailing zeros from this object's mantissa. For example,
     public DecimalFraction DivideToExponent(DecimalFraction divisor,
                                long desiredExponentSmall,
                                PrecisionContext ctx)
-Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -620,8 +598,7 @@ Divides two DecimalFraction objects, and gives a particular exponent
     public DecimalFraction DivideToExponent(DecimalFraction divisor,
                                long desiredExponentSmall,
                                Rounding rounding)
-Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -651,8 +628,7 @@ Divides two DecimalFraction objects, and gives a particular exponent
     public DecimalFraction DivideToExponent(DecimalFraction divisor,
                                BigInteger exponent,
                                PrecisionContext ctx)
-Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -690,8 +666,7 @@ Divides two DecimalFraction objects, and gives a particular exponent
     public DecimalFraction DivideToExponent(DecimalFraction divisor,
                                BigInteger desiredExponent,
                                Rounding rounding)
-Divides two DecimalFraction objects, and gives a particular exponent
- to the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -719,8 +694,7 @@ Divides two DecimalFraction objects, and gives a particular exponent
 
 ### Abs
     public DecimalFraction Abs(PrecisionContext context)
-Finds the absolute value of this object (if it's negative, it becomes
- positive).
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -736,8 +710,7 @@ Finds the absolute value of this object (if it's negative, it becomes
 
 ### Negate
     public DecimalFraction Negate(PrecisionContext context)
-Returns a decimal fraction with the same value as this object but with
- the sign reversed.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -753,7 +726,7 @@ Returns a decimal fraction with the same value as this object but with
 
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac)
-Adds this object and another decimal fraction and returns the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -766,8 +739,7 @@ Adds this object and another decimal fraction and returns the result.
 
 ### Subtract
     public DecimalFraction Subtract(DecimalFraction decfrac)
-Subtracts a DecimalFraction object from this instance and returns
- the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -781,7 +753,7 @@ Subtracts a DecimalFraction object from this instance and returns
 ### Subtract
     public DecimalFraction Subtract(DecimalFraction decfrac,
                        PrecisionContext ctx)
-Subtracts a DecimalFraction object from this instance.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -801,8 +773,7 @@ Subtracts a DecimalFraction object from this instance.
 
 ### Multiply
     public DecimalFraction Multiply(DecimalFraction decfrac)
-Multiplies two decimal fractions. The resulting scale will be the
- sum of the scales of the two decimal fractions.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -818,8 +789,7 @@ Multiplies two decimal fractions. The resulting scale will be the
 ### MultiplyAndAdd
     public DecimalFraction MultiplyAndAdd(DecimalFraction multiplicand,
                              DecimalFraction augend)
-Multiplies by one decimal fraction, and then adds another decimal
- fraction.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -835,9 +805,7 @@ Multiplies by one decimal fraction, and then adds another decimal
 ### DivideToIntegerNaturalScale
     public DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
                                           PrecisionContext ctx)
-Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -867,8 +835,7 @@ Divides this object by another object, and returns the integer part
 ### DivideToIntegerZeroScale
     public DecimalFraction DivideToIntegerZeroScale(DecimalFraction divisor,
                                        PrecisionContext ctx)
-Divides this object by another object, and returns the integer part
- of the result, with the exponent set to 0.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -895,10 +862,7 @@ Divides this object by another object, and returns the integer part
 ### Remainder
     public DecimalFraction Remainder(DecimalFraction divisor,
                         PrecisionContext ctx)
-Finds the remainder that results when dividing two DecimalFraction
- objects. The remainder is the value that remains when the absolute
- value of this object is divided by the absolute value of the other object;
- the remainder has the same sign (positive or negative) as this object.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -925,21 +889,7 @@ Finds the remainder that results when dividing two DecimalFraction
 ### RemainderNear
     public DecimalFraction RemainderNear(DecimalFraction divisor,
                             PrecisionContext ctx)
-Finds the distance to the closest multiple of the given divisor, based
- on the result of dividing this object's value by another object's
- value. <ul> <li> If this and the other object divide evenly, the result
- is 0.</li> <li>If the remainder's absolute value is less than half
- of the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple.</li> <li>If
- the remainder's absolute value is more than half of the divisor's
- absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple.</li> <li>If the remainder's
- absolute value is exactly half of the divisor's absolute value, the
- result has the opposite sign of this object if the quotient, rounded
- down, is odd, and has the same sign as this object if the quotient, rounded
- down, is even, and the result's absolute value is half of the divisor's
- absolute value.</li> </ul> This function is also known as the "IEEE
- Remainder" function.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -966,7 +916,7 @@ Finds the distance to the closest multiple of the given divisor, based
 
 ### NextMinus
     public DecimalFraction NextMinus(PrecisionContext ctx)
-Finds the largest value that's smaller than the given value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -989,7 +939,7 @@ Finds the largest value that's smaller than the given value.
 
 ### NextPlus
     public DecimalFraction NextPlus(PrecisionContext ctx)
-Finds the smallest value that's greater than the given value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1013,8 +963,7 @@ Finds the smallest value that's greater than the given value.
 ### NextToward
     public DecimalFraction NextToward(DecimalFraction otherValue,
                          PrecisionContext ctx)
-Finds the next value that is closer to the other object's value than
- this object's value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1041,9 +990,7 @@ Finds the next value that is closer to the other object's value than
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor,
                      PrecisionContext ctx)
-Divides this DecimalFraction object by another DecimalFraction
- object. The preferred exponent for the result is this object's exponent
- minus the divisor's exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1074,7 +1021,7 @@ Divides this DecimalFraction object by another DecimalFraction
 ### Max
     public static DecimalFraction Max(DecimalFraction first,
                   DecimalFraction second)
-Gets the greater value between two decimal fractions.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1090,7 +1037,7 @@ Gets the greater value between two decimal fractions.
 ### Min
     public static DecimalFraction Min(DecimalFraction first,
                   DecimalFraction second)
-Gets the lesser value between two decimal fractions.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1106,8 +1053,7 @@ Gets the lesser value between two decimal fractions.
 ### MaxMagnitude
     public static DecimalFraction MaxMagnitude(DecimalFraction first,
                            DecimalFraction second)
-Gets the greater value between two values, ignoring their signs.
- If the absolute values are equal, has the same effect as Max.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1123,8 +1069,7 @@ Gets the greater value between two values, ignoring their signs.
 ### MinMagnitude
     public static DecimalFraction MinMagnitude(DecimalFraction first,
                            DecimalFraction second)
-Gets the lesser value between two values, ignoring their signs. If
- the absolute values are equal, has the same effect as Min.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1139,10 +1084,7 @@ Gets the lesser value between two values, ignoring their signs. If
 
 ### compareTo
     public int compareTo(DecimalFraction other)
-Compares the mathematical values of this object and another object.
- <p> This method is not consistent with the Equals method because two
- different decimal fractions with the same mathematical value, but
- different exponents, will compare as equal.</p>
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Specified by:**
 
@@ -1164,7 +1106,7 @@ Compares the mathematical values of this object and another object.
 ### CompareToWithContext
     public DecimalFraction CompareToWithContext(DecimalFraction other,
                                    PrecisionContext ctx)
-Compares a DecimalFraction object with this instance.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1180,7 +1122,7 @@ Compares a DecimalFraction object with this instance.
 ### CompareToSignal
     public DecimalFraction CompareToSignal(DecimalFraction other,
                               PrecisionContext ctx)
-Compares a DecimalFraction object with this instance.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1196,8 +1138,7 @@ Compares a DecimalFraction object with this instance.
 ### Add
     public DecimalFraction Add(DecimalFraction decfrac,
                   PrecisionContext ctx)
-Finds the sum of this object and another object. The result's exponent
- is set to the lower of the exponents of the two operands.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1218,7 +1159,7 @@ Finds the sum of this object and another object. The result's exponent
 ### Quantize
     public DecimalFraction Quantize(BigInteger desiredExponent,
                        PrecisionContext ctx)
-Returns a decimal fraction with the same value but a new exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1248,7 +1189,7 @@ Returns a decimal fraction with the same value but a new exponent.
 ### Quantize
     public DecimalFraction Quantize(int desiredExponentSmall,
                        PrecisionContext ctx)
-Returns a decimal fraction with the same value but a new exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1278,8 +1219,7 @@ Returns a decimal fraction with the same value but a new exponent.
 ### Quantize
     public DecimalFraction Quantize(DecimalFraction otherValue,
                        PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but with
- the same exponent as another decimal fraction.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1310,8 +1250,7 @@ Returns a decimal fraction with the same value as this object but with
 
 ### RoundToIntegralExact
     public DecimalFraction RoundToIntegralExact(PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
- to an integer.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1339,8 +1278,7 @@ Returns a decimal fraction with the same value as this object but rounded
 
 ### RoundToIntegralNoRoundedFlag
     public DecimalFraction RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
- to an integer, without adding the FlagInexact or FlagRounded flags.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1371,8 +1309,7 @@ Returns a decimal fraction with the same value as this object but rounded
 ### RoundToExponentExact
     public DecimalFraction RoundToExponentExact(BigInteger exponent,
                                    PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
- to a given exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1407,9 +1344,7 @@ Returns a decimal fraction with the same value as this object but rounded
 ### RoundToExponent
     public DecimalFraction RoundToExponent(BigInteger exponent,
                               PrecisionContext ctx)
-Returns a decimal fraction with the same value as this object but rounded
- to a given exponent, without throwing an exception if the result overflows
- or doesn't fit the precision range.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1445,8 +1380,7 @@ Returns a decimal fraction with the same value as this object but rounded
 ### Multiply
     public DecimalFraction Multiply(DecimalFraction op,
                        PrecisionContext ctx)
-Multiplies two decimal fractions. The resulting scale will be the
- sum of the scales of the two decimal fractions.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1468,7 +1402,7 @@ Multiplies two decimal fractions. The resulting scale will be the
     public DecimalFraction MultiplyAndAdd(DecimalFraction op,
                              DecimalFraction augend,
                              PrecisionContext ctx)
-Multiplies by one value, and then adds another value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1490,8 +1424,7 @@ Multiplies by one value, and then adds another value.
 
 ### RoundToPrecision
     public DecimalFraction RoundToPrecision(PrecisionContext ctx)
-Rounds this object's value to a given precision, using the given rounding
- mode and range of exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1509,8 +1442,7 @@ Rounds this object's value to a given precision, using the given rounding
 
 ### RoundToBinaryPrecision
     public DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)
-Rounds this object's value to a given maximum bit length, using the
- given rounding mode and range of exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 

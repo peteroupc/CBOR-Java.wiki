@@ -254,9 +254,6 @@ Represents an arbitrary-precision decimal floating-point number.
   Creates a bigfloat from this object's value.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
-* `DecimalFraction ToDecimalFraction()`<br>
-  Converts this object to a decimal fraction, which doesn't support
- infinity or NaN.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
@@ -389,21 +386,6 @@ Creates a decimal number from a string that represents a number. <p>
 
 * An ExtendedDecimal object.
 
-### ToDecimalFraction
-    public DecimalFraction ToDecimalFraction()
-Converts this object to a decimal fraction, which doesn't support
- infinity or NaN.
-
-**Returns:**
-
-* A DecimalFraction object. If this object is negative zero,
- it's converted to positive zero.
-
-
-**Throws:**
-
-* <code>This</code> - value is infinity or not-a-number.
-
 ### ToBigInteger
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
@@ -430,7 +412,12 @@ Creates a bigfloat from this object's value. Note that if the bigfloat
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used.
+ rounding mode is used. <p>If this value is a NaN, sets the high bit of
+ the 32-bit floating point number's mantissa for a quiet NaN, and clears
+ it for a signaling NaN. Then the next highest bit of the mantissa is
+ cleared for a quiet NaN, and set for a signaling NaN. Then the other
+ bits of the mantissa are set to the lowest bits of this object's unsigned
+ mantissa. </p>
 
 **Returns:**
 
@@ -441,7 +428,12 @@ Converts this value to a 32-bit floating-point number. The half-even
 ### ToDouble
     public double ToDouble()
 Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used.
+ rounding mode is used. <p>If this value is a NaN, sets the high bit of
+ the 64-bit floating point number's mantissa for a quiet NaN, and clears
+ it for a signaling NaN. Then the next highest bit of the mantissa is
+ cleared for a quiet NaN, and set for a signaling NaN. Then the other
+ bits of the mantissa are set to the lowest bits of this object's unsigned
+ mantissa. </p>
 
 **Returns:**
 

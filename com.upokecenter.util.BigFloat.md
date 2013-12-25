@@ -87,8 +87,6 @@ Represents an arbitrary-precision binary floating-point number.
   Determines whether this object's mantissa and exponent are equal
  to those of another object and that object is a Bigfloat.
 * `static BigFloat FromBigInteger(BigInteger bigint)`<br>
-* `static BigFloat FromDecimalFraction(DecimalFraction decfrac)`<br>
-  Creates a bigfloat from an arbitrary-precision decimal fraction.
 * `static BigFloat FromDouble(double dbl)`<br>
   Creates a bigfloat from a 64-bit floating-point number.
 * `static BigFloat FromInt64(long numberValue)`<br>
@@ -305,23 +303,6 @@ Creates a bigfloat from its string representation. Note that if the
 **Parameters:**
 
 * <code>str</code> - A string object.
-
-
-**Returns:**
-
-* A BigFloat object.
-
-### FromDecimalFraction
-    public static BigFloat FromDecimalFraction(DecimalFraction decfrac)
-Creates a bigfloat from an arbitrary-precision decimal fraction.
- Note that if the bigfloat contains a negative exponent, the resulting
- value might not be exact. However, it will contain enough precision
- to accurately convert it to a 32-bit or 64-bit floating point number
- (float or double).
-
-**Parameters:**
-
-* <code>decfrac</code> - A DecimalFraction object.
 
 
 **Returns:**

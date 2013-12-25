@@ -27,8 +27,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 Contains methods useful for reading and writing strings.
 
 
-* [com.upokecenter.util.DecimalFraction](wiki/com.upokecenter.util.DecimalFraction) - 
-Represents an arbitrary-precision decimal floating-point number.
+* [com.upokecenter.util.DecimalFraction](wiki/com.upokecenter.util.DecimalFraction) - Deprecated
+Use ExtendedDecimal instead, which supports more kinds of values than DecimalFraction.
 
 
 * [com.upokecenter.util.ExtendedDecimal](wiki/com.upokecenter.util.ExtendedDecimal) - 
