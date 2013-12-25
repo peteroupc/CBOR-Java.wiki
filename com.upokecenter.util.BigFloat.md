@@ -94,6 +94,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `static BigFloat FromInt64(long numberValue)`<br>
 * `static BigFloat FromSingle(float flt)`<br>
   Creates a bigfloat from a 32-bit floating-point number.
+* `static BigFloat FromString(String str)`<br>
+  Creates a bigfloat from its string representation.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
@@ -293,11 +295,29 @@ Calculates this object's hash code.
 
 * A BigFloat object.
 
+### FromString
+    public static BigFloat FromString(String str)
+Creates a bigfloat from its string representation. Note that if the
+ bigfloat contains a negative exponent, the resulting value might
+ not be exact. However, it will contain enough precision to accurately
+ convert it to a 32-bit or 64-bit floating point number (float or double).
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+
+**Returns:**
+
+* A BigFloat object.
+
 ### FromDecimalFraction
     public static BigFloat FromDecimalFraction(DecimalFraction decfrac)
 Creates a bigfloat from an arbitrary-precision decimal fraction.
  Note that if the bigfloat contains a negative exponent, the resulting
- value might not be exact.
+ value might not be exact. However, it will contain enough precision
+ to accurately convert it to a 32-bit or 64-bit floating point number
+ (float or double).
 
 **Parameters:**
 

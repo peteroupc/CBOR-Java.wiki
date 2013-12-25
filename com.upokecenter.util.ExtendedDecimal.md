@@ -5,8 +5,13 @@
 Represents an arbitrary-precision decimal floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
  The value of the number is equal to mantissa * 10^exponent. This class
- also includes values for negative zero, not-a-number values, and
- infinity, unlike DecimalFraction.
+ also includes values for negative zero, not-a-number (NaN) values,
+ and infinity, unlike DecimalFraction. <p>Passing a signaling NaN
+ to any arithmetic operation shown here will signal the flag FlagInvalidOperation
+ and return a quiet NaN, unless noted otherwise.</p> <p>Passing a
+ quiet NaN to any arithmetic operation shown here will return a quiet
+ NaN.</p> <p>When an arithmetic operation signals the flag InvalidOperation,
+ Overflow, or DivideByZero, it will not throw an exception too.</p>
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
@@ -175,8 +180,9 @@ Represents an arbitrary-precision decimal floating-point number.
               PrecisionContext ctx)`<br>
   Multiplies by one value, and then adds another value.
 * `ExtendedDecimal MultiplyAndSubtract(ExtendedDecimal op,
-                   ExtendedDecimal augend,
+                   ExtendedDecimal subtrahend,
                    PrecisionContext ctx)`<br>
+  Multiplies by one value, and then subtracts another value.
 * `ExtendedDecimal Negate()`<br>
   Gets an object with the same value as this one, but with the sign reversed.
 * `ExtendedDecimal Negate(PrecisionContext context)`<br>
@@ -191,6 +197,9 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds the next value that is closer to the other object's value than
  this object's value.
 * `ExtendedDecimal Plus(PrecisionContext ctx)`<br>
+  Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent, and also converts negative zero to positive
+ zero.
 * `ExtendedDecimal Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
 * `ExtendedDecimal Quantize(ExtendedDecimal otherValue,
@@ -241,9 +250,13 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Subtract(ExtendedDecimal decfrac,
         PrecisionContext ctx)`<br>
   Subtracts a ExtendedDecimal object from this instance.
+* `BigFloat ToBigFloat()`<br>
+  Creates a bigfloat from this object's value.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `DecimalFraction ToDecimalFraction()`<br>
+  Converts this object to a decimal fraction, which doesn't support
+ infinity or NaN.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
@@ -378,10 +391,18 @@ Creates a decimal number from a string that represents a number. <p>
 
 ### ToDecimalFraction
     public DecimalFraction ToDecimalFraction()
+Converts this object to a decimal fraction, which doesn't support
+ infinity or NaN.
 
 **Returns:**
 
-* A DecimalFraction object.
+* A DecimalFraction object. If this object is negative zero,
+ it's converted to positive zero.
+
+
+**Throws:**
+
+* <code>This</code> - value is infinity or not-a-number.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
@@ -391,6 +412,20 @@ Converts this value to an arbitrary-precision integer. Any fractional
 **Returns:**
 
 * A BigInteger object.
+
+### ToBigFloat
+    public BigFloat ToBigFloat()
+Creates a bigfloat from this object's value. Note that if the bigfloat
+ contains a negative exponent, the resulting value might not be exact.
+
+**Returns:**
+
+* A BigFloat object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object is infinity or NaN.
 
 ### ToSingle
     public float ToSingle()
@@ -1052,15 +1087,10 @@ Finds the distance to the closest multiple of the given divisor, based
 
 **Returns:**
 
-* The distance of the closest multiple.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
-
-* <code>ArithmeticException</code> - Either the result of integer division
- (the quotient) or the remainder wouldn't fit the given precision.
+* The distance of the closest multiple. Signals FlagInvalidOperation
+ and returns NaN if the divisor is 0, or either the result of integer
+ division (the quotient) or the remainder wouldn't fit the given
+ precision.
 
 ### NextMinus
     public ExtendedDecimal NextMinus(PrecisionContext ctx)
@@ -1411,6 +1441,18 @@ Finds the sum of this object and another object. The result's exponent
 ### Quantize
     public ExtendedDecimal Quantize(BigInteger desiredExponent,
                        PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>desiredExponent</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall,
                        PrecisionContext ctx)
@@ -1631,21 +1673,25 @@ Multiplies by one value, and then adds another value.
 
 ### MultiplyAndSubtract
     public ExtendedDecimal MultiplyAndSubtract(ExtendedDecimal op,
-                                  ExtendedDecimal augend,
+                                  ExtendedDecimal subtrahend,
                                   PrecisionContext ctx)
+Multiplies by one value, and then subtracts another value.
 
 **Parameters:**
 
-* <code>op</code> - An ExtendedDecimal object.
+* <code>op</code> - The value to multiply.
 
-* <code>augend</code> - An ExtendedDecimal object.
+* <code>subtrahend</code> - The value to subtract.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* The result thisValue * multiplicand + augend.
 
 ### RoundToPrecision
     public ExtendedDecimal RoundToPrecision(PrecisionContext ctx)
@@ -1667,15 +1713,22 @@ Rounds this object's value to a given precision, using the given rounding
 
 ### Plus
     public ExtendedDecimal Plus(PrecisionContext ctx)
+Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent, and also converts negative zero to positive
+ zero.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. Can be null.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited.
 
 ### RoundToBinaryPrecision
     public ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)
