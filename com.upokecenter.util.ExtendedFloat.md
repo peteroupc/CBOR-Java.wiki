@@ -624,7 +624,7 @@ Divides this object by another binary float and returns the result.
 **Throws:**
 
 * <code>ArithmeticException</code> - The result can't be exact because it
- would have a nonterminating decimal expansion.
+ would have a nonterminating binary expansion.
 
 ### DivideToSameExponent
     public ExtendedFloat DivideToSameExponent(ExtendedFloat divisor,
@@ -782,7 +782,7 @@ Divides this ExtendedFloat object by another ExtendedFloat object.
 **Throws:**
 
 * <code>ArithmeticException</code> - Either ctx is null or ctx's precision
- is 0, and the result would have a nonterminating decimal expansion;
+ is 0, and the result would have a nonterminating binary expansion;
  or, the rounding mode is Rounding.Unnecessary and the result is not
  exact.
 
