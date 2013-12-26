@@ -7,11 +7,20 @@ Represents an arbitrary-precision decimal floating-point number.
  The value of the number is equal to mantissa * 10^exponent. This class
  also includes values for negative zero, not-a-number (NaN) values,
  and infinity, unlike DecimalFraction. <p>Passing a signaling NaN
- to any arithmetic operation shown here will signal the flag FlagInvalidOperation
+ to any arithmetic operation shown here will signal the flag FlagInvalid
  and return a quiet NaN, unless noted otherwise.</p> <p>Passing a
  quiet NaN to any arithmetic operation shown here will return a quiet
- NaN.</p> <p>When an arithmetic operation signals the flag InvalidOperation,
- Overflow, or DivideByZero, it will not throw an exception too.</p>
+ NaN, unless noted otherwise.</p> <p>Unless noted otherwise, passing
+ a null ExtendedDecimal argument to any method here will throw an exception.</p>
+ <p>When an arithmetic operation signals the flag FlagInvalid, FlagOverflow,
+ or FlagDivideByZero, it will not throw an exception too.</p> <p>An
+ ExtendedDecimal function can be serialized by one of the following
+ methods:</p> <ul> <li>Calling the toString() method, which will
+ always return distinct strings for distinct ExtendedDecimal values.</li>
+ <li>Calling the UnsignedMantissa, Exponent, and IsNegative properties,
+ and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods.
+ The return values combined will uniquely identify a particular ExtendedDecimal
+ value.</li> </ul>
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
@@ -202,6 +211,7 @@ Represents an arbitrary-precision decimal floating-point number.
  zero.
 * `ExtendedDecimal Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
+  Returns a decimal number with the same value but a new exponent.
 * `ExtendedDecimal Quantize(ExtendedDecimal otherValue,
         PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but with
@@ -228,11 +238,12 @@ Represents an arbitrary-precision decimal floating-point number.
  given rounding mode and range of exponent.
 * `ExtendedDecimal RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
-  Returns a decimal number with the same value as this object but rounded
- to a given exponent, without throwing an exception if the result overflows
- or doesn't fit the precision range.
+  Returns a decimal number with the same value as this object, and rounds
+ it to a new exponent if necessary.
 * `ExtendedDecimal RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
+  Returns a decimal number with the same value as this object but rounded
+ to an integer.
 * `ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded
  to an integer.
@@ -457,11 +468,6 @@ Creates a decimal number from a 32-bit floating-point number. This
 
 * A decimal number with the same value as "flt".
 
-
-**Throws:**
-
-* <code>ArithmeticException</code> - "flt" is infinity or not-a-number.
-
 ### FromBigInteger
     public static ExtendedDecimal FromBigInteger(BigInteger bigint)
 ### FromInt64
@@ -481,11 +487,6 @@ Creates a decimal number from a 64-bit floating-point number. This
 **Returns:**
 
 * A decimal number with the same value as "dbl"
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - "dbl" is infinity or not-a-number.
 
 ### FromBigFloat
     public static ExtendedDecimal FromBigFloat(BigFloat bigfloat)
@@ -616,15 +617,16 @@ Divides this object by another decimal number and returns the result.
 
 **Returns:**
 
-* The quotient of the two numbers.
+* The quotient of the two numbers. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - Attempted to divide by zero.
-
-* <code>ArithmeticException</code> - The result would have a nonterminating
- decimal expansion.
+* <code>ArithmeticException</code> - The result can't be exact because it
+ would have a nonterminating decimal expansion.
 
 ### DivideToSameExponent
     public ExtendedDecimal DivideToSameExponent(ExtendedDecimal divisor,
@@ -642,12 +644,13 @@ Divides this object by another decimal number and returns a result
 
 **Returns:**
 
-* The quotient of the two numbers.
+* The quotient of the two numbers. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
 
 
 **Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
@@ -665,12 +668,10 @@ Divides two ExtendedDecimal objects, and returns the integer part
 
 **Returns:**
 
-* The integer part of the quotient of the two objects.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
+* The integer part of the quotient of the two objects. Signals
+ FlagDivideByZero and returns infinity if the divisor is 0 and the
+ dividend is nonzero. Signals FlagInvalid and returns NaN if the divisor
+ and the dividend are 0.
 
 ### Reduce
     public ExtendedDecimal Reduce(PrecisionContext ctx)
@@ -743,19 +744,49 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Returns:**
 
-* The quotient of the two objects.
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0. Signals FlagInvalid and returns NaN if the context defines
+ an exponent range and the desired exponent is outside that range.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - Attempted to divide by zero.
-
-* <code>ArithmeticException</code> - The desired exponent is outside of
- the valid range of the precision context, if it defines an exponent
- range.
-
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
+
+### Divide
+    public ExtendedDecimal Divide(ExtendedDecimal divisor,
+                     PrecisionContext ctx)
+Divides this ExtendedDecimal object by another ExtendedDecimal
+ object. The preferred exponent for the result is this object's exponent
+ minus the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Either ctx is null or ctx's precision
+ is 0, and the result would have a nonterminating decimal expansion;
+ or, the rounding mode is Rounding.Unnecessary and the result is not
+ exact.
 
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
@@ -778,12 +809,13 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Returns:**
 
-* The quotient of the two objects.
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
 
 
 **Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
@@ -813,16 +845,14 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Returns:**
 
-* The quotient of the two objects.
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0. Signals FlagInvalid and returns NaN if the context defines
+ an exponent range and the desired exponent is outside that range.
 
 
 **Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
-
-* <code>ArithmeticException</code> - The desired exponent is outside of
- the valid range of the precision context, if it defines an exponent
- range.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
@@ -848,12 +878,13 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 **Returns:**
 
-* The quotient of the two objects.
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
 
 
 **Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 * <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
  and the result is not exact.
@@ -1023,12 +1054,8 @@ Divides this object by another object, and returns the integer part
 * The integer part of the quotient of the two objects. The exponent
  will be set to 0. Signals FlagDivideByZero and returns infinity if
  the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
- and returns NaN if the divisor and the dividend are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The result doesn't fit the given precision.
+ and returns NaN if the divisor and the dividend are 0, or if the result
+ doesn't fit the given precision.
 
 ### Remainder
     public ExtendedDecimal Remainder(ExtendedDecimal divisor,
@@ -1156,37 +1183,6 @@ Finds the next value that is closer to the other object's value than
 
 * <code>IllegalArgumentException</code> - "ctx" is null, the precision
  is 0, or "ctx" has an unlimited exponent range.
-
-### Divide
-    public ExtendedDecimal Divide(ExtendedDecimal divisor,
-                     PrecisionContext ctx)
-Divides this ExtendedDecimal object by another ExtendedDecimal
- object. The preferred exponent for the result is this object's exponent
- minus the divisor's exponent.
-
-**Parameters:**
-
-* <code>divisor</code> - The divisor.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true, will
- also store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
-
-
-**Returns:**
-
-* The quotient of the two objects
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - Attempted to divide by zero.
-
-* <code>ArithmeticException</code> - Either ctx is null or ctx's precision
- is 0, and the result would have a nonterminating decimal expansion;
- or, the rounding mode is Rounding.Unnecessary and the result is not
- exact.
 
 ### Max
     public static ExtendedDecimal Max(ExtendedDecimal first,
@@ -1433,17 +1429,31 @@ Finds the sum of this object and another object. The result's exponent
 ### Quantize
     public ExtendedDecimal Quantize(BigInteger desiredExponent,
                        PrecisionContext ctx)
+Returns a decimal number with the same value but a new exponent.
 
 **Parameters:**
 
-* <code>desiredExponent</code> - A BigInteger object.
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>desiredExponent</code> - The desired exponent of the result. This
+ is the number of fractional digits in the result, expressed as a negative
+ number. Can also be positive, which eliminates lower-order places
+ from the number. For example, -3 means round to the thousandth (10^-3,
+ 0.0001), and 3 means round to the thousand (10^3, 1000). A value of
+ 0 rounds the number to an integer.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* A decimal number with the same value as this object but with
+ the exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the rounded result can't fit the given precision,
+ or if the context defines an exponent range and the given exponent
+ is outside that range.
 
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall,
@@ -1458,22 +1468,21 @@ Returns a decimal number with the same value but a new exponent.
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-* <code>desiredExponentSmall</code> - A 32-bit signed integer.
+* <code>desiredExponentSmall</code> - The desired exponent of the result.
+ This is the number of fractional digits in the result, expressed as
+ a negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 
 **Returns:**
 
 * A decimal number with the same value as this object but with
- the exponent changed.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding
-
-* <code>IllegalArgumentException</code> - The exponent is outside of the
- valid range of the precision context, if it defines an exponent range.
+ the exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the rounded result can't fit the given precision,
+ or if the context defines an exponent range and the given exponent
+ is outside that range.
 
 ### Quantize
     public ExtendedDecimal Quantize(ExtendedDecimal otherValue,
@@ -1484,7 +1493,12 @@ Returns a decimal number with the same value as this object but with
 **Parameters:**
 
 * <code>otherValue</code> - A decimal number containing the desired exponent
- of the result. The mantissa is ignored.
+ of the result. The mantissa is ignored. The exponent is the number
+ of fractional digits in the result, expressed as a negative number.
+ Can also be positive, which eliminates lower-order places from the
+ number. For example, -3 means round to the thousandth (10^-3, 0.0001),
+ and 3 means round to the thousand (10^3, 1000). A value of 0 rounds the
+ number to an integer.
 
 * <code>ctx</code> - A precision context to control precision and rounding
  of the result. If HasFlags of the context is true, will also store the
@@ -1496,17 +1510,11 @@ Returns a decimal number with the same value as this object but with
 **Returns:**
 
 * A decimal number with the same value as this object but with
- the exponent changed.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding.
-
-* <code>IllegalArgumentException</code> - The new exponent is outside of
- the valid range of the precision context, if it defines an exponent
- range.
+ the exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent is outside of the valid range of the precision context, if
+ it defines an exponent range.
 
 ### RoundToIntegralExact
     public ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)
@@ -1525,17 +1533,11 @@ Returns a decimal number with the same value as this object but rounded
 **Returns:**
 
 * A decimal number with the same value as this object but rounded
- to an integer.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding.
-
-* <code>IllegalArgumentException</code> - The new exponent must be changed
- to 0 when rounding and 0 is outside of the valid range of the precision
- context, if it defines an exponent range.
+ to an integer. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent must be changed to 0 when rounding and 0 is outside of the valid
+ range of the precision context, if it defines an exponent range.
 
 ### RoundToIntegralNoRoundedFlag
     public ExtendedDecimal RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
@@ -1556,39 +1558,43 @@ Returns a decimal number with the same value as this object but rounded
 **Returns:**
 
 * A decimal number with the same value as this object but rounded
- to an integer.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding.
-
-* <code>IllegalArgumentException</code> - The new exponent must be changed
- to 0 when rounding and 0 is outside of the valid range of the precision
- context, if it defines an exponent range.
+ to an integer. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent must be changed to 0 when rounding and 0 is outside of the valid
+ range of the precision context, if it defines an exponent range.
 
 ### RoundToExponentExact
     public ExtendedDecimal RoundToExponentExact(BigInteger exponent,
                                    PrecisionContext ctx)
+Returns a decimal number with the same value as this object but rounded
+ to an integer.
 
 **Parameters:**
 
-* <code>exponent</code> - A BigInteger object.
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>exponent</code> - A BigInteger object.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* A decimal number with the same value as this object but rounded
+ to an integer. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent is outside of the valid range of the precision context, if
+ it defines an exponent range.
 
 ### RoundToExponent
     public ExtendedDecimal RoundToExponent(BigInteger exponent,
                               PrecisionContext ctx)
-Returns a decimal number with the same value as this object but rounded
- to a given exponent, without throwing an exception if the result overflows
- or doesn't fit the precision range.
+Returns a decimal number with the same value as this object, and rounds
+ it to a new exponent if necessary.
 
 **Parameters:**
 
@@ -1610,14 +1616,10 @@ Returns a decimal number with the same value as this object but rounded
 
 * A decimal number rounded to the closest value representable
  in the given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The new exponent must be changed
- when rounding and the new exponent is outside of the valid range of
- the precision context, if it defines an exponent range.
+ additional digits are discarded to make it fit. Signals FlagInvalid
+ and returns NaN if the new exponent must be changed when rounding and
+ the new exponent is outside of the valid range of the precision context,
+ if it defines an exponent range.
 
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal op,
