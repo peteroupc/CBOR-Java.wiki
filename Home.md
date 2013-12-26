@@ -5,8 +5,8 @@ Contains methods for reading and writing objects represented in
  BEncode, a serialization format used in the BitTorrent protocol.
 
 
-* [com.upokecenter.util.BigFloat](wiki/com.upokecenter.util.BigFloat) - 
-Represents an arbitrary-precision binary floating-point number.
+* [com.upokecenter.util.BigFloat](wiki/com.upokecenter.util.BigFloat) - Deprecated
+Use ExtendedFloat instead, which supports more kinds of values than BigFloat.
 
 
 * [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) - 
@@ -33,6 +33,10 @@ Use ExtendedDecimal instead, which supports more kinds of values than DecimalFra
 
 * [com.upokecenter.util.ExtendedDecimal](wiki/com.upokecenter.util.ExtendedDecimal) - 
 Represents an arbitrary-precision decimal floating-point number.
+
+
+* [com.upokecenter.util.ExtendedFloat](wiki/com.upokecenter.util.ExtendedFloat) - 
+Represents an arbitrary-precision binary floating-point number.
 
 
 * [com.upokecenter.util.PrecisionContext](wiki/com.upokecenter.util.PrecisionContext) - 

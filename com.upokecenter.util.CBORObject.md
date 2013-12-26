@@ -35,9 +35,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
   Finds the sum of two CBOR number objects.
-* `BigFloat AsBigFloat()`<br>
-  Converts this object to an arbitrary-precision binary floating
- point number.
 * `BigInteger AsBigInteger()`<br>
   Converts this object to an arbitrary-precision integer.
 * `boolean AsBoolean()`<br>
@@ -49,6 +46,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to a 64-bit floating point number.
 * `ExtendedDecimal AsExtendedDecimal()`<br>
   Converts this object to a decimal fraction.
+* `ExtendedFloat AsExtendedFloat()`<br>
+  Converts this object to an arbitrary-precision binary floating
+ point number.
 * `short AsInt16()`<br>
   Converts this object to a 16-bit signed integer.
 * `int AsInt32()`<br>
@@ -74,9 +74,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject FromJSONString(String str)`<br>
   Generates a CBOR object from a string in JavaScript Object Notation
  (JSON) format.
-* `static CBORObject FromObject(BigFloat bigValue)`<br>
-  Generates a CBOR object from an arbitrary-precision binary floating-point
- number.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
   Generates a CBOR object from an arbitrary-precision integer.
 * `static CBORObject FromObject(boolean value)`<br>
@@ -95,6 +92,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from a 64-bit floating-point number.
 * `static CBORObject FromObject(ExtendedDecimal decfrac)`<br>
   Generates a CBOR object from a decimal fraction.
+* `static CBORObject FromObject(ExtendedFloat bigValue)`<br>
+  Generates a CBOR object from an arbitrary-precision binary floating-point
+ number.
 * `static CBORObject FromObject(float value)`<br>
   Generates a CBOR object from a 32-bit floating-point number.
 * `static CBORObject FromObject(int value)`<br>
@@ -204,9 +204,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to a JSON string.
 * `String toString()`<br>
   Returns this CBOR object in string form.
-* `static void Write(BigFloat bignum,
-     OutputStream stream)`<br>
-  Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(BigInteger bigint,
      OutputStream stream)`<br>
   Writes a big integer in CBOR format to a data stream.
@@ -226,6 +223,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
      OutputStream stream)`<br>
   Writes a 64-bit floating-point number in CBOR format to a data stream.
 * `static void Write(ExtendedDecimal bignum,
+     OutputStream stream)`<br>
+  Writes a bigfloat in CBOR format to a data stream.
+* `static void Write(ExtendedFloat bignum,
      OutputStream stream)`<br>
   Writes a bigfloat in CBOR format to a data stream.
 * `static void Write(float value,
@@ -570,7 +570,7 @@ Adds a new object to this map.
 
 **Parameters:**
 
-* <code>key</code> - Astring representing the key.
+* <code>key</code> - A string representing the key.
 
 * <code>value</code> - A CBOR object representing the value.
 
@@ -675,8 +675,8 @@ Converts this object to a decimal fraction.
 * <code>IllegalStateException</code> - This object's type is
  not a number type.
 
-### AsBigFloat
-    public BigFloat AsBigFloat()
+### AsExtendedFloat
+    public ExtendedFloat AsExtendedFloat()
 Converts this object to an arbitrary-precision binary floating
  point number.
 
@@ -861,7 +861,7 @@ Writes a string in CBOR format to a data stream.
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(BigFloat bignum,
+    public static void Write(ExtendedFloat bignum,
          OutputStream stream)
                   throws IOException
 Writes a bigfloat in CBOR format to a data stream.
@@ -870,7 +870,7 @@ Writes a bigfloat in CBOR format to a data stream.
 
 * <code>stream</code> - InputStream to write to.
 
-* <code>bignum</code> - A BigFloat object.
+* <code>bignum</code> - An ExtendedFloat object.
 
 
 **Throws:**
@@ -1315,7 +1315,7 @@ Generates a CBOR object from an arbitrary-precision integer.
 * A CBOR number object.
 
 ### FromObject
-    public static CBORObject FromObject(BigFloat bigValue)
+    public static CBORObject FromObject(ExtendedFloat bigValue)
 Generates a CBOR object from an arbitrary-precision binary floating-point
  number.
 

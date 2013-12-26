@@ -1,232 +1,239 @@
 # com.upokecenter.util.BigFloat
 
-    public final class BigFloat extends Object implements Comparable<BigFloat>
+    @Deprecated public final class BigFloat extends Object implements Comparable<BigFloat>
 
-Represents an arbitrary-precision binary floating-point number.
- Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number is equal to mantissa * 2^exponent.
+<strong>Deprecated.</strong>&nbsp;
+<div class="block"><i>Use ExtendedFloat instead, which supports more kinds of values than BigFloat.</i></div>
+
 ## Fields
 
 * `static BigFloat One`<br>
-  Represents the number 1.
+  Deprecated.  Represents the number 1.
 * `static BigFloat Ten`<br>
-  Represents the number 10.
+  Deprecated.  Represents the number 10.
 * `static BigFloat Zero`<br>
-  Represents the number 0.
+  Deprecated.  Represents the number 0.
 
 ## Constructors
 
 * `BigFloat(BigInteger mantissa,
         BigInteger exponent)`<br>
-  Creates a bigfloat with the value exponent*2^mantissa.
+  Deprecated.  Creates a bigfloat with the value exponent*2^mantissa.
 
 ## Methods
 
 * `BigFloat Abs()`<br>
-  Gets the absolute value of this object.
+  Deprecated.  Gets the absolute value of this object.
 * `BigFloat Abs(PrecisionContext context)`<br>
-  Finds the absolute value of this object (if it's negative, it becomes
+  Deprecated.  Finds the absolute value of this object (if it's negative, it becomes
  positive).
 * `BigFloat Add(BigFloat decfrac)`<br>
-  Adds this object and another bigfloat and returns the result.
+  Deprecated.  Adds this object and another bigfloat and returns the result.
 * `BigFloat Add(BigFloat decfrac,
    PrecisionContext ctx)`<br>
-  Finds the sum of this object and another object.
+  Deprecated.  Finds the sum of this object and another object.
 * `int compareTo(BigFloat other)`<br>
-  Compares the mathematical values of this object and another object.
+  Deprecated.  Compares the mathematical values of this object and another object.
 * `BigFloat CompareToSignal(BigFloat other,
                PrecisionContext ctx)`<br>
-  Compares a BigFloat object with this instance.
+  Deprecated.  Compares a BigFloat object with this instance.
 * `BigFloat CompareToWithContext(BigFloat other,
                     PrecisionContext ctx)`<br>
-  Compares a BigFloat object with this instance.
+  Deprecated.  Compares a BigFloat object with this instance.
 * `BigFloat Divide(BigFloat divisor)`<br>
-  Divides this object by another bigfloat and returns the result.
+  Deprecated.  Divides this object by another bigfloat and returns the result.
 * `BigFloat Divide(BigFloat divisor,
       PrecisionContext ctx)`<br>
-  Divides this BigFloat object by another BigFloat object.
+  Deprecated.  Divides this BigFloat object by another BigFloat object.
 * `BigFloat DivideToExponent(BigFloat divisor,
                 BigInteger exponent,
                 PrecisionContext ctx)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
+  Deprecated.  Divides two BigFloat objects, and gives a particular exponent to
  the result.
 * `BigFloat DivideToExponent(BigFloat divisor,
                 BigInteger desiredExponent,
                 Rounding rounding)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
+  Deprecated.  Divides two BigFloat objects, and gives a particular exponent to
  the result.
 * `BigFloat DivideToExponent(BigFloat divisor,
                 long desiredExponentSmall,
                 PrecisionContext ctx)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
+  Deprecated.  Divides two BigFloat objects, and gives a particular exponent to
  the result.
 * `BigFloat DivideToExponent(BigFloat divisor,
                 long desiredExponentSmall,
                 Rounding rounding)`<br>
-  Divides two BigFloat objects, and gives a particular exponent to
+  Deprecated.  Divides two BigFloat objects, and gives a particular exponent to
  the result.
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor)`<br>
-  Divides two BigFloat objects, and returns the integer part of the
+  Deprecated.  Divides two BigFloat objects, and returns the integer part of the
  result, rounded down, with the preferred exponent set to this value's
  exponent minus the divisor's exponent.
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor,
                            PrecisionContext ctx)`<br>
-  Divides this object by another object, and returns the integer part
+  Deprecated.  Divides this object by another object, and returns the integer part
  of the result, with the preferred exponent set to this value's exponent
  minus the divisor's exponent.
 * `BigFloat DivideToIntegerZeroScale(BigFloat divisor,
                         PrecisionContext ctx)`<br>
-  Divides this object by another object, and returns the integer part
+  Deprecated.  Divides this object by another object, and returns the integer part
  of the result, with the exponent set to 0.
 * `BigFloat DivideToSameExponent(BigFloat divisor,
                     Rounding rounding)`<br>
-  Divides this object by another bigfloat and returns a result with
+  Deprecated.  Divides this object by another bigfloat and returns a result with
  the same exponent as this object (the dividend).
 * `boolean equals(BigFloat other)`<br>
+  Deprecated. 
 * `boolean equals(Object obj)`<br>
-  Determines whether this object's mantissa and exponent are equal
+  Deprecated.  Determines whether this object's mantissa and exponent are equal
  to those of another object and that object is a Bigfloat.
 * `static BigFloat FromBigInteger(BigInteger bigint)`<br>
+  Deprecated. 
 * `static BigFloat FromDouble(double dbl)`<br>
-  Creates a bigfloat from a 64-bit floating-point number.
+  Deprecated.  Creates a bigfloat from a 64-bit floating-point number.
+* `static BigFloat FromExtendedFloat(ExtendedFloat ef)`<br>
+  Deprecated. 
 * `static BigFloat FromInt64(long numberValue)`<br>
+  Deprecated. 
 * `static BigFloat FromSingle(float flt)`<br>
-  Creates a bigfloat from a 32-bit floating-point number.
+  Deprecated.  Creates a bigfloat from a 32-bit floating-point number.
 * `static BigFloat FromString(String str)`<br>
-  Creates a bigfloat from its string representation.
+  Deprecated.  Creates a bigfloat from its string representation.
 * `BigInteger getExponent()`<br>
-  Gets this object's exponent.
+  Deprecated.  Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
-  Gets this object's unscaled value.
+  Deprecated.  Gets this object's unscaled value.
 * `int hashCode()`<br>
-  Calculates this object's hash code.
+  Deprecated.  Calculates this object's hash code.
 * `boolean isZero()`<br>
-  Gets whether this object's value equals 0.
+  Deprecated.  Gets whether this object's value equals 0.
 * `static BigFloat Max(BigFloat first,
    BigFloat second)`<br>
-  Gets the greater value between two bigfloats.
+  Deprecated.  Gets the greater value between two bigfloats.
 * `static BigFloat MaxMagnitude(BigFloat first,
             BigFloat second)`<br>
-  Gets the greater value between two values, ignoring their signs.
+  Deprecated.  Gets the greater value between two values, ignoring their signs.
 * `static BigFloat Min(BigFloat first,
    BigFloat second)`<br>
-  Gets the lesser value between two bigfloats.
+  Deprecated.  Gets the lesser value between two bigfloats.
 * `static BigFloat MinMagnitude(BigFloat first,
             BigFloat second)`<br>
-  Gets the lesser value between two values, ignoring their signs.
+  Deprecated.  Gets the lesser value between two values, ignoring their signs.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
-  Multiplies two bigfloats.
+  Deprecated.  Multiplies two bigfloats.
 * `BigFloat Multiply(BigFloat op,
         PrecisionContext ctx)`<br>
-  Multiplies two bigfloats.
+  Deprecated.  Multiplies two bigfloats.
 * `BigFloat MultiplyAndAdd(BigFloat multiplicand,
               BigFloat augend)`<br>
-  Multiplies by one bigfloat, and then adds another bigfloat.
+  Deprecated.  Multiplies by one bigfloat, and then adds another bigfloat.
 * `BigFloat MultiplyAndAdd(BigFloat op,
               BigFloat augend,
               PrecisionContext ctx)`<br>
-  Multiplies by one value, and then adds another value.
+  Deprecated.  Multiplies by one value, and then adds another value.
 * `BigFloat Negate()`<br>
-  Gets an object with the same value as this one, but with the sign reversed.
+  Deprecated.  Gets an object with the same value as this one, but with the sign reversed.
 * `BigFloat Negate(PrecisionContext context)`<br>
-  Returns a bigfloat with the same value as this object but with the sign
+  Deprecated.  Returns a bigfloat with the same value as this object but with the sign
  reversed.
 * `BigFloat NextMinus(PrecisionContext ctx)`<br>
-  Finds the largest value that's smaller than the given value.
+  Deprecated.  Finds the largest value that's smaller than the given value.
 * `BigFloat NextPlus(PrecisionContext ctx)`<br>
-  Finds the smallest value that's greater than the given value.
+  Deprecated.  Finds the smallest value that's greater than the given value.
 * `BigFloat NextToward(BigFloat otherValue,
           PrecisionContext ctx)`<br>
-  Finds the next value that is closer to the other object's value than
+  Deprecated.  Finds the next value that is closer to the other object's value than
  this object's value.
 * `BigFloat Quantize(BigFloat otherValue,
         PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value as this object but with the same
+  Deprecated.  Returns a bigfloat with the same value as this object but with the same
  exponent as another bigfloat.
 * `BigFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value but a new exponent.
+  Deprecated.  Returns a bigfloat with the same value but a new exponent.
 * `BigFloat Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value but a new exponent.
+  Deprecated.  Returns a bigfloat with the same value but a new exponent.
 * `BigFloat Reduce(PrecisionContext ctx)`<br>
-  Removes trailing zeros from this object's mantissa.
+  Deprecated.  Removes trailing zeros from this object's mantissa.
 * `BigFloat Remainder(BigFloat divisor,
          PrecisionContext ctx)`<br>
-  Finds the remainder that results when dividing two BigFloat objects.
+  Deprecated.  Finds the remainder that results when dividing two BigFloat objects.
 * `BigFloat RemainderNaturalScale(BigFloat divisor)`<br>
+  Deprecated. 
 * `BigFloat RemainderNaturalScale(BigFloat divisor,
                      PrecisionContext ctx)`<br>
+  Deprecated. 
 * `BigFloat RemainderNear(BigFloat divisor,
              PrecisionContext ctx)`<br>
-  Finds the distance to the closest multiple of the given divisor, based
+  Deprecated.  Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
  value.
 * `BigFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
-  Rounds this object's value to a given maximum bit length, using the
+  Deprecated.  Rounds this object's value to a given maximum bit length, using the
  given rounding mode and range of exponent.
 * `BigFloat RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value as this object but rounded to
+  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
  a given exponent, without throwing an exception if the result overflows
  or doesn't fit the precision range.
 * `BigFloat RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value as this object but rounded to
+  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
  a given exponent.
 * `BigFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value as this object but rounded to
+  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
  an integer.
 * `BigFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
-  Returns a bigfloat with the same value as this object but rounded to
+  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
  an integer, without adding the FlagInexact or FlagRounded flags.
 * `BigFloat RoundToPrecision(PrecisionContext ctx)`<br>
-  Rounds this object's value to a given precision, using the given rounding
+  Deprecated.  Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent.
 * `int signum()`<br>
-  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+  Deprecated.  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `BigFloat Subtract(BigFloat decfrac)`<br>
-  Subtracts a BigFloat object from this instance and returns the result.
+  Deprecated.  Subtracts a BigFloat object from this instance and returns the result.
 * `BigFloat Subtract(BigFloat decfrac,
         PrecisionContext ctx)`<br>
-  Subtracts a BigFloat object from this instance.
+  Deprecated.  Subtracts a BigFloat object from this instance.
 * `BigInteger ToBigInteger()`<br>
-  Converts this value to an arbitrary-precision integer.
+  Deprecated.  Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
-  Converts this value to a 64-bit floating-point number.
+  Deprecated.  Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
-  Same as toString(), except that when an exponent is used it will be
+  Deprecated.  Same as toString(), except that when an exponent is used it will be
  a multiple of 3.
 * `String ToPlainString()`<br>
-  Converts this value to a string, but without an exponent part.
+  Deprecated.  Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
-  Converts this value to a 32-bit floating-point number.
+  Deprecated.  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
-  Converts this value to a string.The format of the return value is exactly
+  Deprecated.  Converts this value to a string.The format of the return value is exactly
  the same as that of the java.math.BigDecimal.toString() method.
 
 ## Field Details
 
 ### One
     public static final BigFloat One
-Represents the number 1.
+<span class="strong">Deprecated.</span>&nbsp;
 ### Zero
     public static final BigFloat Zero
-Represents the number 0.
+<span class="strong">Deprecated.</span>&nbsp;
 ### Ten
     public static final BigFloat Ten
-Represents the number 10.
+<span class="strong">Deprecated.</span>&nbsp;
 ## Method Details
 
 ### getExponent
     public BigInteger getExponent()
-Gets this object's exponent. This object's value will be an integer
- if the exponent is positive or zero.
+<span class="strong">Deprecated.</span>&nbsp;
 ### getMantissa
     public BigInteger getMantissa()
-Gets this object's unscaled value.
+<span class="strong">Deprecated.</span>&nbsp;
 ### equals
     public boolean equals(BigFloat other)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -239,8 +246,7 @@ Gets this object's unscaled value.
 
 ### equals
     public boolean equals(Object obj)
-Determines whether this object's mantissa and exponent are equal
- to those of another object and that object is a Bigfloat.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Overrides:**
 
@@ -258,7 +264,7 @@ Determines whether this object's mantissa and exponent are equal
 
 ### hashCode
     public int hashCode()
-Calculates this object's hash code.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Overrides:**
 
@@ -271,6 +277,7 @@ Calculates this object's hash code.
 
 ### FromBigInteger
     public static BigFloat FromBigInteger(BigInteger bigint)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -283,6 +290,7 @@ Calculates this object's hash code.
 
 ### FromInt64
     public static BigFloat FromInt64(long numberValue)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -293,12 +301,12 @@ Calculates this object's hash code.
 
 * A BigFloat object.
 
+### FromExtendedFloat
+    public static BigFloat FromExtendedFloat(ExtendedFloat ef)
+<span class="strong">Deprecated.</span>&nbsp;
 ### FromString
     public static BigFloat FromString(String str)
-Creates a bigfloat from its string representation. Note that if the
- bigfloat contains a negative exponent, the resulting value might
- not be exact. However, it will contain enough precision to accurately
- convert it to a 32-bit or 64-bit floating point number (float or double).
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -311,7 +319,7 @@ Creates a bigfloat from its string representation. Note that if the
 
 ### FromSingle
     public static BigFloat FromSingle(float flt)
-Creates a bigfloat from a 32-bit floating-point number.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -329,7 +337,7 @@ Creates a bigfloat from a 32-bit floating-point number.
 
 ### FromDouble
     public static BigFloat FromDouble(double dbl)
-Creates a bigfloat from a 64-bit floating-point number.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -347,8 +355,7 @@ Creates a bigfloat from a 64-bit floating-point number.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
-Converts this value to an arbitrary-precision integer. Any fractional
- part in this value will be discarded when converting to a big integer.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -356,8 +363,7 @@ Converts this value to an arbitrary-precision integer. Any fractional
 
 ### ToSingle
     public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -367,8 +373,7 @@ Converts this value to a 32-bit floating-point number. The half-even
 
 ### ToDouble
     public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -378,8 +383,7 @@ Converts this value to a 64-bit floating-point number. The half-even
 
 ### toString
     public String toString()
-Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Overrides:**
 
@@ -392,9 +396,7 @@ Converts this value to a string.The format of the return value is exactly
 
 ### ToEngineeringString
     public String ToEngineeringString()
-Same as toString(), except that when an exponent is used it will be
- a multiple of 3. The format of the return value follows the format of
- the java.math.BigDecimal.toEngineeringString() method.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -402,9 +404,7 @@ Same as toString(), except that when an exponent is used it will be
 
 ### ToPlainString
     public String ToPlainString()
-Converts this value to a string, but without an exponent part. The
- format of the return value follows the format of the java.math.BigDecimal.toPlainString()
- method.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -412,13 +412,13 @@ Converts this value to a string, but without an exponent part. The
 
 ### signum
     public int signum()
-Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+<span class="strong">Deprecated.</span>&nbsp;
 ### isZero
     public boolean isZero()
-Gets whether this object's value equals 0.
+<span class="strong">Deprecated.</span>&nbsp;
 ### Abs
     public BigFloat Abs()
-Gets the absolute value of this object.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -426,7 +426,7 @@ Gets the absolute value of this object.
 
 ### Negate
     public BigFloat Negate()
-Gets an object with the same value as this one, but with the sign reversed.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -434,8 +434,7 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 ### Divide
     public BigFloat Divide(BigFloat divisor)
-Divides this object by another bigfloat and returns the result. When
- possible, the result will be exact.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -457,8 +456,7 @@ Divides this object by another bigfloat and returns the result. When
 ### DivideToSameExponent
     public BigFloat DivideToSameExponent(BigFloat divisor,
                             Rounding rounding)
-Divides this object by another bigfloat and returns a result with
- the same exponent as this object (the dividend).
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -482,9 +480,7 @@ Divides this object by another bigfloat and returns a result with
 
 ### DivideToIntegerNaturalScale
     public BigFloat DivideToIntegerNaturalScale(BigFloat divisor)
-Divides two BigFloat objects, and returns the integer part of the
- result, rounded down, with the preferred exponent set to this value's
- exponent minus the divisor's exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -502,8 +498,7 @@ Divides two BigFloat objects, and returns the integer part of the
 
 ### Reduce
     public BigFloat Reduce(PrecisionContext ctx)
-Removes trailing zeros from this object's mantissa. For example,
- 1.000 becomes 1.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -523,6 +518,7 @@ Removes trailing zeros from this object's mantissa. For example,
 
 ### RemainderNaturalScale
     public BigFloat RemainderNaturalScale(BigFloat divisor)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -536,6 +532,7 @@ Removes trailing zeros from this object's mantissa. For example,
 ### RemainderNaturalScale
     public BigFloat RemainderNaturalScale(BigFloat divisor,
                              PrecisionContext ctx)
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -552,8 +549,7 @@ Removes trailing zeros from this object's mantissa. For example,
     public BigFloat DivideToExponent(BigFloat divisor,
                         long desiredExponentSmall,
                         PrecisionContext ctx)
-Divides two BigFloat objects, and gives a particular exponent to
- the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -591,8 +587,7 @@ Divides two BigFloat objects, and gives a particular exponent to
     public BigFloat DivideToExponent(BigFloat divisor,
                         long desiredExponentSmall,
                         Rounding rounding)
-Divides two BigFloat objects, and gives a particular exponent to
- the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -622,8 +617,7 @@ Divides two BigFloat objects, and gives a particular exponent to
     public BigFloat DivideToExponent(BigFloat divisor,
                         BigInteger exponent,
                         PrecisionContext ctx)
-Divides two BigFloat objects, and gives a particular exponent to
- the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -661,8 +655,7 @@ Divides two BigFloat objects, and gives a particular exponent to
     public BigFloat DivideToExponent(BigFloat divisor,
                         BigInteger desiredExponent,
                         Rounding rounding)
-Divides two BigFloat objects, and gives a particular exponent to
- the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -690,8 +683,7 @@ Divides two BigFloat objects, and gives a particular exponent to
 
 ### Abs
     public BigFloat Abs(PrecisionContext context)
-Finds the absolute value of this object (if it's negative, it becomes
- positive).
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -707,8 +699,7 @@ Finds the absolute value of this object (if it's negative, it becomes
 
 ### Negate
     public BigFloat Negate(PrecisionContext context)
-Returns a bigfloat with the same value as this object but with the sign
- reversed.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -724,7 +715,7 @@ Returns a bigfloat with the same value as this object but with the sign
 
 ### Add
     public BigFloat Add(BigFloat decfrac)
-Adds this object and another bigfloat and returns the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -737,7 +728,7 @@ Adds this object and another bigfloat and returns the result.
 
 ### Subtract
     public BigFloat Subtract(BigFloat decfrac)
-Subtracts a BigFloat object from this instance and returns the result.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -751,7 +742,7 @@ Subtracts a BigFloat object from this instance and returns the result.
 ### Subtract
     public BigFloat Subtract(BigFloat decfrac,
                 PrecisionContext ctx)
-Subtracts a BigFloat object from this instance.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -771,8 +762,7 @@ Subtracts a BigFloat object from this instance.
 
 ### Multiply
     public BigFloat Multiply(BigFloat decfrac)
-Multiplies two bigfloats. The resulting scale will be the sum of the
- scales of the two bigfloats.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -788,7 +778,7 @@ Multiplies two bigfloats. The resulting scale will be the sum of the
 ### MultiplyAndAdd
     public BigFloat MultiplyAndAdd(BigFloat multiplicand,
                       BigFloat augend)
-Multiplies by one bigfloat, and then adds another bigfloat.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -804,9 +794,7 @@ Multiplies by one bigfloat, and then adds another bigfloat.
 ### DivideToIntegerNaturalScale
     public BigFloat DivideToIntegerNaturalScale(BigFloat divisor,
                                    PrecisionContext ctx)
-Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -836,8 +824,7 @@ Divides this object by another object, and returns the integer part
 ### DivideToIntegerZeroScale
     public BigFloat DivideToIntegerZeroScale(BigFloat divisor,
                                 PrecisionContext ctx)
-Divides this object by another object, and returns the integer part
- of the result, with the exponent set to 0.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -864,10 +851,7 @@ Divides this object by another object, and returns the integer part
 ### Remainder
     public BigFloat Remainder(BigFloat divisor,
                  PrecisionContext ctx)
-Finds the remainder that results when dividing two BigFloat objects.
- The remainder is the value that remains when the absolute value of
- this object is divided by the absolute value of the other object; the
- remainder has the same sign (positive or negative) as this object.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -894,21 +878,7 @@ Finds the remainder that results when dividing two BigFloat objects.
 ### RemainderNear
     public BigFloat RemainderNear(BigFloat divisor,
                      PrecisionContext ctx)
-Finds the distance to the closest multiple of the given divisor, based
- on the result of dividing this object's value by another object's
- value. <ul> <li> If this and the other object divide evenly, the result
- is 0.</li> <li>If the remainder's absolute value is less than half
- of the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple.</li> <li>If
- the remainder's absolute value is more than half of the divisor's
- absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple.</li> <li>If the remainder's
- absolute value is exactly half of the divisor's absolute value, the
- result has the opposite sign of this object if the quotient, rounded
- down, is odd, and has the same sign as this object if the quotient, rounded
- down, is even, and the result's absolute value is half of the divisor's
- absolute value.</li> </ul> This function is also known as the "IEEE
- Remainder" function.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -935,7 +905,7 @@ Finds the distance to the closest multiple of the given divisor, based
 
 ### NextMinus
     public BigFloat NextMinus(PrecisionContext ctx)
-Finds the largest value that's smaller than the given value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -958,7 +928,7 @@ Finds the largest value that's smaller than the given value.
 
 ### NextPlus
     public BigFloat NextPlus(PrecisionContext ctx)
-Finds the smallest value that's greater than the given value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -982,8 +952,7 @@ Finds the smallest value that's greater than the given value.
 ### NextToward
     public BigFloat NextToward(BigFloat otherValue,
                   PrecisionContext ctx)
-Finds the next value that is closer to the other object's value than
- this object's value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1010,9 +979,7 @@ Finds the next value that is closer to the other object's value than
 ### Divide
     public BigFloat Divide(BigFloat divisor,
               PrecisionContext ctx)
-Divides this BigFloat object by another BigFloat object. The preferred
- exponent for the result is this object's exponent minus the divisor's
- exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1043,7 +1010,7 @@ Divides this BigFloat object by another BigFloat object. The preferred
 ### Max
     public static BigFloat Max(BigFloat first,
            BigFloat second)
-Gets the greater value between two bigfloats.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1059,7 +1026,7 @@ Gets the greater value between two bigfloats.
 ### Min
     public static BigFloat Min(BigFloat first,
            BigFloat second)
-Gets the lesser value between two bigfloats.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1075,8 +1042,7 @@ Gets the lesser value between two bigfloats.
 ### MaxMagnitude
     public static BigFloat MaxMagnitude(BigFloat first,
                     BigFloat second)
-Gets the greater value between two values, ignoring their signs.
- If the absolute values are equal, has the same effect as Max.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1092,8 +1058,7 @@ Gets the greater value between two values, ignoring their signs.
 ### MinMagnitude
     public static BigFloat MinMagnitude(BigFloat first,
                     BigFloat second)
-Gets the lesser value between two values, ignoring their signs. If
- the absolute values are equal, has the same effect as Min.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1108,10 +1073,7 @@ Gets the lesser value between two values, ignoring their signs. If
 
 ### compareTo
     public int compareTo(BigFloat other)
-Compares the mathematical values of this object and another object.
- <p> This method is not consistent with the Equals method because two
- different bigfloats with the same mathematical value, but different
- exponents, will compare as equal.</p>
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Specified by:**
 
@@ -1133,7 +1095,7 @@ Compares the mathematical values of this object and another object.
 ### CompareToWithContext
     public BigFloat CompareToWithContext(BigFloat other,
                             PrecisionContext ctx)
-Compares a BigFloat object with this instance.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1149,7 +1111,7 @@ Compares a BigFloat object with this instance.
 ### CompareToSignal
     public BigFloat CompareToSignal(BigFloat other,
                        PrecisionContext ctx)
-Compares a BigFloat object with this instance.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1165,8 +1127,7 @@ Compares a BigFloat object with this instance.
 ### Add
     public BigFloat Add(BigFloat decfrac,
            PrecisionContext ctx)
-Finds the sum of this object and another object. The result's exponent
- is set to the lower of the exponents of the two operands.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1187,7 +1148,7 @@ Finds the sum of this object and another object. The result's exponent
 ### Quantize
     public BigFloat Quantize(BigInteger desiredExponent,
                 PrecisionContext ctx)
-Returns a bigfloat with the same value but a new exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1217,7 +1178,7 @@ Returns a bigfloat with the same value but a new exponent.
 ### Quantize
     public BigFloat Quantize(int desiredExponentSmall,
                 PrecisionContext ctx)
-Returns a bigfloat with the same value but a new exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1247,8 +1208,7 @@ Returns a bigfloat with the same value but a new exponent.
 ### Quantize
     public BigFloat Quantize(BigFloat otherValue,
                 PrecisionContext ctx)
-Returns a bigfloat with the same value as this object but with the same
- exponent as another bigfloat.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1279,8 +1239,7 @@ Returns a bigfloat with the same value as this object but with the same
 
 ### RoundToIntegralExact
     public BigFloat RoundToIntegralExact(PrecisionContext ctx)
-Returns a bigfloat with the same value as this object but rounded to
- an integer.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1308,8 +1267,7 @@ Returns a bigfloat with the same value as this object but rounded to
 
 ### RoundToIntegralNoRoundedFlag
     public BigFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
-Returns a bigfloat with the same value as this object but rounded to
- an integer, without adding the FlagInexact or FlagRounded flags.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1340,8 +1298,7 @@ Returns a bigfloat with the same value as this object but rounded to
 ### RoundToExponentExact
     public BigFloat RoundToExponentExact(BigInteger exponent,
                             PrecisionContext ctx)
-Returns a bigfloat with the same value as this object but rounded to
- a given exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1376,9 +1333,7 @@ Returns a bigfloat with the same value as this object but rounded to
 ### RoundToExponent
     public BigFloat RoundToExponent(BigInteger exponent,
                        PrecisionContext ctx)
-Returns a bigfloat with the same value as this object but rounded to
- a given exponent, without throwing an exception if the result overflows
- or doesn't fit the precision range.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1414,8 +1369,7 @@ Returns a bigfloat with the same value as this object but rounded to
 ### Multiply
     public BigFloat Multiply(BigFloat op,
                 PrecisionContext ctx)
-Multiplies two bigfloats. The resulting scale will be the sum of the
- scales of the two bigfloats.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1437,7 +1391,7 @@ Multiplies two bigfloats. The resulting scale will be the sum of the
     public BigFloat MultiplyAndAdd(BigFloat op,
                       BigFloat augend,
                       PrecisionContext ctx)
-Multiplies by one value, and then adds another value.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1459,8 +1413,7 @@ Multiplies by one value, and then adds another value.
 
 ### RoundToPrecision
     public BigFloat RoundToPrecision(PrecisionContext ctx)
-Rounds this object's value to a given precision, using the given rounding
- mode and range of exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -1478,8 +1431,7 @@ Rounds this object's value to a given precision, using the given rounding
 
 ### RoundToBinaryPrecision
     public BigFloat RoundToBinaryPrecision(PrecisionContext ctx)
-Rounds this object's value to a given maximum bit length, using the
- given rounding mode and range of exponent.
+<span class="strong">Deprecated.</span>&nbsp;
 
 **Parameters:**
 

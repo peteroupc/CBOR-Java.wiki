@@ -1,0 +1,1756 @@
+# com.upokecenter.util.ExtendedFloat
+
+    public final class ExtendedFloat extends Object implements Comparable<ExtendedFloat>
+
+Represents an arbitrary-precision binary floating-point number.
+ Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
+ The value of the number is equal to mantissa * 2^exponent. This class
+ also supports values for negative zero, not-a-number (NaN) values,
+ and infinity. <p>Passing a signaling NaN to any arithmetic operation
+ shown here will signal the flag FlagInvalid and return a quiet NaN,
+ unless noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
+ operation shown here will return a quiet NaN, unless noted otherwise.</p>
+ <p>Unless noted otherwise, passing a null ExtendedFloat argument
+ to any method here will throw an exception.</p> <p>When an arithmetic
+ operation signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
+ it will not throw an exception too.</p> <p>An ExtendedFloat function
+ can be serialized by one of the following methods:</p> <ul> <li>Calling
+ the toString() method, which will always return distinct strings
+ for distinct ExtendedFloat values. However, not all strings can
+ be converted back to an ExtendedFloat without loss, especially if
+ the string has a fractional part.</li> <li>Calling the UnsignedMantissa,
+ Exponent, and IsNegative properties, and calling the IsInfinity,
+ IsQuietNaN, and IsSignalingNaN methods. The return values combined
+ will uniquely identify a particular ExtendedFloat value.</li>
+ </ul>
+## Fields
+
+* `static ExtendedFloat NaN`<br>
+  A not-a-number value.
+* `static ExtendedFloat NegativeInfinity`<br>
+  Negative infinity, less than any other number.
+* `static ExtendedFloat NegativeZero`<br>
+* `static ExtendedFloat One`<br>
+  Represents the number 1.
+* `static ExtendedFloat PositiveInfinity`<br>
+  Positive infinity, greater than any other number.
+* `static ExtendedFloat SignalingNaN`<br>
+  A not-a-number value that signals an invalid operation flag when
+ it's passed as an argument to any arithmetic operation in ExtendedFloat.
+* `static ExtendedFloat Ten`<br>
+  Represents the number 10.
+* `static ExtendedFloat Zero`<br>
+  Represents the number 0.
+
+## Constructors
+
+* `ExtendedFloat(BigInteger mantissa,
+             BigInteger exponent)`<br>
+  Creates a binary float with the value exponent*10^mantissa.
+
+## Methods
+
+* `ExtendedFloat Abs()`<br>
+  Gets the absolute value of this object.
+* `ExtendedFloat Abs(PrecisionContext context)`<br>
+  Finds the absolute value of this object (if it's negative, it becomes
+ positive).
+* `ExtendedFloat Add(ExtendedFloat decfrac)`<br>
+  Adds this object and another binary float and returns the result.
+* `ExtendedFloat Add(ExtendedFloat decfrac,
+   PrecisionContext ctx)`<br>
+  Finds the sum of this object and another object.
+* `int compareTo(ExtendedFloat other)`<br>
+  Compares the mathematical values of this object and another object,
+ accepting NaN values.
+* `ExtendedFloat CompareToSignal(ExtendedFloat other,
+               PrecisionContext ctx)`<br>
+  Compares the mathematical values of this object and another object,
+ treating quiet NaN as signaling.
+* `ExtendedFloat CompareToWithContext(ExtendedFloat other,
+                    PrecisionContext ctx)`<br>
+  Compares the mathematical values of this object and another object.
+* `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
+  Divides this object by another binary float and returns the result.
+* `ExtendedFloat Divide(ExtendedFloat divisor,
+      PrecisionContext ctx)`<br>
+  Divides this ExtendedFloat object by another ExtendedFloat object.
+* `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                BigInteger exponent,
+                PrecisionContext ctx)`<br>
+  Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+* `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                BigInteger desiredExponent,
+                Rounding rounding)`<br>
+  Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+* `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                long desiredExponentSmall,
+                PrecisionContext ctx)`<br>
+  Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+* `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                long desiredExponentSmall,
+                Rounding rounding)`<br>
+  Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+* `ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)`<br>
+  Divides two ExtendedFloat objects, and returns the integer part
+ of the result, rounded down, with the preferred exponent set to this
+ value's exponent minus the divisor's exponent.
+* `ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor,
+                           PrecisionContext ctx)`<br>
+  Divides this object by another object, and returns the integer part
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
+* `ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor,
+                        PrecisionContext ctx)`<br>
+  Divides this object by another object, and returns the integer part
+ of the result, with the exponent set to 0.
+* `ExtendedFloat DivideToSameExponent(ExtendedFloat divisor,
+                    Rounding rounding)`<br>
+  Divides this object by another binary float and returns a result with
+ the same exponent as this object (the dividend).
+* `boolean equals(ExtendedFloat other)`<br>
+* `boolean equals(Object obj)`<br>
+  Determines whether this object's mantissa and exponent are equal
+ to those of another object and that other object is a decimal fraction.
+* `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
+  Determines whether this object's mantissa and exponent are equal
+ to those of another object.
+* `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
+* `static ExtendedFloat FromDouble(double dbl)`<br>
+  Creates a binary float from a 64-bit floating-point number.
+* `static ExtendedFloat FromInt64(long valueSmall)`<br>
+* `static ExtendedFloat FromSingle(float flt)`<br>
+  Creates a binary float from a 32-bit floating-point number.
+* `static ExtendedFloat FromString(String str)`<br>
+  Creates a binary float from a string that represents a number.
+* `BigInteger getExponent()`<br>
+  Gets this object's exponent.
+* `BigInteger getMantissa()`<br>
+  Gets this object's unscaled value.
+* `BigInteger getUnsignedMantissa()`<br>
+  Gets the absolute value of this object's unscaled value.
+* `int hashCode()`<br>
+  Calculates this object's hash code.
+* `boolean IsInfinity()`<br>
+  Gets whether this object is positive or negative infinity.
+* `boolean IsNaN()`<br>
+* `boolean isNegative()`<br>
+  Gets whether this object is negative, including negative zero.
+* `boolean IsNegativeInfinity()`<br>
+* `boolean IsPositiveInfinity()`<br>
+* `boolean IsQuietNaN()`<br>
+  Gets whether this object is a quiet not-a-number value.
+* `boolean IsSignalingNaN()`<br>
+  Gets whether this object is a signaling not-a-number value.
+* `boolean isZero()`<br>
+  Gets whether this object's value equals 0.
+* `static ExtendedFloat Max(ExtendedFloat first,
+   ExtendedFloat second)`<br>
+  Gets the greater value between two binary floats.
+* `static ExtendedFloat Max(ExtendedFloat first,
+   ExtendedFloat second,
+   PrecisionContext ctx)`<br>
+  Gets the greater value between two binary floats.
+* `static ExtendedFloat MaxMagnitude(ExtendedFloat first,
+            ExtendedFloat second)`<br>
+  Gets the greater value between two values, ignoring their signs.
+* `static ExtendedFloat MaxMagnitude(ExtendedFloat first,
+            ExtendedFloat second,
+            PrecisionContext ctx)`<br>
+  Gets the greater value between two values, ignoring their signs.
+* `static ExtendedFloat Min(ExtendedFloat first,
+   ExtendedFloat second)`<br>
+  Gets the lesser value between two binary floats.
+* `static ExtendedFloat Min(ExtendedFloat first,
+   ExtendedFloat second,
+   PrecisionContext ctx)`<br>
+  Gets the lesser value between two binary floats.
+* `static ExtendedFloat MinMagnitude(ExtendedFloat first,
+            ExtendedFloat second)`<br>
+  Gets the lesser value between two values, ignoring their signs.
+* `static ExtendedFloat MinMagnitude(ExtendedFloat first,
+            ExtendedFloat second,
+            PrecisionContext ctx)`<br>
+  Gets the lesser value between two values, ignoring their signs.
+* `ExtendedFloat Multiply(ExtendedFloat decfrac)`<br>
+  Multiplies two binary floats.
+* `ExtendedFloat Multiply(ExtendedFloat op,
+        PrecisionContext ctx)`<br>
+  Multiplies two binary floats.
+* `ExtendedFloat MultiplyAndAdd(ExtendedFloat multiplicand,
+              ExtendedFloat augend)`<br>
+  Multiplies by one binary float, and then adds another binary float.
+* `ExtendedFloat MultiplyAndAdd(ExtendedFloat op,
+              ExtendedFloat augend,
+              PrecisionContext ctx)`<br>
+  Multiplies by one value, and then adds another value.
+* `ExtendedFloat MultiplyAndSubtract(ExtendedFloat op,
+                   ExtendedFloat subtrahend,
+                   PrecisionContext ctx)`<br>
+  Multiplies by one value, and then subtracts another value.
+* `ExtendedFloat Negate()`<br>
+  Gets an object with the same value as this one, but with the sign reversed.
+* `ExtendedFloat Negate(PrecisionContext context)`<br>
+  Returns a binary float with the same value as this object but with the
+ sign reversed.
+* `ExtendedFloat NextMinus(PrecisionContext ctx)`<br>
+  Finds the largest value that's smaller than the given value.
+* `ExtendedFloat NextPlus(PrecisionContext ctx)`<br>
+  Finds the smallest value that's greater than the given value.
+* `ExtendedFloat NextToward(ExtendedFloat otherValue,
+          PrecisionContext ctx)`<br>
+  Finds the next value that is closer to the other object's value than
+ this object's value.
+* `ExtendedFloat Plus(PrecisionContext ctx)`<br>
+  Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent, and also converts negative zero to positive
+ zero.
+* `ExtendedFloat Quantize(BigInteger desiredExponent,
+        PrecisionContext ctx)`<br>
+  Returns a binary float with the same value but a new exponent.
+* `ExtendedFloat Quantize(ExtendedFloat otherValue,
+        PrecisionContext ctx)`<br>
+  Returns a binary float with the same value as this object but with the
+ same exponent as another binary float.
+* `ExtendedFloat Quantize(int desiredExponentSmall,
+        PrecisionContext ctx)`<br>
+  Returns a binary float with the same value but a new exponent.
+* `ExtendedFloat Reduce(PrecisionContext ctx)`<br>
+  Removes trailing zeros from this object's mantissa.
+* `ExtendedFloat Remainder(ExtendedFloat divisor,
+         PrecisionContext ctx)`<br>
+  Finds the remainder that results when dividing two ExtendedFloat
+ objects.
+* `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)`<br>
+* `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
+                     PrecisionContext ctx)`<br>
+* `ExtendedFloat RemainderNear(ExtendedFloat divisor,
+             PrecisionContext ctx)`<br>
+  Finds the distance to the closest multiple of the given divisor, based
+ on the result of dividing this object's value by another object's
+ value.
+* `ExtendedFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
+  Rounds this object's value to a given maximum bit length, using the
+ given rounding mode and range of exponent.
+* `ExtendedFloat RoundToExponent(BigInteger exponent,
+               PrecisionContext ctx)`<br>
+  Returns a binary float with the same value as this object, and rounds
+ it to a new exponent if necessary.
+* `ExtendedFloat RoundToExponentExact(BigInteger exponent,
+                    PrecisionContext ctx)`<br>
+  Returns a binary float with the same value as this object but rounded
+ to an integer.
+* `ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
+  Returns a binary float with the same value as this object but rounded
+ to an integer.
+* `ExtendedFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
+  Returns a binary float with the same value as this object but rounded
+ to an integer, without adding the FlagInexact or FlagRounded flags.
+* `ExtendedFloat RoundToPrecision(PrecisionContext ctx)`<br>
+  Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent.
+* `int signum()`<br>
+  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+* `ExtendedFloat Subtract(ExtendedFloat decfrac)`<br>
+  Subtracts a ExtendedFloat object from this instance and returns
+ the result..
+* `ExtendedFloat Subtract(ExtendedFloat decfrac,
+        PrecisionContext ctx)`<br>
+  Subtracts a ExtendedFloat object from this instance.
+* `BigInteger ToBigInteger()`<br>
+  Converts this value to an arbitrary-precision integer.
+* `double ToDouble()`<br>
+  Converts this value to a 64-bit floating-point number.
+* `String ToEngineeringString()`<br>
+  Same as toString(), except that when an exponent is used it will be
+ a multiple of 3.
+* `ExtendedDecimal ToExtendedDecimal()`<br>
+* `ExtendedFloat ToExtendedFloat()`<br>
+  Creates a bigfloat from this object's value.
+* `String ToPlainString()`<br>
+  Converts this value to a string, but without an exponent part.
+* `float ToSingle()`<br>
+  Converts this value to a 32-bit floating-point number.
+* `String toString()`<br>
+  Converts this value to a string.
+
+## Field Details
+
+### One
+    public static final ExtendedFloat One
+Represents the number 1.
+### Zero
+    public static final ExtendedFloat Zero
+Represents the number 0.
+### NegativeZero
+    public static final ExtendedFloat NegativeZero
+### Ten
+    public static final ExtendedFloat Ten
+Represents the number 10.
+### NaN
+    public static final ExtendedFloat NaN
+A not-a-number value.
+### SignalingNaN
+    public static final ExtendedFloat SignalingNaN
+A not-a-number value that signals an invalid operation flag when
+ it's passed as an argument to any arithmetic operation in ExtendedFloat.
+### PositiveInfinity
+    public static final ExtendedFloat PositiveInfinity
+Positive infinity, greater than any other number.
+### NegativeInfinity
+    public static final ExtendedFloat NegativeInfinity
+Negative infinity, less than any other number.
+## Method Details
+
+### getExponent
+    public BigInteger getExponent()
+Gets this object's exponent. This object's value will be an integer
+ if the exponent is positive or zero.
+### getUnsignedMantissa
+    public BigInteger getUnsignedMantissa()
+Gets the absolute value of this object's unscaled value.
+### getMantissa
+    public BigInteger getMantissa()
+Gets this object's unscaled value.
+### EqualsInternal
+    public boolean EqualsInternal(ExtendedFloat otherValue)
+Determines whether this object's mantissa and exponent are equal
+ to those of another object.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* A Boolean object.
+
+### equals
+    public boolean equals(ExtendedFloat other)
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* A Boolean object.
+
+### equals
+    public boolean equals(Object obj)
+Determines whether this object's mantissa and exponent are equal
+ to those of another object and that other object is a decimal fraction.
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+
+**Returns:**
+
+* True if the objects are equal; false otherwise.
+
+### hashCode
+    public int hashCode()
+Calculates this object's hash code.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* This object's hash code.
+
+### FromString
+    public static ExtendedFloat FromString(String str)
+Creates a binary float from a string that represents a number. Note
+ that if the string contains a negative exponent, the resulting value
+ might not be exact. However, the resulting binary float will contain
+ enough precision to accurately convert it to a 32-bit or 64-bit floating
+ point number (float or double).<p> The format of the string generally
+ consists of:</p><ul> <li> An optional '-' or '+' character (if '-', the
+ value is negative.)</li> <li> One or more digits, with a single optional
+ decimal point after the first digit and before the last digit.</li>
+ <li> Optionally, E+ (positive exponent) or E- (negative exponent)
+ plus one or more digits specifying the exponent.</li> </ul> <p></p>
+ <p>The string can also be "-INF", "-Infinity", "Infinity", "Inf",
+ quiet NaN ("qNaN") followed by any number of digits, or signaling
+ NaN ("sNaN") followed by any number of digits, all in any combination
+ of upper and lower case.</p> <p> The format generally follows the
+ definition in java.math.BigDecimal(), except that the digits must
+ be ASCII digits ('0' through '9').</p>
+
+**Parameters:**
+
+* <code>str</code> - A string that represents a number.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### ToBigInteger
+    public BigInteger ToBigInteger()
+Converts this value to an arbitrary-precision integer. Any fractional
+ part in this value will be discarded when converting to a big integer.
+
+**Returns:**
+
+* A BigInteger object.
+
+### ToExtendedFloat
+    public ExtendedFloat ToExtendedFloat()
+Creates a bigfloat from this object's value. Note that if the bigfloat
+ contains a negative exponent, the resulting value might not be exact.
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object is infinity or NaN.
+
+### ToSingle
+    public float ToSingle()
+Converts this value to a 32-bit floating-point number. The half-even
+ rounding mode is used. <p>If this value is a NaN, sets the high bit of
+ the 32-bit floating point number's mantissa for a quiet NaN, and clears
+ it for a signaling NaN. Then the next highest bit of the mantissa is
+ cleared for a quiet NaN, and set for a signaling NaN. Then the other
+ bits of the mantissa are set to the lowest bits of this object's unsigned
+ mantissa. </p>
+
+**Returns:**
+
+* The closest 32-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 32-bit floating point number.
+
+### ToDouble
+    public double ToDouble()
+Converts this value to a 64-bit floating-point number. The half-even
+ rounding mode is used. <p>If this value is a NaN, sets the high bit of
+ the 64-bit floating point number's mantissa for a quiet NaN, and clears
+ it for a signaling NaN. Then the next highest bit of the mantissa is
+ cleared for a quiet NaN, and set for a signaling NaN. Then the other
+ bits of the mantissa are set to the lowest bits of this object's unsigned
+ mantissa. </p>
+
+**Returns:**
+
+* The closest 64-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 64-bit floating point number.
+
+### FromSingle
+    public static ExtendedFloat FromSingle(float flt)
+Creates a binary float from a 32-bit floating-point number. This
+ method computes the exact value of the floating point number, not
+ an approximation, as is often the case by converting the number to
+ a string.
+
+**Parameters:**
+
+* <code>flt</code> - A 32-bit floating-point number.
+
+
+**Returns:**
+
+* A binary float with the same value as "flt".
+
+### FromBigInteger
+    public static ExtendedFloat FromBigInteger(BigInteger bigint)
+### FromInt64
+    public static ExtendedFloat FromInt64(long valueSmall)
+### FromDouble
+    public static ExtendedFloat FromDouble(double dbl)
+Creates a binary float from a 64-bit floating-point number. This
+ method computes the exact value of the floating point number, not
+ an approximation, as is often the case by converting the number to
+ a string.
+
+**Parameters:**
+
+* <code>dbl</code> - A 64-bit floating-point number.
+
+
+**Returns:**
+
+* A binary float with the same value as "dbl"
+
+### ToExtendedDecimal
+    public ExtendedDecimal ToExtendedDecimal()
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### toString
+    public String toString()
+Converts this value to a string.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A string representation of this object.
+
+### ToEngineeringString
+    public String ToEngineeringString()
+Same as toString(), except that when an exponent is used it will be
+ a multiple of 3. The format of the return value follows the format of
+ the java.math.BigDecimal.toEngineeringString() method.
+
+**Returns:**
+
+* A string object.
+
+### ToPlainString
+    public String ToPlainString()
+Converts this value to a string, but without an exponent part. The
+ format of the return value follows the format of the java.math.BigDecimal.toPlainString()
+ method.
+
+**Returns:**
+
+* A string object.
+
+### IsPositiveInfinity
+    public boolean IsPositiveInfinity()
+
+**Returns:**
+
+* A Boolean object.
+
+### IsNegativeInfinity
+    public boolean IsNegativeInfinity()
+
+**Returns:**
+
+* A Boolean object.
+
+### IsNaN
+    public boolean IsNaN()
+
+**Returns:**
+
+* A Boolean object.
+
+### IsInfinity
+    public boolean IsInfinity()
+Gets whether this object is positive or negative infinity.
+
+**Returns:**
+
+* A Boolean object.
+
+### isNegative
+    public boolean isNegative()
+Gets whether this object is negative, including negative zero.
+### IsQuietNaN
+    public boolean IsQuietNaN()
+Gets whether this object is a quiet not-a-number value.
+
+**Returns:**
+
+* A Boolean object.
+
+### IsSignalingNaN
+    public boolean IsSignalingNaN()
+Gets whether this object is a signaling not-a-number value.
+
+**Returns:**
+
+* A Boolean object.
+
+### signum
+    public int signum()
+Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+### isZero
+    public boolean isZero()
+Gets whether this object's value equals 0.
+### Abs
+    public ExtendedFloat Abs()
+Gets the absolute value of this object.
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### Negate
+    public ExtendedFloat Negate()
+Gets an object with the same value as this one, but with the sign reversed.
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### Divide
+    public ExtendedFloat Divide(ExtendedFloat divisor)
+Divides this object by another binary float and returns the result.
+ When possible, the result will be exact.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+
+**Returns:**
+
+* The quotient of the two numbers. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The result can't be exact because it
+ would have a nonterminating decimal expansion.
+
+### DivideToSameExponent
+    public ExtendedFloat DivideToSameExponent(ExtendedFloat divisor,
+                                 Rounding rounding)
+Divides this object by another binary float and returns a result with
+ the same exponent as this object (the dividend).
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>rounding</code> - The rounding mode to use if the result must be scaled
+ down to have the same exponent as this value.
+
+
+**Returns:**
+
+* The quotient of the two numbers. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### DivideToIntegerNaturalScale
+    public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)
+Divides two ExtendedFloat objects, and returns the integer part
+ of the result, rounded down, with the preferred exponent set to this
+ value's exponent minus the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+
+**Returns:**
+
+* The integer part of the quotient of the two objects. Signals
+ FlagDivideByZero and returns infinity if the divisor is 0 and the
+ dividend is nonzero. Signals FlagInvalid and returns NaN if the divisor
+ and the dividend are 0.
+
+### Reduce
+    public ExtendedFloat Reduce(PrecisionContext ctx)
+Removes trailing zeros from this object's mantissa. For example,
+ 1.000 becomes 1.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* This value with trailing zeros removed. Note that if the result
+ has a very high exponent and the context says to clamp high exponents,
+ there may still be some trailing zeros in the mantissa.
+
+### RemainderNaturalScale
+    public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### RemainderNaturalScale
+    public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
+                                  PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### DivideToExponent
+    public ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                             long desiredExponentSmall,
+                             PrecisionContext ctx)
+Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+* <code>desiredExponentSmall</code> - The desired exponent. A negative number
+ places the cutoff point to the right of the usual decimal point. A positive
+ number places the cutoff point to the left of the usual decimal point.
+
+* <code>ctx</code> - A precision context object to control the rounding mode
+ to use if the result must be scaled down to have the same exponent as
+ this value. The precision setting of this context is ignored. If HasFlags
+ of the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags).
+ Can be null, in which case the default rounding mode is HalfEven.
+
+
+**Returns:**
+
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0. Signals FlagInvalid and returns NaN if the context defines
+ an exponent range and the desired exponent is outside that range.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### Divide
+    public ExtendedFloat Divide(ExtendedFloat divisor,
+                   PrecisionContext ctx)
+Divides this ExtendedFloat object by another ExtendedFloat object.
+ The preferred exponent for the result is this object's exponent minus
+ the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - Either ctx is null or ctx's precision
+ is 0, and the result would have a nonterminating decimal expansion;
+ or, the rounding mode is Rounding.Unnecessary and the result is not
+ exact.
+
+### DivideToExponent
+    public ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                             long desiredExponentSmall,
+                             Rounding rounding)
+Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+* <code>desiredExponentSmall</code> - The desired exponent. A negative number
+ places the cutoff point to the right of the usual decimal point. A positive
+ number places the cutoff point to the left of the usual decimal point.
+
+* <code>rounding</code> - The rounding mode to use if the result must be scaled
+ down to have the same exponent as this value.
+
+
+**Returns:**
+
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### DivideToExponent
+    public ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                             BigInteger exponent,
+                             PrecisionContext ctx)
+Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+* <code>exponent</code> - The desired exponent. A negative number places the
+ cutoff point to the right of the usual decimal point. A positive number
+ places the cutoff point to the left of the usual decimal point.
+
+* <code>ctx</code> - A precision context object to control the rounding mode
+ to use if the result must be scaled down to have the same exponent as
+ this value. The precision setting of this context is ignored. If HasFlags
+ of the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags).
+ Can be null, in which case the default rounding mode is HalfEven.
+
+
+**Returns:**
+
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0. Signals FlagInvalid and returns NaN if the context defines
+ an exponent range and the desired exponent is outside that range.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### DivideToExponent
+    public ExtendedFloat DivideToExponent(ExtendedFloat divisor,
+                             BigInteger desiredExponent,
+                             Rounding rounding)
+Divides two ExtendedFloat objects, and gives a particular exponent
+ to the result.
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+* <code>desiredExponent</code> - The desired exponent. A negative number
+ places the cutoff point to the right of the usual decimal point. A positive
+ number places the cutoff point to the left of the usual decimal point.
+
+* <code>rounding</code> - The rounding mode to use if the result must be scaled
+ down to have the same exponent as this value.
+
+
+**Returns:**
+
+* The quotient of the two objects. Signals FlagDivideByZero
+ and returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns NaN if the divisor and the dividend
+ are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
+
+### Abs
+    public ExtendedFloat Abs(PrecisionContext context)
+Finds the absolute value of this object (if it's negative, it becomes
+ positive).
+
+**Parameters:**
+
+* <code>context</code> - A precision context to control precision, rounding,
+ and exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags
+ are in addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The absolute value of this object.
+
+### Negate
+    public ExtendedFloat Negate(PrecisionContext context)
+Returns a binary float with the same value as this object but with the
+ sign reversed.
+
+**Parameters:**
+
+* <code>context</code> - A precision context to control precision, rounding,
+ and exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags
+ are in addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### Add
+    public ExtendedFloat Add(ExtendedFloat decfrac)
+Adds this object and another binary float and returns the result.
+
+**Parameters:**
+
+* <code>decfrac</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* The sum of the two objects.
+
+### Subtract
+    public ExtendedFloat Subtract(ExtendedFloat decfrac)
+Subtracts a ExtendedFloat object from this instance and returns
+ the result..
+
+**Parameters:**
+
+* <code>decfrac</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+### Subtract
+    public ExtendedFloat Subtract(ExtendedFloat decfrac,
+                     PrecisionContext ctx)
+Subtracts a ExtendedFloat object from this instance.
+
+**Parameters:**
+
+* <code>decfrac</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+### Multiply
+    public ExtendedFloat Multiply(ExtendedFloat decfrac)
+Multiplies two binary floats. The resulting exponent will be the
+ sum of the exponents of the two binary floats.
+
+**Parameters:**
+
+* <code>decfrac</code> - Another binary float.
+
+
+**Returns:**
+
+* The product of the two binary floats.
+
+### MultiplyAndAdd
+    public ExtendedFloat MultiplyAndAdd(ExtendedFloat multiplicand,
+                           ExtendedFloat augend)
+Multiplies by one binary float, and then adds another binary float.
+
+**Parameters:**
+
+* <code>multiplicand</code> - The value to multiply.
+
+* <code>augend</code> - The value to add.
+
+
+**Returns:**
+
+* The result this * multiplicand + augend.
+
+### DivideToIntegerNaturalScale
+    public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor,
+                                        PrecisionContext ctx)
+Divides this object by another object, and returns the integer part
+ of the result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the integer part of the result. Flags will be
+ set on the given context only if the context's HasFlags is true
+ and the integer part of the result doesn't fit the precision
+ and exponent range without rounding.
+
+
+**Returns:**
+
+* The integer part of the quotient of the two objects. Returns
+ null if the return value would overflow the exponent range. A caller
+ can handle a null return value by treating it as positive infinity
+ if both operands have the same sign or as negative infinity if both
+ operands have different signs. Signals FlagDivideByZero and returns
+ infinity if the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
+ and returns NaN if the divisor and the dividend are 0.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the integer part of the result is not exact.
+
+### DivideToIntegerZeroScale
+    public ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor,
+                                     PrecisionContext ctx)
+Divides this object by another object, and returns the integer part
+ of the result, with the exponent set to 0.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ No flags will be set from this operation even if HasFlags of the context
+ is true. Can be null.
+
+
+**Returns:**
+
+* The integer part of the quotient of the two objects. The exponent
+ will be set to 0. Signals FlagDivideByZero and returns infinity if
+ the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
+ and returns NaN if the divisor and the dividend are 0, or if the result
+ doesn't fit the given precision.
+
+### Remainder
+    public ExtendedFloat Remainder(ExtendedFloat divisor,
+                      PrecisionContext ctx)
+Finds the remainder that results when dividing two ExtendedFloat
+ objects.
+
+**Parameters:**
+
+* <code>divisor</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* The remainder of the two objects.
+
+### RemainderNear
+    public ExtendedFloat RemainderNear(ExtendedFloat divisor,
+                          PrecisionContext ctx)
+Finds the distance to the closest multiple of the given divisor, based
+ on the result of dividing this object's value by another object's
+ value. <ul> <li> If this and the other object divide evenly, the result
+ is 0.</li> <li>If the remainder's absolute value is less than half
+ of the divisor's absolute value, the result has the same sign as this
+ object and will be the distance to the closest multiple.</li> <li>If
+ the remainder's absolute value is more than half of the divisor's
+ absolute value, the result has the opposite sign of this object and
+ will be the distance to the closest multiple.</li> <li>If the remainder's
+ absolute value is exactly half of the divisor's absolute value, the
+ result has the opposite sign of this object if the quotient, rounded
+ down, is odd, and has the same sign as this object if the quotient, rounded
+ down, is even, and the result's absolute value is half of the divisor's
+ absolute value.</li> </ul> This function is also known as the "IEEE
+ Remainder" function.
+
+**Parameters:**
+
+* <code>divisor</code> - The divisor.
+
+* <code>ctx</code> - A precision context object to control the precision. The
+ rounding and exponent range settings of this context are ignored
+ (the rounding mode is always ((treated instanceof HalfEven) ? (HalfEven)treated
+ : null)). No flags will be set from this operation even if HasFlags
+ of the context is true. Can be null.
+
+
+**Returns:**
+
+* The distance of the closest multiple. Signals FlagInvalidOperation
+ and returns NaN if the divisor is 0, or either the result of integer
+ division (the quotient) or the remainder wouldn't fit the given
+ precision.
+
+### NextMinus
+    public ExtendedFloat NextMinus(PrecisionContext ctx)
+Finds the largest value that's smaller than the given value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context object to control the precision and
+ exponent range of the result. The rounding mode from this context
+ is ignored. No flags will be set from this operation even if HasFlags
+ of the context is true.
+
+
+**Returns:**
+
+* Returns the largest value that's less than the given
+ value. Returns negative infinity if the result is negative infinity.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null, the precision
+ is 0, or "ctx" has an unlimited exponent range.
+
+### NextPlus
+    public ExtendedFloat NextPlus(PrecisionContext ctx)
+Finds the smallest value that's greater than the given value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context object to control the precision and
+ exponent range of the result. The rounding mode from this context
+ is ignored. No flags will be set from this operation even if HasFlags
+ of the context is true.
+
+
+**Returns:**
+
+* Returns the smallest value that's greater than the
+ given value.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null, the precision
+ is 0, or "ctx" has an unlimited exponent range.
+
+### NextToward
+    public ExtendedFloat NextToward(ExtendedFloat otherValue,
+                       PrecisionContext ctx)
+Finds the next value that is closer to the other object's value than
+ this object's value.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context object to control the precision and
+ exponent range of the result. The rounding mode from this context
+ is ignored. No flags will be set from this operation even if HasFlags
+ of the context is true.
+
+
+**Returns:**
+
+* Returns the next value that is closer to the other object's
+ value than this object's value.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null, the precision
+ is 0, or "ctx" has an unlimited exponent range.
+
+### Max
+    public static ExtendedFloat Max(ExtendedFloat first,
+                ExtendedFloat second,
+                PrecisionContext ctx)
+Gets the greater value between two binary floats.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The larger value of the two objects.
+
+### Min
+    public static ExtendedFloat Min(ExtendedFloat first,
+                ExtendedFloat second,
+                PrecisionContext ctx)
+Gets the lesser value between two binary floats.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The smaller value of the two objects.
+
+### MaxMagnitude
+    public static ExtendedFloat MaxMagnitude(ExtendedFloat first,
+                         ExtendedFloat second,
+                         PrecisionContext ctx)
+Gets the greater value between two values, ignoring their signs.
+ If the absolute values are equal, has the same effect as Max.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MinMagnitude
+    public static ExtendedFloat MinMagnitude(ExtendedFloat first,
+                         ExtendedFloat second,
+                         PrecisionContext ctx)
+Gets the lesser value between two values, ignoring their signs. If
+ the absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### Max
+    public static ExtendedFloat Max(ExtendedFloat first,
+                ExtendedFloat second)
+Gets the greater value between two binary floats.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* The larger value of the two objects.
+
+### Min
+    public static ExtendedFloat Min(ExtendedFloat first,
+                ExtendedFloat second)
+Gets the lesser value between two binary floats.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* The smaller value of the two objects.
+
+### MaxMagnitude
+    public static ExtendedFloat MaxMagnitude(ExtendedFloat first,
+                         ExtendedFloat second)
+Gets the greater value between two values, ignoring their signs.
+ If the absolute values are equal, has the same effect as Max.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MinMagnitude
+    public static ExtendedFloat MinMagnitude(ExtendedFloat first,
+                         ExtendedFloat second)
+Gets the lesser value between two values, ignoring their signs. If
+ the absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>first</code> - An ExtendedFloat object.
+
+* <code>second</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### compareTo
+    public int compareTo(ExtendedFloat other)
+Compares the mathematical values of this object and another object,
+ accepting NaN values. <p> This method is not consistent with the Equals
+ method because two different numbers with the same mathematical
+ value, but different exponents, will compare as equal.</p> <p>In
+ this method, negative zero and positive zero are considered equal.</p>
+ <p>If this object or the other object is a quiet NaN or signaling NaN,
+ this method will not trigger an error. Instead, NaN will compare greater
+ than any other number, including infinity. Two different NaN values
+ will be considered equal.</p>
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedFloat&gt;</code>
+
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* Less than 0 if this object's value is less than the other
+ value, or greater than 0 if this object's value is greater than
+ the other value or if "other" is null, or 0 if both values
+ are equal.
+
+### CompareToWithContext
+    public ExtendedFloat CompareToWithContext(ExtendedFloat other,
+                                 PrecisionContext ctx)
+Compares the mathematical values of this object and another object.
+ <p>In this method, negative zero and positive zero are considered
+ equal.</p> <p>If this object or the other object is a quiet NaN or signaling
+ NaN, this method returns a quiet NaN, and will signal a FlagInvalid
+ flag if either is a signaling NaN.</p>
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context. The precision, rounding, and exponent
+ range are ignored. If HasFlags of the context is true, will store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* Quiet NaN if this object or the other object is NaN, or 0 if both
+ objects have the same value, or -1 if this object is less than the other
+ value, or 1 if this object is greater.
+
+### CompareToSignal
+    public ExtendedFloat CompareToSignal(ExtendedFloat other,
+                            PrecisionContext ctx)
+Compares the mathematical values of this object and another object,
+ treating quiet NaN as signaling. <p>In this method, negative zero
+ and positive zero are considered equal.</p> <p>If this object or
+ the other object is a quiet NaN or signaling NaN, this method will return
+ a quiet NaN and will signal a FlagInvalid flag.</p>
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedFloat object.
+
+* <code>ctx</code> - A precision context. The precision, rounding, and exponent
+ range are ignored. If HasFlags of the context is true, will store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* Quiet NaN if this object or the other object is NaN, or 0 if both
+ objects have the same value, or -1 if this object is less than the other
+ value, or 1 if this object is greater.
+
+### Add
+    public ExtendedFloat Add(ExtendedFloat decfrac,
+                PrecisionContext ctx)
+Finds the sum of this object and another object. The result's exponent
+ is set to the lower of the exponents of the two operands.
+
+**Parameters:**
+
+* <code>decfrac</code> - The number to add to.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The sum of thisValue and the other object.
+
+### Quantize
+    public ExtendedFloat Quantize(BigInteger desiredExponent,
+                     PrecisionContext ctx)
+Returns a binary float with the same value but a new exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+* <code>desiredExponent</code> - The desired exponent of the result. This
+ is the number of fractional digits in the result, expressed as a negative
+ number. Can also be positive, which eliminates lower-order places
+ from the number. For example, -3 means round to the thousandth (10^-3,
+ 0.0001), and 3 means round to the thousand (10^3, 1000). A value of
+ 0 rounds the number to an integer.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the rounded result can't fit the given precision,
+ or if the context defines an exponent range and the given exponent
+ is outside that range.
+
+### Quantize
+    public ExtendedFloat Quantize(int desiredExponentSmall,
+                     PrecisionContext ctx)
+Returns a binary float with the same value but a new exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+* <code>desiredExponentSmall</code> - The desired exponent of the result.
+ This is the number of fractional digits in the result, expressed as
+ a negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the rounded result can't fit the given precision,
+ or if the context defines an exponent range and the given exponent
+ is outside that range.
+
+### Quantize
+    public ExtendedFloat Quantize(ExtendedFloat otherValue,
+                     PrecisionContext ctx)
+Returns a binary float with the same value as this object but with the
+ same exponent as another binary float.
+
+**Parameters:**
+
+* <code>otherValue</code> - A binary float containing the desired exponent
+ of the result. The mantissa is ignored. The exponent is the number
+ of fractional digits in the result, expressed as a negative number.
+ Can also be positive, which eliminates lower-order places from the
+ number. For example, -3 means round to the thousandth (10^-3, 0.0001),
+ and 3 means round to the thousand (10^3, 1000). A value of 0 rounds the
+ number to an integer.
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent is outside of the valid range of the precision context, if
+ it defines an exponent range.
+
+### RoundToIntegralExact
+    public ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)
+Returns a binary float with the same value as this object but rounded
+ to an integer.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but rounded
+ to an integer. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent must be changed to 0 when rounding and 0 is outside of the valid
+ range of the precision context, if it defines an exponent range.
+
+### RoundToIntegralNoRoundedFlag
+    public ExtendedFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
+Returns a binary float with the same value as this object but rounded
+ to an integer, without adding the FlagInexact or FlagRounded flags.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags), except that this function will never add the
+ FlagRounded and FlagInexact flags (the only difference between
+ this and RoundToExponentExact). Can be null, in which case the default
+ rounding mode is HalfEven.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but rounded
+ to an integer. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent must be changed to 0 when rounding and 0 is outside of the valid
+ range of the precision context, if it defines an exponent range.
+
+### RoundToExponentExact
+    public ExtendedFloat RoundToExponentExact(BigInteger exponent,
+                                 PrecisionContext ctx)
+Returns a binary float with the same value as this object but rounded
+ to an integer.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding
+ of the result. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+* <code>exponent</code> - A BigInteger object.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but rounded
+ to an integer. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision
+ without rounding. Signals FlagInvalid and returns NaN if the new
+ exponent is outside of the valid range of the precision context, if
+ it defines an exponent range.
+
+### RoundToExponent
+    public ExtendedFloat RoundToExponent(BigInteger exponent,
+                            PrecisionContext ctx)
+Returns a binary float with the same value as this object, and rounds
+ it to a new exponent if necessary.
+
+**Parameters:**
+
+* <code>exponent</code> - The minimum exponent the result can have. This is
+ the maximum number of fractional digits in the result, expressed
+ as a negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+
+**Returns:**
+
+* A binary float rounded to the closest value representable
+ in the given precision, meaning if the result can't fit the precision,
+ additional digits are discarded to make it fit. Signals FlagInvalid
+ and returns NaN if the new exponent must be changed when rounding and
+ the new exponent is outside of the valid range of the precision context,
+ if it defines an exponent range.
+
+### Multiply
+    public ExtendedFloat Multiply(ExtendedFloat op,
+                     PrecisionContext ctx)
+Multiplies two binary floats. The resulting scale will be the sum
+ of the scales of the two binary floats. The result's sign is positive
+ if both operands have the same sign, and negative if they have different
+ signs.
+
+**Parameters:**
+
+* <code>op</code> - Another binary float.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The product of the two binary floats.
+
+### MultiplyAndAdd
+    public ExtendedFloat MultiplyAndAdd(ExtendedFloat op,
+                           ExtendedFloat augend,
+                           PrecisionContext ctx)
+Multiplies by one value, and then adds another value.
+
+**Parameters:**
+
+* <code>op</code> - The value to multiply.
+
+* <code>augend</code> - The value to add.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The result thisValue * multiplicand + augend.
+
+### MultiplyAndSubtract
+    public ExtendedFloat MultiplyAndSubtract(ExtendedFloat op,
+                                ExtendedFloat subtrahend,
+                                PrecisionContext ctx)
+Multiplies by one value, and then subtracts another value.
+
+**Parameters:**
+
+* <code>op</code> - The value to multiply.
+
+* <code>subtrahend</code> - The value to subtract.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+
+**Returns:**
+
+* The result thisValue * multiplicand + augend.
+
+### RoundToPrecision
+    public ExtendedFloat RoundToPrecision(PrecisionContext ctx)
+Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. Can be null.
+
+
+**Returns:**
+
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited.
+
+### Plus
+    public ExtendedFloat Plus(PrecisionContext ctx)
+Rounds this object's value to a given precision, using the given rounding
+ mode and range of exponent, and also converts negative zero to positive
+ zero.
+
+**Parameters:**
+
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. Can be null.
+
+
+**Returns:**
+
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited.
+
+### RoundToBinaryPrecision
+    public ExtendedFloat RoundToBinaryPrecision(PrecisionContext ctx)
+Rounds this object's value to a given maximum bit length, using the
+ given rounding mode and range of exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A context for controlling the precision, rounding mode,
+ and exponent range. The precision is interpreted as the maximum bit
+ length of the mantissa. Can be null.
+
+
+**Returns:**
+
+* The closest value to this object's value, rounded to
+ the specified precision. Returns the same value as this object if
+ "context" is null or the precision and exponent range
+ are unlimited.
+

@@ -5,22 +5,22 @@
 Represents an arbitrary-precision decimal floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
  The value of the number is equal to mantissa * 10^exponent. This class
- also includes values for negative zero, not-a-number (NaN) values,
- and infinity, unlike DecimalFraction. <p>Passing a signaling NaN
- to any arithmetic operation shown here will signal the flag FlagInvalid
- and return a quiet NaN, unless noted otherwise.</p> <p>Passing a
- quiet NaN to any arithmetic operation shown here will return a quiet
- NaN, unless noted otherwise.</p> <p>Unless noted otherwise, passing
- a null ExtendedDecimal argument to any method here will throw an exception.</p>
- <p>When an arithmetic operation signals the flag FlagInvalid, FlagOverflow,
- or FlagDivideByZero, it will not throw an exception too.</p> <p>An
- ExtendedDecimal function can be serialized by one of the following
- methods:</p> <ul> <li>Calling the toString() method, which will
- always return distinct strings for distinct ExtendedDecimal values.</li>
- <li>Calling the UnsignedMantissa, Exponent, and IsNegative properties,
- and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods.
- The return values combined will uniquely identify a particular ExtendedDecimal
- value.</li> </ul>
+ also supports values for negative zero, not-a-number (NaN) values,
+ and infinity. <p>Passing a signaling NaN to any arithmetic operation
+ shown here will signal the flag FlagInvalid and return a quiet NaN,
+ unless noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
+ operation shown here will return a quiet NaN, unless noted otherwise.</p>
+ <p>Unless noted otherwise, passing a null ExtendedDecimal argument
+ to any method here will throw an exception.</p> <p>When an arithmetic
+ operation signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
+ it will not throw an exception too.</p> <p>An ExtendedDecimal function
+ can be serialized by one of the following methods:</p> <ul> <li>Calling
+ the toString() method, which will always return distinct strings
+ for distinct ExtendedDecimal values.</li> <li>Calling the UnsignedMantissa,
+ Exponent, and IsNegative properties, and calling the IsInfinity,
+ IsQuietNaN, and IsSignalingNaN methods. The return values combined
+ will uniquely identify a particular ExtendedDecimal value.</li>
+ </ul>
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
@@ -59,13 +59,15 @@ Represents an arbitrary-precision decimal floating-point number.
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
 * `int compareTo(ExtendedDecimal other)`<br>
-  Compares the mathematical values of this object and another object.
+  Compares the mathematical values of this object and another object,
+ accepting NaN values.
 * `ExtendedDecimal CompareToSignal(ExtendedDecimal other,
                PrecisionContext ctx)`<br>
-  Compares a ExtendedDecimal object with this instance.
+  Compares the mathematical values of this object and another object,
+ treating quiet NaN as signaling.
 * `ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
                     PrecisionContext ctx)`<br>
-  Compares a ExtendedDecimal object with this instance.
+  Compares the mathematical values of this object and another object.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
   Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -116,12 +118,12 @@ Represents an arbitrary-precision decimal floating-point number.
 * `boolean EqualsInternal(ExtendedDecimal otherValue)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
-* `static ExtendedDecimal FromBigFloat(BigFloat bigfloat)`<br>
-  Creates a decimal number from an arbitrary-precision binary floating-point
- number.
 * `static ExtendedDecimal FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedDecimal FromDouble(double dbl)`<br>
   Creates a decimal number from a 64-bit floating-point number.
+* `static ExtendedDecimal FromExtendedFloat(ExtendedFloat bigfloat)`<br>
+  Creates a decimal number from an arbitrary-precision binary floating-point
+ number.
 * `static ExtendedDecimal FromInt64(long valueSmall)`<br>
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
@@ -261,8 +263,6 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Subtract(ExtendedDecimal decfrac,
         PrecisionContext ctx)`<br>
   Subtracts a ExtendedDecimal object from this instance.
-* `BigFloat ToBigFloat()`<br>
-  Creates a bigfloat from this object's value.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
@@ -270,6 +270,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `String ToEngineeringString()`<br>
   Same as toString(), except that when an exponent is used it will be
  a multiple of 3.
+* `ExtendedFloat ToExtendedFloat()`<br>
+  Creates a bigfloat from this object's value.
 * `String ToPlainString()`<br>
   Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
@@ -406,8 +408,8 @@ Converts this value to an arbitrary-precision integer. Any fractional
 
 * A BigInteger object.
 
-### ToBigFloat
-    public BigFloat ToBigFloat()
+### ToExtendedFloat
+    public ExtendedFloat ToExtendedFloat()
 Creates a bigfloat from this object's value. Note that if the bigfloat
  contains a negative exponent, the resulting value might not be exact.
 
@@ -488,8 +490,8 @@ Creates a decimal number from a 64-bit floating-point number. This
 
 * A decimal number with the same value as "dbl"
 
-### FromBigFloat
-    public static ExtendedDecimal FromBigFloat(BigFloat bigfloat)
+### FromExtendedFloat
+    public static ExtendedDecimal FromExtendedFloat(ExtendedFloat bigfloat)
 Creates a decimal number from an arbitrary-precision binary floating-point
  number.
 
@@ -1342,10 +1344,15 @@ Gets the lesser value between two values, ignoring their signs. If
 
 ### compareTo
     public int compareTo(ExtendedDecimal other)
-Compares the mathematical values of this object and another object.
- <p> This method is not consistent with the Equals method because two
- different decimal numbers with the same mathematical value, but
- different exponents, will compare as equal.</p>
+Compares the mathematical values of this object and another object,
+ accepting NaN values. <p> This method is not consistent with the Equals
+ method because two different numbers with the same mathematical
+ value, but different exponents, will compare as equal.</p> <p>In
+ this method, negative zero and positive zero are considered equal.</p>
+ <p>If this object or the other object is a quiet NaN or signaling NaN,
+ this method will not trigger an error. Instead, NaN will compare greater
+ than any other number, including infinity. Two different NaN values
+ will be considered equal.</p>
 
 **Specified by:**
 
@@ -1367,16 +1374,20 @@ Compares the mathematical values of this object and another object.
 ### CompareToWithContext
     public ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
                                    PrecisionContext ctx)
-Compares a ExtendedDecimal object with this instance.
+Compares the mathematical values of this object and another object.
+ <p>In this method, negative zero and positive zero are considered
+ equal.</p> <p>If this object or the other object is a quiet NaN or signaling
+ NaN, this method returns a quiet NaN, and will signal a FlagInvalid
+ flag if either is a signaling NaN.</p>
 
 **Parameters:**
 
 * <code>other</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent
- range are ignored. If HasFlags of the context is true, will also store
- the flags resulting from the operation (the flags are in addition
- to the pre-existing flags). Can be null.
+ range are ignored. If HasFlags of the context is true, will store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
 
 
 **Returns:**
@@ -1388,16 +1399,20 @@ Compares a ExtendedDecimal object with this instance.
 ### CompareToSignal
     public ExtendedDecimal CompareToSignal(ExtendedDecimal other,
                               PrecisionContext ctx)
-Compares a ExtendedDecimal object with this instance.
+Compares the mathematical values of this object and another object,
+ treating quiet NaN as signaling. <p>In this method, negative zero
+ and positive zero are considered equal.</p> <p>If this object or
+ the other object is a quiet NaN or signaling NaN, this method will return
+ a quiet NaN and will signal a FlagInvalid flag.</p>
 
 **Parameters:**
 
 * <code>other</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent
- range are ignored. If HasFlags of the context is true, will also store
- the flags resulting from the operation (the flags are in addition
- to the pre-existing flags). Can be null.
+ range are ignored. If HasFlags of the context is true, will store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
 
 
 **Returns:**
