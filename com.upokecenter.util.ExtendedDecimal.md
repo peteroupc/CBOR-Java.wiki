@@ -1700,7 +1700,7 @@ Multiplies by one value, and then subtracts another value.
 
 **Returns:**
 
-* The result thisValue * multiplicand + augend.
+* The result thisValue * multiplicand - subtrahend.
 
 ### RoundToPrecision
     public ExtendedDecimal RoundToPrecision(PrecisionContext ctx)
