@@ -30,6 +30,8 @@ An arbitrary-precision integer.
 * `static BigInteger fromString(String str)`<br>
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
   Returns the greatest common divisor of two integers.
+* `int getDigitCount()`<br>
+  Finds the number of decimal digits this number has.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `int intValue()`<br>
@@ -212,6 +214,15 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 **Returns:**
 
 * A BigInteger object.
+
+### getDigitCount
+    public int getDigitCount()
+Finds the number of decimal digits this number has.
+
+**Returns:**
+
+* The number of decimal digits. Returns 1 if this object's
+ value is 0.
 
 ### toString
     public String toString()
