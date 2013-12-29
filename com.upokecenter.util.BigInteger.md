@@ -432,7 +432,7 @@ Compares a BigInteger object with this instance.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number is this instance
+* Zero if the values are equal; a negative number if this instance
  is less, or a positive number if this instance is greater.
 
 ### signum
