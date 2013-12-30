@@ -1043,8 +1043,9 @@ Divides this object by another object, and returns the integer part
 
 * <code>ctx</code> - A precision context object to control the precision. The
  rounding and exponent range settings of this context are ignored.
- No flags will be set from this operation even if HasFlags of the context
- is true. Can be null.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). Can be null.
 
 
 **Returns:**
@@ -1098,8 +1099,9 @@ Finds the distance to the closest multiple of the given divisor, based
 * <code>ctx</code> - A precision context object to control the precision. The
  rounding and exponent range settings of this context are ignored
  (the rounding mode is always ((treated instanceof HalfEven) ? (HalfEven)treated
- : null)). No flags will be set from this operation even if HasFlags
- of the context is true. Can be null.
+ : null)). If HasFlags of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the pre-existing
+ flags). Can be null.
 
 
 **Returns:**
@@ -1117,8 +1119,9 @@ Finds the largest value that's smaller than the given value.
 
 * <code>ctx</code> - A precision context object to control the precision and
  exponent range of the result. The rounding mode from this context
- is ignored. No flags will be set from this operation even if HasFlags
- of the context is true.
+ is ignored. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags).
 
 
 **Returns:**
@@ -1140,8 +1143,9 @@ Finds the smallest value that's greater than the given value.
 
 * <code>ctx</code> - A precision context object to control the precision and
  exponent range of the result. The rounding mode from this context
- is ignored. No flags will be set from this operation even if HasFlags
- of the context is true.
+ is ignored. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags).
 
 
 **Returns:**
@@ -1167,8 +1171,9 @@ Finds the next value that is closer to the other object's value than
 
 * <code>ctx</code> - A precision context object to control the precision and
  exponent range of the result. The rounding mode from this context
- is ignored. No flags will be set from this operation even if HasFlags
- of the context is true.
+ is ignored. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags).
 
 
 **Returns:**
