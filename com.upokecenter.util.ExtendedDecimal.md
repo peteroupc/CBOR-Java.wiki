@@ -412,6 +412,9 @@ Converts this value to an arbitrary-precision integer. Any fractional
     public ExtendedFloat ToExtendedFloat()
 Creates a bigfloat from this object's value. Note that if the bigfloat
  contains a negative exponent, the resulting value might not be exact.
+ However, the resulting binary float will contain enough precision
+ to accurately convert it to a 32-bit or 64-bit floating point number
+ (float or double).
 
 **Returns:**
 

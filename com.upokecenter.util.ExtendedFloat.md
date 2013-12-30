@@ -269,8 +269,6 @@ Represents an arbitrary-precision binary floating-point number.
   Same as toString(), except that when an exponent is used it will be
  a multiple of 3.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
-* `ExtendedFloat ToExtendedFloat()`<br>
-  Creates a bigfloat from this object's value.
 * `String ToPlainString()`<br>
   Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
@@ -410,20 +408,6 @@ Converts this value to an arbitrary-precision integer. Any fractional
 **Returns:**
 
 * A BigInteger object.
-
-### ToExtendedFloat
-    public ExtendedFloat ToExtendedFloat()
-Creates a bigfloat from this object's value. Note that if the bigfloat
- contains a negative exponent, the resulting value might not be exact.
-
-**Returns:**
-
-* An ExtendedFloat object.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object is infinity or NaN.
 
 ### ToSingle
     public float ToSingle()
