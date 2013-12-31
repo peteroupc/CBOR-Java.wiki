@@ -17,6 +17,9 @@ An arbitrary-precision integer.
 * `BigInteger abs()`<br>
 * `BigInteger add(BigInteger bigintAugend)`<br>
   Adds this object and another object.
+* `int bitLength()`<br>
+  Finds the minimum number of bits needed to represent this object's
+ value, except for its sign.
 * `int compareTo(BigInteger other)`<br>
   Compares a BigInteger object with this instance.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
@@ -32,6 +35,9 @@ An arbitrary-precision integer.
   Returns the greatest common divisor of two integers.
 * `int getDigitCount()`<br>
   Finds the number of decimal digits this number has.
+* `int getUnsignedBitLength()`<br>
+  Finds the minimum number of bits needed to represent this object's
+ absolute value.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `int intValue()`<br>
@@ -214,6 +220,28 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 **Returns:**
 
 * A BigInteger object.
+
+### getUnsignedBitLength
+    public int getUnsignedBitLength()
+Finds the minimum number of bits needed to represent this object's
+ absolute value.
+
+**Returns:**
+
+* The number of bits in this object's value. Returns 0
+ if this object's value is 0, and returns 1 if the value is negative
+ 1
+
+### bitLength
+    public int bitLength()
+Finds the minimum number of bits needed to represent this object's
+ value, except for its sign. If the value is negative, finds the number
+ of bits in (its absolute value minus 1).
+
+**Returns:**
+
+* The number of bits in this object's value. Returns 0
+ if this object's value is 0 or negative 1.
 
 ### getDigitCount
     public int getDigitCount()
