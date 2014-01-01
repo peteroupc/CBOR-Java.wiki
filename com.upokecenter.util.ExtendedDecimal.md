@@ -257,7 +257,6 @@ Represents an arbitrary-precision decimal floating-point number.
  mode and range of exponent.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
-* `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
 * `ExtendedDecimal Subtract(ExtendedDecimal decfrac)`<br>
   Subtracts a ExtendedDecimal object from this instance and returns
  the result..
@@ -385,11 +384,11 @@ Creates a decimal number from a string that represents a number. <p>
  digit and before the last digit.</li> <li> Optionally, E+ (positive
  exponent) or E- (negative exponent) plus one or more digits specifying
  the exponent.</li> </ul> <p></p> <p>The string can also be "-INF", "-Infinity",
- "Infinity", "Inf", quiet NaN ("qNaN"/"-qNaN") followed by any number
- of digits, or signaling NaN ("sNaN"/"-sNaN") followed by any number
- of digits, all in any combination of upper and lower case.</p> <p>
- The format generally follows the definition in java.math.BigDecimal(),
- except that the digits must be ASCII digits ('0' through '9').</p>
+ "Infinity", "Inf", quiet NaN ("qNaN") followed by any number of digits,
+ or signaling NaN ("sNaN") followed by any number of digits, all in
+ any combination of upper and lower case.</p> <p> The format generally
+ follows the definition in java.math.BigDecimal(), except that
+ the digits must be ASCII digits ('0' through '9').</p>
 
 **Parameters:**
 
@@ -1766,16 +1765,4 @@ Rounds this object's value to a given maximum bit length, using the
  the specified precision. Returns the same value as this object if
  "context" is null or the precision and exponent range
  are unlimited.
-
-### SquareRoot
-    public ExtendedDecimal SquareRoot(PrecisionContext ctx)
-
-**Parameters:**
-
-* <code>ctx</code> - A PrecisionContext object.
-
-
-**Returns:**
-
-* An ExtendedDecimal object.
 
