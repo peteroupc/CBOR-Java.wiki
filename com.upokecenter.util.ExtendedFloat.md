@@ -126,8 +126,6 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat FromSingle(float flt)`<br>
   Creates a binary float from a 32-bit floating-point number.
 * `static ExtendedFloat FromString(String str)`<br>
-* `static ExtendedFloat FromString(String str,
-          PrecisionContext ctx)`<br>
   Creates a binary float from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
@@ -375,8 +373,7 @@ Calculates this object's hash code.
 * This object's hash code.
 
 ### FromString
-    public static ExtendedFloat FromString(String str,
-                       PrecisionContext ctx)
+    public static ExtendedFloat FromString(String str)
 Creates a binary float from a string that represents a number. Note
  that if the string contains a negative exponent, the resulting value
  might not be exact. However, the resulting binary float will contain
@@ -398,15 +395,11 @@ Creates a binary float from a string that represents a number. Note
 
 * <code>str</code> - A string that represents a number.
 
-* <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
 * An ExtendedFloat object.
 
-### FromString
-    public static ExtendedFloat FromString(String str)
 ### ToBigInteger
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
