@@ -64,7 +64,8 @@ An arbitrary-precision integer.
   Shifts this object's value by a number of bits.
 * `BigInteger shiftRight(int numberBits)`<br>
 * `int signum()`<br>
-* `BigInteger Sqrt(BigInteger bi)`<br>
+* `BigInteger sqrt()`<br>
+  Finds the square root of this instance's value.
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
@@ -467,17 +468,14 @@ Compares a BigInteger object with this instance.
     public int signum()
 ### isZero
     public boolean isZero()
-### Sqrt
-    public BigInteger Sqrt(BigInteger bi)
-
-**Parameters:**
-
-* <code>bi</code> - A BigInteger object.
-
+### sqrt
+    public BigInteger sqrt()
+Finds the square root of this instance's value.
 
 **Returns:**
 
-* A BigInteger object.
+* The square root of this object's value. Returns 0 if
+ this value is 0 or less.
 
 ### isEven
     public boolean isEven()
