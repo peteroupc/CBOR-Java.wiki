@@ -128,6 +128,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
+* `static ExtendedDecimal FromString(String str,
+          PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
@@ -257,6 +259,7 @@ Represents an arbitrary-precision decimal floating-point number.
  mode and range of exponent.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+* `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
 * `ExtendedDecimal Subtract(ExtendedDecimal decfrac)`<br>
   Subtracts a ExtendedDecimal object from this instance and returns
  the result..
@@ -377,6 +380,9 @@ Calculates this object's hash code.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
+### FromString
+    public static ExtendedDecimal FromString(String str,
+                         PrecisionContext ctx)
 Creates a decimal number from a string that represents a number. <p>
  The format of the string generally consists of:</p><ul> <li> An optional
  '-' or '+' character (if '-', the value is negative.)</li> <li> One
@@ -384,15 +390,17 @@ Creates a decimal number from a string that represents a number. <p>
  digit and before the last digit.</li> <li> Optionally, E+ (positive
  exponent) or E- (negative exponent) plus one or more digits specifying
  the exponent.</li> </ul> <p></p> <p>The string can also be "-INF", "-Infinity",
- "Infinity", "Inf", quiet NaN ("qNaN") followed by any number of digits,
- or signaling NaN ("sNaN") followed by any number of digits, all in
- any combination of upper and lower case.</p> <p> The format generally
- follows the definition in java.math.BigDecimal(), except that
- the digits must be ASCII digits ('0' through '9').</p>
+ "Infinity", "Inf", quiet NaN ("qNaN"/"-qNaN") followed by any number
+ of digits, or signaling NaN ("sNaN"/"-sNaN") followed by any number
+ of digits, all in any combination of upper and lower case.</p> <p>
+ The format generally follows the definition in java.math.BigDecimal(),
+ except that the digits must be ASCII digits ('0' through '9').</p>
 
 **Parameters:**
 
 * <code>str</code> - A string that represents a number.
+
+* <code>ctx</code> - A PrecisionContext object.
 
 
 **Returns:**
@@ -1765,4 +1773,16 @@ Rounds this object's value to a given maximum bit length, using the
  the specified precision. Returns the same value as this object if
  "context" is null or the precision and exponent range
  are unlimited.
+
+### SquareRoot
+    public ExtendedDecimal SquareRoot(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
