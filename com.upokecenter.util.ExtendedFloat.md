@@ -119,6 +119,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
+* `ExtendedFloat Exp(PrecisionContext ctx)`<br>
 * `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedFloat FromDouble(double dbl)`<br>
   Creates a binary float from a 64-bit floating-point number.
@@ -126,6 +127,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat FromSingle(float flt)`<br>
   Creates a binary float from a 32-bit floating-point number.
 * `static ExtendedFloat FromString(String str)`<br>
+* `static ExtendedFloat FromString(String str,
+          PrecisionContext ctx)`<br>
   Creates a binary float from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
@@ -205,6 +208,8 @@ Represents an arbitrary-precision binary floating-point number.
           PrecisionContext ctx)`<br>
   Finds the next value that is closer to the other object's value than
  this object's value.
+* `static ExtendedFloat PI(PrecisionContext ctx)`<br>
+  Finds the constant pi.
 * `ExtendedFloat Plus(PrecisionContext ctx)`<br>
   Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent, and also converts negative zero to positive
@@ -255,6 +260,7 @@ Represents an arbitrary-precision binary floating-point number.
  mode and range of exponent.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+* `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
 * `ExtendedFloat Subtract(ExtendedFloat decfrac)`<br>
   Subtracts a ExtendedFloat object from this instance and returns
  the result..
@@ -373,7 +379,8 @@ Calculates this object's hash code.
 * This object's hash code.
 
 ### FromString
-    public static ExtendedFloat FromString(String str)
+    public static ExtendedFloat FromString(String str,
+                       PrecisionContext ctx)
 Creates a binary float from a string that represents a number. Note
  that if the string contains a negative exponent, the resulting value
  might not be exact. However, the resulting binary float will contain
@@ -395,11 +402,15 @@ Creates a binary float from a string that represents a number. Note
 
 * <code>str</code> - A string that represents a number.
 
+* <code>ctx</code> - A PrecisionContext object.
+
 
 **Returns:**
 
 * An ExtendedFloat object.
 
+### FromString
+    public static ExtendedFloat FromString(String str)
 ### ToBigInteger
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
@@ -1742,4 +1753,47 @@ Rounds this object's value to a given maximum bit length, using the
  the specified precision. Returns the same value as this object if
  "context" is null or the precision and exponent range
  are unlimited.
+
+### SquareRoot
+    public ExtendedFloat SquareRoot(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### Exp
+    public ExtendedFloat Exp(PrecisionContext ctx)
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### PI
+    public static ExtendedFloat PI(PrecisionContext ctx)
+Finds the constant pi.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as pi can never be represented exactly.--
+
+
+**Returns:**
+
+* Pi rounded to the given precision. Signals the flag FlagInvalid
+ and returns NaN if "ctx" is null or the precision range
+ is unlimited.
 

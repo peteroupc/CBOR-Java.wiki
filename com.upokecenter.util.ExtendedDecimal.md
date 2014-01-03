@@ -118,6 +118,9 @@ Represents an arbitrary-precision decimal floating-point number.
 * `boolean EqualsInternal(ExtendedDecimal otherValue)`<br>
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
+* `ExtendedDecimal Exp(PrecisionContext ctx)`<br>
+  Finds e (the base of natural logarithms) raised to the power of this
+ object's value.
 * `static ExtendedDecimal FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedDecimal FromDouble(double dbl)`<br>
   Creates a decimal number from a 64-bit floating-point number.
@@ -128,6 +131,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
+* `static ExtendedDecimal FromString(String str,
+          PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
@@ -150,6 +155,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets whether this object is a signaling not-a-number value.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
+* `ExtendedDecimal Ln(PrecisionContext ctx)`<br>
+  Finds the natural logarithm of this object, that is, the exponent
+ that e (the base of natural logarithms) must be raised to in order to
+ equal this object's value.
 * `static ExtendedDecimal Max(ExtendedDecimal first,
    ExtendedDecimal second)`<br>
   Gets the greater value between two decimal numbers.
@@ -207,6 +216,8 @@ Represents an arbitrary-precision decimal floating-point number.
           PrecisionContext ctx)`<br>
   Finds the next value that is closer to the other object's value than
  this object's value.
+* `static ExtendedDecimal PI(PrecisionContext ctx)`<br>
+  Finds the constant pi.
 * `ExtendedDecimal Plus(PrecisionContext ctx)`<br>
   Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent, and also converts negative zero to positive
@@ -257,6 +268,8 @@ Represents an arbitrary-precision decimal floating-point number.
  mode and range of exponent.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+* `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
+  Finds the square root of this object's value.
 * `ExtendedDecimal Subtract(ExtendedDecimal decfrac)`<br>
   Subtracts a ExtendedDecimal object from this instance and returns
  the result..
@@ -377,6 +390,9 @@ Calculates this object's hash code.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
+### FromString
+    public static ExtendedDecimal FromString(String str,
+                         PrecisionContext ctx)
 Creates a decimal number from a string that represents a number. <p>
  The format of the string generally consists of:</p><ul> <li> An optional
  '-' or '+' character (if '-', the value is negative.)</li> <li> One
@@ -384,15 +400,17 @@ Creates a decimal number from a string that represents a number. <p>
  digit and before the last digit.</li> <li> Optionally, E+ (positive
  exponent) or E- (negative exponent) plus one or more digits specifying
  the exponent.</li> </ul> <p></p> <p>The string can also be "-INF", "-Infinity",
- "Infinity", "Inf", quiet NaN ("qNaN") followed by any number of digits,
- or signaling NaN ("sNaN") followed by any number of digits, all in
- any combination of upper and lower case.</p> <p> The format generally
- follows the definition in java.math.BigDecimal(), except that
- the digits must be ASCII digits ('0' through '9').</p>
+ "Infinity", "Inf", quiet NaN ("qNaN"/"-qNaN") followed by any number
+ of digits, or signaling NaN ("sNaN"/"-sNaN") followed by any number
+ of digits, all in any combination of upper and lower case.</p> <p>
+ The format generally follows the definition in java.math.BigDecimal(),
+ except that the digits must be ASCII digits ('0' through '9').</p>
 
 **Parameters:**
 
 * <code>str</code> - A string that represents a number.
+
+* <code>ctx</code> - A PrecisionContext object.
 
 
 **Returns:**
@@ -1765,4 +1783,85 @@ Rounds this object's value to a given maximum bit length, using the
  the specified precision. Returns the same value as this object if
  "context" is null or the precision and exponent range
  are unlimited.
+
+### SquareRoot
+    public ExtendedDecimal SquareRoot(PrecisionContext ctx)
+Finds the square root of this object's value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and exponent
+ range of the result. The rounding mode is ignored and is always HalfEven.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). --This parameter cannot be null, as the square root function's
+ results are generally not exact for many inputs.--
+
+
+**Returns:**
+
+* The square root. Signals the flag FlagInvalid and returns
+ NaN if "ctx" is null or the precision range is unlimited,
+ or this object is less than 0 (the square root of a negative number is
+ a complex number not representable in ExtendedDecimal).
+
+### Exp
+    public ExtendedDecimal Exp(PrecisionContext ctx)
+Finds e (the base of natural logarithms) raised to the power of this
+ object's value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and exponent
+ range of the result. The rounding mode is ignored and is always HalfEven.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). --This parameter cannot be null, as the exp function's
+ results are generally not exact.--
+
+
+**Returns:**
+
+* exp(this object). Signals the flag FlagInvalid and returns
+ NaN if "ctx" is null or the precision range is unlimited.
+
+### Ln
+    public ExtendedDecimal Ln(PrecisionContext ctx)
+Finds the natural logarithm of this object, that is, the exponent
+ that e (the base of natural logarithms) must be raised to in order to
+ equal this object's value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and exponent
+ range of the result. The rounding mode is ignored and is always HalfEven.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). --This parameter cannot be null, as the ln function's
+ results are generally not exact.--
+
+
+**Returns:**
+
+* ln(this object). Signals the flag FlagInvalid and returns
+ NaN if "ctx" is null or the precision range is unlimited.
+
+### PI
+    public static ExtendedDecimal PI(PrecisionContext ctx)
+Finds the constant pi.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as pi can never be represented exactly.--
+
+
+**Returns:**
+
+* Pi rounded to the given precision. Signals the flag FlagInvalid
+ and returns NaN if "ctx" is null or the precision range
+ is unlimited.
 

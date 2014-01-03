@@ -38,6 +38,8 @@ An arbitrary-precision integer.
 * `int getUnsignedBitLength()`<br>
   Finds the minimum number of bits needed to represent this object's
  absolute value.
+* `int getUnsignedBitLengthEx(short[] reg,
+                      int wordCount)`<br>
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `int intValue()`<br>
@@ -232,6 +234,21 @@ Finds the minimum number of bits needed to represent this object's
 * The number of bits in this object's value. Returns 0
  if this object's value is 0, and returns 1 if the value is negative
  1
+
+### getUnsignedBitLengthEx
+    public int getUnsignedBitLengthEx(short[] reg,
+                         int wordCount)
+
+**Parameters:**
+
+* <code>reg</code> - A short[] object.
+
+* <code>wordCount</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* A 32-bit signed integer.
 
 ### bitLength
     public int bitLength()
