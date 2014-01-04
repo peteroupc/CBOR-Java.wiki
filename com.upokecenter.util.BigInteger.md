@@ -31,6 +31,9 @@ An arbitrary-precision integer.
              boolean littleEndian)`<br>
   Initializes a BigInteger object from an array of bytes.
 * `static BigInteger fromString(String str)`<br>
+* `static BigInteger fromSubstring(String str,
+             int index,
+             int endIndex)`<br>
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
   Returns the greatest common divisor of two integers.
 * `int getDigitCount()`<br>
@@ -38,8 +41,6 @@ An arbitrary-precision integer.
 * `int getUnsignedBitLength()`<br>
   Finds the minimum number of bits needed to represent this object's
  absolute value.
-* `int getUnsignedBitLengthEx(short[] reg,
-                      int wordCount)`<br>
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `int intValue()`<br>
@@ -235,21 +236,6 @@ Finds the minimum number of bits needed to represent this object's
  if this object's value is 0, and returns 1 if the value is negative
  1
 
-### getUnsignedBitLengthEx
-    public int getUnsignedBitLengthEx(short[] reg,
-                         int wordCount)
-
-**Parameters:**
-
-* <code>reg</code> - A short[] object.
-
-* <code>wordCount</code> - A 32-bit signed integer.
-
-
-**Returns:**
-
-* A 32-bit signed integer.
-
 ### bitLength
     public int bitLength()
 Finds the minimum number of bits needed to represent this object's
@@ -295,6 +281,10 @@ Converts this object to a text string.
 
 * A BigInteger object.
 
+### fromSubstring
+    public static BigInteger fromSubstring(String str,
+                       int index,
+                       int endIndex)
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
 Returns the greatest common divisor of two integers.
