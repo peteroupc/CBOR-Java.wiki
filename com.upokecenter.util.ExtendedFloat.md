@@ -120,6 +120,8 @@ Represents an arbitrary-precision binary floating-point number.
   Determines whether this object's mantissa and exponent are equal
  to those of another object.
 * `ExtendedFloat Exp(PrecisionContext ctx)`<br>
+  Finds e (the base of natural logarithms) raised to the power of this
+ object's value.
 * `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedFloat FromDouble(double dbl)`<br>
   Creates a binary float from a 64-bit floating-point number.
@@ -1768,15 +1770,23 @@ Rounds this object's value to a given maximum bit length, using the
 
 ### Exp
     public ExtendedFloat Exp(PrecisionContext ctx)
+Finds e (the base of natural logarithms) raised to the power of this
+ object's value.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision and exponent
+ range of the result. The rounding mode is ignored and is always HalfEven.
+ If HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). --This parameter cannot be null, as the exp function's
+ results are generally not exact.--
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* exp(this object). Signals the flag FlagInvalid and returns
+ NaN if "ctx" is null or the precision range is unlimited.
 
 ### PI
     public static ExtendedFloat PI(PrecisionContext ctx)
