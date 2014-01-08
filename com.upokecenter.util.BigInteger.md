@@ -20,6 +20,7 @@ An arbitrary-precision integer.
 * `int bitLength()`<br>
   Finds the minimum number of bits needed to represent this object's
  value, except for its sign.
+* `boolean canFitInInt()`<br>
 * `int compareTo(BigInteger other)`<br>
   Compares a BigInteger object with this instance.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
@@ -179,6 +180,13 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 **Returns:**
 
 * A 32-bit signed integer.
+
+### canFitInInt
+    public boolean canFitInInt()
+
+**Returns:**
+
+* A Boolean object.
 
 ### longValue
     public long longValue()

@@ -148,6 +148,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Calculates the hash code of this object.
 * `boolean isFalse()`<br>
   Gets whether this value is a CBOR false value.
+* `boolean IsInfinity()`<br>
 * `boolean IsNaN()`<br>
   Gets whether this CBOR object represents a not-a-number value (as
  opposed to whether this object's type is not a number type).
@@ -309,6 +310,13 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
 Gets whether this CBOR object represents positive infinity.
+
+**Returns:**
+
+* A Boolean object.
+
+### IsInfinity
+    public boolean IsInfinity()
 
 **Returns:**
 
