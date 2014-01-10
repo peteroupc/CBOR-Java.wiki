@@ -39,6 +39,7 @@ An arbitrary-precision integer.
   Returns the greatest common divisor of two integers.
 * `int getDigitCount()`<br>
   Finds the number of decimal digits this number has.
+* `int getLowestSetBit()`<br>
 * `int getUnsignedBitLength()`<br>
   Finds the minimum number of bits needed to represent this object's
  absolute value.
@@ -69,7 +70,7 @@ An arbitrary-precision integer.
 * `BigInteger shiftRight(int numberBits)`<br>
 * `int signum()`<br>
 * `BigInteger sqrt()`<br>
-  Finds the square root of this instance's value.
+  Finds the square root of this instance's value, rounded down.
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
@@ -293,6 +294,13 @@ Converts this object to a text string.
     public static BigInteger fromSubstring(String str,
                        int index,
                        int endIndex)
+### getLowestSetBit
+    public int getLowestSetBit()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
 Returns the greatest common divisor of two integers.
@@ -485,7 +493,7 @@ Compares a BigInteger object with this instance.
     public boolean isZero()
 ### sqrt
     public BigInteger sqrt()
-Finds the square root of this instance's value.
+Finds the square root of this instance's value, rounded down.
 
 **Returns:**
 

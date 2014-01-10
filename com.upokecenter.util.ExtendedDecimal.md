@@ -41,12 +41,6 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal Zero`<br>
   Represents the number 0.
 
-## Constructors
-
-* `ExtendedDecimal(BigInteger mantissa,
-               BigInteger exponent)`<br>
-  Creates a decimal number with the value exponent*10^mantissa.
-
 ## Methods
 
 * `ExtendedDecimal Abs()`<br>
@@ -69,6 +63,9 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
                     PrecisionContext ctx)`<br>
   Compares the mathematical values of this object and another object.
+* `static ExtendedDecimal Create(BigInteger mantissa,
+      BigInteger exponent)`<br>
+  Creates a decimal number with the value exponent*10^mantissa.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
   Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -388,6 +385,22 @@ Calculates this object's hash code.
 **Returns:**
 
 * This object's hash code.
+
+### Create
+    public static ExtendedDecimal Create(BigInteger mantissa,
+                     BigInteger exponent)
+Creates a decimal number with the value exponent*10^mantissa.
+
+**Parameters:**
+
+* <code>mantissa</code> - The unscaled value.
+
+* <code>exponent</code> - The decimal exponent.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)

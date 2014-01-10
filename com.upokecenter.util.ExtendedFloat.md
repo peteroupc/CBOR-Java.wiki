@@ -42,12 +42,6 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat Zero`<br>
   Represents the number 0.
 
-## Constructors
-
-* `ExtendedFloat(BigInteger mantissa,
-             BigInteger exponent)`<br>
-  Creates a binary float with the value exponent*10^mantissa.
-
 ## Methods
 
 * `ExtendedFloat Abs()`<br>
@@ -70,6 +64,9 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat CompareToWithContext(ExtendedFloat other,
                     PrecisionContext ctx)`<br>
   Compares the mathematical values of this object and another object.
+* `static ExtendedFloat Create(BigInteger mantissa,
+      BigInteger exponent)`<br>
+  Creates a number with the value exponent*2^mantissa.
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
   Divides this object by another binary float and returns the result.
 * `ExtendedFloat Divide(ExtendedFloat divisor,
@@ -379,6 +376,22 @@ Calculates this object's hash code.
 **Returns:**
 
 * This object's hash code.
+
+### Create
+    public static ExtendedFloat Create(BigInteger mantissa,
+                   BigInteger exponent)
+Creates a number with the value exponent*2^mantissa.
+
+**Parameters:**
+
+* <code>mantissa</code> - The unscaled value.
+
+* <code>exponent</code> - The binary exponent.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
 
 ### FromString
     public static ExtendedFloat FromString(String str,
