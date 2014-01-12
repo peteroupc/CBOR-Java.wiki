@@ -71,6 +71,7 @@ An arbitrary-precision integer.
 * `int signum()`<br>
 * `BigInteger sqrt()`<br>
   Finds the square root of this instance's value, rounded down.
+* `BigInteger[] sqrtWithRemainder()`<br>
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
@@ -500,6 +501,8 @@ Finds the square root of this instance's value, rounded down.
 * The square root of this object's value. Returns 0 if
  this value is 0 or less.
 
+### sqrtWithRemainder
+    public BigInteger[] sqrtWithRemainder()
 ### isEven
     public boolean isEven()
 Gets whether this value is even.
