@@ -153,7 +153,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets whether this object is a signaling not-a-number value.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
-* `ExtendedDecimal Ln(PrecisionContext ctx)`<br>
+* `ExtendedDecimal Log(PrecisionContext ctx)`<br>
   Finds the natural logarithm of this object, that is, the exponent
  that e (the base of natural logarithms) must be raised to in order to
  equal this object's value.
@@ -220,6 +220,9 @@ Represents an arbitrary-precision decimal floating-point number.
   Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent, and also converts negative zero to positive
  zero.
+* `ExtendedDecimal Pow(ExtendedDecimal exponent,
+   PrecisionContext ctx)`<br>
+  Raises this object's value to the given exponent.
 * `ExtendedDecimal Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a decimal number with the same value but a new exponent.
@@ -1816,8 +1819,9 @@ Finds the square root of this object's value.
 
 * The square root. Signals the flag FlagInvalid and returns
  NaN if "ctx" is null or the precision range is unlimited,
- or this object is less than 0 (the square root of a negative number is
- a complex number not representable in ExtendedDecimal).
+ or this object is less than 0 (the result would be a complex number with
+ a real part of 0 and an imaginary part of this object's absolute
+ value, but the return value is still NaN).
 
 ### Exp
     public ExtendedDecimal Exp(PrecisionContext ctx)
@@ -1826,39 +1830,61 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and exponent
- range of the result. The rounding mode is ignored and is always HalfEven.
- If HasFlags of the context is true, will also store the flags resulting
- from the operation (the flags are in addition to the pre-existing
- flags). --This parameter cannot be null, as the exp function's
- results are generally not exact.--
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the exp function's results are generally not exact.--
 
 
 **Returns:**
 
 * exp(this object). Signals the flag FlagInvalid and returns
  NaN if "ctx" is null or the precision range is unlimited.
+ If this object's value is 1, returns an approximation to "e"
+ within the given precision.
 
-### Ln
-    public ExtendedDecimal Ln(PrecisionContext ctx)
+### Log
+    public ExtendedDecimal Log(PrecisionContext ctx)
 Finds the natural logarithm of this object, that is, the exponent
  that e (the base of natural logarithms) must be raised to in order to
- equal this object's value. Not currently implemented.
+ equal this object's value.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and exponent
- range of the result. The rounding mode is ignored and is always HalfEven.
- If HasFlags of the context is true, will also store the flags resulting
- from the operation (the flags are in addition to the pre-existing
- flags). --This parameter cannot be null, as the ln function's
- results are generally not exact.--
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the ln function's results are generally not exact.--
 
 
 **Returns:**
 
 * ln(this object). Signals the flag FlagInvalid and returns
- NaN if "ctx" is null or the precision range is unlimited.
+ NaN if "ctx" is null or the precision range is unlimited,
+ or if this object is less than 0 (the result would be a complex number
+ with a real part equal to Ln of this object's absolute value and
+ an imaginary part equal to pi, but the return value is still NaN.)
+
+### Pow
+    public ExtendedDecimal Pow(ExtendedDecimal exponent,
+                  PrecisionContext ctx)
+Raises this object's value to the given exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags).
+
+* <code>exponent</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
 ### PI
     public static ExtendedDecimal PI(PrecisionContext ctx)

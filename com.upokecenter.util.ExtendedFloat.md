@@ -260,6 +260,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `int signum()`<br>
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
+  Finds the square root of this object's value.
 * `ExtendedFloat Subtract(ExtendedFloat decfrac)`<br>
   Subtracts a ExtendedFloat object from this instance and returns
  the result..
@@ -1771,15 +1772,25 @@ Rounds this object's value to a given maximum bit length, using the
 
 ### SquareRoot
     public ExtendedFloat SquareRoot(PrecisionContext ctx)
+Finds the square root of this object's value.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the square root function's results are generally not
+ exact for many inputs.--
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* The square root. Signals the flag FlagInvalid and returns
+ NaN if "ctx" is null or the precision range is unlimited,
+ or this object is less than 0 (the square root of a negative number is
+ a complex number with a real part of 0 and an imaginary part of this object's
+ absolute value).
 
 ### Exp
     public ExtendedFloat Exp(PrecisionContext ctx)
