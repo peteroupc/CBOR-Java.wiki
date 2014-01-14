@@ -1884,7 +1884,10 @@ Raises this object's value to the given exponent.
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* this^exponent. Signals the flag FlagInvalid and returns
+ NaN if this object and exponent are both 0; or if this value is less than
+ 0 and the exponent either has a fractional part or is infinity; or if
+ "ctx" is null and the exponent has a fractional part.
 
 ### PI
     public static ExtendedDecimal PI(PrecisionContext ctx)

@@ -18,10 +18,12 @@ Contains parameters for controlling the precision, rounding, and
 * `static int FlagClamped`<br>
   Signals that the exponent was adjusted to fit the exponent range.
 * `static int FlagDivideByZero`<br>
+  Signals a division of a nonzero number by zero.
 * `static int FlagInexact`<br>
   Signals that the result was rounded to a different mathematical value,
  but as close as possible to the original.
 * `static int FlagInvalid`<br>
+  Signals an invalid operation.
 * `static int FlagOverflow`<br>
   Signals that the result is non-zero and the exponent is higher than
  the highest exponent allowed.
@@ -29,14 +31,14 @@ Contains parameters for controlling the precision, rounding, and
   Signals that the result was rounded to fit the precision; either the
  value or the exponent may have changed from the original.
 * `static int FlagSubnormal`<br>
-  Signals that the result is non-zero and the exponent is lower than
+  Signals that the result's exponent, before rounding, is lower than
  the lowest exponent allowed.
 * `static int FlagUnderflow`<br>
-  Signals that the result is non-zero, the exponent is lower than the
- lowest exponent allowed, and the result was rounded to a different
+  Signals that the result's exponent, before rounding, is lower than
+ the lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
 * `static PrecisionContext Unlimited`<br>
-  Unlimited precision context.
+  No specific limit on precision.
 
 ## Constructors
 
@@ -113,12 +115,12 @@ Signals that the result was rounded to fit the precision; either the
  value or the exponent may have changed from the original.
 ### FlagSubnormal
     public static final int FlagSubnormal
-Signals that the result is non-zero and the exponent is lower than
+Signals that the result's exponent, before rounding, is lower than
  the lowest exponent allowed.
 ### FlagUnderflow
     public static final int FlagUnderflow
-Signals that the result is non-zero, the exponent is lower than the
- lowest exponent allowed, and the result was rounded to a different
+Signals that the result's exponent, before rounding, is lower than
+ the lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
 ### FlagOverflow
     public static final int FlagOverflow
@@ -129,11 +131,13 @@ Signals that the result is non-zero and the exponent is higher than
 Signals that the exponent was adjusted to fit the exponent range.
 ### FlagInvalid
     public static final int FlagInvalid
+Signals an invalid operation.
 ### FlagDivideByZero
     public static final int FlagDivideByZero
+Signals a division of a nonzero number by zero.
 ### Unlimited
     public static final PrecisionContext Unlimited
-Unlimited precision context. Rounding mode HalfUp.
+No specific limit on precision. Rounding mode HalfUp.
 ### Decimal32
     public static final PrecisionContext Decimal32
 Precision context for the IEEE-754-2008 decimal32 format.
