@@ -150,6 +150,14 @@ Represents an arbitrary-precision binary floating-point number.
   Gets whether this object is a signaling not-a-number value.
 * `boolean isZero()`<br>
   Gets whether this object's value equals 0.
+* `ExtendedFloat Log(PrecisionContext ctx)`<br>
+  Finds the natural logarithm of this object, that is, the exponent
+ that e (the base of natural logarithms) must be raised to in order to
+ equal this object's value.
+* `ExtendedFloat Log10(PrecisionContext ctx)`<br>
+  Finds the base-10 logarithm of this object, that is, the exponent
+ that the number 10 must be raised to in order to equal this object's
+ value.
 * `static ExtendedFloat Max(ExtendedFloat first,
    ExtendedFloat second)`<br>
   Gets the greater value between two binary floats.
@@ -213,6 +221,9 @@ Represents an arbitrary-precision binary floating-point number.
   Rounds this object's value to a given precision, using the given rounding
  mode and range of exponent, and also converts negative zero to positive
  zero.
+* `ExtendedFloat Pow(ExtendedFloat exponent,
+   PrecisionContext ctx)`<br>
+  Raises this object's value to the given exponent.
 * `ExtendedFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a binary float with the same value but a new exponent.
@@ -1787,10 +1798,15 @@ Finds the square root of this object's value.
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns
- NaN if "ctx" is null or the precision range is unlimited,
- or this object is less than 0 (the square root of a negative number is
- a complex number with a real part of 0 and an imaginary part of this object's
- absolute value).
+ NaN if this object is less than 0 (the result would be a complex number
+ with a real part of 0 and an imaginary part of this object's absolute
+ value, but the return value is still NaN).
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null or the
+ precision range is unlimited.
 
 ### Exp
     public ExtendedFloat Exp(PrecisionContext ctx)
@@ -1799,18 +1815,93 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and exponent
- range of the result. The rounding mode is ignored and is always HalfEven.
- If HasFlags of the context is true, will also store the flags resulting
- from the operation (the flags are in addition to the pre-existing
- flags). --This parameter cannot be null, as the exp function's
- results are generally not exact.--
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the exp function's results are generally not exact.--
 
 
 **Returns:**
 
-* exp(this object). Signals the flag FlagInvalid and returns
- NaN if "ctx" is null or the precision range is unlimited.
+* exp(this object). If this object's value is 1, returns
+ an approximation to "e" within the given precision.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null or the
+ precision range is unlimited.
+
+### Log
+    public ExtendedFloat Log(PrecisionContext ctx)
+Finds the natural logarithm of this object, that is, the exponent
+ that e (the base of natural logarithms) must be raised to in order to
+ equal this object's value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the ln function's results are generally not exact.--
+
+
+**Returns:**
+
+* ln(this object). Signals the flag FlagInvalid and returns
+ NaN if this object is less than 0 (the result would be a complex number
+ with a real part equal to Ln of this object's absolute value and
+ an imaginary part equal to pi, but the return value is still NaN.)
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null or the
+ precision range is unlimited.
+
+### Log10
+    public ExtendedFloat Log10(PrecisionContext ctx)
+Finds the base-10 logarithm of this object, that is, the exponent
+ that the number 10 must be raised to in order to equal this object's
+ value.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### Pow
+    public ExtendedFloat Pow(ExtendedFloat exponent,
+                PrecisionContext ctx)
+Raises this object's value to the given exponent.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags).
+
+* <code>exponent</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* this^exponent. Signals the flag FlagInvalid and returns
+ NaN if this object and exponent are both 0; or if this value is less than
+ 0 and the exponent either has a fractional part or is infinity.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null or the
+ precision range is unlimited, and the exponent has a fractional part
 
 ### PI
     public static ExtendedFloat PI(PrecisionContext ctx)
@@ -1827,7 +1918,11 @@ Finds the constant pi.
 
 **Returns:**
 
-* Pi rounded to the given precision. Signals the flag FlagInvalid
- and returns NaN if "ctx" is null or the precision range
- is unlimited.
+* Pi rounded to the given precision.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "ctx" is null or the
+ precision range is unlimited.
 
