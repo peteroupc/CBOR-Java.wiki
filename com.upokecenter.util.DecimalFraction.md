@@ -232,7 +232,7 @@
   Deprecated.  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
   Deprecated.  Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.getBigDecimal().toString() method.
+ the same as that of the java.math.BigDecimal.toString() method.
 
 ## Field Details
 

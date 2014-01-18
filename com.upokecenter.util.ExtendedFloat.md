@@ -567,7 +567,7 @@ Converts this value to a string.
     public String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
- the java.math.getBigDecimal().toEngineeringString() method.
+ the java.math.BigDecimal.toEngineeringString() method.
 
 **Returns:**
 
@@ -576,7 +576,7 @@ Same as toString(), except that when an exponent is used it will be
 ### ToPlainString
     public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
- format of the return value follows the format of the java.math.getBigDecimal().toPlainString()
+ format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
 
 **Returns:**
