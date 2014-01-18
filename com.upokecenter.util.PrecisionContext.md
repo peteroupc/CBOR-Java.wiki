@@ -31,11 +31,11 @@ Contains parameters for controlling the precision, rounding, and
   Signals that the result was rounded to fit the precision; either the
  value or the exponent may have changed from the original.
 * `static int FlagSubnormal`<br>
-  Signals that the result's exponent, before rounding, is lower than
- the lowest exponent allowed.
+  Signals that the result's exponent, before rounding, is lower
+ than the lowest exponent allowed.
 * `static int FlagUnderflow`<br>
-  Signals that the result's exponent, before rounding, is lower than
- the lowest exponent allowed, and the result was rounded to a different
+  Signals that the result's exponent, before rounding, is lower
+ than the lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
 * `static PrecisionContext Unlimited`<br>
   No specific limit on precision.
@@ -47,20 +47,21 @@ Contains parameters for controlling the precision, rounding, and
                 int exponentMinSmall,
                 int exponentMaxSmall,
                 boolean clampNormalExponents)`<br>
-  Initializes a new PrecisionContext.
+  Initializes a new instance of the PrecisionContext class.
 
 ## Methods
 
 * `PrecisionContext Copy()`<br>
   Initializes a new PrecisionContext that is a copy of another PrecisionContext.
 * `boolean ExponentWithinRange(BigInteger exponent)`<br>
+  Not documented yet.
 * `static PrecisionContext ForPrecision(int precision)`<br>
 * `static PrecisionContext ForPrecisionAndRounding(int precision,
                        Rounding rounding)`<br>
 * `static PrecisionContext ForRounding(Rounding rounding)`<br>
 * `boolean getClampNormalExponents()`<br>
-  If true, a converted number's Exponent property will not be higher
- than EMax + 1 - Precision.
+  Gets a value indicating whether a converted number's Exponent
+ property will not be higher than EMax + 1 - Precision.
 * `BigInteger getEMax()`<br>
   Gets the highest exponent possible when a converted number is expressed
  in scientific notation with one digit before the decimal point.
@@ -71,9 +72,10 @@ Contains parameters for controlling the precision, rounding, and
   Gets the flags that are set from converting numbers according to this
  precision context.
 * `boolean getHasExponentRange()`<br>
-  Gets whether this context defines a minimum and maximum exponent.
+  Gets a value indicating whether this context defines a minimum and
+ maximum exponent.
 * `boolean getHasFlags()`<br>
-  Returns whether this context has a mutable Flags field.
+  Gets a value indicating whether this context has a mutable Flags field.
 * `BigInteger getPrecision()`<br>
   Gets the maximum length of a converted number in digits, ignoring
  the decimal point and exponent.
@@ -84,6 +86,7 @@ Contains parameters for controlling the precision, rounding, and
   Sets the flags that occur from converting numbers according to this
  precision context.
 * `PrecisionContext WithBigPrecision(BigInteger bigintPrecision)`<br>
+  Not documented yet.
 * `PrecisionContext WithBlankFlags()`<br>
   Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
@@ -92,6 +95,8 @@ Contains parameters for controlling the precision, rounding, and
  flag to the given value.
 * `PrecisionContext WithExponentRange(BigInteger exponentMin,
                  BigInteger exponentMax)`<br>
+  Copies this precision context and sets the copy's exponent
+ range.
 * `PrecisionContext WithNoFlags()`<br>
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
@@ -115,12 +120,12 @@ Signals that the result was rounded to fit the precision; either the
  value or the exponent may have changed from the original.
 ### FlagSubnormal
     public static final int FlagSubnormal
-Signals that the result's exponent, before rounding, is lower than
- the lowest exponent allowed.
+Signals that the result's exponent, before rounding, is lower
+ than the lowest exponent allowed.
 ### FlagUnderflow
     public static final int FlagUnderflow
-Signals that the result's exponent, before rounding, is lower than
- the lowest exponent allowed, and the result was rounded to a different
+Signals that the result's exponent, before rounding, is lower
+ than the lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
 ### FlagOverflow
     public static final int FlagOverflow
@@ -159,13 +164,13 @@ Precision context for the Common Language Infrastructure (.NET
 Gets the highest exponent possible when a converted number is expressed
  in scientific notation with one digit before the decimal point. For
  example, with a precision of 3 and an EMax of 100, the maximum value
- possible is 9.99E+100. (This is not the same as the highest possible
+ possible is 9.99E + 100. (This is not the same as the highest possible
  Exponent property.) If HasExponentRange is false, this value will
  be 0.
 ### getHasExponentRange
     public boolean getHasExponentRange()
-Gets whether this context defines a minimum and maximum exponent.
- If false, converted exponents can have any exponent.
+Gets a value indicating whether this context defines a minimum and
+ maximum exponent. If false, converted exponents can have any exponent.
 ### getEMin
     public BigInteger getEMin()
 Gets the lowest exponent possible when a converted number is expressed
@@ -178,23 +183,23 @@ Gets the lowest exponent possible when a converted number is expressed
     public BigInteger getPrecision()
 Gets the maximum length of a converted number in digits, ignoring
  the decimal point and exponent. For example, if precision is 3, a converted
- number's mantissa can range from 0 to 999 (up to three digits long).
- If 0, converted numbers can have any precision.
+ number's mantissa can range from 0 to 999 (up to three digits
+ long). If 0, converted numbers can have any precision.
 ### getClampNormalExponents
     public boolean getClampNormalExponents()
-If true, a converted number's Exponent property will not be higher
- than EMax + 1 - Precision. If a number's exponent is higher than that
- value, but not high enough to cause overflow, the exponent is clamped
- to that value and enough zeros are added to the number's mantissa to
- account for the adjustment. If HasExponentRange is false, this value
- is always false.
+Gets a value indicating whether a converted number's Exponent
+ property will not be higher than EMax + 1 - Precision. If a number's
+ exponent is higher than that value, but not high enough to cause overflow,
+ the exponent is clamped to that value and enough zeros are added to
+ the number's mantissa to account for the adjustment. If HasExponentRange
+ is false, this value is always false.
 ### getRounding
     public Rounding getRounding()
 Gets the desired rounding mode when converting numbers that can't
  be represented in the given precision and exponent range.
 ### getHasFlags
     public boolean getHasFlags()
-Returns whether this context has a mutable Flags field.
+Gets a value indicating whether this context has a mutable Flags field.
 ### getFlags
     public int getFlags()
 Gets the flags that are set from converting numbers according to this
@@ -210,6 +215,7 @@ Sets the flags that occur from converting numbers according to this
 
 ### ExponentWithinRange
     public boolean ExponentWithinRange(BigInteger exponent)
+Not documented yet.
 
 **Parameters:**
 
@@ -259,12 +265,14 @@ Copies this precision context and sets the copy's "ClampNormalExponents"
 ### WithExponentRange
     public PrecisionContext WithExponentRange(BigInteger exponentMin,
                                  BigInteger exponentMax)
+Copies this precision context and sets the copy's exponent
+ range.
 
 **Parameters:**
 
-* <code>exponentMin</code> - A BigInteger object.
+* <code>exponentMin</code> - Desired minimum exponent (EMin).
 
-* <code>exponentMax</code> - A BigInteger object.
+* <code>exponentMax</code> - Desired maximum exponent.
 
 
 **Returns:**
@@ -304,6 +312,7 @@ Copies this PrecisionContext and gives it a particular precision
 
 ### WithBigPrecision
     public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
+Not documented yet.
 
 **Parameters:**
 

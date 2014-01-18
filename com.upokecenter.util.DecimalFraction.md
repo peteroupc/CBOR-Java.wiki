@@ -18,15 +18,15 @@
 
 * `DecimalFraction(BigInteger mantissa,
                BigInteger exponent)`<br>
-  Deprecated.  Creates a decimal fraction with the value exponent*10^mantissa.
+  Deprecated.  Initializes a new instance of the DecimalFraction class.
 
 ## Methods
 
 * `DecimalFraction Abs()`<br>
   Deprecated.  Gets the absolute value of this object.
 * `DecimalFraction Abs(PrecisionContext context)`<br>
-  Deprecated.  Finds the absolute value of this object (if it's negative, it becomes
- positive).
+  Deprecated.  Finds the absolute value of this object (if it's negative, it
+ becomes positive).
 * `DecimalFraction Add(DecimalFraction decfrac)`<br>
   Deprecated.  Adds this object and another decimal fraction and returns the result.
 * `DecimalFraction Add(DecimalFraction decfrac,
@@ -73,8 +73,8 @@
 * `DecimalFraction DivideToIntegerNaturalScale(DecimalFraction divisor,
                            PrecisionContext ctx)`<br>
   Deprecated.  Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ of the result, with the preferred exponent set to this value's
+ exponent minus the divisor's exponent.
 * `DecimalFraction DivideToIntegerZeroScale(DecimalFraction divisor,
                         PrecisionContext ctx)`<br>
   Deprecated.  Divides this object by another object, and returns the integer part
@@ -84,13 +84,14 @@
   Deprecated.  Divides this object by another decimal fraction and returns a result
  with the same exponent as this object (the dividend).
 * `boolean equals(DecimalFraction other)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `boolean equals(Object obj)`<br>
-  Deprecated.  Determines whether this object's mantissa and exponent are equal
- to those of another object and that other object is a decimal fraction.
+  Deprecated.  Determines whether this object's mantissa and exponent are
+ equal to those of another object and that other object is a decimal
+ fraction.
 * `boolean EqualsInternal(DecimalFraction other)`<br>
-  Deprecated.  Determines whether this object's mantissa and exponent are equal
- to those of another object.
+  Deprecated.  Determines whether this object's mantissa and exponent are
+ equal to those of another object.
 * `static DecimalFraction FromBigFloat(BigFloat bigfloat)`<br>
   Deprecated.  Creates a decimal fraction from an arbitrary-precision binary floating-point
  number.
@@ -107,11 +108,12 @@
 * `BigInteger getExponent()`<br>
   Deprecated.  Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
-  Deprecated.  Gets this object's unscaled value.
+  Deprecated.  Gets this object's un-scaled value.
 * `int hashCode()`<br>
   Deprecated.  Calculates this object's hash code.
 * `boolean isZero()`<br>
-  Deprecated.  Gets whether this object's value equals 0.
+  Deprecated.  Gets a value indicating whether this object's value equals
+ 0.
 * `static DecimalFraction Max(DecimalFraction first,
    DecimalFraction second)`<br>
   Deprecated.  Gets the greater value between two decimal fractions.
@@ -148,8 +150,8 @@
   Deprecated.  Finds the smallest value that's greater than the given value.
 * `DecimalFraction NextToward(DecimalFraction otherValue,
           PrecisionContext ctx)`<br>
-  Deprecated.  Finds the next value that is closer to the other object's value than
- this object's value.
+  Deprecated.  Finds the next value that is closer to the other object's value
+ than this object's value.
 * `DecimalFraction Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Deprecated.  Returns a decimal fraction with the same value but a new exponent.
@@ -167,18 +169,30 @@
   Deprecated.  Finds the remainder that results when dividing two DecimalFraction
  objects.
 * `DecimalFraction RemainderNaturalScale(DecimalFraction divisor)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `DecimalFraction RemainderNaturalScale(DecimalFraction divisor,
                      PrecisionContext ctx)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `DecimalFraction RemainderNear(DecimalFraction divisor,
              PrecisionContext ctx)`<br>
   Deprecated.  Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
- value.
+ value.  If this and the other object divide evenly, the result
+ is 0. If the remainder's absolute value is less than half
+ of the divisor's absolute value, the result has the same sign as this
+ object and will be the distance to the closest multiple. If
+ the remainder's absolute value is more than half of the divisor's
+ absolute value, the result has the opposite sign of this object and
+ will be the distance to the closest multiple. If the remainder's
+ absolute value is exactly half of the divisor's absolute value, the
+ result has the opposite sign of this object if the quotient, rounded
+ down, is odd, and has the same sign as this object if the quotient, rounded
+ down, is even, and the result's absolute value is half of the divisor's
+ absolute value.  This function is also known as the "IEEE
+ Remainder" function.
 * `DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)`<br>
-  Deprecated.  Rounds this object's value to a given maximum bit length, using the
- given rounding mode and range of exponent.
+  Deprecated.  Rounds this object's value to a given maximum bit length, using
+ the given rounding mode and range of exponent.
 * `DecimalFraction RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
   Deprecated.  Returns a decimal fraction with the same value as this object but rounded
@@ -195,8 +209,8 @@
   Deprecated.  Returns a decimal fraction with the same value as this object but rounded
  to an integer, without adding the FlagInexact or FlagRounded flags.
 * `DecimalFraction RoundToPrecision(PrecisionContext ctx)`<br>
-  Deprecated.  Rounds this object's value to a given precision, using the given rounding
- mode and range of exponent.
+  Deprecated.  Rounds this object's value to a given precision, using the given
+ rounding mode and range of exponent.
 * `int signum()`<br>
   Deprecated.  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `DecimalFraction Subtract(DecimalFraction decfrac)`<br>
@@ -218,7 +232,7 @@
   Deprecated.  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
   Deprecated.  Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+ the same as that of the java.math.getBigDecimal().toString() method.
 
 ## Field Details
 
@@ -348,12 +362,13 @@
 
 **Returns:**
 
-* A decimal fraction with the same value as "flt".
+* A decimal fraction with the same value as <code>flt</code>.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - "flt" is infinity or not-a-number.
+* <code>ArithmeticException</code> - The parameter <code>flt</code> is infinity
+ or not-a-number.
 
 ### FromBigInteger
     public static DecimalFraction FromBigInteger(BigInteger bigint)
@@ -372,12 +387,13 @@
 
 **Returns:**
 
-* A decimal fraction with the same value as "dbl"
+* A decimal fraction with the same value as <code>dbl</code>.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - "dbl" is infinity or not-a-number.
+* <code>ArithmeticException</code> - The parameter <code>dbl</code> is infinity
+ or not-a-number.
 
 ### FromBigFloat
     public static DecimalFraction FromBigFloat(BigFloat bigfloat)
@@ -385,7 +401,7 @@
 
 **Parameters:**
 
-* <code>bigfloat</code> - A bigfloat.
+* <code>bigfloat</code> - A big floating-point number.
 
 
 **Returns:**
@@ -533,7 +549,7 @@
 
 **Parameters:**
 
-* <code>divisor</code> - A DecimalFraction object.
+* <code>divisor</code> - A DecimalFraction object. (2).
 
 
 **Returns:**
@@ -547,7 +563,7 @@
 
 **Parameters:**
 
-* <code>divisor</code> - A DecimalFraction object.
+* <code>divisor</code> - A DecimalFraction object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -928,14 +944,15 @@
 
 **Returns:**
 
-* Returns the largest value that's less than the given
- value. Returns null if the result is negative infinity.
+* Returns the largest value that's less than the given value.
+ Returns null if the result is negative infinity.
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "ctx" is null, the precision
- is 0, or "ctx" has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
+ null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ range.
 
 ### NextPlus
     public DecimalFraction NextPlus(PrecisionContext ctx)
@@ -951,14 +968,15 @@
 
 **Returns:**
 
-* Returns the smallest value that's greater than the
- given value. Returns null if the result is positive infinity.
+* Returns the smallest value that's greater than the given
+ value. Returns null if the result is positive infinity.
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "ctx" is null, the precision
- is 0, or "ctx" has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
+ null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ range.
 
 ### NextToward
     public DecimalFraction NextToward(DecimalFraction otherValue,
@@ -977,15 +995,15 @@
 
 **Returns:**
 
-* Returns the next value that is closer to the other object's
- value than this object's value. Returns null if the result is
- infinity.
+* Returns the next value that is closer to the other object'
+ s value than this object's value. Returns null if the result is infinity.
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "ctx" is null, the precision
- is 0, or "ctx" has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
+ null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ range.
 
 ### Divide
     public DecimalFraction Divide(DecimalFraction divisor,
@@ -1027,7 +1045,7 @@
 
 * <code>first</code> - A DecimalFraction object.
 
-* <code>second</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object. (2).
 
 
 **Returns:**
@@ -1043,7 +1061,7 @@
 
 * <code>first</code> - A DecimalFraction object.
 
-* <code>second</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object. (2).
 
 
 **Returns:**
@@ -1057,9 +1075,9 @@
 
 **Parameters:**
 
-* <code>first</code> - A DecimalFraction object.
+* <code>first</code> - The first object to compare.
 
-* <code>second</code> - A DecimalFraction object.
+* <code>second</code> - The second object to compare.
 
 
 **Returns:**
@@ -1073,9 +1091,9 @@
 
 **Parameters:**
 
-* <code>first</code> - A DecimalFraction object.
+* <code>first</code> - A DecimalFraction object. (2).
 
-* <code>second</code> - A DecimalFraction object.
+* <code>second</code> - A DecimalFraction object. (3).
 
 
 **Returns:**
@@ -1098,10 +1116,9 @@
 
 **Returns:**
 
-* Less than 0 if this object's value is less than the other
- value, or greater than 0 if this object's value is greater than
- the other value or if "other" is null, or 0 if both values
- are equal.
+* Less than 0 if this object's value is less than the other value,
+ or greater than 0 if this object's value is greater than the other value
+ or if <code>other</code> is null, or 0 if both values are equal.
 
 ### CompareToWithContext
     public DecimalFraction CompareToWithContext(DecimalFraction other,
@@ -1110,7 +1127,7 @@
 
 **Parameters:**
 
-* <code>other</code> - A DecimalFraction object.
+* <code>other</code> - A DecimalFraction object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1126,7 +1143,7 @@
 
 **Parameters:**
 
-* <code>other</code> - A DecimalFraction object.
+* <code>other</code> - A DecimalFraction object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1181,7 +1198,7 @@
 **Throws:**
 
 * <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding
+ result can't fit the given precision without rounding.
 
 * <code>IllegalArgumentException</code> - The exponent is outside of the
  valid range of the precision context, if it defines an exponent range.
@@ -1193,13 +1210,9 @@
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding
- of the result. If HasFlags of the context is true, will also store the
- flags resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
-
 * <code>desiredExponentSmall</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
 
 
 **Returns:**
@@ -1211,7 +1224,7 @@
 **Throws:**
 
 * <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding
+ result can't fit the given precision without rounding.
 
 * <code>IllegalArgumentException</code> - The exponent is outside of the
  valid range of the precision context, if it defines an exponent range.
@@ -1434,11 +1447,11 @@
 
 **Returns:**
 
-* The closest value to this object's value, rounded to
- the specified precision. Returns the same value as this object if
- "context" is null or the precision and exponent range
- are unlimited. If a precision context is given, returns null if the
- result of the rounding overflowed the exponent range.
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if " context" is null
+ or the precision and exponent range are unlimited. If a precision
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 ### RoundToBinaryPrecision
     public DecimalFraction RoundToBinaryPrecision(PrecisionContext ctx)
@@ -1453,9 +1466,8 @@
 
 **Returns:**
 
-* The closest value to this object's value, rounded to
- the specified precision. Returns the same value as this object if
- "context" is null or the precision and exponent range
- are unlimited. Returns null if the result of the rounding overflowed
- the exponent range.
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if " context" is null
+ or the precision and exponent range are unlimited. Returns null if
+ the result of the rounding overflowed the exponent range.
 

@@ -57,7 +57,7 @@ Generates a text string from a UTF-8 byte array.
 * <code>bytes</code> - A byte array containing text encoded in UTF-8.
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
- character (U+FFFD). If false, stops processing when invalid UTF-8
+ character (U + FFFD). If false, stops processing when invalid UTF-8
  is seen.
 
 
@@ -68,10 +68,11 @@ Generates a text string from a UTF-8 byte array.
 
 **Throws:**
 
-* <code>NullPointerException</code> - "bytes" is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code>
+ is null.
 
 * <code>IllegalArgumentException</code> - The string is not valid UTF-8
- and "replace" is false
+ and <code>replace</code> is false.
 
 ### GetUtf8String
     public static String GetUtf8String(byte[] bytes,
@@ -84,12 +85,12 @@ Generates a text string from a portion of a UTF-8 byte array.
 
 * <code>bytes</code> - A byte array containing text encoded in UTF-8.
 
-* <code>offset</code> - Offset into the byte array to start reading
+* <code>offset</code> - Offset into the byte array to start reading.
 
-* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string
+* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string.
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
- character (U+FFFD). If false, stops processing when invalid UTF-8
+ character (U + FFFD). If false, stops processing when invalid UTF-8
  is seen.
 
 
@@ -100,10 +101,11 @@ Generates a text string from a portion of a UTF-8 byte array.
 
 **Throws:**
 
-* <code>NullPointerException</code> - "bytes" is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code>
+ is null.
 
 * <code>IllegalArgumentException</code> - The portion of the byte array
- is not valid UTF-8 and "replace" is false
+ is not valid UTF-8 and <code>replace</code> is false.
 
 ### GetUtf8Bytes
     public static byte[] GetUtf8Bytes(String str,
@@ -115,7 +117,7 @@ Encodes a string in UTF-8 as a byte array.
 * <code>str</code> - A text string.
 
 * <code>replace</code> - If true, replaces unpaired surrogate code points
- with the replacement character (U+FFFD). If false, stops processing
+ with the replacement character (U + FFFD). If false, stops processing
  when an unpaired surrogate code point is seen.
 
 
@@ -126,11 +128,12 @@ Encodes a string in UTF-8 as a byte array.
 
 **Throws:**
 
-* <code>NullPointerException</code> - "str" is null.
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
 
 * <code>IllegalArgumentException</code> - The string contains an unpaired
- surrogate code point and "replace" is false, or an internal error
- occurred.
+ surrogate code point and <code>replace</code> is false, or an internal
+ error occurred.
 
 ### GetUtf8Length
     public static long GetUtf8Length(String str,
@@ -139,29 +142,26 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 
 **Parameters:**
 
-* <code>replace</code> - If true, treats unpaired surrogate code points as
- replacement characters (U+FFFD) instead, meaning each one takes
- 3 UTF-8 bytes. If false, stops processing when an unpaired surrogate
- code point is reached.
-
 * <code>str</code> - A string object.
+
+* <code>replace</code> - A Boolean object.
 
 
 **Returns:**
 
 * The number of bytes needed to encode the given string in UTF-8,
- or -1 if the string contains an unpaired surrogate code point and "replace"
- is false.
+ or -1 if the string contains an unpaired surrogate code point and <code>replace</code> is false.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - "s" is null.
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
 
 ### CodePointCompare
     public static int CodePointCompare(String strA,
                    String strB)
-Compares two strings in Unicode code point order. Unpairedsurrogates
+Compares two strings in Unicode code point order. Unpaired surrogates
  are treated as individual code points.
 
 **Parameters:**
@@ -173,12 +173,12 @@ Compares two strings in Unicode code point order. Unpairedsurrogates
 
 **Returns:**
 
-* A value indicating which string is "less" or "greater".
- 0: Both strings are equal or null. Less than 0: a is null and b isn't;
- or the first code point that's different is less in A than in B;
- or b starts with a and is longer than a. Greater than 0: b is null and a
- isn't; or the first code point that's different is greater
- in A than in B; or a starts with b and is longer than b.
+* A value indicating which string is " less" or " greater" . 0:
+ Both strings are equal or null. Less than 0: a is null and b isn't; or
+ the first code point that's different is less in A than in B; or b starts
+ with a and is longer than a. Greater than 0: b is null and a isn't; or the
+ first code point that' s different is greater in A than in B; or a starts
+ with b and is longer than b.
 
 ### WriteUtf8
     public static int WriteUtf8(String str,
@@ -201,25 +201,25 @@ Writes a portion of a string in UTF-8 encoding to a data stream.
 * <code>stream</code> - A writable data stream.
 
 * <code>replace</code> - If true, replaces unpaired surrogate code points
- with the replacement character (U+FFFD). If false, stops processing
+ with the replacement character (U + FFFD). If false, stops processing
  when an unpaired surrogate code point is seen.
 
 
 **Returns:**
 
 * 0 if the entire string portion was written; or -1 if the string
- portion contains an unpaired surrogate code point and "replace"
+ portion contains an unpaired surrogate code point and <code>replace</code>
  is false.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - "str" is null or "stream"
- is null.
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null or <code>stream</code> is null.
 
-* <code>IllegalArgumentException</code> - "offset" is less than 0, "length"
- is less than 0, or "offset" plus "length" is greater than the string's
- length.
+* <code>IllegalArgumentException</code> - The parameter <code>offset</code>
+ is less than 0, <code>length</code> is less than 0, or <code>offset</code> plus
+ <code>length</code> is greater than the string's length.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -237,20 +237,20 @@ Writes a string in UTF-8 encoding to a data stream.
 * <code>stream</code> - A writable data stream.
 
 * <code>replace</code> - If true, replaces unpaired surrogate code points
- with the replacement character (U+FFFD). If false, stops processing
+ with the replacement character (U + FFFD). If false, stops processing
  when an unpaired surrogate code point is seen.
 
 
 **Returns:**
 
 * 0 if the entire string was written; or -1 if the string contains
- an unpaired surrogate code point and "replace" is false.
+ an unpaired surrogate code point and <code>replace</code> is false.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - "str" is null or "stream"
- is null.
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null or <code>stream</code> is null.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -264,34 +264,34 @@ Reads a string in UTF-8 encoding from a byte array.
 
 **Parameters:**
 
-* <code>data</code> - A byte array containing a UTF-8 string
+* <code>data</code> - A byte array containing a UTF-8 string.
 
-* <code>offset</code> - Offset into the byte array to start reading
+* <code>offset</code> - Offset into the byte array to start reading.
 
-* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string
+* <code>bytesCount</code> - Length, in bytes, of the UTF-8 string.
 
 * <code>builder</code> - A string builder object where the resulting string
  will be stored.
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
- character (U+FFFD). If false, stops processing when invalid UTF-8
+ character (U + FFFD). If false, stops processing when invalid UTF-8
  is seen.
 
 
 **Returns:**
 
 * 0 if the entire string was read without errors, or -1 if the
- string is not valid UTF-8 and "replace" is false.
+ string is not valid UTF-8 and <code>replace</code> is false.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - "data" is null or "builder"
- is null.
+* <code>NullPointerException</code> - The parameter <code>data</code>
+ is null or <code>builder</code> is null.
 
-* <code>IllegalArgumentException</code> - "offset" is less than 0, "bytesCount"
- is less than 0, or offset plus bytesCount is greater than the length
- of "data".
+* <code>IllegalArgumentException</code> - The parameter <code>offset</code>
+ is less than 0, <code>bytesCount</code> is less than 0, or offset plus bytesCount
+ is greater than the length of <code>data</code> .
 
 ### ReadUtf8
     public static int ReadUtf8(InputStream stream,
@@ -312,22 +312,20 @@ Reads a string in UTF-8 encoding from a data stream.
  will be stored.
 
 * <code>replace</code> - If true, replaces invalid encoding with the replacement
- character (U+FFFD). If false, stops processing when an unpaired
+ character (U + FFFD). If false, stops processing when an unpaired
  surrogate code point is seen.
 
 
 **Returns:**
 
 * 0 if the entire string was read without errors, -1 if the string
- is not valid UTF-8 and "replace" is false (even if the end
- of the stream is reached), or -2 if the end of the stream was reached
- before the entire string was read.
+ is not valid UTF-8 and <code>replace</code> is false.
 
 
 **Throws:**
 
 * <code>IOException</code> - An I/O error occurred.
 
-* <code>NullPointerException</code> - "stream" is null or "builder"
- is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null or <code>builder</code> is null.
 

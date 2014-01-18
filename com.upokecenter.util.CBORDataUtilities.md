@@ -20,7 +20,7 @@ Contains methods useful for reading and writing data, with a focus
 ### ParseJSONNumber
     public static CBORObject ParseJSONNumber(String str)
 Parses a number whose format follows the JSON specification. See
- #ParseJSONNumber(str, integersOnly, parseOnly) for more information.
+ #ParseJSONNumber(string, integersOnly, parseOnly) for more information.
 
 **Parameters:**
 

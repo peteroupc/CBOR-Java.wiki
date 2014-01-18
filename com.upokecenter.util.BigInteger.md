@@ -15,23 +15,27 @@ An arbitrary-precision integer.
 ## Methods
 
 * `BigInteger abs()`<br>
+  Not documented yet.
 * `BigInteger add(BigInteger bigintAugend)`<br>
   Adds this object and another object.
 * `int bitLength()`<br>
   Finds the minimum number of bits needed to represent this object's
  value, except for its sign.
 * `boolean canFitInInt()`<br>
+  Not documented yet.
 * `int compareTo(BigInteger other)`<br>
   Compares a BigInteger object with this instance.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
   Divides this instance by the value of a BigInteger object.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
+  Not documented yet.
 * `boolean equals(Object obj)`<br>
   Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
              boolean littleEndian)`<br>
   Initializes a BigInteger object from an array of bytes.
 * `static BigInteger fromString(String str)`<br>
+  Not documented yet.
 * `static BigInteger fromSubstring(String str,
              int index,
              int endIndex)`<br>
@@ -40,16 +44,20 @@ An arbitrary-precision integer.
 * `int getDigitCount()`<br>
   Finds the number of decimal digits this number has.
 * `int getLowestSetBit()`<br>
+  Not documented yet.
 * `int getUnsignedBitLength()`<br>
   Finds the minimum number of bits needed to represent this object's
  absolute value.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `int intValue()`<br>
+  Not documented yet.
 * `boolean isEven()`<br>
-  Gets whether this value is even.
+  Gets a value indicating whether this value is even.
 * `boolean isZero()`<br>
+  Gets a value indicating whether this value is 0.
 * `long longValue()`<br>
+  Not documented yet.
 * `BigInteger mod(BigInteger divisor)`<br>
   Finds the modulus remainder that results when this instance is divided
  by the value of a BigInteger object.
@@ -60,26 +68,33 @@ An arbitrary-precision integer.
 * `BigInteger multiply(BigInteger bigintMult)`<br>
   Multiplies this instance by the value of a BigInteger object.
 * `BigInteger negate()`<br>
+  Not documented yet.
 * `BigInteger pow(int powerSmall)`<br>
+  Not documented yet.
 * `BigInteger PowBigIntVar(BigInteger power)`<br>
+  Not documented yet.
 * `BigInteger remainder(BigInteger divisor)`<br>
   Finds the remainder that results when this instance is divided by
  the value of a BigInteger object.
 * `BigInteger shiftLeft(int numberBits)`<br>
   Shifts this object's value by a number of bits.
 * `BigInteger shiftRight(int numberBits)`<br>
+  Not documented yet.
 * `int signum()`<br>
+  Gets a value not documented yet.
 * `BigInteger sqrt()`<br>
   Finds the square root of this instance's value, rounded down.
 * `BigInteger[] sqrtWithRemainder()`<br>
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
+  Not documented yet.
 * `byte[] toByteArray(boolean littleEndian)`<br>
   Returns a byte array of this object's value.
 * `String toString()`<br>
   Converts this object to a text string.
 * `static BigInteger valueOf(long longerValue)`<br>
+  Not documented yet.
 
 ## Field Details
 
@@ -112,6 +127,7 @@ Initializes a BigInteger object from an array of bytes.
 
 ### testBit
     public boolean testBit(int index)
+Not documented yet.
 
 **Parameters:**
 
@@ -154,6 +170,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### shiftRight
     public BigInteger shiftRight(int numberBits)
+Not documented yet.
 
 **Parameters:**
 
@@ -166,6 +183,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### valueOf
     public static BigInteger valueOf(long longerValue)
+Not documented yet.
 
 **Parameters:**
 
@@ -178,6 +196,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### intValue
     public int intValue()
+Not documented yet.
 
 **Returns:**
 
@@ -185,6 +204,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### canFitInInt
     public boolean canFitInInt()
+Not documented yet.
 
 **Returns:**
 
@@ -192,6 +212,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### longValue
     public long longValue()
+Not documented yet.
 
 **Returns:**
 
@@ -199,10 +220,11 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### PowBigIntVar
     public BigInteger PowBigIntVar(BigInteger power)
+Not documented yet.
 
 **Parameters:**
 
-* <code>power</code> - A BigInteger object.
+* <code>power</code> - A BigInteger object. (2).
 
 
 **Returns:**
@@ -211,6 +233,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### pow
     public BigInteger pow(int powerSmall)
+Not documented yet.
 
 **Parameters:**
 
@@ -223,6 +246,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### negate
     public BigInteger negate()
+Not documented yet.
 
 **Returns:**
 
@@ -230,6 +254,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### abs
     public BigInteger abs()
+Not documented yet.
 
 **Returns:**
 
@@ -242,9 +267,8 @@ Finds the minimum number of bits needed to represent this object's
 
 **Returns:**
 
-* The number of bits in this object's value. Returns 0
- if this object's value is 0, and returns 1 if the value is negative
- 1
+* The number of bits in this object's value. Returns 0 if this
+ object's value is 0, and returns 1 if the value is negative 1.
 
 ### bitLength
     public int bitLength()
@@ -254,8 +278,8 @@ Finds the minimum number of bits needed to represent this object's
 
 **Returns:**
 
-* The number of bits in this object's value. Returns 0
- if this object's value is 0 or negative 1.
+* The number of bits in this object's value. Returns 0 if this
+ object's value is 0 or negative 1.
 
 ### getDigitCount
     public int getDigitCount()
@@ -263,8 +287,8 @@ Finds the number of decimal digits this number has.
 
 **Returns:**
 
-* The number of decimal digits. Returns 1 if this object's
- value is 0.
+* The number of decimal digits. Returns 1 if this object' s value
+ is 0.
 
 ### toString
     public String toString()
@@ -281,6 +305,7 @@ Converts this object to a text string.
 
 ### fromString
     public static BigInteger fromString(String str)
+Not documented yet.
 
 **Parameters:**
 
@@ -297,6 +322,7 @@ Converts this object to a text string.
                        int endIndex)
 ### getLowestSetBit
     public int getLowestSetBit()
+Not documented yet.
 
 **Returns:**
 
@@ -308,7 +334,7 @@ Returns the greatest common divisor of two integers.
 
 **Parameters:**
 
-* <code>bigintSecond</code> - A BigInteger object.
+* <code>bigintSecond</code> - A BigInteger object. (2).
 
 
 **Returns:**
@@ -323,9 +349,9 @@ Calculates the remainder when a BigInteger raised to a certain power
 
 **Parameters:**
 
-* <code>pow</code> - A BigInteger object.
+* <code>pow</code> - A BigInteger object. (2).
 
-* <code>mod</code> - A BigInteger object.
+* <code>mod</code> - A BigInteger object. (3).
 
 
 **Returns:**
@@ -426,6 +452,7 @@ Divides this instance by the value of a BigInteger object. The result
 
 ### divideAndRemainder
     public BigInteger[] divideAndRemainder(BigInteger divisor)
+Not documented yet.
 
 **Parameters:**
 
@@ -490,19 +517,21 @@ Compares a BigInteger object with this instance.
 
 ### signum
     public int signum()
+Gets a value not documented yet.
 ### isZero
     public boolean isZero()
+Gets a value indicating whether this value is 0.
 ### sqrt
     public BigInteger sqrt()
 Finds the square root of this instance's value, rounded down.
 
 **Returns:**
 
-* The square root of this object's value. Returns 0 if
- this value is 0 or less.
+* The square root of this object's value. Returns 0 if this value
+ is 0 or less.
 
 ### sqrtWithRemainder
     public BigInteger[] sqrtWithRemainder()
 ### isEven
     public boolean isEven()
-Gets whether this value is even.
+Gets a value indicating whether this value is even.

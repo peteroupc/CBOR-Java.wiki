@@ -18,17 +18,18 @@
 
 * `BigFloat(BigInteger mantissa,
         BigInteger exponent)`<br>
-  Deprecated.  Creates a bigfloat with the value exponent*2^mantissa.
+  Deprecated.  Initializes a new instance of the BigFloat class.
 
 ## Methods
 
 * `BigFloat Abs()`<br>
   Deprecated.  Gets the absolute value of this object.
 * `BigFloat Abs(PrecisionContext context)`<br>
-  Deprecated.  Finds the absolute value of this object (if it's negative, it becomes
- positive).
+  Deprecated.  Finds the absolute value of this object (if it's negative, it
+ becomes positive).
 * `BigFloat Add(BigFloat decfrac)`<br>
-  Deprecated.  Adds this object and another bigfloat and returns the result.
+  Deprecated.  Adds this object and another binary floating-point number and returns
+ the result.
 * `BigFloat Add(BigFloat decfrac,
    PrecisionContext ctx)`<br>
   Deprecated.  Finds the sum of this object and another object.
@@ -41,7 +42,8 @@
                     PrecisionContext ctx)`<br>
   Deprecated.  Compares a BigFloat object with this instance.
 * `BigFloat Divide(BigFloat divisor)`<br>
-  Deprecated.  Divides this object by another bigfloat and returns the result.
+  Deprecated.  Divides this object by another binary floating-point number and
+ returns the result.
 * `BigFloat Divide(BigFloat divisor,
       PrecisionContext ctx)`<br>
   Deprecated.  Divides this BigFloat object by another BigFloat object.
@@ -72,61 +74,66 @@
 * `BigFloat DivideToIntegerNaturalScale(BigFloat divisor,
                            PrecisionContext ctx)`<br>
   Deprecated.  Divides this object by another object, and returns the integer part
- of the result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ of the result, with the preferred exponent set to this value's
+ exponent minus the divisor's exponent.
 * `BigFloat DivideToIntegerZeroScale(BigFloat divisor,
                         PrecisionContext ctx)`<br>
   Deprecated.  Divides this object by another object, and returns the integer part
  of the result, with the exponent set to 0.
 * `BigFloat DivideToSameExponent(BigFloat divisor,
                     Rounding rounding)`<br>
-  Deprecated.  Divides this object by another bigfloat and returns a result with
- the same exponent as this object (the dividend).
+  Deprecated.  Divides this object by another binary floating-point number and
+ returns a result with the same exponent as this object (the dividend).
 * `boolean equals(BigFloat other)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `boolean equals(Object obj)`<br>
-  Deprecated.  Determines whether this object's mantissa and exponent are equal
- to those of another object and that object is a Bigfloat.
+  Deprecated.  Determines whether this object's mantissa and exponent are
+ equal to those of another object and that object has the same type as
+ this one.
 * `static BigFloat FromBigInteger(BigInteger bigint)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `static BigFloat FromDouble(double dbl)`<br>
-  Deprecated.  Creates a bigfloat from a 64-bit floating-point number.
+  Deprecated.  Creates a binary floating-point number from a 64-bit floating-point
+ number.
 * `static BigFloat FromExtendedFloat(ExtendedFloat ef)`<br>
   Deprecated. 
 * `static BigFloat FromInt64(long numberValue)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `static BigFloat FromSingle(float flt)`<br>
-  Deprecated.  Creates a bigfloat from a 32-bit floating-point number.
+  Deprecated.  Creates a binary floating-point number from a 32-bit floating-point
+ number.
 * `static BigFloat FromString(String str)`<br>
-  Deprecated.  Creates a bigfloat from its string representation.
+  Deprecated.  Creates a binary floating-point number from its string representation.
 * `BigInteger getExponent()`<br>
   Deprecated.  Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
-  Deprecated.  Gets this object's unscaled value.
+  Deprecated.  Gets this object's un-scaled value.
 * `int hashCode()`<br>
   Deprecated.  Calculates this object's hash code.
 * `boolean isZero()`<br>
-  Deprecated.  Gets whether this object's value equals 0.
+  Deprecated.  Gets a value indicating whether this object's value equals
+ 0.
 * `static BigFloat Max(BigFloat first,
    BigFloat second)`<br>
-  Deprecated.  Gets the greater value between two bigfloats.
+  Deprecated.  Gets the greater value between two binary floating-point numbers.
 * `static BigFloat MaxMagnitude(BigFloat first,
             BigFloat second)`<br>
   Deprecated.  Gets the greater value between two values, ignoring their signs.
 * `static BigFloat Min(BigFloat first,
    BigFloat second)`<br>
-  Deprecated.  Gets the lesser value between two bigfloats.
+  Deprecated.  Gets the lesser value between two binary floating-point numbers.
 * `static BigFloat MinMagnitude(BigFloat first,
             BigFloat second)`<br>
   Deprecated.  Gets the lesser value between two values, ignoring their signs.
 * `BigFloat Multiply(BigFloat decfrac)`<br>
-  Deprecated.  Multiplies two bigfloats.
+  Deprecated.  Multiplies two binary floating-point numbers.
 * `BigFloat Multiply(BigFloat op,
         PrecisionContext ctx)`<br>
-  Deprecated.  Multiplies two bigfloats.
+  Deprecated.  Multiplies two binary floating-point numbers.
 * `BigFloat MultiplyAndAdd(BigFloat multiplicand,
               BigFloat augend)`<br>
-  Deprecated.  Multiplies by one bigfloat, and then adds another bigfloat.
+  Deprecated.  Multiplies by one binary floating-point number, and then adds another
+ binary floating-point number.
 * `BigFloat MultiplyAndAdd(BigFloat op,
               BigFloat augend,
               PrecisionContext ctx)`<br>
@@ -134,62 +141,78 @@
 * `BigFloat Negate()`<br>
   Deprecated.  Gets an object with the same value as this one, but with the sign reversed.
 * `BigFloat Negate(PrecisionContext context)`<br>
-  Deprecated.  Returns a bigfloat with the same value as this object but with the sign
- reversed.
+  Deprecated.  Returns a binary floating-point number with the same value as this
+ object but with the sign reversed.
 * `BigFloat NextMinus(PrecisionContext ctx)`<br>
   Deprecated.  Finds the largest value that's smaller than the given value.
 * `BigFloat NextPlus(PrecisionContext ctx)`<br>
   Deprecated.  Finds the smallest value that's greater than the given value.
 * `BigFloat NextToward(BigFloat otherValue,
           PrecisionContext ctx)`<br>
-  Deprecated.  Finds the next value that is closer to the other object's value than
- this object's value.
+  Deprecated.  Finds the next value that is closer to the other object's value
+ than this object's value.
 * `BigFloat Quantize(BigFloat otherValue,
         PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value as this object but with the same
- exponent as another bigfloat.
+  Deprecated.  Returns a binary floating-point number with the same value as this
+ object but with the same exponent as another binary floating-point
+ number.
 * `BigFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value but a new exponent.
+  Deprecated.  Returns a binary floating-point number with the same value but a new
+ exponent.
 * `BigFloat Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value but a new exponent.
+  Deprecated.  Returns a binary floating-point number with the same value but a new
+ exponent.
 * `BigFloat Reduce(PrecisionContext ctx)`<br>
   Deprecated.  Removes trailing zeros from this object's mantissa.
 * `BigFloat Remainder(BigFloat divisor,
          PrecisionContext ctx)`<br>
   Deprecated.  Finds the remainder that results when dividing two BigFloat objects.
 * `BigFloat RemainderNaturalScale(BigFloat divisor)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `BigFloat RemainderNaturalScale(BigFloat divisor,
                      PrecisionContext ctx)`<br>
-  Deprecated. 
+  Deprecated.  Not documented yet.
 * `BigFloat RemainderNear(BigFloat divisor,
              PrecisionContext ctx)`<br>
   Deprecated.  Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
- value.
+ value.  If this and the other object divide evenly, the result
+ is 0. If the remainder's absolute value is less than half
+ of the divisor's absolute value, the result has the same sign as this
+ object and will be the distance to the closest multiple. If
+ the remainder's absolute value is more than half of the divisor's
+ absolute value, the result has the opposite sign of this object and
+ will be the distance to the closest multiple. If the remainder's
+ absolute value is exactly half of the divisor's absolute value, the
+ result has the opposite sign of this object if the quotient, rounded
+ down, is odd, and has the same sign as this object if the quotient, rounded
+ down, is even, and the result's absolute value is half of the divisor's
+ absolute value.  This function is also known as the "IEEE
+ Remainder" function.
 * `BigFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
-  Deprecated.  Rounds this object's value to a given maximum bit length, using the
- given rounding mode and range of exponent.
+  Deprecated.  Rounds this object's value to a given maximum bit length, using
+ the given rounding mode and range of exponent.
 * `BigFloat RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
- a given exponent, without throwing an exception if the result overflows
- or doesn't fit the precision range.
+  Deprecated.  Returns a binary floating-point number with the same value as this
+ object but rounded to a given exponent, without throwing an exception
+ if the result overflows or doesn't fit the precision range.
 * `BigFloat RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
- a given exponent.
+  Deprecated.  Returns a binary floating-point number with the same value as this
+ object but rounded to a given exponent.
 * `BigFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
- an integer.
+  Deprecated.  Returns a binary floating-point number with the same value as this
+ object but rounded to an integer.
 * `BigFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
-  Deprecated.  Returns a bigfloat with the same value as this object but rounded to
- an integer, without adding the FlagInexact or FlagRounded flags.
+  Deprecated.  Returns a binary floating-point number with the same value as this
+ object but rounded to an integer, without adding the FlagInexact
+ or FlagRounded flags.
 * `BigFloat RoundToPrecision(PrecisionContext ctx)`<br>
-  Deprecated.  Rounds this object's value to a given precision, using the given rounding
- mode and range of exponent.
+  Deprecated.  Rounds this object's value to a given precision, using the given
+ rounding mode and range of exponent.
 * `int signum()`<br>
   Deprecated.  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `BigFloat Subtract(BigFloat decfrac)`<br>
@@ -210,7 +233,7 @@
   Deprecated.  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
   Deprecated.  Converts this value to a string.The format of the return value is exactly
- the same as that of the java.math.BigDecimal.toString() method.
+ the same as that of the java.math.getBigDecimal().toString() method.
 
 ## Field Details
 
@@ -328,12 +351,13 @@
 
 **Returns:**
 
-* A bigfloat with the same value as "flt".
+* A big floating-point number with the same value as <code>flt</code>.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - "flt" is infinity or not-a-number.
+* <code>ArithmeticException</code> - The parameter <code>flt</code> is infinity
+ or not-a-number.
 
 ### FromDouble
     public static BigFloat FromDouble(double dbl)
@@ -346,12 +370,13 @@
 
 **Returns:**
 
-* A bigfloat with the same value as "dbl"
+* A big floating-point number with the same value as <code>dbl</code>.
 
 
 **Throws:**
 
-* <code>ArithmeticException</code> - "dbl" is infinity or not-a-number.
+* <code>ArithmeticException</code> - The parameter <code>dbl</code> is infinity
+ or not-a-number.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
@@ -522,7 +547,7 @@
 
 **Parameters:**
 
-* <code>divisor</code> - A BigFloat object.
+* <code>divisor</code> - A BigFloat object. (2).
 
 
 **Returns:**
@@ -536,7 +561,7 @@
 
 **Parameters:**
 
-* <code>divisor</code> - A BigFloat object.
+* <code>divisor</code> - A BigFloat object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -766,14 +791,14 @@
 
 **Parameters:**
 
-* <code>decfrac</code> - Another bigfloat.
+* <code>decfrac</code> - Another big floating-point number.
 
 
 **Returns:**
 
-* The product of the two bigfloats. If a precision context is
- given, returns null if the result of the rounding overflowed the exponent
- range.
+* The product of the two big floating-point numbers. If a precision
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 ### MultiplyAndAdd
     public BigFloat MultiplyAndAdd(BigFloat multiplicand,
@@ -917,14 +942,15 @@
 
 **Returns:**
 
-* Returns the largest value that's less than the given
- value. Returns null if the result is negative infinity.
+* Returns the largest value that's less than the given value.
+ Returns null if the result is negative infinity.
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "ctx" is null, the precision
- is 0, or "ctx" has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
+ null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ range.
 
 ### NextPlus
     public BigFloat NextPlus(PrecisionContext ctx)
@@ -940,14 +966,15 @@
 
 **Returns:**
 
-* Returns the smallest value that's greater than the
- given value. Returns null if the result is positive infinity.
+* Returns the smallest value that's greater than the given
+ value. Returns null if the result is positive infinity.
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "ctx" is null, the precision
- is 0, or "ctx" has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
+ null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ range.
 
 ### NextToward
     public BigFloat NextToward(BigFloat otherValue,
@@ -966,15 +993,15 @@
 
 **Returns:**
 
-* Returns the next value that is closer to the other object's
- value than this object's value. Returns null if the result is
- infinity.
+* Returns the next value that is closer to the other object'
+ s value than this object's value. Returns null if the result is infinity.
 
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - "ctx" is null, the precision
- is 0, or "ctx" has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
+ null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ range.
 
 ### Divide
     public BigFloat Divide(BigFloat divisor,
@@ -1016,7 +1043,7 @@
 
 * <code>first</code> - A BigFloat object.
 
-* <code>second</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object. (2).
 
 
 **Returns:**
@@ -1032,7 +1059,7 @@
 
 * <code>first</code> - A BigFloat object.
 
-* <code>second</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object. (2).
 
 
 **Returns:**
@@ -1046,9 +1073,9 @@
 
 **Parameters:**
 
-* <code>first</code> - A BigFloat object.
+* <code>first</code> - A BigFloat object. (2).
 
-* <code>second</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object. (3).
 
 
 **Returns:**
@@ -1062,9 +1089,9 @@
 
 **Parameters:**
 
-* <code>first</code> - A BigFloat object.
+* <code>first</code> - A BigFloat object. (2).
 
-* <code>second</code> - A BigFloat object.
+* <code>second</code> - A BigFloat object. (3).
 
 
 **Returns:**
@@ -1087,10 +1114,9 @@
 
 **Returns:**
 
-* Less than 0 if this object's value is less than the other
- value, or greater than 0 if this object's value is greater than
- the other value or if "other" is null, or 0 if both values
- are equal.
+* Less than 0 if this object's value is less than the other value,
+ or greater than 0 if this object's value is greater than the other value
+ or if <code>other</code> is null, or 0 if both values are equal.
 
 ### CompareToWithContext
     public BigFloat CompareToWithContext(BigFloat other,
@@ -1099,7 +1125,7 @@
 
 **Parameters:**
 
-* <code>other</code> - A BigFloat object.
+* <code>other</code> - A BigFloat object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1115,7 +1141,7 @@
 
 **Parameters:**
 
-* <code>other</code> - A BigFloat object.
+* <code>other</code> - A BigFloat object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1163,14 +1189,14 @@
 
 **Returns:**
 
-* A bigfloat with the same value as this object but with the exponent
- changed.
+* A big floating-point number with the same value as this object
+ but with the exponent changed.
 
 
 **Throws:**
 
 * <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding
+ result can't fit the given precision without rounding.
 
 * <code>IllegalArgumentException</code> - The exponent is outside of the
  valid range of the precision context, if it defines an exponent range.
@@ -1182,25 +1208,21 @@
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding
- of the result. If HasFlags of the context is true, will also store the
- flags resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
-
 * <code>desiredExponentSmall</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
 
 
 **Returns:**
 
-* A bigfloat with the same value as this object but with the exponent
- changed.
+* A big floating-point number with the same value as this object
+ but with the exponent changed.
 
 
 **Throws:**
 
 * <code>ArithmeticException</code> - An overflow error occurred, or the
- result can't fit the given precision without rounding
+ result can't fit the given precision without rounding.
 
 * <code>IllegalArgumentException</code> - The exponent is outside of the
  valid range of the precision context, if it defines an exponent range.
@@ -1212,8 +1234,8 @@
 
 **Parameters:**
 
-* <code>otherValue</code> - A bigfloat containing the desired exponent of
- the result. The mantissa is ignored.
+* <code>otherValue</code> - A big floating-point number containing the desired
+ exponent of the result. The mantissa is ignored.
 
 * <code>ctx</code> - A precision context to control precision and rounding
  of the result. If HasFlags of the context is true, will also store the
@@ -1224,8 +1246,8 @@
 
 **Returns:**
 
-* A bigfloat with the same value as this object but with the exponent
- changed.
+* A big floating-point number with the same value as this object
+ but with the exponent changed.
 
 
 **Throws:**
@@ -1252,8 +1274,8 @@
 
 **Returns:**
 
-* A bigfloat with the same value as this object but rounded to
- an integer.
+* A big floating-point number with the same value as this object
+ but rounded to an integer.
 
 
 **Throws:**
@@ -1282,8 +1304,8 @@
 
 **Returns:**
 
-* A bigfloat with the same value as this object but rounded to
- an integer.
+* A big floating-point number with the same value as this object
+ but rounded to an integer.
 
 
 **Throws:**
@@ -1318,7 +1340,7 @@
 
 **Returns:**
 
-* A bigfloat rounded to the given exponent.
+* A big floating-point number rounded to the given exponent.
 
 
 **Throws:**
@@ -1353,11 +1375,11 @@
 
 **Returns:**
 
-* A bigfloat rounded to the closest value representable in
- the given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. If a precision context
- is given, returns null if the result of the rounding overflowed the
- exponent range.
+* A big floating-point number rounded to the closest value
+ representable in the given precision, meaning if the result can't
+ fit the precision, additional digits are discarded to make it fit.
+ If a precision context is given, returns null if the result of the rounding
+ overflowed the exponent range.
 
 
 **Throws:**
@@ -1373,7 +1395,7 @@
 
 **Parameters:**
 
-* <code>op</code> - Another bigfloat.
+* <code>op</code> - Another big floating-point number.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1383,9 +1405,9 @@
 
 **Returns:**
 
-* The product of the two bigfloats. If a precision context is
- given, returns null if the result of the rounding overflowed the exponent
- range.
+* The product of the two big floating-point numbers. If a precision
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 ### MultiplyAndAdd
     public BigFloat MultiplyAndAdd(BigFloat op,
@@ -1423,11 +1445,11 @@
 
 **Returns:**
 
-* The closest value to this object's value, rounded to
- the specified precision. Returns the same value as this object if
- "context" is null or the precision and exponent range
- are unlimited. If a precision context is given, returns null if the
- result of the rounding overflowed the exponent range.
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if " context" is null
+ or the precision and exponent range are unlimited. If a precision
+ context is given, returns null if the result of the rounding overflowed
+ the exponent range.
 
 ### RoundToBinaryPrecision
     public BigFloat RoundToBinaryPrecision(PrecisionContext ctx)
@@ -1442,9 +1464,8 @@
 
 **Returns:**
 
-* The closest value to this object's value, rounded to
- the specified precision. Returns the same value as this object if
- "context" is null or the precision and exponent range
- are unlimited. Returns null if the result of the rounding overflowed
- the exponent range.
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if " context" is null
+ or the precision and exponent range are unlimited. Returns null if
+ the result of the rounding overflowed the exponent range.
 
