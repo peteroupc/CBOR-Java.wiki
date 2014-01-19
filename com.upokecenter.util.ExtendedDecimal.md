@@ -1077,7 +1077,7 @@ Multiplies by one decimal number, and then adds another decimal number.
 
 **Returns:**
 
-* The result this * multiplicand + augend.
+* The result this * <code>multiplicand</code> + <code>augend</code>.
 
 ### DivideToIntegerNaturalScale
     public ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor,
