@@ -1,14 +1,5 @@
 # API Documentation
 
-* [com.upokecenter.util.BEncoding](wiki/com.upokecenter.util.BEncoding) - 
-Contains methods for reading and writing objects represented in
- BEncode, a serialization format used in the BitTorrent protocol.
-
-
-* [com.upokecenter.util.BigFloat](wiki/com.upokecenter.util.BigFloat) - Deprecated
-Use ExtendedFloat instead, which supports more kinds of values than BigFloat.
-
-
 * [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) - 
 An arbitrary-precision integer.
 
@@ -25,10 +16,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 
 * [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) - 
 Contains methods useful for reading and writing strings.
-
-
-* [com.upokecenter.util.DecimalFraction](wiki/com.upokecenter.util.DecimalFraction) - Deprecated
-Use ExtendedDecimal instead, which supports more kinds of values than DecimalFraction.
 
 
 * [com.upokecenter.util.ExtendedDecimal](wiki/com.upokecenter.util.ExtendedDecimal) - 
