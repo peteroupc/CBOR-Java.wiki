@@ -6,6 +6,9 @@ Contains parameters for controlling the precision, rounding, and
  exponent range of arbitrary-precision numbers.
 ## Fields
 
+* `static PrecisionContext Basic`<br>
+  Basic precision context, 9 digits precision, rounding mode half-up,
+ unlimited exponent range.
 * `static PrecisionContext CliDecimal`<br>
   Precision context for the Common Language Infrastructure (.NET
  Framework) decimal format, 96 bits precision.
@@ -82,11 +85,14 @@ Contains parameters for controlling the precision, rounding, and
 * `Rounding getRounding()`<br>
   Gets the desired rounding mode when converting numbers that can't
  be represented in the given precision and exponent range.
+* `int getTraps()`<br>
+  Gets the traps that are set for each flag in the context.
 * `void setFlags(int value)`<br>
   Sets the flags that occur from converting numbers according to this
  precision context.
 * `PrecisionContext WithBigPrecision(BigInteger bigintPrecision)`<br>
-  Not documented yet.
+  Copies this PrecisionContext and gives it a particular precision
+ value.
 * `PrecisionContext WithBlankFlags()`<br>
   Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
@@ -105,6 +111,8 @@ Contains parameters for controlling the precision, rounding, and
  value.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
   Copies this PrecisionContext with the specified rounding mode.
+* `PrecisionContext WithTraps(int traps)`<br>
+  Copies this PrecisionContext with Traps set to the given value.
 * `PrecisionContext WithUnlimitedExponents()`<br>
   Copies this PrecisionContext with an unlimited exponent range.
 
@@ -152,6 +160,10 @@ Precision context for the IEEE-754-2008 decimal64 format.
 ### Decimal128
     public static final PrecisionContext Decimal128
 Precision context for the IEEE-754-2008 decimal128 format.
+### Basic
+    public static final PrecisionContext Basic
+Basic precision context, 9 digits precision, rounding mode half-up,
+ unlimited exponent range.
 ### CliDecimal
     public static final PrecisionContext CliDecimal
 Precision context for the Common Language Infrastructure (.NET
@@ -167,6 +179,15 @@ Gets the highest exponent possible when a converted number is expressed
  possible is 9.99E + 100. (This is not the same as the highest possible
  Exponent property.) If HasExponentRange is false, this value will
  be 0.
+### getTraps
+    public int getTraps()
+Gets the traps that are set for each flag in the context. Whenever a
+ flag is signaled, even if HasFlags is false, and the flag's trap is
+ enabled, the operation will throw a TrapException. <p>For example,
+ if Traps is equal to FlagInexact and FlagSubnormal, a TrapException
+ will be thrown if an operation's return value is not the same as the
+ exact result (FlagInexact) or if the return value's exponent is lower
+ than the lowest allowed (FlagSubnormal).</p>
 ### getHasExponentRange
     public boolean getHasExponentRange()
 Gets a value indicating whether this context defines a minimum and
@@ -203,7 +224,11 @@ Gets a value indicating whether this context has a mutable Flags field.
 ### getFlags
     public int getFlags()
 Gets the flags that are set from converting numbers according to this
- precision context. If HasFlags is false, this value will be 0.
+ precision context. If HasFlags is false, this value will be 0. This
+ value is a combination of bit fields. To retrieve a particular flag,
+ use the AND operation on the return value of this method. For example:
+ <code>(this.getFlags() &amp; PrecisionContext.FlagInexact)
+ != 0</code> returns TRUE if the Inexact flag is set.
 ### setFlags
     public void setFlags(int value)
 Sets the flags that occur from converting numbers according to this
@@ -243,6 +268,20 @@ Copies this PrecisionContext with the specified rounding mode.
     public PrecisionContext WithBlankFlags()
 Copies this PrecisionContext with HasFlags set to true and a Flags
  value of 0.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### WithTraps
+    public PrecisionContext WithTraps(int traps)
+Copies this PrecisionContext with Traps set to the given value.
+
+**Parameters:**
+
+* <code>traps</code> - Flags representing the traps to enable. See the property
+ "Traps".
+
 
 **Returns:**
 
@@ -312,7 +351,8 @@ Copies this PrecisionContext and gives it a particular precision
 
 ### WithBigPrecision
     public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
-Not documented yet.
+Copies this PrecisionContext and gives it a particular precision
+ value.
 
 **Parameters:**
 
@@ -322,6 +362,12 @@ Not documented yet.
 **Returns:**
 
 * A PrecisionContext object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code>
+ is null.
 
 ### Copy
     public PrecisionContext Copy()

@@ -4,13 +4,29 @@
 
 Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data. CBOR is defined
- in RFC 7049.<p> Thread Safety: CBOR objects that are numbers, "simple
- values", and text strings are immutable (their values can't be changed),
- so they are inherently safe for use by multiple threads. CBOR objects
- that are arrays, maps, and byte strings are mutable, but this class
- doesn't attempt to synchronize reads and writes to those objects
- by multiple threads, so those objects are not thread safe without
- such synchronization. </p>
+ in RFC 7049. <p>There are many ways to get a CBOR object, including
+ from bytes, objects, streams and JSON, as described below.</p> <p>
+ <b>To and from byte arrays:</b> The CBORObject.DecodeToBytes method
+ converts a byte array to a CBOR object. The EncodeToBytes method converts
+ a CBOR object to its corresponding byte array. </p> <p> <b>To and from
+ data streams:</b> The CBORObject.Write methods write many kinds
+ of objects to a data stream, including numbers, CBOR objects, strings,
+ and arrays of numbers and strings. The CBORObject.Read method reads
+ a CBOR object from a data stream. </p> <p> <b>To and from other objects:</b>
+ The CBORObject.FromObject methods converts many kinds of objects
+ to a CBOR object, including numbers, strings, and arrays and maps
+ of numbers and strings. Methods like AsInt32, AsDouble, and AsString
+ convert a CBOR object to different types of object. </p> <p> <b>To
+ and from JSON:</b> This class also doubles as a reader and writer of
+ JavaScript Object Notation (JSON). The CBORObject.FromJSONString
+ method converts JSON to a CBOR object, and the ToJSONString method
+ converts a CBOR object to a JSON string. </p> <p> Thread Safety: CBOR
+ objects that are numbers, "simple values", and text strings are immutable
+ (their values can't be changed), so they are inherently safe for use
+ by multiple threads. CBOR objects that are arrays, maps, and byte
+ strings are mutable, but this class doesn't attempt to synchronize
+ reads and writes to those objects by multiple threads, so those objects
+ are not thread safe without such synchronization. </p>
 ## Fields
 
 * `static CBORObject False`<br>
@@ -90,7 +106,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR string object from a Unicode character.
 * `static CBORObject FromObject(double value)`<br>
   Generates a CBOR object from a 64-bit floating-point number.
-* `static CBORObject FromObject(ExtendedDecimal decfrac)`<br>
+* `static CBORObject FromObject(ExtendedDecimal numberObject)`<br>
   Generates a CBOR object from a decimal fraction.
 * `static CBORObject FromObject(ExtendedFloat bigValue)`<br>
   Generates a CBOR object from an arbitrary-precision binary floating-point
@@ -131,7 +147,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `CBORObject get(String key)`<br>
   Gets the value of a CBOR object in this map, using a string as the key.
 * `byte[] GetByteString()`<br>
-  Gets the byte array used in this object, if this object is a byte string.
+  Gets the byte array used in this object, if this object is a byte string,
+ without copying the data to a new one.
 * `BigInteger getInnermostTag()`<br>
   Gets the last defined tag for this CBOR data item, or 0 if the item is
  untagged.
@@ -432,7 +449,7 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 
 **Parameters:**
 
-* <code>data</code> - A byte[] object.
+* <code>data</code> - A byte array.
 
 
 **Returns:**
@@ -445,7 +462,8 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 * <code>IllegalArgumentException</code> - Data is null or empty.
 
 * <code>CBORException</code> - There was an error in reading or parsing the
- data.
+ data. This includes cases where not all of the byte array represents
+ a CBOR object.
 
 ### size
     public int size()
@@ -456,11 +474,12 @@ Gets the number of keys in this map, or the number of items in this array,
 Gets a value indicating whether this data item has at least one tag.
 ### GetByteString
     public byte[] GetByteString()
-Gets the byte array used in this object, if this object is a byte string.
+Gets the byte array used in this object, if this object is a byte string,
+ without copying the data to a new one.
 
 **Returns:**
 
-* A byte[] object.
+* A byte array.
 
 
 **Throws:**
@@ -1067,7 +1086,8 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 * <code>NullPointerException</code> - The parameter <code>stream</code>
  is null.
 
-* <code>IllegalArgumentException</code> - "S" is a surrogate code point.
+* <code>IllegalArgumentException</code> - The parameter <code>value</code>
+ is a surrogate code point.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -1395,12 +1415,12 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
  than -(2^64) or greater than (2^64-1).
 
 ### FromObject
-    public static CBORObject FromObject(ExtendedDecimal decfrac)
+    public static CBORObject FromObject(ExtendedDecimal numberObject)
 Generates a CBOR object from a decimal fraction.
 
 **Parameters:**
 
-* <code>decfrac</code> - An arbitrary-precision decimal number.
+* <code>numberObject</code> - An arbitrary-precision decimal number.
 
 
 **Returns:**
@@ -1679,8 +1699,8 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Returns:**
 
-* A CBOR object where the object " value" is converted to a CBOR
- object and given the tag.
+* A CBOR object where the object <code>valueObValue</code> is converted
+ to a CBOR object and given the tag.
 
 
 **Throws:**

@@ -4,24 +4,47 @@
 
 Represents an arbitrary-precision decimal floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number is equal to mantissa * 10^exponent. This class
- also supports values for negative zero, not-a-number (NaN) values,
- and infinity.<p>Passing a signaling NaN to any arithmetic operation
- shown here will signal the flag FlagInvalid and return a quiet NaN,
- unless noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
- operation shown here will return a quiet NaN, unless noted otherwise.
- Invalid operations will also return a quiet NaN, as stated in the individual
- methods.</p> <p>Unless noted otherwise, passing a null ExtendedDecimal
- argument to any method here will throw an exception.</p> <p>When
- an arithmetic operation signals the flag FlagInvalid, FlagOverflow,
- or FlagDivideByZero, it will not throw an exception too.</p> <p>An
- ExtendedDecimal value can be serialized in one of the following ways:</p>
- <ul> <li>By calling the toString() method, which will always return
- distinct strings for distinct ExtendedDecimal values.</li> <li>By
- calling the UnsignedMantissa, Exponent, and IsNegative properties,
- and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods.
- The return values combined will uniquely identify a particular ExtendedDecimal
- value.</li> </ul>
+ The value of the number is equal to mantissa * 10^exponent. <p>The
+ mantissa is the value of the digits that make up a number, ignoring
+ the decimal point and exponent. For example, in the number 2356.78,
+ the mantissa is 235678. The exponent is where the "floating" decimal
+ point of the number is located. A positive exponent means "move it
+ to the right", and a negative exponent means "move it to the left."
+ In the example 2,356.78, the exponent is -2, since it has 2 decimal
+ places and the decimal point is "moved to the left by 2." Therefore,
+ in the ExtendedDecimal representation, this number would be stored
+ as 235678 * 10^-2.</p> <p>The mantissa.divide(exponent) format
+ preserves trailing zeros in the number's value. This may give rise
+ to multiple ways to store the same value. For example, 1.00 and 1 would
+ be stored differently, even though they have the same value. In the
+ first case, 100 * 10^-2 (100 with decimal point moved left by 2), and
+ in the second case, 1 * 10^0 (1 with decimal point moved 0).</p> <p>This
+ class also supports values for negative zero, not-a-number (NaN)
+ values, and infinity. <b>Negative zero</b> is generally used when
+ a negative number is rounded to 0; it has the same mathematical value
+ as positive zero. <b>Infinity</b> is generally used when a non-zero
+ number is divided by zero, or when a very high number can't be represented
+ in a given exponent range. <b>Not-a-number</b> is generally used
+ to signal errors. </p> <p>This class implements the General
+ Decimal Arithmetic Specification version 1.70.</p> <p>Passing
+ a signaling NaN to any arithmetic operation shown here will signal
+ the flag FlagInvalid and return a quiet NaN, even if another operand
+ to that operation is a quiet NaN, unless noted otherwise.</p> <p>Passing
+ a quiet NaN to any arithmetic operation shown here will return a quiet
+ NaN, unless noted otherwise. Invalid operations will also return
+ a quiet NaN, as stated in the individual methods.</p> <p>Unless noted
+ otherwise, passing a null ExtendedDecimal argument to any method
+ here will throw an exception.</p> <p>When an arithmetic operation
+ signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
+ it will not throw an exception too, unless the flag's trap is enabled
+ in the precision context (see PrecisionContext's Traps property).</p>
+ <p>An ExtendedDecimal value can be serialized in one of the following
+ ways:</p> <ul> <li>By calling the toString() method, which will
+ always return distinct strings for distinct ExtendedDecimal values.</li>
+ <li>By calling the UnsignedMantissa, Exponent, and IsNegative
+ properties, and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN
+ methods. The return values combined will uniquely identify a particular
+ ExtendedDecimal value.</li> </ul>
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
@@ -48,9 +71,9 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Abs(PrecisionContext context)`<br>
   Finds the absolute value of this object (if it's negative, it
  becomes positive).
-* `ExtendedDecimal Add(ExtendedDecimal decfrac)`<br>
+* `ExtendedDecimal Add(ExtendedDecimal numberObject)`<br>
   Adds this object and another decimal number and returns the result.
-* `ExtendedDecimal Add(ExtendedDecimal decfrac,
+* `ExtendedDecimal Add(ExtendedDecimal numberObject,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
 * `int compareTo(ExtendedDecimal other)`<br>
@@ -122,12 +145,14 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds e (the base of natural logarithms) raised to the power of this
  object's value.
 * `static ExtendedDecimal FromBigInteger(BigInteger bigint)`<br>
+  Not documented yet.
 * `static ExtendedDecimal FromDouble(double dbl)`<br>
   Creates a decimal number from a 64-bit floating-point number.
 * `static ExtendedDecimal FromExtendedFloat(ExtendedFloat bigfloat)`<br>
   Creates a decimal number from an arbitrary-precision binary floating-point
  number.
 * `static ExtendedDecimal FromInt64(long valueSmall)`<br>
+  Not documented yet.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
@@ -199,7 +224,7 @@ Represents an arbitrary-precision decimal floating-point number.
             ExtendedDecimal second,
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
-* `ExtendedDecimal Multiply(ExtendedDecimal decfrac)`<br>
+* `ExtendedDecimal Multiply(ExtendedDecimal numberObject)`<br>
   Multiplies two decimal numbers.
 * `ExtendedDecimal Multiply(ExtendedDecimal op,
         PrecisionContext ctx)`<br>
@@ -299,10 +324,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
   Finds the square root of this object's value.
-* `ExtendedDecimal Subtract(ExtendedDecimal decfrac)`<br>
+* `ExtendedDecimal Subtract(ExtendedDecimal numberObject)`<br>
   Subtracts a ExtendedDecimal object from this instance and returns
  the result..
-* `ExtendedDecimal Subtract(ExtendedDecimal decfrac,
+* `ExtendedDecimal Subtract(ExtendedDecimal numberObject,
         PrecisionContext ctx)`<br>
   Subtracts a ExtendedDecimal object from this instance.
 * `BigInteger ToBigInteger()`<br>
@@ -458,12 +483,24 @@ Creates a decimal number from a string that represents a number.<p>
 
 * <code>str</code> - A string that represents a number.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 
 **Returns:**
 
 * An ExtendedDecimal object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+ formatted number string.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
@@ -484,12 +521,7 @@ Creates a binary floating-point number from this object's
 
 **Returns:**
 
-* A BigFloat object.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object is infinity or NaN.
+* An ExtendedFloat object.
 
 ### ToSingle
     public float ToSingle()
@@ -541,8 +573,30 @@ Creates a decimal number from a 32-bit floating-point number. This
 
 ### FromBigInteger
     public static ExtendedDecimal FromBigInteger(BigInteger bigint)
+Not documented yet.
+
+**Parameters:**
+
+* <code>bigint</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### FromInt64
     public static ExtendedDecimal FromInt64(long valueSmall)
+Not documented yet.
+
+**Parameters:**
+
+* <code>valueSmall</code> - A 64-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### FromDouble
     public static ExtendedDecimal FromDouble(double dbl)
 Creates a decimal number from a 64-bit floating-point number. This
@@ -575,7 +629,8 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 
 ### toString
     public String toString()
-Converts this value to a string.
+Converts this value to a string. Returns a value compatible with this
+ class's FromString method.
 
 **Overrides:**
 
@@ -699,13 +754,8 @@ Divides this object by another decimal number and returns the result.
 * The quotient of the two numbers. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The result can't be exact because it
- would have a nonterminating decimal expansion.
+ are 0. Signals FlagInvalid and returns NaN if the result can't be exact
+ because it would have a nonterminating decimal expansion.
 
 ### DivideToSameExponent
     public ExtendedDecimal DivideToSameExponent(ExtendedDecimal divisor,
@@ -726,13 +776,8 @@ Divides this object by another decimal number and returns a result
 * The quotient of the two numbers. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+ are 0. Signals FlagInvalid and returns NaN if the rounding mode is
+ Rounding.Unnecessary and the result is not exact.
 
 ### DivideToIntegerNaturalScale
     public ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor)
@@ -830,11 +875,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0. Signals FlagInvalid and returns NaN if the context defines
  an exponent range and the desired exponent is outside that range.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ Signals FlagInvalid and returns NaN if the rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
 ### Divide
@@ -859,14 +900,10 @@ Divides this ExtendedDecimal object by another ExtendedDecimal
 * The quotient of the two objects. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code>'s precision is 0, and the result would have a nonterminating
- decimal expansion; or, the rounding mode is Rounding.Unnecessary
- and the result is not exact.
+ are 0; or, either <code>ctx</code> is null or <code>ctx</code>'s precision is
+ 0, and the result would have a nonterminating decimal expansion;
+ or, the rounding mode is Rounding.Unnecessary and the result is not
+ exact.
 
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
@@ -892,13 +929,8 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 * The quotient of the two objects. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+ are 0. Signals FlagInvalid and returns NaN if the rounding mode is
+ Rounding.Unnecessary and the result is not exact.
 
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
@@ -930,11 +962,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0. Signals FlagInvalid and returns NaN if the context defines
  an exponent range and the desired exponent is outside that range.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ Signals FlagInvalid and returns NaN if the rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
 ### DivideToExponent
@@ -961,13 +989,8 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 * The quotient of the two objects. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+ are 0. Signals FlagInvalid and returns NaN if the rounding mode is
+ Rounding.Unnecessary and the result is not exact.
 
 ### Abs
     public ExtendedDecimal Abs(PrecisionContext context)
@@ -1004,12 +1027,12 @@ Returns a decimal number with the same value as this object but with
 * An ExtendedDecimal object.
 
 ### Add
-    public ExtendedDecimal Add(ExtendedDecimal decfrac)
+    public ExtendedDecimal Add(ExtendedDecimal numberObject)
 Adds this object and another decimal number and returns the result.
 
 **Parameters:**
 
-* <code>decfrac</code> - An ExtendedDecimal object.
+* <code>numberObject</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -1017,13 +1040,13 @@ Adds this object and another decimal number and returns the result.
 * The sum of the two objects.
 
 ### Subtract
-    public ExtendedDecimal Subtract(ExtendedDecimal decfrac)
+    public ExtendedDecimal Subtract(ExtendedDecimal numberObject)
 Subtracts a ExtendedDecimal object from this instance and returns
  the result..
 
 **Parameters:**
 
-* <code>decfrac</code> - An ExtendedDecimal object.
+* <code>numberObject</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -1031,13 +1054,13 @@ Subtracts a ExtendedDecimal object from this instance and returns
 * The difference of the two objects.
 
 ### Subtract
-    public ExtendedDecimal Subtract(ExtendedDecimal decfrac,
+    public ExtendedDecimal Subtract(ExtendedDecimal numberObject,
                        PrecisionContext ctx)
 Subtracts a ExtendedDecimal object from this instance.
 
 **Parameters:**
 
-* <code>decfrac</code> - An ExtendedDecimal object.
+* <code>numberObject</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1050,13 +1073,13 @@ Subtracts a ExtendedDecimal object from this instance.
 * The difference of the two objects.
 
 ### Multiply
-    public ExtendedDecimal Multiply(ExtendedDecimal decfrac)
+    public ExtendedDecimal Multiply(ExtendedDecimal numberObject)
 Multiplies two decimal numbers. The resulting exponent will be the
  sum of the exponents of the two decimal numbers.
 
 **Parameters:**
 
-* <code>decfrac</code> - Another decimal number.
+* <code>numberObject</code> - Another decimal number.
 
 
 **Returns:**
@@ -1099,19 +1122,13 @@ Divides this object by another object, and returns the integer part
 
 **Returns:**
 
-* The integer part of the quotient of the two objects. Returns
- null if the return value would overflow the exponent range. A caller
- can handle a null return value by treating it as positive infinity
- if both operands have the same sign or as negative infinity if both
- operands have different signs. Signals FlagDivideByZero and returns
- infinity if the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
- and returns NaN if the divisor and the dividend are 0.
-
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the integer part of the result is not exact.
+* The integer part of the quotient of the two objects. Signals
+ FlagInvalid and returns NaN if the return value would overflow the
+ exponent range. Signals FlagDivideByZero and returns infinity
+ if the divisor is 0 and the dividend is nonzero. Signals FlagInvalid
+ and returns NaN if the divisor and the dividend are 0. Signals FlagInvalid
+ and returns NaN if the rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### DivideToIntegerZeroScale
     public ExtendedDecimal DivideToIntegerZeroScale(ExtendedDecimal divisor,
@@ -1188,7 +1205,7 @@ Finds the distance to the closest multiple of the given divisor, based
 
 **Returns:**
 
-* The distance of the closest multiple. Signals FlagInvalidOperation
+* The distance of the closest multiple. Signals FlagInvalid
  and returns NaN if the divisor is 0, or either the result of integer
  division (the quotient) or the remainder wouldn't fit the given precision.
 
@@ -1208,14 +1225,9 @@ Finds the largest value that's smaller than the given value.
 **Returns:**
 
 * Returns the largest value that's less than the given value.
- Returns negative infinity if the result is negative infinity.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null, the precision is 0, or <code>ctx</code> has an unlimited exponent
- range.
+ Returns negative infinity if the result is negative infinity. Signals
+ FlagInvalid and returns NaN if the parameter <code>ctx</code> is null,
+ the precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextPlus
     public ExtendedDecimal NextPlus(PrecisionContext ctx)
@@ -1233,13 +1245,7 @@ Finds the smallest value that's greater than the given value.
 **Returns:**
 
 * Returns the smallest value that's greater than the given
- value.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null, the precision is 0, or <code>ctx</code> has an unlimited exponent
+ value.Signals FlagInvalid and returns NaN if the parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has an unlimited exponent
  range.
 
 ### NextToward
@@ -1262,14 +1268,8 @@ Finds the next value that is closer to the other object's value
 **Returns:**
 
 * Returns the next value that is closer to the other object'
- s value than this object's value.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null, the precision is 0, or <code>ctx</code> has an unlimited exponent
- range.
+ s value than this object's value. Signals FlagInvalid and returns
+ NaN if the parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### Max
     public static ExtendedDecimal Max(ExtendedDecimal first,
@@ -1506,14 +1506,14 @@ Compares the mathematical values of this object and another object,
  value, or 1 if this object is greater.
 
 ### Add
-    public ExtendedDecimal Add(ExtendedDecimal decfrac,
+    public ExtendedDecimal Add(ExtendedDecimal numberObject,
                   PrecisionContext ctx)
 Finds the sum of this object and another object. The result's
  exponent is set to the lower of the exponents of the two operands.
 
 **Parameters:**
 
-* <code>decfrac</code> - The number to add to.
+* <code>numberObject</code> - The number to add to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1778,8 +1778,8 @@ Rounds this object's value to a given precision, using the given
 **Returns:**
 
 * The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if " context" is null
- or the precision and exponent range are unlimited.
+ precision. Returns the same value as this object if <code>ctx</code> is
+ null or the precision and exponent range are unlimited.
 
 ### Plus
     public ExtendedDecimal Plus(PrecisionContext ctx)
@@ -1796,8 +1796,8 @@ Rounds this object's value to a given precision, using the given
 **Returns:**
 
 * The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if " context" is null
- or the precision and exponent range are unlimited.
+ precision. Returns the same value as this object if <code>ctx</code> is
+ null or the precision and exponent range are unlimited.
 
 ### RoundToBinaryPrecision
     public ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)
@@ -1814,8 +1814,8 @@ Rounds this object's value to a given maximum bit length, using
 **Returns:**
 
 * The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if " context" is null
- or the precision and exponent range are unlimited.
+ precision. Returns the same value as this object if <code>ctx</code> is
+ null or the precision and exponent range are unlimited.
 
 ### SquareRoot
     public ExtendedDecimal SquareRoot(PrecisionContext ctx)
@@ -1836,13 +1836,9 @@ Finds the square root of this object's value.
 * The square root. Signals the flag FlagInvalid and returns
  NaN if this object is less than 0 (the result would be a complex number
  with a real part of 0 and an imaginary part of this object's absolute
- value, but the return value is still NaN).
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ value, but the return value is still NaN). Signals FlagInvalid and
+ returns NaN if the parameter <code>ctx</code> is null or the precision is
+ unlimited (the context's Precision property is 0).
 
 ### Exp
     public ExtendedDecimal Exp(PrecisionContext ctx)
@@ -1862,13 +1858,9 @@ Finds e (the base of natural logarithms) raised to the power of this
 **Returns:**
 
 * Exponential of this object. If this object's value is 1, returns
- an approximation to " e" within the given precision.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ an approximation to " e" within the given precision. Signals FlagInvalid
+ and returns NaN if the parameter <code>ctx</code> is null or the precision
+ is unlimited (the context's Precision property is 0).
 
 ### Log
     public ExtendedDecimal Log(PrecisionContext ctx)
@@ -1890,13 +1882,9 @@ Finds the natural logarithm of this object, that is, the exponent
 * Ln(this object). Signals the flag FlagInvalid and returns
  NaN if this object is less than 0 (the result would be a complex number
  with a real part equal to Ln of this object's absolute value and an imaginary
- part equal to pi, but the return value is still NaN.).
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ part equal to pi, but the return value is still NaN.). Signals FlagInvalid
+ and returns NaN if the parameter <code>ctx</code> is null or the precision
+ is unlimited (the context's Precision property is 0).
 
 ### Log10
     public ExtendedDecimal Log10(PrecisionContext ctx)
@@ -1929,14 +1917,10 @@ Raises this object's value to the given exponent.
 
 * This^exponent. Signals the flag FlagInvalid and returns
  NaN if this object and exponent are both 0; or if this value is less than
- 0 and the exponent either has a fractional part or is infinity.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited, and the exponent has a fractional
- part.
+ 0 and the exponent either has a fractional part or is infinity. Signals
+ FlagInvalid and returns NaN if the parameter <code>ctx</code> is null or
+ the precision is unlimited (the context's Precision property is
+ 0), and the exponent has a fractional part.
 
 ### PI
     public static ExtendedDecimal PI(PrecisionContext ctx)
@@ -1953,11 +1937,7 @@ Finds the constant pi.
 
 **Returns:**
 
-* Pi rounded to the given precision.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+* Pi rounded to the given precision. Signals FlagInvalid and
+ returns NaN if the parameter <code>ctx</code> is null or the precision is
+ unlimited (the context's Precision property is 0).
 

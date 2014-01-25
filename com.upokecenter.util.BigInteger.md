@@ -116,7 +116,7 @@ Initializes a BigInteger object from an array of bytes.
 
 **Parameters:**
 
-* <code>bytes</code> - A byte[] object.
+* <code>bytes</code> - A byte array.
 
 * <code>littleEndian</code> - A Boolean object.
 

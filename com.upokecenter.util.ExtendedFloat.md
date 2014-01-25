@@ -8,21 +8,23 @@ Represents an arbitrary-precision binary floating-point number.
  also supports values for negative zero, not-a-number (NaN) values,
  and infinity.<p>Passing a signaling NaN to any arithmetic operation
  shown here will signal the flag FlagInvalid and return a quiet NaN,
- unless noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
- operation shown here will return a quiet NaN, unless noted otherwise.</p>
- <p>Unless noted otherwise, passing a null ExtendedFloat argument
- to any method here will throw an exception.</p> <p>When an arithmetic
- operation signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
- it will not throw an exception too.</p> <p>An ExtendedFloat value
- can be serialized in one of the following ways:</p> <ul> <li>By calling
- the toString() method, which will always return distinct strings
- for distinct ExtendedFloat values. However, not all strings can
- be converted back to an ExtendedFloat without loss, especially if
- the string has a fractional part.</li> <li>By calling the UnsignedMantissa,
- Exponent, and IsNegative properties, and calling the IsInfinity,
- IsQuietNaN, and IsSignalingNaN methods. The return values combined
- will uniquely identify a particular ExtendedFloat value.</li>
- </ul>
+ even if another operand to that operation is a quiet NaN, unless noted
+ otherwise.</p> <p>Passing a quiet NaN to any arithmetic operation
+ shown here will return a quiet NaN, unless noted otherwise.</p> <p>Unless
+ noted otherwise, passing a null ExtendedFloat argument to any method
+ here will throw an exception.</p> <p>When an arithmetic operation
+ signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
+ it will not throw an exception too, unless the operation's trap is
+ enabled in the precision context (see PrecisionContext's Traps
+ property).</p> <p>An ExtendedFloat value can be serialized in one
+ of the following ways:</p> <ul> <li>By calling the toString() method,
+ which will always return distinct strings for distinct ExtendedFloat
+ values. However, not all strings can be converted back to an ExtendedFloat
+ without loss, especially if the string has a fractional part.</li>
+ <li>By calling the UnsignedMantissa, Exponent, and IsNegative
+ properties, and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN
+ methods. The return values combined will uniquely identify a particular
+ ExtendedFloat value.</li> </ul>
 ## Fields
 
 * `static ExtendedFloat NaN`<br>
@@ -49,9 +51,9 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat Abs(PrecisionContext context)`<br>
   Finds the absolute value of this object (if it's negative, it
  becomes positive).
-* `ExtendedFloat Add(ExtendedFloat decfrac)`<br>
+* `ExtendedFloat Add(ExtendedFloat numberObject)`<br>
   Adds this object and another binary float and returns the result.
-* `ExtendedFloat Add(ExtendedFloat decfrac,
+* `ExtendedFloat Add(ExtendedFloat numberObject,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
 * `int compareTo(ExtendedFloat other)`<br>
@@ -196,7 +198,7 @@ Represents an arbitrary-precision binary floating-point number.
             ExtendedFloat second,
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
-* `ExtendedFloat Multiply(ExtendedFloat decfrac)`<br>
+* `ExtendedFloat Multiply(ExtendedFloat numberObject)`<br>
   Multiplies two binary floats.
 * `ExtendedFloat Multiply(ExtendedFloat op,
         PrecisionContext ctx)`<br>
@@ -296,10 +298,10 @@ Represents an arbitrary-precision binary floating-point number.
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
   Finds the square root of this object's value.
-* `ExtendedFloat Subtract(ExtendedFloat decfrac)`<br>
+* `ExtendedFloat Subtract(ExtendedFloat numberObject)`<br>
   Subtracts a ExtendedFloat object from this instance and returns
  the result..
-* `ExtendedFloat Subtract(ExtendedFloat decfrac,
+* `ExtendedFloat Subtract(ExtendedFloat numberObject,
         PrecisionContext ctx)`<br>
   Subtracts a ExtendedFloat object from this instance.
 * `BigInteger ToBigInteger()`<br>
@@ -981,12 +983,12 @@ Returns a binary float with the same value as this object but with the
 * An ExtendedFloat object.
 
 ### Add
-    public ExtendedFloat Add(ExtendedFloat decfrac)
+    public ExtendedFloat Add(ExtendedFloat numberObject)
 Adds this object and another binary float and returns the result.
 
 **Parameters:**
 
-* <code>decfrac</code> - An ExtendedFloat object.
+* <code>numberObject</code> - An ExtendedFloat object.
 
 
 **Returns:**
@@ -994,13 +996,13 @@ Adds this object and another binary float and returns the result.
 * The sum of the two objects.
 
 ### Subtract
-    public ExtendedFloat Subtract(ExtendedFloat decfrac)
+    public ExtendedFloat Subtract(ExtendedFloat numberObject)
 Subtracts a ExtendedFloat object from this instance and returns
  the result..
 
 **Parameters:**
 
-* <code>decfrac</code> - An ExtendedFloat object.
+* <code>numberObject</code> - An ExtendedFloat object.
 
 
 **Returns:**
@@ -1008,13 +1010,13 @@ Subtracts a ExtendedFloat object from this instance and returns
 * The difference of the two objects.
 
 ### Subtract
-    public ExtendedFloat Subtract(ExtendedFloat decfrac,
+    public ExtendedFloat Subtract(ExtendedFloat numberObject,
                      PrecisionContext ctx)
 Subtracts a ExtendedFloat object from this instance.
 
 **Parameters:**
 
-* <code>decfrac</code> - An ExtendedFloat object.
+* <code>numberObject</code> - An ExtendedFloat object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1027,13 +1029,13 @@ Subtracts a ExtendedFloat object from this instance.
 * The difference of the two objects.
 
 ### Multiply
-    public ExtendedFloat Multiply(ExtendedFloat decfrac)
+    public ExtendedFloat Multiply(ExtendedFloat numberObject)
 Multiplies two binary floats. The resulting exponent will be the
  sum of the exponents of the two binary floats.
 
 **Parameters:**
 
-* <code>decfrac</code> - Another binary float.
+* <code>numberObject</code> - Another binary float.
 
 
 **Returns:**
@@ -1165,7 +1167,7 @@ Finds the distance to the closest multiple of the given divisor, based
 
 **Returns:**
 
-* The distance of the closest multiple. Signals FlagInvalidOperation
+* The distance of the closest multiple. Signals FlagInvalid
  and returns NaN if the divisor is 0, or either the result of integer
  division (the quotient) or the remainder wouldn't fit the given precision.
 
@@ -1483,14 +1485,14 @@ Compares the mathematical values of this object and another object,
  value, or 1 if this object is greater.
 
 ### Add
-    public ExtendedFloat Add(ExtendedFloat decfrac,
+    public ExtendedFloat Add(ExtendedFloat numberObject,
                 PrecisionContext ctx)
 Finds the sum of this object and another object. The result's
  exponent is set to the lower of the exponents of the two operands.
 
 **Parameters:**
 
-* <code>decfrac</code> - The number to add to.
+* <code>numberObject</code> - The number to add to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1819,7 +1821,8 @@ Finds the square root of this object's value.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ null or the precision is unlimited (the context's Precision property
+ is 0).
 
 ### Exp
     public ExtendedFloat Exp(PrecisionContext ctx)
@@ -1845,7 +1848,8 @@ Finds e (the base of natural logarithms) raised to the power of this
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ null or the precision is unlimited (the context's Precision property
+ is 0).
 
 ### Log
     public ExtendedFloat Log(PrecisionContext ctx)
@@ -1873,7 +1877,8 @@ Finds the natural logarithm of this object, that is, the exponent
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ null or the precision is unlimited (the context's Precision property
+ is 0).
 
 ### Log10
     public ExtendedFloat Log10(PrecisionContext ctx)
@@ -1912,8 +1917,8 @@ Raises this object's value to the given exponent.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited, and the exponent has a fractional
- part.
+ null or the precision is unlimited (the context's Precision property
+ is 0), and the exponent has a fractional part.
 
 ### PI
     public static ExtendedFloat PI(PrecisionContext ctx)
@@ -1936,5 +1941,6 @@ Finds the constant pi.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
- null or the precision range is unlimited.
+ null or the precision is unlimited (the context's Precision property
+ is 0).
 
