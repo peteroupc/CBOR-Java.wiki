@@ -319,7 +319,8 @@ Reads a string in UTF-8 encoding from a data stream.
 **Returns:**
 
 * 0 if the entire string was read without errors, -1 if the string
- is not valid UTF-8 and <code>replace</code> is false.
+ is not valid UTF-8 and <code>replace</code> is false, or -2 if the end of the
+ stream was reached before the last character was read completely.
 
 
 **Throws:**
