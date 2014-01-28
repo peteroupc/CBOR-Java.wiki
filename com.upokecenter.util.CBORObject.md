@@ -1216,7 +1216,9 @@ Writes an arbitrary object to a CBOR data stream.
 ### FromJSONString
     public static CBORObject FromJSONString(String str)
 Generates a CBOR object from a string in JavaScript Object Notation
- (JSON) format. This function only accepts maps and arrays.
+ (JSON) format. This function only accepts maps and arrays. <p>If
+ a JSON object has the same key, only the last given value will be used
+ for each duplicated key.</p>
 
 **Parameters:**
 
@@ -1240,7 +1242,8 @@ Generates a CBOR object from a string in JavaScript Object Notation
                            throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format and UTF-8 encoding. This function only accepts maps
- and arrays.
+ and arrays. <p>If a JSON object has the same key, only the last given
+ value will be used for each duplicated key.</p>
 
 **Parameters:**
 
