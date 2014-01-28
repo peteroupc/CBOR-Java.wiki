@@ -247,7 +247,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Writes a 64-bit floating-point number in CBOR format to a data stream.
 * `static void Write(ExtendedDecimal bignum,
      OutputStream stream)`<br>
-  Writes a binary floating-point number in CBOR format to a data stream.
+  Writes a decimal floating-point number in CBOR format to a data stream.
 * `static void Write(ExtendedFloat bignum,
      OutputStream stream)`<br>
   Writes a binary floating-point number in CBOR format to a data stream.
@@ -923,7 +923,8 @@ Writes a string in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>NullPointerException</code> - InputStream is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -942,7 +943,8 @@ Writes a binary floating-point number in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>NullPointerException</code> - InputStream is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null.
 
 * <code>IllegalArgumentException</code> - The value's exponent is less
  than -(2^64) or greater than (2^64-1).
@@ -953,7 +955,7 @@ Writes a binary floating-point number in CBOR format to a data stream.
     public static void Write(ExtendedDecimal bignum,
          OutputStream stream)
                   throws IOException
-Writes a binary floating-point number in CBOR format to a data stream.
+Writes a decimal floating-point number in CBOR format to a data stream.
 
 **Parameters:**
 
@@ -964,7 +966,8 @@ Writes a binary floating-point number in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>NullPointerException</code> - InputStream is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -1560,7 +1563,7 @@ Generates a CBOR object from a byte array. The byte array is copied
 **Returns:**
 
 * A CBOR byte string object where each byte of the given byte
- array is copied to a new array, or CBORObject.Null if.
+ array is copied to a new array, or CBORObject.Null if the value is null.
 
 ### FromObject
     public static CBORObject FromObject(CBORObject[] array)
@@ -1574,7 +1577,7 @@ Generates a CBOR object from an array of CBOR objects.
 **Returns:**
 
 * A CBOR object where each element of the given array is copied
- to a new array, or CBORObject.Null if.
+ to a new array, or CBORObject.Null if the value is null.
 
 ### FromObject
     public static CBORObject FromObject(int[] array)
@@ -1588,7 +1591,7 @@ Generates a CBOR object from an array of 32-bit integers.
 **Returns:**
 
 * A CBOR array object where each element of the given array is
- copied to a new array, or CBORObject.Null if.
+ copied to a new array, or CBORObject.Null if the value is null.
 
 ### FromObject
     public static CBORObject FromObject(long[] array)
@@ -1602,7 +1605,7 @@ Generates a CBOR object from an array of 64-bit integers.
 **Returns:**
 
 * A CBOR array object where each element of the given array is
- copied to a new array, or CBORObject.Null if.
+ copied to a new array, or CBORObject.Null if the value is null.
 
 ### FromObject
     public static <T> CBORObject FromObject(List<T> value)
@@ -1621,7 +1624,8 @@ Generates a CBOR object from an list of objects.
 **Returns:**
 
 * A CBOR object where each element of the given array is converted
- to a CBOR object and copied to a new array, or CBORObject.Null if.
+ to a CBOR object and copied to a new array, or CBORObject.Null if the
+ value is null.
 
 ### FromObject
     public static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)
