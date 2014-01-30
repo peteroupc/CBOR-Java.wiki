@@ -9,6 +9,18 @@ Contains parameters for controlling the precision, rounding, and
 * `static PrecisionContext Basic`<br>
   Basic precision context, 9 digits precision, rounding mode half-up,
  unlimited exponent range.
+* `static PrecisionContext Binary128`<br>
+  Precision context for the IEEE-754-2008 binary128 format, 113 bits
+ precision.
+* `static PrecisionContext Binary16`<br>
+  Precision context for the IEEE-754-2008 binary16 format, 11 bits
+ precision.
+* `static PrecisionContext Binary32`<br>
+  Precision context for the IEEE-754-2008 binary32 format, 24 bits
+ precision.
+* `static PrecisionContext Binary64`<br>
+  Precision context for the IEEE-754-2008 binary64 format, 53 bits
+ precision.
 * `static PrecisionContext CliDecimal`<br>
   Precision context for the Common Language Infrastructure (.NET
  Framework) decimal format, 96 bits precision.
@@ -151,6 +163,22 @@ Signals a division of a nonzero number by zero.
 ### Unlimited
     public static final PrecisionContext Unlimited
 No specific limit on precision. Rounding mode HalfUp.
+### Binary16
+    public static final PrecisionContext Binary16
+Precision context for the IEEE-754-2008 binary16 format, 11 bits
+ precision.
+### Binary32
+    public static final PrecisionContext Binary32
+Precision context for the IEEE-754-2008 binary32 format, 24 bits
+ precision.
+### Binary64
+    public static final PrecisionContext Binary64
+Precision context for the IEEE-754-2008 binary64 format, 53 bits
+ precision.
+### Binary128
+    public static final PrecisionContext Binary128
+Precision context for the IEEE-754-2008 binary128 format, 113 bits
+ precision.
 ### Decimal32
     public static final PrecisionContext Decimal32
 Precision context for the IEEE-754-2008 decimal32 format.
