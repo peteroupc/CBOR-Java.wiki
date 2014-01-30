@@ -1214,6 +1214,8 @@ Writes an arbitrary object to a CBOR data stream.
 
 **Throws:**
 
+* <code>IllegalArgumentException</code> - The object's type is not supported.
+
 * <code>IOException</code>
 
 ### FromJSONString
