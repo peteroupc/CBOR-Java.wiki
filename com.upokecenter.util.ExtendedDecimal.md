@@ -325,11 +325,11 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
   Finds the square root of this object's value.
 * `ExtendedDecimal Subtract(ExtendedDecimal numberObject)`<br>
-  Subtracts a ExtendedDecimal object from this instance and returns
+  Subtracts an ExtendedDecimal object from this instance and returns
  the result..
 * `ExtendedDecimal Subtract(ExtendedDecimal numberObject,
         PrecisionContext ctx)`<br>
-  Subtracts a ExtendedDecimal object from this instance.
+  Subtracts an ExtendedDecimal object from this instance.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
@@ -1041,7 +1041,7 @@ Adds this object and another decimal number and returns the result.
 
 ### Subtract
     public ExtendedDecimal Subtract(ExtendedDecimal numberObject)
-Subtracts a ExtendedDecimal object from this instance and returns
+Subtracts an ExtendedDecimal object from this instance and returns
  the result..
 
 **Parameters:**
@@ -1056,7 +1056,7 @@ Subtracts a ExtendedDecimal object from this instance and returns
 ### Subtract
     public ExtendedDecimal Subtract(ExtendedDecimal numberObject,
                        PrecisionContext ctx)
-Subtracts a ExtendedDecimal object from this instance.
+Subtracts an ExtendedDecimal object from this instance.
 
 **Parameters:**
 
@@ -1528,7 +1528,12 @@ Finds the sum of this object and another object. The result's
 ### Quantize
     public ExtendedDecimal Quantize(BigInteger desiredExponent,
                        PrecisionContext ctx)
-Returns a decimal number with the same value but a new exponent.
+Returns a decimal number with the same value but a new exponent. <p>Note
+ that this is not always the same as rounding to a given number of decimal
+ places, since it can fail if the difference between this value's exponent
+ and the desired exponent is too big, depending on the maximum precision.
+ If rounding to a number of decimal places is desired, it's better to
+ use the RoundToExponent and RoundToIntegral methods instead.</p>
 
 **Parameters:**
 
@@ -1548,7 +1553,12 @@ Returns a decimal number with the same value but a new exponent.
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall,
                        PrecisionContext ctx)
-Returns a decimal number with the same value but a new exponent.
+Returns a decimal number with the same value but a new exponent.<p>Note
+ that this is not always the same as rounding to a given number of decimal
+ places, since it can fail if the difference between this value's exponent
+ and the desired exponent is too big, depending on the maximum precision.
+ If rounding to a number of decimal places is desired, it's better to
+ use the RoundToExponent and RoundToIntegral methods instead.</p>
 
 **Parameters:**
 
@@ -1884,7 +1894,8 @@ Finds the natural logarithm of this object, that is, the exponent
  with a real part equal to Ln of this object's absolute value and an imaginary
  part equal to pi, but the return value is still NaN.). Signals FlagInvalid
  and returns NaN if the parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0).
+ is unlimited (the context's Precision property is 0). Signals no
+ flags and returns negative infinity if this object's value is 0.
 
 ### Log10
     public ExtendedDecimal Log10(PrecisionContext ctx)
@@ -1894,12 +1905,19 @@ Finds the base-10 logarithm of this object, that is, the exponent
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the ln function's results are generally not exact.--.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* Ln(this object)/Ln(10). Signals the flag FlagInvalid and
+ returns NaN if this object is less than 0. Signals FlagInvalid and
+ returns NaN if the parameter <code>ctx</code> is null or the precision is
+ unlimited (the context's Precision property is 0).
 
 ### Pow
     public ExtendedDecimal Pow(ExtendedDecimal exponent,

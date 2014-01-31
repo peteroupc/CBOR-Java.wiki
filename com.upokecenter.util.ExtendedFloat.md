@@ -299,11 +299,11 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
   Finds the square root of this object's value.
 * `ExtendedFloat Subtract(ExtendedFloat numberObject)`<br>
-  Subtracts a ExtendedFloat object from this instance and returns
+  Subtracts an ExtendedFloat object from this instance and returns
  the result..
 * `ExtendedFloat Subtract(ExtendedFloat numberObject,
         PrecisionContext ctx)`<br>
-  Subtracts a ExtendedFloat object from this instance.
+  Subtracts an ExtendedFloat object from this instance.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
@@ -997,7 +997,7 @@ Adds this object and another binary float and returns the result.
 
 ### Subtract
     public ExtendedFloat Subtract(ExtendedFloat numberObject)
-Subtracts a ExtendedFloat object from this instance and returns
+Subtracts an ExtendedFloat object from this instance and returns
  the result..
 
 **Parameters:**
@@ -1012,7 +1012,7 @@ Subtracts a ExtendedFloat object from this instance and returns
 ### Subtract
     public ExtendedFloat Subtract(ExtendedFloat numberObject,
                      PrecisionContext ctx)
-Subtracts a ExtendedFloat object from this instance.
+Subtracts an ExtendedFloat object from this instance.
 
 **Parameters:**
 

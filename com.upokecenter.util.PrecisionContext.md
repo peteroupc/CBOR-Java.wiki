@@ -102,6 +102,8 @@ Contains parameters for controlling the precision, rounding, and
 * `void setFlags(int value)`<br>
   Sets the flags that occur from converting numbers according to this
  precision context.
+* `String toString()`<br>
+  Gets a string representation of this object.
 * `PrecisionContext WithBigPrecision(BigInteger bigintPrecision)`<br>
   Copies this PrecisionContext and gives it a particular precision
  value.
@@ -278,6 +280,20 @@ Not documented yet.
 **Returns:**
 
 * A Boolean object.
+
+### toString
+    public String toString()
+Gets a string representation of this object. Note that the format
+ is not intended to be parsed and may change at any time.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A string representation of this object.
 
 ### WithRounding
     public PrecisionContext WithRounding(Rounding rounding)
