@@ -117,6 +117,10 @@ Contains parameters for controlling the precision, rounding, and
                  BigInteger exponentMax)`<br>
   Copies this precision context and sets the copy's exponent
  range.
+* `PrecisionContext WithExponentRange(int exponentMinSmall,
+                 int exponentMaxSmall)`<br>
+  Copies this precision context and sets the copy's exponent
+ range.
 * `PrecisionContext WithNoFlags()`<br>
   Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
@@ -339,6 +343,23 @@ Copies this precision context and sets the copy's "ClampNormalExponents"
 **Parameters:**
 
 * <code>clamp</code> - A Boolean object.
+
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### WithExponentRange
+    public PrecisionContext WithExponentRange(int exponentMinSmall,
+                                 int exponentMaxSmall)
+Copies this precision context and sets the copy's exponent
+ range.
+
+**Parameters:**
+
+* <code>exponentMinSmall</code> - A 32-bit signed integer.
+
+* <code>exponentMaxSmall</code> - A 32-bit signed integer. (2).
 
 
 **Returns:**

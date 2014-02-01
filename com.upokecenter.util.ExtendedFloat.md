@@ -1936,6 +1936,16 @@ Raises this object's value to the given exponent.
                 PrecisionContext ctx)
 Raises this object's value to the given exponent.
 
+**Parameters:**
+
+* <code>exponentSmall</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags).
+
+
 **Returns:**
 
 * This^exponent. Signals the flag FlagInvalid and returns
