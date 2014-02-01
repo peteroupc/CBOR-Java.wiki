@@ -884,8 +884,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
  are 0. Signals FlagInvalid and returns NaN if the context defines
  an exponent range and the desired exponent is outside that range.
  Signals FlagInvalid and returns NaN if the rounding mode is Rounding.Unnecessary
- and the result is not exact. If a precision is given in the context,
- .
+ and the result is not exact.
 
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor,

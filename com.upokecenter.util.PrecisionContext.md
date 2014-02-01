@@ -104,6 +104,10 @@ Contains parameters for controlling the precision, rounding, and
  precision context.
 * `String toString()`<br>
   Gets a string representation of this object.
+* `PrecisionContext WithBigExponentRange(BigInteger exponentMin,
+                    BigInteger exponentMax)`<br>
+  Copies this precision context and sets the copy's exponent
+ range.
 * `PrecisionContext WithBigPrecision(BigInteger bigintPrecision)`<br>
   Copies this PrecisionContext and gives it a particular precision
  value.
@@ -113,10 +117,6 @@ Contains parameters for controlling the precision, rounding, and
 * `PrecisionContext WithExponentClamp(boolean clamp)`<br>
   Copies this precision context and sets the copy's "ClampNormalExponents"
  flag to the given value.
-* `PrecisionContext WithExponentRange(BigInteger exponentMin,
-                 BigInteger exponentMax)`<br>
-  Copies this precision context and sets the copy's exponent
- range.
 * `PrecisionContext WithExponentRange(int exponentMinSmall,
                  int exponentMaxSmall)`<br>
   Copies this precision context and sets the copy's exponent
@@ -366,9 +366,9 @@ Copies this precision context and sets the copy's exponent
 
 * A PrecisionContext object.
 
-### WithExponentRange
-    public PrecisionContext WithExponentRange(BigInteger exponentMin,
-                                 BigInteger exponentMax)
+### WithBigExponentRange
+    public PrecisionContext WithBigExponentRange(BigInteger exponentMin,
+                                    BigInteger exponentMax)
 Copies this precision context and sets the copy's exponent
  range.
 
