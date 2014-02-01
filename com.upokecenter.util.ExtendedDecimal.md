@@ -262,6 +262,11 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Pow(ExtendedDecimal exponent,
    PrecisionContext ctx)`<br>
   Raises this object's value to the given exponent.
+* `ExtendedDecimal Pow(int exponentSmall)`<br>
+  Raises this object's value to the given exponent.
+* `ExtendedDecimal Pow(int exponentSmall,
+   PrecisionContext ctx)`<br>
+  Raises this object's value to the given exponent.
 * `ExtendedDecimal Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a decimal number with the same value but a new exponent.
@@ -862,10 +867,13 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 * <code>ctx</code> - A precision context object to control the rounding mode
  to use if the result must be scaled down to have the same exponent as
- this value. The precision setting of this context is ignored. If HasFlags
- of the context is true, will also store the flags resulting from the
- operation (the flags are in addition to the pre-existing flags).
- Can be null, in which case the default rounding mode is HalfEven.
+ this value. If the precision given in the context is other than 0, calls
+ the Quantize method with both arguments equal to the result of the
+ operation (and can signal FlagInvalid and return NaN if the result
+ doesn't fit the given precision). If HasFlags of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in which
+ case the default rounding mode is HalfEven.
 
 
 **Returns:**
@@ -876,7 +884,7 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
  are 0. Signals FlagInvalid and returns NaN if the context defines
  an exponent range and the desired exponent is outside that range.
  Signals FlagInvalid and returns NaN if the rounding mode is Rounding.Unnecessary
- and the result is not exact.
+ and the result is not exact. If a precision is given in the context,.
 
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -949,10 +957,13 @@ Divides two ExtendedDecimal objects, and gives a particular exponent
 
 * <code>ctx</code> - A precision context object to control the rounding mode
  to use if the result must be scaled down to have the same exponent as
- this value. The precision setting of this context is ignored. If HasFlags
- of the context is true, will also store the flags resulting from the
- operation (the flags are in addition to the pre-existing flags).
- Can be null, in which case the default rounding mode is HalfEven.
+ this value. If the precision given in the context is other than 0, calls
+ the Quantize method with both arguments equal to the result of the
+ operation (and can signal FlagInvalid and return NaN if the result
+ doesn't fit the given precision). If HasFlags of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in which
+ case the default rounding mode is HalfEven.
 
 
 **Returns:**
@@ -1928,7 +1939,10 @@ Raises this object's value to the given exponent.
 
 * <code>exponent</code> - An ExtendedDecimal object.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags).
 
 
 **Returns:**
@@ -1939,6 +1953,30 @@ Raises this object's value to the given exponent.
  FlagInvalid and returns NaN if the parameter <code>ctx</code> is null or
  the precision is unlimited (the context's Precision property is
  0), and the exponent has a fractional part.
+
+### Pow
+    public ExtendedDecimal Pow(int exponentSmall,
+                  PrecisionContext ctx)
+Raises this object's value to the given exponent.
+
+**Returns:**
+
+* This^exponent. Signals the flag FlagInvalid and returns
+ NaN if this object and exponent are both 0.
+
+### Pow
+    public ExtendedDecimal Pow(int exponentSmall)
+Raises this object's value to the given exponent.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* This^exponent. Returns NaN if this object and exponent are
+ both 0.
 
 ### PI
     public static ExtendedDecimal PI(PrecisionContext ctx)

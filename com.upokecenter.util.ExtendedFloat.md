@@ -236,6 +236,11 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat Pow(ExtendedFloat exponent,
    PrecisionContext ctx)`<br>
   Raises this object's value to the given exponent.
+* `ExtendedFloat Pow(int exponentSmall)`<br>
+  Raises this object's value to the given exponent.
+* `ExtendedFloat Pow(int exponentSmall,
+   PrecisionContext ctx)`<br>
+  Raises this object's value to the given exponent.
 * `ExtendedFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a binary float with the same value but a new exponent.
@@ -796,10 +801,13 @@ Divides two ExtendedFloat objects, and gives a particular exponent
 
 * <code>ctx</code> - A precision context object to control the rounding mode
  to use if the result must be scaled down to have the same exponent as
- this value. The precision setting of this context is ignored. If HasFlags
- of the context is true, will also store the flags resulting from the
- operation (the flags are in addition to the pre-existing flags).
- Can be null, in which case the default rounding mode is HalfEven.
+ this value. If the precision given in the context is other than 0, calls
+ the Quantize method with both arguments equal to the result of the
+ operation (and can signal FlagInvalid and return NaN if the result
+ doesn't fit the given precision). If HasFlags of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in which
+ case the default rounding mode is HalfEven.
 
 
 **Returns:**
@@ -896,10 +904,13 @@ Divides two ExtendedFloat objects, and gives a particular exponent
 
 * <code>ctx</code> - A precision context object to control the rounding mode
  to use if the result must be scaled down to have the same exponent as
- this value. The precision setting of this context is ignored. If HasFlags
- of the context is true, will also store the flags resulting from the
- operation (the flags are in addition to the pre-existing flags).
- Can be null, in which case the default rounding mode is HalfEven.
+ this value. If the precision given in the context is other than 0, calls
+ the Quantize method with both arguments equal to the result of the
+ operation (and can signal FlagInvalid and return NaN if the result
+ doesn't fit the given precision). If HasFlags of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in which
+ case the default rounding mode is HalfEven.
 
 
 **Returns:**
@@ -1919,6 +1930,30 @@ Raises this object's value to the given exponent.
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is
  null or the precision is unlimited (the context's Precision property
  is 0), and the exponent has a fractional part.
+
+### Pow
+    public ExtendedFloat Pow(int exponentSmall,
+                PrecisionContext ctx)
+Raises this object's value to the given exponent.
+
+**Returns:**
+
+* This^exponent. Signals the flag FlagInvalid and returns
+ NaN if this object and exponent are both 0.
+
+### Pow
+    public ExtendedFloat Pow(int exponentSmall)
+Raises this object's value to the given exponent.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* This^exponent. Returns NaN if this object and exponent are
+ both 0.
 
 ### PI
     public static ExtendedFloat PI(PrecisionContext ctx)
