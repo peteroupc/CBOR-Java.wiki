@@ -126,6 +126,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedFloat FromDouble(double dbl)`<br>
   Creates a binary float from a 64-bit floating-point number.
+* `static ExtendedFloat FromInt32(int valueSmaller)`<br>
+  Creates a binary float from a 32-bit signed integer.
 * `static ExtendedFloat FromInt64(long valueSmall)`<br>
 * `static ExtendedFloat FromSingle(float flt)`<br>
   Creates a binary float from a 32-bit floating-point number.
@@ -533,6 +535,19 @@ Creates a binary float from a 32-bit floating-point number. This
     public static ExtendedFloat FromBigInteger(BigInteger bigint)
 ### FromInt64
     public static ExtendedFloat FromInt64(long valueSmall)
+### FromInt32
+    public static ExtendedFloat FromInt32(int valueSmaller)
+Creates a binary float from a 32-bit signed integer.
+
+**Parameters:**
+
+* <code>valueSmaller</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### FromDouble
     public static ExtendedFloat FromDouble(double dbl)
 Creates a binary float from a 64-bit floating-point number. This
