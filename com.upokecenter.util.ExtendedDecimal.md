@@ -1595,6 +1595,13 @@ Returns a decimal number with the same value but a new exponent. <p>Note
                        Rounding rounding)
 Returns a decimal number with the same value as this one but a new exponent.
 
+**Parameters:**
+
+* <code>desiredExponentSmall</code> - A 32-bit signed integer.
+
+* <code>rounding</code> - A Rounding object.
+
+
 **Returns:**
 
 * A decimal number with the same value as this object but with
