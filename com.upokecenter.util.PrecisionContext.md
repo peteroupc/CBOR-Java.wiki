@@ -225,7 +225,8 @@ Gets the traps that are set for each flag in the context. Whenever a
 ### getHasExponentRange
     public boolean getHasExponentRange()
 Gets a value indicating whether this context defines a minimum and
- maximum exponent. If false, converted exponents can have any exponent.
+ maximum exponent. If false, converted exponents can have any exponent
+ and operations can't cause overflow or underflow.
 ### getEMin
     public BigInteger getEMin()
 Gets the lowest exponent possible when a converted number is expressed
