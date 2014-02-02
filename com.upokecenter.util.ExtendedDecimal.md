@@ -324,11 +324,13 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded
- to an integer.
+ to an integer, and signals an invalid operation if the result would
+ be inexact.
 * `ExtendedDecimal RoundToExponentExact(int exponentSmall,
                     PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded
- to an integer.
+ to an integer, and signals an invalid operation if the result would
+ be inexact.
 * `ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded
  to an integer.
@@ -344,7 +346,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds the square root of this object's value.
 * `ExtendedDecimal Subtract(ExtendedDecimal numberObject)`<br>
   Subtracts an ExtendedDecimal object from this instance and returns
- the result..
+ the result.
 * `ExtendedDecimal Subtract(ExtendedDecimal numberObject,
         PrecisionContext ctx)`<br>
   Subtracts an ExtendedDecimal object from this instance.
@@ -1078,7 +1080,7 @@ Adds this object and another decimal number and returns the result.
 ### Subtract
     public ExtendedDecimal Subtract(ExtendedDecimal numberObject)
 Subtracts an ExtendedDecimal object from this instance and returns
- the result..
+ the result.
 
 **Parameters:**
 
@@ -1315,9 +1317,9 @@ Gets the greater value between two decimal numbers.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (2).
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1337,9 +1339,9 @@ Gets the lesser value between two decimal numbers.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (2).
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1360,9 +1362,9 @@ Gets the greater value between two values, ignoring their signs.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object. (2).
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (3).
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1420,9 +1422,9 @@ Gets the lesser value between two decimal numbers.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (2).
+* <code>second</code> - The second value to compare.
 
 
 **Returns:**
@@ -1437,9 +1439,9 @@ Gets the greater value between two values, ignoring their signs.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object. (2).
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (3).
+* <code>second</code> - The second value to compare.
 
 
 **Returns:**
@@ -1454,9 +1456,9 @@ Gets the lesser value between two values, ignoring their signs. If
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object. (2).
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (3).
+* <code>second</code> - The second value to compare.
 
 
 **Returns:**
@@ -1726,7 +1728,8 @@ Returns a decimal number with the same value as this object but rounded
     public ExtendedDecimal RoundToExponentExact(BigInteger exponent,
                                    PrecisionContext ctx)
 Returns a decimal number with the same value as this object but rounded
- to an integer.
+ to an integer, and signals an invalid operation if the result would
+ be inexact.
 
 **Parameters:**
 
@@ -1784,7 +1787,8 @@ Returns a decimal number with the same value as this object, and rounds
     public ExtendedDecimal RoundToExponentExact(int exponentSmall,
                                    PrecisionContext ctx)
 Returns a decimal number with the same value as this object but rounded
- to an integer.
+ to an integer, and signals an invalid operation if the result would
+ be inexact.
 
 **Parameters:**
 
