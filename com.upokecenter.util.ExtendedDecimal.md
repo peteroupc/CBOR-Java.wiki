@@ -169,6 +169,9 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets the absolute value of this object's un-scaled value.
 * `int hashCode()`<br>
   Calculates this object's hash code.
+* `boolean isFinite()`<br>
+  Gets a value indicating whether this object is finite (not infinity
+ or NaN)
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this object is positive or negative
  infinity.
@@ -727,6 +730,10 @@ Gets a value indicating whether this object is positive or negative
 
 * A Boolean object.
 
+### isFinite
+    public boolean isFinite()
+Gets a value indicating whether this object is finite (not infinity
+ or NaN)
 ### isNegative
     public boolean isNegative()
 Gets a value indicating whether this object is negative, including
