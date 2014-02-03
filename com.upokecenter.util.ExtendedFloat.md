@@ -145,7 +145,7 @@ Represents an arbitrary-precision binary floating-point number.
   Calculates this object's hash code.
 * `boolean isFinite()`<br>
   Gets a value indicating whether this object is finite (not infinity
- or NaN)
+ or NaN).
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this object is positive or negative
  infinity.
@@ -644,7 +644,7 @@ Gets a value indicating whether this object is positive or negative
 ### isFinite
     public boolean isFinite()
 Gets a value indicating whether this object is finite (not infinity
- or NaN)
+ or NaN).
 ### isNegative
     public boolean isNegative()
 Gets a value indicating whether this object is negative, including
