@@ -131,7 +131,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from a 16-bit signed integer.
 * `static CBORObject FromObject(String strValue)`<br>
   Generates a CBOR object from a string.
-* `static CBORObject FromObjectAndTag(Object o,
+* `static CBORObject FromObjectAndTag(Object valueOb,
                 BigInteger bigintTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
@@ -1671,17 +1671,10 @@ Generates a CBORObject from an arbitrary object.
 * <code>IllegalArgumentException</code> - The object's type is not supported.
 
 ### FromObjectAndTag
-    public static CBORObject FromObjectAndTag(Object o,
+    public static CBORObject FromObjectAndTag(Object valueOb,
                           BigInteger bigintTag)
 Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
-
-**Parameters:**
-
-* <code>o</code> - An arbitrary object.
-
-* <code>bigintTag</code> - A big integer that specifies a tag number.
-
 
 **Returns:**
 
@@ -1691,7 +1684,7 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>bigintTag</code>
- is less than 0 or greater than 2^64-1, or <code>o</code>'s type is unsupported.
+ is less than 0 or greater than 2^64-1, or "o"'s type is unsupported.
 
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueObValue,
