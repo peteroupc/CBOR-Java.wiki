@@ -1676,6 +1676,13 @@ Generates a CBORObject from an arbitrary object.
 Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 
+**Parameters:**
+
+* <code>valueOb</code> - An arbitrary object.
+
+* <code>bigintTag</code> - Tag number.
+
+
 **Returns:**
 
 * A CBOR object where the object.
