@@ -1680,7 +1680,8 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 * <code>valueOb</code> - An arbitrary object.
 
-* <code>bigintTag</code> - Tag number.
+* <code>bigintTag</code> - Tag number. The tag number 55799 can be used to mark
+ a "self-described CBOR" object.
 
 
 **Returns:**
@@ -1703,7 +1704,9 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 * <code>valueObValue</code> - An arbitrary object.
 
-* <code>smallTag</code> - A 32-bit integer that specifies a tag number.
+* <code>smallTag</code> - A 32-bit integer that specifies a tag number. The
+ tag number 55799 can be used to mark a "self-described CBOR"
+ object.
 
 
 **Returns:**
