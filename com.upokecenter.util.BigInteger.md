@@ -479,6 +479,11 @@ Finds the modulus remainder that results when this instance is divided
 
 * A BigInteger object.
 
+
+**Throws:**
+
+* <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
+
 ### remainder
     public BigInteger remainder(BigInteger divisor)
 Finds the remainder that results when this instance is divided by
