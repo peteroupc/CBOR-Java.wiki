@@ -246,11 +246,19 @@ Represents an object in Concise Binary Object Representation (CBOR)
      OutputStream stream)`<br>
   Writes a 64-bit floating-point number in CBOR format to a data stream.
 * `static void Write(ExtendedDecimal bignum,
-     OutputStream stream)`<br>
-  Writes a decimal floating-point number in CBOR format to a data stream.
+     OutputStream stream) double double`<br>
+  Writes a decimal floating-point number in CBOR format to a data stream,
+ as follows:  If the value is null, writes the byte 0xF6.
+ If the value is negative zero, infinity, or NaN, converts the
+ number to a double and writes that double
+ .
 * `static void Write(ExtendedFloat bignum,
-     OutputStream stream)`<br>
-  Writes a binary floating-point number in CBOR format to a data stream.
+     OutputStream stream) double double`<br>
+  Writes a binary floating-point number in CBOR format to a data stream
+ as follows:  If the value is null, writes the byte 0xF6.
+ If the value is negative zero, infinity, or NaN, converts the
+ number to a double and writes that double
+ .
 * `static void Write(float value,
      OutputStream s)`<br>
   Writes a 32-bit floating-point number in CBOR format to a data stream.
@@ -932,7 +940,15 @@ Writes a string in CBOR format to a data stream.
     public static void Write(ExtendedFloat bignum,
          OutputStream stream)
                   throws IOException
-Writes a binary floating-point number in CBOR format to a data stream.
+Writes a binary floating-point number in CBOR format to a data stream
+ as follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
+ <li>If the value is negative zero, infinity, or NaN, converts the
+ number to a <code>double</code> and writes that <code>double</code>
+ . If negative zero should not be written this way, use the Plus method
+ to convert the value beforehand.</li> <li>If the value has an exponent
+ of zero, writes the value as a big number, unsigned integer or signed
+ integer, whichever takes up the least space.</li> <li>In all other
+ cases, writes the value as a big float.</li> </ul>
 
 **Parameters:**
 
@@ -955,11 +971,19 @@ Writes a binary floating-point number in CBOR format to a data stream.
     public static void Write(ExtendedDecimal bignum,
          OutputStream stream)
                   throws IOException
-Writes a decimal floating-point number in CBOR format to a data stream.
+Writes a decimal floating-point number in CBOR format to a data stream,
+ as follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
+ <li>If the value is negative zero, infinity, or NaN, converts the
+ number to a <code>double</code> and writes that <code>double</code>
+ . If negative zero should not be written this way, use the Plus method
+ to convert the value beforehand.</li> <li>If the value has an exponent
+ of zero, writes the value as a big number, unsigned integer or signed
+ integer, whichever takes up the least space.</li> <li>In all other
+ cases, writes the value as a decimal fraction.</li> </ul>
 
 **Parameters:**
 
-* <code>bignum</code> - Decimal fraction to write.
+* <code>bignum</code> - Decimal fraction to write. Can be null.
 
 * <code>stream</code> - InputStream to write to.
 
@@ -982,7 +1006,7 @@ Writes a big integer in CBOR format to a data stream.
 
 **Parameters:**
 
-* <code>bigint</code> - Big integer to write.
+* <code>bigint</code> - Big integer to write. Can be null.
 
 * <code>stream</code> - A writable data stream.
 
@@ -1118,7 +1142,9 @@ Writes a Boolean value in CBOR format to a data stream.
     public static void Write(byte value,
          OutputStream stream)
                   throws IOException
-Writes a byte (0 to 255) in CBOR format to a data stream.
+Writes a byte (0 to 255) in CBOR format to a data stream. If the value
+ is less than 24, writes that byte. If the value is 25 to 255, writes the
+ byte 24, then this byte's value.
 
 **Parameters:**
 
@@ -1190,7 +1216,7 @@ Writes a CBOR object to a CBOR data stream.
 
 **Parameters:**
 
-* <code>value</code> - The value to write.
+* <code>value</code> - The value to write. Can be null.
 
 * <code>stream</code> - A writable data stream.
 
@@ -1203,7 +1229,10 @@ Writes a CBOR object to a CBOR data stream.
     public static void Write(Object objValue,
          OutputStream stream)
                   throws IOException
-Writes an arbitrary object to a CBOR data stream.
+Writes an arbitrary object to a CBOR data stream. Currently, the following
+ objects are supported: <ul> <li>Lists of CBORObject.</li> <li>Maps
+ of CBORObject.</li> <li>Null.</li> <li>Any object accepted by
+ the FromObject static methods.</li> </ul>
 
 **Parameters:**
 
