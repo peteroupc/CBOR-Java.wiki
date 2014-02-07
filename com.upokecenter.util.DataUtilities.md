@@ -176,9 +176,9 @@ Compares two strings in Unicode code point order. Unpaired surrogates
 
 **Parameters:**
 
-* <code>strA</code> - The first string.
+* <code>strA</code> - The first string. Can be null.
 
-* <code>strB</code> - The second string.
+* <code>strB</code> - The second string. Can be null.
 
 
 **Returns:**
