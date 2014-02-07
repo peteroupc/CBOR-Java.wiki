@@ -362,12 +362,28 @@ Negative infinity, less than any other number.
     public BigInteger getExponent()
 Gets this object's exponent. This object's value will
  be an integer if the exponent is positive or zero.
+
+**Returns:**
+
+* This object's exponent. This object's value will be an integer
+ if the exponent is positive or zero.
+
 ### getUnsignedMantissa
     public BigInteger getUnsignedMantissa()
 Gets the absolute value of this object's un-scaled value.
+
+**Returns:**
+
+* The absolute value of this object's un-scaled value.
+
 ### getMantissa
     public BigInteger getMantissa()
 Gets this object's un-scaled value.
+
+**Returns:**
+
+* This object's un-scaled value.
+
 ### EqualsInternal
     public boolean EqualsInternal(ExtendedFloat otherValue)
 Determines whether this object's mantissa and exponent are
@@ -645,10 +661,20 @@ Gets a value indicating whether this object is positive or negative
     public boolean isFinite()
 Gets a value indicating whether this object is finite (not infinity
  or NaN).
+
+**Returns:**
+
+* Whether this object is finite (not infinity or NaN).
+
 ### isNegative
     public boolean isNegative()
 Gets a value indicating whether this object is negative, including
  negative zero.
+
+**Returns:**
+
+* Whether this object is negative, including negative zero.
+
 ### IsQuietNaN
     public boolean IsQuietNaN()
 Gets a value indicating whether this object is a quiet not-a-number
@@ -670,10 +696,20 @@ Gets a value indicating whether this object is a signaling not-a-number
 ### signum
     public int signum()
 Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+
+**Returns:**
+
+* This value's sign: -1 if negative; 1 if positive; 0 if zero.
+
 ### isZero
     public boolean isZero()
 Gets a value indicating whether this object's value equals
  0.
+
+**Returns:**
+
+* Whether this object's value equals 0.
+
 ### Abs
     public ExtendedFloat Abs()
 Gets the absolute value of this object.

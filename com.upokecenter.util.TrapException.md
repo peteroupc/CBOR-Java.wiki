@@ -30,10 +30,27 @@ Exception thrown for arithmetic trap errors.
     public PrecisionContext getContext()
 Gets the precision context used during the operation that triggered
  the trap. May be null.
+
+**Returns:**
+
+* The precision context used during the operation that triggered
+ the trap. May be null.
+
 ### getResult
     public Object getResult()
 Gets the defined result of the operation that caused the trap.
+
+**Returns:**
+
+* The defined result of the operation that caused the trap.
+
 ### getError
     public int getError()
 Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
  This will only be one flag, such as FlagInexact or FlagSubnormal.
+
+**Returns:**
+
+* The flag that specifies the kind of error (PrecisionContext.FlagXXX).
+ This will only be one flag, such as FlagInexact or FlagSubnormal.
+

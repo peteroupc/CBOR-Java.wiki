@@ -213,6 +213,16 @@ Gets the highest exponent possible when a converted number is expressed
  possible is 9.99E + 100. (This is not the same as the highest possible
  Exponent property.) If HasExponentRange is false, this value will
  be 0.
+
+**Returns:**
+
+* The highest exponent possible when a converted number is
+ expressed in scientific notation with one digit before the decimal
+ point. For example, with a precision of 3 and an EMax of 100, the maximum
+ value possible is 9.99E + 100. (This is not the same as the highest possible
+ Exponent property.) If HasExponentRange is false, this value will
+ be 0.
+
 ### getTraps
     public int getTraps()
 Gets the traps that are set for each flag in the context. Whenever a
@@ -222,11 +232,21 @@ Gets the traps that are set for each flag in the context. Whenever a
  will be thrown if an operation's return value is not the same as the
  exact result (FlagInexact) or if the return value's exponent is lower
  than the lowest allowed (FlagSubnormal).</p>
+
+**Returns:**
+
+* The traps that are set for each flag in the context.
+
 ### getHasExponentRange
     public boolean getHasExponentRange()
 Gets a value indicating whether this context defines a minimum and
  maximum exponent. If false, converted exponents can have any exponent
  and operations can't cause overflow or underflow.
+
+**Returns:**
+
+* Whether this context defines a minimum and maximum exponent.
+
 ### getEMin
     public BigInteger getEMin()
 Gets the lowest exponent possible when a converted number is expressed
@@ -235,12 +255,24 @@ Gets the lowest exponent possible when a converted number is expressed
  comes after 0 is 0.001E-100. (This is not the same as the lowest possible
  Exponent property.) If HasExponentRange is false, this value will
  be 0.
+
+**Returns:**
+
+* The lowest exponent possible when a converted number is expressed
+ in scientific notation with one digit before the decimal point.
+
 ### getPrecision
     public BigInteger getPrecision()
 Gets the maximum length of a converted number in digits, ignoring
  the decimal point and exponent. For example, if precision is 3, a converted
  number's mantissa can range from 0 to 999 (up to three digits
  long). If 0, converted numbers can have any precision.
+
+**Returns:**
+
+* The maximum length of a converted number in digits, ignoring
+ the decimal point and exponent.
+
 ### getClampNormalExponents
     public boolean getClampNormalExponents()
 Gets a value indicating whether a converted number's Exponent
@@ -249,13 +281,30 @@ Gets a value indicating whether a converted number's Exponent
  the exponent is clamped to that value and enough zeros are added to
  the number's mantissa to account for the adjustment. If HasExponentRange
  is false, this value is always false.
+
+**Returns:**
+
+* If true, a converted number's Exponent property will not
+ be higher than EMax + 1 - Precision.
+
 ### getRounding
     public Rounding getRounding()
 Gets the desired rounding mode when converting numbers that can't
  be represented in the given precision and exponent range.
+
+**Returns:**
+
+* The desired rounding mode when converting numbers that can't
+ be represented in the given precision and exponent range.
+
 ### getHasFlags
     public boolean getHasFlags()
 Gets a value indicating whether this context has a mutable Flags field.
+
+**Returns:**
+
+* Whether this context has a mutable Flags field.
+
 ### getFlags
     public int getFlags()
 Gets the flags that are set from converting numbers according to this
@@ -264,6 +313,13 @@ Gets the flags that are set from converting numbers according to this
  use the AND operation on the return value of this method. For example:
  <code>(this.getFlags() &amp; PrecisionContext.FlagInexact)
  != 0</code> returns TRUE if the Inexact flag is set.
+
+**Returns:**
+
+* The flags that are set from converting numbers according
+ to this precision context. If HasFlags is false, this value will be
+ 0.
+
 ### setFlags
     public void setFlags(int value)
 Sets the flags that occur from converting numbers according to this

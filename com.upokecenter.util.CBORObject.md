@@ -7,18 +7,18 @@ Represents an object in Concise Binary Object Representation (CBOR)
  in RFC 7049. <p>There are many ways to get a CBOR object, including
  from bytes, objects, streams and JSON, as described below.</p> <p>
  <b>To and from byte arrays:</b> The CBORObject.DecodeToBytes method
- converts a byte array to a CBOR object. The EncodeToBytes method converts
- a CBOR object to its corresponding byte array. </p> <p> <b>To and from
- data streams:</b> The CBORObject.Write methods write many kinds
- of objects to a data stream, including numbers, CBOR objects, strings,
- and arrays of numbers and strings. The CBORObject.Read method reads
- a CBOR object from a data stream. </p> <p> <b>To and from other objects:</b>
- The CBORObject.FromObject methods converts many kinds of objects
- to a CBOR object, including numbers, strings, and arrays and maps
- of numbers and strings. Methods like AsDouble, AsByte, and AsString
- convert a CBOR object to different types of object. </p> <p> <b>To
- and from JSON:</b> This class also doubles as a reader and writer of
- JavaScript Object Notation (JSON). The CBORObject.FromJSONString
+ converts a byte array in CBOR format to a CBOR object. The EncodeToBytes
+ method converts a CBOR object to its corresponding byte array in CBOR
+ format. </p> <p> <b>To and from data streams:</b> The CBORObject.Write
+ methods write many kinds of objects to a data stream, including numbers,
+ CBOR objects, strings, and arrays of numbers and strings. The CBORObject.Read
+ method reads a CBOR object from a data stream. </p> <p> <b>To and from
+ other objects:</b> The CBORObject.FromObject methods converts
+ many kinds of objects to a CBOR object, including numbers, strings,
+ and arrays and maps of numbers and strings. Methods like AsDouble,
+ AsByte, and AsString convert a CBOR object to different types of object.
+ </p> <p> <b>To and from JSON:</b> This class also doubles as a reader
+ and writer of JavaScript Object Notation (JSON). The CBORObject.FromJSONString
  method converts JSON to a CBOR object, and the ToJSONString method
  converts a CBOR object to a JSON string. </p> <p> Thread Safety: CBOR
  objects that are numbers, "simple values", and text strings are immutable
@@ -166,7 +166,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `boolean isFalse()`<br>
   Gets a value indicating whether this value is a CBOR false value.
 * `boolean IsInfinity()`<br>
-  Not documented yet.
+  Gets a value indicating whether this CBOR object represents infinity.
 * `boolean IsNaN()`<br>
   Gets a value indicating whether this CBOR object represents a not-a-number
  value (as opposed to whether this object's type is not a number
@@ -299,22 +299,52 @@ Represents the value undefined.
 ### getType
     public CBORType getType()
 Gets the general data type of this CBOR object.
+
+**Returns:**
+
+* The general data type of this CBOR object.
+
 ### isTrue
     public boolean isTrue()
 Gets a value indicating whether this value is a CBOR true value.
+
+**Returns:**
+
+* Whether this value is a CBOR true value.
+
 ### isFalse
     public boolean isFalse()
 Gets a value indicating whether this value is a CBOR false value.
+
+**Returns:**
+
+* Whether this value is a CBOR false value.
+
 ### isNull
     public boolean isNull()
 Gets a value indicating whether this value is a CBOR null value.
+
+**Returns:**
+
+* Whether this value is a CBOR null value.
+
 ### isUndefined
     public boolean isUndefined()
 Gets a value indicating whether this value is a CBOR undefined value.
+
+**Returns:**
+
+* Whether this value is a CBOR undefined value.
+
 ### isZero
     public boolean isZero()
 Gets a value indicating whether this object's value equals
  0.
+
+**Returns:**
+
+* Whether this object's value equals 0.
+
 ### Negate
     public CBORObject Negate()
 Gets this object's value with the sign reversed.
@@ -333,6 +363,11 @@ Gets this object's value with the sign reversed.
     public int signum()
 Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 
+**Returns:**
+
+* This value's sign: -1 if negative; 1 if positive; 0 if zero.
+
+
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
@@ -349,7 +384,7 @@ Gets a value indicating whether this CBOR object represents positive
 
 ### IsInfinity
     public boolean IsInfinity()
-Not documented yet.
+Gets a value indicating whether this CBOR object represents infinity.
 
 **Returns:**
 
@@ -386,10 +421,11 @@ Compares two CBOR objects.<p> In this implementation:</p> <ul>
  the other and the other array begins with that array (for the purposes
  of comparison), the shorter array is considered less than the longer
  array.</li> <li> If both objects are strings, compares each string
- code-point by code-point.</li> <li> If both objects are maps, returns
- 0.</li> <li> If each object is a different type, then they are sorted
- by their type number, in the order given for the CBORType enumeration.</li>
- <p> This method is not consistent with the Equals method.</p> </ul>
+ code-point by code-point, as though by the DataUtilities.CodePointCompare
+ method.</li> <li> If both objects are maps, returns 0.</li> <li>
+ If each object is a different type, then they are sorted by their type
+ number, in the order given for the CBORType enumeration.</li> <p>
+ This method is not consistent with the Equals method.</p> </ul>
 
 **Specified by:**
 
@@ -477,13 +513,26 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
     public int size()
 Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
+
+**Returns:**
+
+* The number of keys in this map, or the number of items in this
+ array, or 0 if this item is neither an array nor a map.
+
 ### isTagged
     public boolean isTagged()
 Gets a value indicating whether this data item has at least one tag.
+
+**Returns:**
+
+* Whether this data item has at least one tag.
+
 ### GetByteString
     public byte[] GetByteString()
 Gets the byte array used in this object, if this object is a byte string,
- without copying the data to a new one.
+ without copying the data to a new one. This method's return value can
+ be used to modify the array's contents. Note, though, that the array's
+ length can't be changed.
 
 **Returns:**
 
@@ -506,6 +555,12 @@ Gets a list of all tags, from outermost to innermost.
     public BigInteger getInnermostTag()
 Gets the last defined tag for this CBOR data item, or 0 if the item is
  untagged.
+
+**Returns:**
+
+* The last defined tag for this CBOR data item, or 0 if the item
+ is untagged.
+
 ### get
     public CBORObject get(int index)
 Gets the value of a CBOR object by integer index in this array.
@@ -541,6 +596,11 @@ Sets the value of a CBOR object by integer index in this array.
 ### getKeys
     public Collection<CBORObject> getKeys()
 Gets a collection of the keys of this CBOR object.
+
+**Returns:**
+
+* A collection of the keys of this CBOR object.
+
 
 **Throws:**
 
@@ -617,6 +677,12 @@ Sets the value of a CBOR object in this map, using a string as the key.
     public int getSimpleValue()
 Gets the simple value ID of this object, or -1 if this object is not a
  simple value (including if the value is a floating-point number).
+
+**Returns:**
+
+* The simple value ID of this object, or -1 if this object is not
+ a simple value (including if the value is a floating-point number).
+
 ### Add
     public void Add(CBORObject key,
        CBORObject value)
@@ -693,8 +759,8 @@ Adds a new object to the end of this array.
 * <code>IllegalStateException</code> - This object is not an
  array.
 
-* <code>NullPointerException</code> - Obj is null (as opposed to
- CBORObject.Null).
+* <code>NullPointerException</code> - "Obj" is null (as opposed
+ to CBORObject.Null).
 
 ### Remove
     public boolean Remove(CBORObject obj)

@@ -523,9 +523,19 @@ Compares a BigInteger object with this instance.
 ### signum
     public int signum()
 Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
 ### isZero
     public boolean isZero()
 Gets a value indicating whether this value is 0.
+
+**Returns:**
+
+* Whether this value is 0.
+
 ### sqrt
     public BigInteger sqrt()
 Finds the square root of this instance's value, rounded down.
@@ -540,3 +550,8 @@ Finds the square root of this instance's value, rounded down.
 ### isEven
     public boolean isEven()
 Gets a value indicating whether this value is even.
+
+**Returns:**
+
+* Whether this value is even.
+
