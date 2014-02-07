@@ -107,6 +107,10 @@ Generates a text string from a portion of a UTF-8 byte array.
 * <code>IllegalArgumentException</code> - The portion of the byte array
  is not valid UTF-8 and <code>replace</code> is false.
 
+* <code>IllegalArgumentException</code> - The parameter <code>offset</code>
+ is less than 0, <code>bytesCount</code> is less than 0, or offset plus bytesCount
+ is greater than the length of "data" .
+
 ### GetUtf8Bytes
     public static byte[] GetUtf8Bytes(String str,
                   boolean replace)
@@ -135,6 +139,10 @@ Encodes a string in UTF-8 as a byte array.
  surrogate code point and <code>replace</code> is false, or an internal
  error occurred.
 
+* <code>IllegalArgumentException</code> - The parameter "offset" is less
+ than 0, "bytesCount" is less than 0, or offset plus bytesCount is greater
+ than the length of "data" .
+
 ### GetUtf8Length
     public static long GetUtf8Length(String str,
                  boolean replace)
@@ -144,7 +152,9 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 
 * <code>str</code> - A string object.
 
-* <code>replace</code> - A Boolean object.
+* <code>replace</code> - If true, treats unpaired surrogate code points as
+ having 3 UTF-8 bytes (the UTF-8 length of the replacement character
+ U + FFFD).
 
 
 **Returns:**
