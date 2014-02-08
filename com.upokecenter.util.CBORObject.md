@@ -718,10 +718,11 @@ Adds a new object to this map.
 
 **Throws:**
 
-* <code>NullPointerException</code> - Key or value is null (as opposed
- to CBORObject.Null).
+* <code>NullPointerException</code> - The parameter <code>key</code>
+ or <code>value</code> is null (as opposed to CBORObject.Null).
 
-* <code>IllegalArgumentException</code> - Key already exists in this map.
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> already
+ exists in this map.
 
 * <code>IllegalStateException</code> - This object is not a map.
 
@@ -759,8 +760,8 @@ Adds a new object to the end of this array.
 * <code>IllegalStateException</code> - This object is not an
  array.
 
-* <code>NullPointerException</code> - "Obj" is null (as opposed
- to CBORObject.Null).
+* <code>NullPointerException</code> - The parameter <code>obj</code>
+ is null (as opposed to CBORObject.Null).
 
 ### Remove
     public boolean Remove(CBORObject obj)
@@ -1744,7 +1745,7 @@ Generates a CBOR object from a map of objects.
 **Returns:**
 
 * A CBOR object where each key and value of the given map is converted
- to a CBOR object and copied to a new map, or CBORObject.Null if.
+ to a CBOR object and copied to a new map, or CBORObject.Null if <code>dic</code> is null.
 
 ### FromObject
     public static CBORObject FromObject(Object obj)
@@ -1781,13 +1782,15 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Returns:**
 
-* A CBOR object where the object.
+* A CBOR object where the object <code>valueOb</code> is converted
+ to a CBOR object and given the tag <code>bigintTag</code>.
 
 
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>bigintTag</code>
- is less than 0 or greater than 2^64-1, or "o"'s type is unsupported.
+ is less than 0 or greater than 2^64-1, or <code>valueOb</code>'s type is
+ unsupported.
 
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueObValue,
@@ -1807,7 +1810,7 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 **Returns:**
 
 * A CBOR object where the object <code>valueObValue</code> is converted
- to a CBOR object and given the tag.
+ to a CBOR object and given the tag <code>smallTag</code>.
 
 
 **Throws:**
