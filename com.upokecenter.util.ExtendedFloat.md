@@ -624,16 +624,16 @@ Converts this value to a string, but without an exponent part. The
 
 * A string object.
 
-### IsPositiveInfinity
-    public boolean IsPositiveInfinity()
+### IsNegativeInfinity
+    public boolean IsNegativeInfinity()
 Not documented yet.
 
 **Returns:**
 
 * A Boolean object.
 
-### IsNegativeInfinity
-    public boolean IsNegativeInfinity()
+### IsPositiveInfinity
+    public boolean IsPositiveInfinity()
 Not documented yet.
 
 **Returns:**
