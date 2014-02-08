@@ -1596,6 +1596,12 @@ Generates a CBOR string object from a Unicode character.
 
 * A CBORObject object.
 
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>value</code>
+ is a surrogate code point.
+
 ### FromObject
     public static CBORObject FromObject(boolean value)
 Returns the CBOR true value or false value, depending on "value".
