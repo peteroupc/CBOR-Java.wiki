@@ -227,6 +227,12 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to a JSON string.
 * `String toString()`<br>
   Returns this CBOR object in string form.
+* `CBORObject Untag()`<br>
+  Gets an object with the same value as this one but without the tags it
+ has, if any.
+* `CBORObject UntagOne()`<br>
+  Gets an object with the same value as this one but without this object's
+ outermost tag, if any.
 * `static void Write(BigInteger bigint,
      OutputStream stream)`<br>
   Writes a big integer in CBOR format to a data stream.
@@ -422,10 +428,11 @@ Compares two CBOR objects.<p> In this implementation:</p> <ul>
  of comparison), the shorter array is considered less than the longer
  array.</li> <li> If both objects are strings, compares each string
  code-point by code-point, as though by the DataUtilities.CodePointCompare
- method.</li> <li> If both objects are maps, returns 0.</li> <li>
- If each object is a different type, then they are sorted by their type
- number, in the order given for the CBORType enumeration.</li> <p>
- This method is not consistent with the Equals method.</p> </ul>
+ method.</li> <li> If both objects are maps, compares each map as though
+ each were an array with the sorted keys of that map as the array's elements.
+ </li> <li> If each object is a different type, then they are sorted
+ by their type number, in the order given for the CBORType enumeration.</li>
+ <p> This method is not consistent with the Equals method.</p> </ul>
 
 **Specified by:**
 
@@ -442,6 +449,28 @@ Compares two CBOR objects.<p> In this implementation:</p> <ul>
 * Less than 0, if this value is less than the other object; or
  0, if both values are equal; or greater than 0, if this value is less
  than the other object or if the other object is null.
+
+### Untag
+    public CBORObject Untag()
+Gets an object with the same value as this one but without the tags it
+ has, if any. If this object is an array, map, or byte string, the data
+ will not be copied to the returned object, so changes to the returned
+ object will be reflected in this one.
+
+**Returns:**
+
+* A CBORObject object.
+
+### UntagOne
+    public CBORObject UntagOne()
+Gets an object with the same value as this one but without this object's
+ outermost tag, if any. If this object is an array, map, or byte string,
+ the data will not be copied to the returned object, so changes to the
+ returned object will be reflected in this one.
+
+**Returns:**
+
+* A CBORObject object.
 
 ### equals
     public boolean equals(Object obj)
