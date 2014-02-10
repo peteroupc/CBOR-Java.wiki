@@ -48,7 +48,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `CBORObject Add(Object obj)`<br>
   Converts an object to a CBOR object and adds it to the end of this array.
 * `CBORObject Add(Object key,
-   Object value)`<br>
+   Object valueOb)`<br>
   Converts an object to a CBOR object and adds it to this map.
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
@@ -749,14 +749,14 @@ Adds a new object to this map.
 
 ### Add
     public CBORObject Add(Object key,
-             Object value)
+             Object valueOb)
 Converts an object to a CBOR object and adds it to this map.
 
 **Parameters:**
 
 * <code>key</code> - A string representing the key.
 
-* <code>value</code> - A CBOR object representing the value.
+* <code>valueOb</code> - An arbitrary object.
 
 
 **Returns:**
@@ -767,7 +767,7 @@ Converts an object to a CBOR object and adds it to this map.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>key</code> or
- <code>value</code> has an unsupported type.
+ "value" has an unsupported type.
 
 * <code>IllegalArgumentException</code> - The parameter <code>key</code> already
  exists in this map.
