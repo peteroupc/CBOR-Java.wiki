@@ -26,7 +26,15 @@ Represents an object in Concise Binary Object Representation (CBOR)
  by multiple threads. CBOR objects that are arrays, maps, and byte
  strings are mutable, but this class doesn't attempt to synchronize
  reads and writes to those objects by multiple threads, so those objects
- are not thread safe without such synchronization. </p>
+ are not thread safe without such synchronization. </p> <p> One kind
+ of CBOR object is called a map, or a list of key-value pairs. Keys can
+ be any kind of CBOR object, including numbers, strings, arrays, and
+ maps. However, since byte strings, arrays, and maps are mutable,
+ it is not advisable to use these three kinds of ((object instanceof
+ keys) ? (keys)object : null); they are much better ((used instanceof
+ map values instead) ? (map values instead)used : null), keeping in
+ mind that they are not thread safe without synchronizing reads and
+ writes to them. </p>
 ## Fields
 
 * `static CBORObject False`<br>
