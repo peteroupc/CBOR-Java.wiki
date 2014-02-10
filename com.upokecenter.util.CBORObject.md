@@ -40,14 +40,16 @@ Represents an object in Concise Binary Object Representation (CBOR)
 
 ## Methods
 
-* `void Add(CBORObject obj)`<br>
+* `CBORObject Add(CBORObject obj)`<br>
   Adds a new object to the end of this array.
-* `void Add(CBORObject key,
+* `CBORObject Add(CBORObject key,
    CBORObject value)`<br>
   Adds a new object to this map.
-* `void Add(String key,
-   CBORObject value)`<br>
-  Adds a new object to this map.
+* `CBORObject Add(Object obj)`<br>
+  Converts an object to a CBOR object and adds it to the end of this array.
+* `CBORObject Add(Object key,
+   Object value)`<br>
+  Converts an object to a CBOR object and adds it to this map.
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
   Finds the sum of two CBOR number objects.
@@ -423,16 +425,23 @@ Compares two CBOR objects.<p> In this implementation:</p> <ul>
  it is treated as the number 0.</li> <li> If both objects are numbers,
  their mathematical values are compared. Here, NaN (not-a-number)
  is considered greater than any number.</li> <li> If both objects
- are arrays, each element is compared. If one array is shorter than
- the other and the other array begins with that array (for the purposes
- of comparison), the shorter array is considered less than the longer
- array.</li> <li> If both objects are strings, compares each string
- code-point by code-point, as though by the DataUtilities.CodePointCompare
+ are simple values other than true, false, null, and undefined, the
+ objects are compared according to their ordinal numbers.</li> <li>
+ If both objects are arrays, each element is compared. If one array
+ is shorter than the other and the other array begins with that array
+ (for the purposes of comparison), the shorter array is considered
+ less than the longer array.</li> <li> If both objects are strings,
+ compares each string code-point by code-point, as though by the DataUtilities.CodePointCompare
  method.</li> <li> If both objects are maps, compares each map as though
  each were an array with the sorted keys of that map as the array's elements.
- </li> <li> If each object is a different type, then they are sorted
- by their type number, in the order given for the CBORType enumeration.</li>
- <p> This method is not consistent with the Equals method.</p> </ul>
+ If both maps have the same keys, their values are compared in the order
+ of the sorted keys.</li> <li> If each object is a different type, then
+ they are sorted by their type number, in the order given for the CBORType
+ enumeration.</li> <li> If each object has different tags and both
+ objects are otherwise equal under this method, each element is compared
+ as though each were an array with that object's tags listed in order
+ from outermost to innermost. </li> </ul> <p> This method is not consistent
+ with the Equals method.</p>
 
 **Specified by:**
 
@@ -713,8 +722,8 @@ Gets the simple value ID of this object, or -1 if this object is not a
  a simple value (including if the value is a floating-point number).
 
 ### Add
-    public void Add(CBORObject key,
-       CBORObject value)
+    public CBORObject Add(CBORObject key,
+             CBORObject value)
 Adds a new object to this map.
 
 **Parameters:**
@@ -722,6 +731,11 @@ Adds a new object to this map.
 * <code>key</code> - A CBOR object representing the key.
 
 * <code>value</code> - A CBOR object representing the value.
+
+
+**Returns:**
+
+* This object.
 
 
 **Throws:**
@@ -734,9 +748,9 @@ Adds a new object to this map.
 * <code>IllegalStateException</code> - This object is not a map.
 
 ### Add
-    public void Add(String key,
-       CBORObject value)
-Adds a new object to this map.
+    public CBORObject Add(Object key,
+             Object value)
+Converts an object to a CBOR object and adds it to this map.
 
 **Parameters:**
 
@@ -745,10 +759,15 @@ Adds a new object to this map.
 * <code>value</code> - A CBOR object representing the value.
 
 
+**Returns:**
+
+* This object.
+
+
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>key</code>
- or <code>value</code> is null (as opposed to CBORObject.Null).
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or
+ <code>value</code> has an unsupported type.
 
 * <code>IllegalArgumentException</code> - The parameter <code>key</code> already
  exists in this map.
@@ -776,12 +795,17 @@ Determines whether a value of the given key exists in this object.
  CBORObject.Null).
 
 ### Add
-    public void Add(CBORObject obj)
+    public CBORObject Add(CBORObject obj)
 Adds a new object to the end of this array.
 
 **Parameters:**
 
 * <code>obj</code> - A CBOR object.
+
+
+**Returns:**
+
+* This object.
 
 
 **Throws:**
@@ -791,6 +815,27 @@ Adds a new object to the end of this array.
 
 * <code>NullPointerException</code> - The parameter <code>obj</code>
  is null (as opposed to CBORObject.Null).
+
+### Add
+    public CBORObject Add(Object obj)
+Converts an object to a CBOR object and adds it to the end of this array.
+
+**Parameters:**
+
+* <code>obj</code> - A CBOR object.
+
+
+**Returns:**
+
+* This object.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object is not an
+ array.
+
+* <code>IllegalArgumentException</code> - The object's type is not supported.
 
 ### Remove
     public boolean Remove(CBORObject obj)
