@@ -30,11 +30,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
  of CBOR object is called a map, or a list of key-value pairs. Keys can
  be any kind of CBOR object, including numbers, strings, arrays, and
  maps. However, since byte strings, arrays, and maps are mutable,
- it is not advisable to use these three kinds of ((object instanceof
- keys) ? (keys)object : null); they are much better ((used instanceof
- map values instead) ? (map values instead)used : null), keeping in
- mind that they are not thread safe without synchronizing reads and
- writes to them. </p>
+ it is not advisable to use these three kinds of object as keys; they
+ are much better used as map values instead, keeping in mind that they
+ are not thread safe without synchronizing reads and writes to them.
+ </p>
 ## Fields
 
 * `static CBORObject False`<br>
@@ -1095,9 +1094,9 @@ Writes a binary floating-point number in CBOR format to a data stream
  number to a <code>double</code> and writes that <code>double</code>
  . If negative zero should not be written this way, use the Plus method
  to convert the value beforehand.</li> <li>If the value has an exponent
- of zero, writes the value as a big number, unsigned integer or signed
- integer, whichever takes up the least space.</li> <li>In all other
- cases, writes the value as a big float.</li> </ul>
+ of zero, writes the value as an unsigned integer or signed integer
+ if the number can fit either type or as a big integer otherwise.</li>
+ <li>In all other cases, writes the value as a big float.</li> </ul>
 
 **Parameters:**
 
@@ -1126,9 +1125,10 @@ Writes a decimal floating-point number in CBOR format to a data stream,
  number to a <code>double</code> and writes that <code>double</code>
  . If negative zero should not be written this way, use the Plus method
  to convert the value beforehand.</li> <li>If the value has an exponent
- of zero, writes the value as a big number, unsigned integer or signed
- integer, whichever takes up the least space.</li> <li>In all other
- cases, writes the value as a decimal fraction.</li> </ul>
+ of zero, writes the value as an unsigned integer or signed integer
+ if the number can fit either type or as a big integer otherwise.</li>
+ <li>In all other cases, writes the value as a decimal fraction.</li>
+ </ul>
 
 **Parameters:**
 
@@ -1862,7 +1862,12 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Parameters:**
 
-* <code>valueOb</code> - An arbitrary object.
+* <code>valueOb</code> - An arbitrary object. If the tag number is 2 or 3, this
+ must be a byte string whose bytes represent an integer in little-endian
+ byte order, and the value of the number is 1 minus the integer's
+ value for tag 3. If the tag number is 4 or 5, this must be an array with
+ two elements: the first must be an integer representing the exponent,
+ and the second must be an integer representing a mantissa.
 
 * <code>bigintTag</code> - Tag number. The tag number 55799 can be used to mark
  a "self-described CBOR" object.
@@ -1888,7 +1893,12 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Parameters:**
 
-* <code>valueObValue</code> - An arbitrary object.
+* <code>valueObValue</code> - An arbitrary object. If the tag number is 2 or
+ 3, this must be a byte string whose bytes represent an integer in little-endian
+ byte order, and the value of the number is 1 minus the integer's
+ value for tag 3. If the tag number is 4 or 5, this must be an array with
+ two elements: the first must be an integer representing the exponent,
+ and the second must be an integer representing a mantissa.
 
 * <code>smallTag</code> - A 32-bit integer that specifies a tag number. The
  tag number 55799 can be used to mark a "self-described CBOR"
