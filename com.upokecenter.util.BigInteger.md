@@ -468,11 +468,11 @@ Not documented yet.
 Finds the modulus remainder that results when this instance is divided
  by the value of a BigInteger object. The modulus remainder is the same
  as the normal remainder if the normal remainder is positive, and equals
- divisor minus normal remainder if the normal remainder is negative.
+ divisor plus normal remainder if the normal remainder is negative.
 
 **Parameters:**
 
-* <code>divisor</code> - A divisor greater than 0.
+* <code>divisor</code> - A divisor greater than 0 (the modulus).
 
 
 **Returns:**
