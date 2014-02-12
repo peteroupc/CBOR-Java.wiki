@@ -197,11 +197,11 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets a value indicating whether this object's value equals
  0.
 * `ExtendedDecimal Log(PrecisionContext ctx)`<br>
-  Finds the natural logarithm of this object, that is, the exponent
+  Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
  equal this object's value.
 * `ExtendedDecimal Log10(PrecisionContext ctx)`<br>
-  Finds the base-10 logarithm of this object, that is, the exponent
+  Finds the base-10 logarithm of this object, that is, the power (exponent)
  that the number 10 must be raised to in order to equal this object's
  value.
 * `static ExtendedDecimal Max(ExtendedDecimal first,
@@ -2040,11 +2040,11 @@ Finds the square root of this object's value.
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns
- NaN if this object is less than 0 (the result would be a complex number
- with a real part of 0 and an imaginary part of this object's absolute
- value, but the return value is still NaN). Signals FlagInvalid and
- returns NaN if the parameter <code>ctx</code> is null or the precision is
- unlimited (the context's Precision property is 0).
+ NaN if this object is less than 0 (the principal square root would be
+ a complex number with a real part of 0 and an imaginary part of this object's
+ absolute value, but the return value is still NaN). Signals FlagInvalid
+ and returns NaN if the parameter <code>ctx</code> is null or the precision
+ is unlimited (the context's Precision property is 0).
 
 ### Exp
     public ExtendedDecimal Exp(PrecisionContext ctx)
@@ -2070,7 +2070,7 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 ### Log
     public ExtendedDecimal Log(PrecisionContext ctx)
-Finds the natural logarithm of this object, that is, the exponent
+Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
  equal this object's value.
 
@@ -2095,7 +2095,7 @@ Finds the natural logarithm of this object, that is, the exponent
 
 ### Log10
     public ExtendedDecimal Log10(PrecisionContext ctx)
-Finds the base-10 logarithm of this object, that is, the exponent
+Finds the base-10 logarithm of this object, that is, the power (exponent)
  that the number 10 must be raised to in order to equal this object's
  value.
 

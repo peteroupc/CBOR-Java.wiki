@@ -171,11 +171,11 @@ Represents an arbitrary-precision binary floating-point number.
   Gets a value indicating whether this object's value equals
  0.
 * `ExtendedFloat Log(PrecisionContext ctx)`<br>
-  Finds the natural logarithm of this object, that is, the exponent
+  Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
  equal this object's value.
 * `ExtendedFloat Log10(PrecisionContext ctx)`<br>
-  Finds the base-10 logarithm of this object, that is, the exponent
+  Finds the base-10 logarithm of this object, that is, the power (exponent)
  that the number 10 must be raised to in order to equal this object's
  value.
 * `static ExtendedFloat Max(ExtendedFloat first,
@@ -1901,9 +1901,9 @@ Finds the square root of this object's value.
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns
- NaN if this object is less than 0 (the result would be a complex number
- with a real part of 0 and an imaginary part of this object's absolute
- value, but the return value is still NaN).
+ NaN if this object is less than 0 (the principal square root would be
+ a complex number with a real part of 0 and an imaginary part of this object's
+ absolute value, but the return value is still NaN).
 
 
 **Throws:**
@@ -1941,7 +1941,7 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 ### Log
     public ExtendedFloat Log(PrecisionContext ctx)
-Finds the natural logarithm of this object, that is, the exponent
+Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
  equal this object's value.
 
@@ -1970,18 +1970,25 @@ Finds the natural logarithm of this object, that is, the exponent
 
 ### Log10
     public ExtendedFloat Log10(PrecisionContext ctx)
-Finds the base-10 logarithm of this object, that is, the exponent
+Finds the base-10 logarithm of this object, that is, the power (exponent)
  that the number 10 must be raised to in order to equal this object's
  value.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true, will
+ also store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). --This parameter cannot be
+ null, as the ln function's results are generally not exact.--.
 
 
 **Returns:**
 
-* An ExtendedFloat object.
+* Ln(this object)/Ln(10). Signals the flag FlagInvalid and
+ returns NaN if this object is less than 0. Signals FlagInvalid and
+ returns NaN if the parameter <code>ctx</code> is null or the precision is
+ unlimited (the context's Precision property is 0).
 
 ### Pow
     public ExtendedFloat Pow(ExtendedFloat exponent,
