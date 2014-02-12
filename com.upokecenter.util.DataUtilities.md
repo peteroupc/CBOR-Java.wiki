@@ -34,6 +34,14 @@ Contains methods useful for reading and writing strings. It is designed
                  StringBuilder builder,
                  boolean replace)`<br>
   Reads a string in UTF-8 encoding from a byte array.
+* `static String ReadUtf8ToString(InputStream stream)`<br>
+  Reads a string in UTF-8 encoding from a data stream in full and returns
+ that string.
+* `static String ReadUtf8ToString(InputStream stream,
+                int bytesCount,
+                boolean replace)`<br>
+  Reads a string in UTF-8 encoding from a data stream and returns that
+ string.
 * `static int WriteUtf8(String str,
          int offset,
          int length,
@@ -303,6 +311,63 @@ Reads a string in UTF-8 encoding from a byte array.
  is less than 0, <code>bytesCount</code> is less than 0, or offset plus bytesCount
  is greater than the length of <code>data</code> .
 
+### ReadUtf8ToString
+    public static String ReadUtf8ToString(InputStream stream)
+                               throws IOException
+Reads a string in UTF-8 encoding from a data stream in full and returns
+ that string. Replaces invalid encoding with the replacement character
+ (U + FFFD).
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+
+**Returns:**
+
+* The string read.
+
+
+**Throws:**
+
+* <code>IOException</code> - An I/O error occurred.
+
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null or "builder" is null.
+
+### ReadUtf8ToString
+    public static String ReadUtf8ToString(InputStream stream,
+                      int bytesCount,
+                      boolean replace)
+                               throws IOException
+Reads a string in UTF-8 encoding from a data stream and returns that
+ string.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+* <code>bytesCount</code> - The length, in bytes, of the string. If this is less
+ than 0, this function will read until the end of the stream.
+
+* <code>replace</code> - If true, replaces invalid encoding with the replacement
+ character (U + FFFD). If false, throws an error if an unpaired surrogate
+ code point is seen.
+
+
+**Returns:**
+
+* The string read.
+
+
+**Throws:**
+
+* <code>IOException</code> - An I/O error occurred; or, the string
+ is not valid UTF-8 and <code>replace</code> is false.
+
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null or "builder" is null.
+
 ### ReadUtf8
     public static int ReadUtf8(InputStream stream,
            int bytesCount,
@@ -330,7 +395,8 @@ Reads a string in UTF-8 encoding from a data stream.
 
 * 0 if the entire string was read without errors, -1 if the string
  is not valid UTF-8 and <code>replace</code> is false, or -2 if the end of the
- stream was reached before the last character was read completely.
+ stream was reached before the last character was read completely
+ (which is only the case if <code>bytesCount</code> is 0 or greater).
 
 
 **Throws:**
