@@ -148,6 +148,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
                 int smallTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
+* `static CBORObject FromSimpleValue(int simpleValue)`<br>
 * `CBORObject get(CBORObject key)`<br>
   Gets the value of a CBOR object in this map, using a CBOR object as the
  key.
@@ -1540,6 +1541,8 @@ Creates a new empty CBOR map.
 
 * A new CBOR map.
 
+### FromSimpleValue
+    public static CBORObject FromSimpleValue(int simpleValue)
 ### FromObject
     public static CBORObject FromObject(long value)
 Generates a CBOR object from a 64-bit signed integer.

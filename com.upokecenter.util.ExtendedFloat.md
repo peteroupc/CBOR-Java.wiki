@@ -69,8 +69,8 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat Create(BigInteger mantissa,
       BigInteger exponent)`<br>
   Creates a number with the value exponent*2^mantissa.
-* `static ExtendedFloat Create(int mantissa,
-      int exponent)`<br>
+* `static ExtendedFloat Create(int mantissaSmall,
+      int exponentSmall)`<br>
   Creates a number with the value exponent*2^mantissa.
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
   Divides this object by another binary float and returns the result.
@@ -448,20 +448,20 @@ Calculates this object's hash code.
 * This object's hash code.
 
 ### Create
-    public static ExtendedFloat Create(int mantissa,
-                   int exponent)
+    public static ExtendedFloat Create(int mantissaSmall,
+                   int exponentSmall)
 Creates a number with the value exponent*2^mantissa.
 
 **Parameters:**
 
-* <code>mantissa</code> - The un-scaled value.
+* <code>mantissaSmall</code> - The un-scaled value.
 
-* <code>exponent</code> - The binary exponent.
+* <code>exponentSmall</code> - The binary exponent.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An ExtendedFloat object.
 
 ### Create
     public static ExtendedFloat Create(BigInteger mantissa,
