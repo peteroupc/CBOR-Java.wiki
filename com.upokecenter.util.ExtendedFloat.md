@@ -51,9 +51,9 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat Abs(PrecisionContext context)`<br>
   Finds the absolute value of this object (if it's negative, it
  becomes positive).
-* `ExtendedFloat Add(ExtendedFloat numberObject)`<br>
+* `ExtendedFloat Add(ExtendedFloat otherValue)`<br>
   Adds this object and another binary float and returns the result.
-* `ExtendedFloat Add(ExtendedFloat numberObject,
+* `ExtendedFloat Add(ExtendedFloat otherValue,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
 * `int compareTo(ExtendedFloat other)`<br>
@@ -206,7 +206,7 @@ Represents an arbitrary-precision binary floating-point number.
             ExtendedFloat second,
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
-* `ExtendedFloat Multiply(ExtendedFloat numberObject)`<br>
+* `ExtendedFloat Multiply(ExtendedFloat otherValue)`<br>
   Multiplies two binary floats.
 * `ExtendedFloat Multiply(ExtendedFloat op,
         PrecisionContext ctx)`<br>
@@ -311,10 +311,10 @@ Represents an arbitrary-precision binary floating-point number.
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
   Finds the square root of this object's value.
-* `ExtendedFloat Subtract(ExtendedFloat numberObject)`<br>
+* `ExtendedFloat Subtract(ExtendedFloat otherValue)`<br>
   Subtracts an ExtendedFloat object from this instance and returns
  the result..
-* `ExtendedFloat Subtract(ExtendedFloat numberObject,
+* `ExtendedFloat Subtract(ExtendedFloat otherValue,
         PrecisionContext ctx)`<br>
   Subtracts an ExtendedFloat object from this instance.
 * `BigInteger ToBigInteger()`<br>
@@ -1071,12 +1071,12 @@ Returns a binary float with the same value as this object but with the
 * An ExtendedFloat object.
 
 ### Add
-    public ExtendedFloat Add(ExtendedFloat numberObject)
+    public ExtendedFloat Add(ExtendedFloat otherValue)
 Adds this object and another binary float and returns the result.
 
 **Parameters:**
 
-* <code>numberObject</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An ExtendedFloat object.
 
 
 **Returns:**
@@ -1084,13 +1084,13 @@ Adds this object and another binary float and returns the result.
 * The sum of the two objects.
 
 ### Subtract
-    public ExtendedFloat Subtract(ExtendedFloat numberObject)
+    public ExtendedFloat Subtract(ExtendedFloat otherValue)
 Subtracts an ExtendedFloat object from this instance and returns
  the result..
 
 **Parameters:**
 
-* <code>numberObject</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An ExtendedFloat object.
 
 
 **Returns:**
@@ -1098,13 +1098,13 @@ Subtracts an ExtendedFloat object from this instance and returns
 * The difference of the two objects.
 
 ### Subtract
-    public ExtendedFloat Subtract(ExtendedFloat numberObject,
+    public ExtendedFloat Subtract(ExtendedFloat otherValue,
                      PrecisionContext ctx)
 Subtracts an ExtendedFloat object from this instance.
 
 **Parameters:**
 
-* <code>numberObject</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An ExtendedFloat object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1117,13 +1117,13 @@ Subtracts an ExtendedFloat object from this instance.
 * The difference of the two objects.
 
 ### Multiply
-    public ExtendedFloat Multiply(ExtendedFloat numberObject)
+    public ExtendedFloat Multiply(ExtendedFloat otherValue)
 Multiplies two binary floats. The resulting exponent will be the
  sum of the exponents of the two binary floats.
 
 **Parameters:**
 
-* <code>numberObject</code> - Another binary float.
+* <code>otherValue</code> - Another binary float.
 
 
 **Returns:**
@@ -1573,14 +1573,14 @@ Compares the mathematical values of this object and another object,
  value, or 1 if this object is greater.
 
 ### Add
-    public ExtendedFloat Add(ExtendedFloat numberObject,
+    public ExtendedFloat Add(ExtendedFloat otherValue,
                 PrecisionContext ctx)
 Finds the sum of this object and another object. The result's
  exponent is set to the lower of the exponents of the two operands.
 
 **Parameters:**
 
-* <code>numberObject</code> - The number to add to.
+* <code>otherValue</code> - The number to add to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will

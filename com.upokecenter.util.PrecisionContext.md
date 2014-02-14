@@ -39,6 +39,9 @@ Contains parameters for controlling the precision, rounding, and
  but as close as possible to the original.
 * `static int FlagInvalid`<br>
   Signals an invalid operation.
+* `static int FlagLostDigits`<br>
+  Signals that an operand was rounded to a different mathematical value
+ before an operation.
 * `static int FlagOverflow`<br>
   Signals that the result is non-zero and the exponent is higher than
  the highest exponent allowed.
@@ -166,6 +169,10 @@ Signals an invalid operation.
 ### FlagDivideByZero
     public static final int FlagDivideByZero
 Signals a division of a nonzero number by zero.
+### FlagLostDigits
+    public static final int FlagLostDigits
+Signals that an operand was rounded to a different mathematical value
+ before an operation.
 ### Unlimited
     public static final PrecisionContext Unlimited
 No specific limit on precision. Rounding mode HalfUp.

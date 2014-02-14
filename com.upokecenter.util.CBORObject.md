@@ -115,7 +115,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR string object from a Unicode character.
 * `static CBORObject FromObject(double value)`<br>
   Generates a CBOR object from a 64-bit floating-point number.
-* `static CBORObject FromObject(ExtendedDecimal numberObject)`<br>
+* `static CBORObject FromObject(ExtendedDecimal otherValue)`<br>
   Generates a CBOR object from a decimal fraction.
 * `static CBORObject FromObject(ExtendedFloat bigValue)`<br>
   Generates a CBOR object from an arbitrary-precision binary floating-point
@@ -1622,12 +1622,12 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
  than -(2^64) or greater than (2^64-1).
 
 ### FromObject
-    public static CBORObject FromObject(ExtendedDecimal numberObject)
+    public static CBORObject FromObject(ExtendedDecimal otherValue)
 Generates a CBOR object from a decimal fraction.
 
 **Parameters:**
 
-* <code>numberObject</code> - An arbitrary-precision decimal number.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 
 **Returns:**

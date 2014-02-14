@@ -71,9 +71,9 @@ Represents an arbitrary-precision decimal floating-point number.
 * `ExtendedDecimal Abs(PrecisionContext context)`<br>
   Finds the absolute value of this object (if it's negative, it
  becomes positive).
-* `ExtendedDecimal Add(ExtendedDecimal numberObject)`<br>
+* `ExtendedDecimal Add(ExtendedDecimal otherValue)`<br>
   Adds this object and another decimal number and returns the result.
-* `ExtendedDecimal Add(ExtendedDecimal numberObject,
+* `ExtendedDecimal Add(ExtendedDecimal otherValue,
    PrecisionContext ctx)`<br>
   Finds the sum of this object and another object.
 * `int compareTo(ExtendedDecimal other)`<br>
@@ -232,7 +232,7 @@ Represents an arbitrary-precision decimal floating-point number.
             ExtendedDecimal second,
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
-* `ExtendedDecimal Multiply(ExtendedDecimal numberObject)`<br>
+* `ExtendedDecimal Multiply(ExtendedDecimal otherValue)`<br>
   Multiplies two decimal numbers.
 * `ExtendedDecimal Multiply(ExtendedDecimal op,
         PrecisionContext ctx)`<br>
@@ -350,10 +350,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
   Finds the square root of this object's value.
-* `ExtendedDecimal Subtract(ExtendedDecimal numberObject)`<br>
+* `ExtendedDecimal Subtract(ExtendedDecimal otherValue)`<br>
   Subtracts an ExtendedDecimal object from this instance and returns
  the result.
-* `ExtendedDecimal Subtract(ExtendedDecimal numberObject,
+* `ExtendedDecimal Subtract(ExtendedDecimal otherValue,
         PrecisionContext ctx)`<br>
   Subtracts an ExtendedDecimal object from this instance.
 * `BigInteger ToBigInteger()`<br>
@@ -1127,12 +1127,12 @@ Returns a decimal number with the same value as this object but with
 * An ExtendedDecimal object.
 
 ### Add
-    public ExtendedDecimal Add(ExtendedDecimal numberObject)
+    public ExtendedDecimal Add(ExtendedDecimal otherValue)
 Adds this object and another decimal number and returns the result.
 
 **Parameters:**
 
-* <code>numberObject</code> - An ExtendedDecimal object.
+* <code>otherValue</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -1140,13 +1140,13 @@ Adds this object and another decimal number and returns the result.
 * The sum of the two objects.
 
 ### Subtract
-    public ExtendedDecimal Subtract(ExtendedDecimal numberObject)
+    public ExtendedDecimal Subtract(ExtendedDecimal otherValue)
 Subtracts an ExtendedDecimal object from this instance and returns
  the result.
 
 **Parameters:**
 
-* <code>numberObject</code> - An ExtendedDecimal object.
+* <code>otherValue</code> - An ExtendedDecimal object.
 
 
 **Returns:**
@@ -1154,13 +1154,13 @@ Subtracts an ExtendedDecimal object from this instance and returns
 * The difference of the two objects.
 
 ### Subtract
-    public ExtendedDecimal Subtract(ExtendedDecimal numberObject,
+    public ExtendedDecimal Subtract(ExtendedDecimal otherValue,
                        PrecisionContext ctx)
 Subtracts an ExtendedDecimal object from this instance.
 
 **Parameters:**
 
-* <code>numberObject</code> - An ExtendedDecimal object.
+* <code>otherValue</code> - An ExtendedDecimal object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1173,13 +1173,13 @@ Subtracts an ExtendedDecimal object from this instance.
 * The difference of the two objects.
 
 ### Multiply
-    public ExtendedDecimal Multiply(ExtendedDecimal numberObject)
+    public ExtendedDecimal Multiply(ExtendedDecimal otherValue)
 Multiplies two decimal numbers. The resulting exponent will be the
  sum of the exponents of the two decimal numbers.
 
 **Parameters:**
 
-* <code>numberObject</code> - Another decimal number.
+* <code>otherValue</code> - Another decimal number.
 
 
 **Returns:**
@@ -1606,14 +1606,14 @@ Compares the mathematical values of this object and another object,
  value, or 1 if this object is greater.
 
 ### Add
-    public ExtendedDecimal Add(ExtendedDecimal numberObject,
+    public ExtendedDecimal Add(ExtendedDecimal otherValue,
                   PrecisionContext ctx)
 Finds the sum of this object and another object. The result's
  exponent is set to the lower of the exponents of the two operands.
 
 **Parameters:**
 
-* <code>numberObject</code> - The number to add to.
+* <code>otherValue</code> - The number to add to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
