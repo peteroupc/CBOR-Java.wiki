@@ -1901,9 +1901,8 @@ Finds the square root of this object's value.
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns
- NaN if this object is less than 0 (the principal square root would be
- a complex number with a real part of 0 and an imaginary part of this object's
- absolute value, but the return value is still NaN).
+ NaN if this object is less than 0 (the square root would be a complex
+ number, but the return value is still NaN).
 
 
 **Throws:**
