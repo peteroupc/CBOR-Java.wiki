@@ -94,6 +94,8 @@ Contains parameters for controlling the precision, rounding, and
  maximum exponent.
 * `boolean getHasFlags()`<br>
   Gets a value indicating whether this context has a mutable Flags field.
+* `boolean getHasMaxPrecision()`<br>
+  Gets a value indicating whether this context defines a maximum precision.
 * `BigInteger getPrecision()`<br>
   Gets the maximum length of a converted number in digits, ignoring
  the decimal point and exponent.
@@ -253,6 +255,14 @@ Gets a value indicating whether this context defines a minimum and
 **Returns:**
 
 * Whether this context defines a minimum and maximum exponent.
+
+### getHasMaxPrecision
+    public boolean getHasMaxPrecision()
+Gets a value indicating whether this context defines a maximum precision.
+
+**Returns:**
+
+* Whether this context defines a maximum precision.
 
 ### getEMin
     public BigInteger getEMin()

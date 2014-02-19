@@ -84,6 +84,24 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to a 32-bit floating point number.
 * `String AsString()`<br>
   Gets the value of this object as a string object.
+* `boolean CanFitInDouble()`<br>
+  Returns whether this object's value can be converted to a 64-bit floating
+ point number without loss of its numerical value.
+* `boolean CanFitInInt32()`<br>
+  Returns whether this object's value is an integral value, is -(2^32)
+ or greater, and is less than 2^32.
+* `boolean CanFitInInt64()`<br>
+  Returns whether this object's value is an integral value, is -(2^63)
+ or greater, and is less than 2^63.
+* `boolean CanFitInSingle()`<br>
+  Returns whether this object's value can be converted to a 32-bit floating
+ point number without loss of its numerical value.
+* `boolean CanTruncatedIntFitInInt32()`<br>
+  Returns whether this object's value, truncated to an integer, would
+ be -(2^31) or greater, and less than 2^31.
+* `boolean CanTruncatedIntFitInInt64()`<br>
+  Returns whether this object's value, truncated to an integer, would
+ be -(2^63) or greater, and less than 2^63.
 * `int compareTo(CBORObject other)`<br>
   Compares two CBOR objects.
 * `boolean ContainsKey(CBORObject key)`<br>
@@ -126,8 +144,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from a 32-bit signed integer.
 * `static CBORObject FromObject(int[] array)`<br>
   Generates a CBOR object from an array of 32-bit integers.
+* `static <T> CBORObject FromObject(Iterable<T> value)`<br>
+  Generates a CBOR object from an enumerable set of objects.
 * `static <T> CBORObject FromObject(List<T> value)`<br>
-  Generates a CBOR object from an list of objects.
+  Generates a CBOR object from a list of objects.
 * `static CBORObject FromObject(long value)`<br>
   Generates a CBOR object from a 64-bit signed integer.
 * `static CBORObject FromObject(long[] array)`<br>
@@ -178,6 +198,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets a value indicating whether this value is a CBOR false value.
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this CBOR object represents infinity.
+* `boolean isIntegral()`<br>
+  Gets a value indicating whether this object represents an integral
+ number, that is, a number without a fractional part.
 * `boolean IsNaN()`<br>
   Gets a value indicating whether this CBOR object represents a not-a-number
  value (as opposed to whether this object's type is not a number
@@ -1013,6 +1036,74 @@ Converts this object to a 64-bit signed integer. Floating point values
 * <code>ArithmeticException</code> - This object's value exceeds
  the range of a 64-bit signed integer.
 
+### CanFitInSingle
+    public boolean CanFitInSingle()
+Returns whether this object's value can be converted to a 32-bit floating
+ point number without loss of its numerical value.
+
+**Returns:**
+
+* A Boolean value. Returns true if this is a not-a-number value,
+ even if the value's diagnostic information can't fit in a 32-bit floating
+ point number.
+
+### CanFitInDouble
+    public boolean CanFitInDouble()
+Returns whether this object's value can be converted to a 64-bit floating
+ point number without loss of its numerical value.
+
+**Returns:**
+
+* A Boolean value. Returns true if this is a not-a-number value,
+ even if the value's diagnostic information can't fit in a 64-bit floating
+ point number.
+
+### CanFitInInt32
+    public boolean CanFitInInt32()
+Returns whether this object's value is an integral value, is -(2^32)
+ or greater, and is less than 2^32.
+
+**Returns:**
+
+* A Boolean object.
+
+### CanFitInInt64
+    public boolean CanFitInInt64()
+Returns whether this object's value is an integral value, is -(2^63)
+ or greater, and is less than 2^63.
+
+**Returns:**
+
+* A Boolean object.
+
+### CanTruncatedIntFitInInt64
+    public boolean CanTruncatedIntFitInInt64()
+Returns whether this object's value, truncated to an integer, would
+ be -(2^63) or greater, and less than 2^63.
+
+**Returns:**
+
+* A Boolean object.
+
+### CanTruncatedIntFitInInt32
+    public boolean CanTruncatedIntFitInInt32()
+Returns whether this object's value, truncated to an integer, would
+ be -(2^31) or greater, and less than 2^31.
+
+**Returns:**
+
+* A Boolean object.
+
+### isIntegral
+    public boolean isIntegral()
+Gets a value indicating whether this object represents an integral
+ number, that is, a number without a fractional part.
+
+**Returns:**
+
+* Whether this object represents an integral number, that
+ is, a number without a fractional part.
+
 ### AsInt32
     public int AsInt32()
 Converts this object to a 32-bit signed integer. Floating point values
@@ -1816,7 +1907,7 @@ Generates a CBOR object from an array of 64-bit integers.
 
 ### FromObject
     public static <T> CBORObject FromObject(List<T> value)
-Generates a CBOR object from an list of objects.
+Generates a CBOR object from a list of objects.
 
 **Type Parameters:**
 
@@ -1833,6 +1924,28 @@ Generates a CBOR object from an list of objects.
 * A CBOR object where each element of the given array is converted
  to a CBOR object and copied to a new array, or CBORObject.Null if the
  value is null.
+
+### FromObject
+    public static <T> CBORObject FromObject(Iterable<T> value)
+Generates a CBOR object from an enumerable set of objects.
+
+**Type Parameters:**
+
+* <code>T</code> - A type convertible to CBORObject.
+
+
+**Parameters:**
+
+* <code>value</code> - An object that implements the Iterable interface. In
+ the .NET version, this can be the return value of an iterator or the
+ result of a LINQ query.
+
+
+**Returns:**
+
+* A CBOR object where each element of the given enumerable object
+ is converted to a CBOR object and copied to a new array, or CBORObject.Null
+ if the value is null.
 
 ### FromObject
     public static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)
@@ -1858,11 +1971,21 @@ Generates a CBOR object from a map of objects.
 
 ### FromObject
     public static CBORObject FromObject(Object obj)
-Generates a CBORObject from an arbitrary object.
+Generates a CBORObject from an arbitrary object. The following types
+ are specially handled by this method: <code>null</code> , primitive
+ types, strings, <code>CBORObject</code> , <code>ExtendedDecimal</code>
+ , <code>ExtendedFloat</code> , the custom <code>BigInteger</code>
+ , lists, <code>byte</code> arrays, <code>int</code> arrays, <code>long</code>
+ arrays, <code>CBORObject</code> arrays, <code>string</code>
+ maps to <code>CBORObject</code> , and <code>CBORObject</code>
+ maps to <code>CBORObject</code>
 
 **Parameters:**
 
-* <code>obj</code> - An arbitrary object.
+* <code>obj</code> - An arbitrary object. In the .NET version, if this is a type
+ not specially handled by this method, returns a CBOR map with the values
+ of each of its read/write properties (or all properties in the case
+ of an anonymous type).
 
 
 **Returns:**
