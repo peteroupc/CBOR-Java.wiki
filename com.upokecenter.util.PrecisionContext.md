@@ -211,7 +211,7 @@ Basic precision context, 9 digits precision, rounding mode half-up,
     public static final PrecisionContext CliDecimal
 Precision context for the Common Language Infrastructure (.NET
  Framework) decimal format, 96 bits precision. Use RoundToBinaryPrecision
- to round a decimal fraction to this format.
+ to round a decimal number to this format.
 ## Method Details
 
 ### getEMax

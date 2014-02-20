@@ -15,7 +15,7 @@ Represents a type that a CBOR object can have.
   A map of CBOR objects.
 * `Number`<br>
   A number of any kind, including integers, big integers, floating
- point numbers, and decimal fractions.
+ point numbers, and decimal numbers.
 * `SimpleValue`<br>
   A "simple value" other than floating point values, true,
  and false.
@@ -32,8 +32,8 @@ Represents a type that a CBOR object can have.
 ### Number
     public static final CBORType Number
 A number of any kind, including integers, big integers, floating
- point numbers, and decimal fractions. The floating-point value
- Not-a-Number is also included in the Number type.
+ point numbers, and decimal numbers. The floating-point value Not-a-Number
+ is also included in the Number type.
 ### Boolean
     public static final CBORType Boolean
 The simple values true and false.

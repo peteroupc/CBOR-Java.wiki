@@ -70,7 +70,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `double AsDouble()`<br>
   Converts this object to a 64-bit floating point number.
 * `ExtendedDecimal AsExtendedDecimal()`<br>
-  Converts this object to a decimal fraction.
+  Converts this object to a decimal number.
 * `ExtendedFloat AsExtendedFloat()`<br>
   Converts this object to an arbitrary-precision binary floating
  point number.
@@ -134,7 +134,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject FromObject(double value)`<br>
   Generates a CBOR object from a 64-bit floating-point number.
 * `static CBORObject FromObject(ExtendedDecimal otherValue)`<br>
-  Generates a CBOR object from a decimal fraction.
+  Generates a CBOR object from a decimal number.
 * `static CBORObject FromObject(ExtendedFloat bigValue)`<br>
   Generates a CBOR object from an arbitrary-precision binary floating-point
  number.
@@ -911,11 +911,11 @@ Converts this object to a 64-bit floating point number.
 
 ### AsExtendedDecimal
     public ExtendedDecimal AsExtendedDecimal()
-Converts this object to a decimal fraction.
+Converts this object to a decimal number.
 
 **Returns:**
 
-* A decimal fraction for this object's value.
+* A decimal number for this object's value.
 
 
 **Throws:**
@@ -931,8 +931,8 @@ Converts this object to an arbitrary-precision binary floating
 **Returns:**
 
 * An arbitrary-precision binary floating point number for
- this object's value. Note that if this object is a decimal fraction
- with a fractional part, the conversion may lose information depending
+ this object's value. Note that if this object is a decimal number with
+ a fractional part, the conversion may lose information depending
  on the number.
 
 
@@ -1097,7 +1097,8 @@ Returns whether this object's value, truncated to an integer, would
 ### isIntegral
     public boolean isIntegral()
 Gets a value indicating whether this object represents an integral
- number, that is, a number without a fractional part.
+ number, that is, a number without a fractional part. Infinity and
+ not-a-number are not considered integral.
 
 **Returns:**
 
@@ -1220,7 +1221,7 @@ Writes a decimal floating-point number in CBOR format to a data stream,
  to convert the value beforehand.</li> <li>If the value has an exponent
  of zero, writes the value as an unsigned integer or signed integer
  if the number can fit either type or as a big integer otherwise.</li>
- <li>In all other cases, writes the value as a decimal fraction.</li>
+ <li>In all other cases, writes the value as a decimal number.</li>
  </ul>
 
 **Parameters:**
@@ -1714,7 +1715,7 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
 
 ### FromObject
     public static CBORObject FromObject(ExtendedDecimal otherValue)
-Generates a CBOR object from a decimal fraction.
+Generates a CBOR object from a decimal number.
 
 **Parameters:**
 
@@ -1978,14 +1979,23 @@ Generates a CBORObject from an arbitrary object. The following types
  , lists, <code>byte</code> arrays, <code>int</code> arrays, <code>long</code>
  arrays, <code>CBORObject</code> arrays, <code>string</code>
  maps to <code>CBORObject</code> , and <code>CBORObject</code>
- maps to <code>CBORObject</code>
+ maps to <code>CBORObject</code> . <p>In the .NET version, if the
+ object is a type not specially handled by this method, returns a CBOR
+ map with the values of each of its read/write properties (or all properties
+ in the case of an anonymous type). Properties are converted to their
+ camel-case names (meaning if a name starts with A to Z, that letter
+ is lower-cased). If the property name begins with the word "Is", that
+ word is deleted from the name.</p> <p>In the Java version, if the object
+ is a type not specially handled by this method, this method checks
+ the CBOR object for methods starting with the word "get" or "is" that
+ take no parameters, and returns a CBOR map with one entry for each such
+ method found. For each method found, the starting word "get" or "is"
+ is deleted from its name, and the name is converted to camel case (meaning
+ if a name starts with A to Z, that letter is lower-cased).</p>
 
 **Parameters:**
 
-* <code>obj</code> - An arbitrary object. In the .NET version, if this is a type
- not specially handled by this method, returns a CBOR map with the values
- of each of its read/write properties (or all properties in the case
- of an anonymous type).
+* <code>obj</code> - An arbitrary object.
 
 
 **Returns:**
