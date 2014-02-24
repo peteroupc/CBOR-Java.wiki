@@ -26,6 +26,7 @@ Arbitrary-precision rational number.
 
 * `ExtendedRational Abs()`<br>
   Not documented yet.
+* `ExtendedRational Add(ExtendedRational otherValue)`<br>
 * `int compareTo(ExtendedRational other)`<br>
   Compares a ExtendedRational object with this instance.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
@@ -34,6 +35,8 @@ Arbitrary-precision rational number.
 * `static ExtendedRational CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative)`<br>
+* `ExtendedRational Divide(ExtendedRational otherValue)`<br>
+  Divides this instance by the value of a ExtendedRational object.
 * `boolean equals(ExtendedRational other)`<br>
   Not documented yet.
 * `boolean equals(Object obj)`<br>
@@ -71,10 +74,14 @@ Arbitrary-precision rational number.
   Not documented yet.
 * `boolean isZero()`<br>
   Gets a value indicating whether this object's value equals 0.
+* `ExtendedRational Multiply(ExtendedRational otherValue)`<br>
+  Multiplies this instance by the value of a ExtendedRational object.
 * `ExtendedRational Negate()`<br>
   Not documented yet.
 * `int signum()`<br>
   Gets a value not documented yet.
+* `ExtendedRational Subtract(ExtendedRational otherValue)`<br>
+  Subtracts a ExtendedRational object from this instance.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
@@ -454,4 +461,45 @@ Not documented yet.
 **Returns:**
 
 * A Boolean object.
+
+### Add
+    public ExtendedRational Add(ExtendedRational otherValue)
+### Subtract
+    public ExtendedRational Subtract(ExtendedRational otherValue)
+Subtracts a ExtendedRational object from this instance.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* The difference of the two objects.
+
+### Multiply
+    public ExtendedRational Multiply(ExtendedRational otherValue)
+Multiplies this instance by the value of a ExtendedRational object.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* The product of the two objects.
+
+### Divide
+    public ExtendedRational Divide(ExtendedRational otherValue)
+Divides this instance by the value of a ExtendedRational object.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* The quotient of the two objects.
 
