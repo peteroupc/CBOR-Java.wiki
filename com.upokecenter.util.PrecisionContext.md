@@ -104,6 +104,8 @@ Contains parameters for controlling the precision, rounding, and
  be represented in the given precision and exponent range.
 * `int getTraps()`<br>
   Gets the traps that are set for each flag in the context.
+* `boolean isSimplified()`<br>
+  Gets a value indicating whether to use a "simplified" arithmetic.
 * `void setFlags(int value)`<br>
   Sets the flags that occur from converting numbers according to this
  precision context.
@@ -134,6 +136,8 @@ Contains parameters for controlling the precision, rounding, and
  value.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
   Copies this PrecisionContext with the specified rounding mode.
+* `PrecisionContext WithSimplified(boolean simplified)`<br>
+  Not documented yet.
 * `PrecisionContext WithTraps(int traps)`<br>
   Copies this PrecisionContext with Traps set to the given value.
 * `PrecisionContext WithUnlimitedExponents()`<br>
@@ -461,6 +465,27 @@ Copies this precision context and sets the copy's exponent
     public PrecisionContext WithNoFlags()
 Copies this PrecisionContext with HasFlags set to false and a Flags
  value of 0.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### isSimplified
+    public boolean isSimplified()
+Gets a value indicating whether to use a "simplified" arithmetic.
+
+**Returns:**
+
+* Whether to use a "simplified" arithmetic.
+
+### WithSimplified
+    public PrecisionContext WithSimplified(boolean simplified)
+Not documented yet.
+
+**Parameters:**
+
+* <code>simplified</code> - A Boolean object.
+
 
 **Returns:**
 

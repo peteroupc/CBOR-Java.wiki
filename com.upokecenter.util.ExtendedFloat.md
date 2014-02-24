@@ -72,6 +72,11 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat Create(int mantissaSmall,
       int exponentSmall)`<br>
   Creates a number with the value exponent*2^mantissa.
+* `static ExtendedFloat CreateNaN(BigInteger diag)`<br>
+* `static ExtendedFloat CreateNaN(BigInteger diag,
+         boolean signaling,
+         boolean negative,
+         PrecisionContext ctx)`<br>
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
   Divides this object by another binary float and returns the result.
 * `ExtendedFloat Divide(ExtendedFloat divisor,
@@ -385,7 +390,8 @@ Gets this object's un-scaled value.
 
 **Returns:**
 
-* This object's un-scaled value.
+* This object's un-scaled value. Will be negative if this object's
+ value is negative (including a negative NaN).
 
 ### EqualsInternal
     public boolean EqualsInternal(ExtendedFloat otherValue)
@@ -447,6 +453,13 @@ Calculates this object's hash code.
 
 * This object's hash code.
 
+### CreateNaN
+    public static ExtendedFloat CreateNaN(BigInteger diag)
+### CreateNaN
+    public static ExtendedFloat CreateNaN(BigInteger diag,
+                      boolean signaling,
+                      boolean negative,
+                      PrecisionContext ctx)
 ### Create
     public static ExtendedFloat Create(int mantissaSmall,
                    int exponentSmall)
@@ -520,6 +533,11 @@ Converts this value to an arbitrary-precision integer. Any fractional
 **Returns:**
 
 * A BigInteger object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToSingle
     public float ToSingle()

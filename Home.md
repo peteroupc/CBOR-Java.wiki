@@ -9,6 +9,10 @@ Contains methods useful for reading and writing data, with a focus
  on CBOR.
 
 
+* [com.upokecenter.util.CBORInteger](wiki/com.upokecenter.util.CBORInteger) - 
+Not documented yet.
+
+
 * [com.upokecenter.util.CBORObject](wiki/com.upokecenter.util.CBORObject) - 
 Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data.
@@ -24,6 +28,10 @@ Represents an arbitrary-precision decimal floating-point number.
 
 * [com.upokecenter.util.ExtendedFloat](wiki/com.upokecenter.util.ExtendedFloat) - 
 Represents an arbitrary-precision binary floating-point number.
+
+
+* [com.upokecenter.util.ExtendedRational](wiki/com.upokecenter.util.ExtendedRational) - 
+Arbitrary-precision rational number.
 
 
 * [com.upokecenter.util.PrecisionContext](wiki/com.upokecenter.util.PrecisionContext) - 

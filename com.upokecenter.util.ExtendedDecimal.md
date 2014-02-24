@@ -92,6 +92,11 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal Create(int mantissaSmall,
       int exponentSmall)`<br>
   Creates a decimal number with the value exponent*10^mantissa.
+* `static ExtendedDecimal CreateNaN(BigInteger diag)`<br>
+* `static ExtendedDecimal CreateNaN(BigInteger diag,
+         boolean signaling,
+         boolean negative,
+         PrecisionContext ctx)`<br>
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
   Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -425,7 +430,8 @@ Gets this object's un-scaled value.
 
 **Returns:**
 
-* This object's un-scaled value.
+* This object's un-scaled value. Will be negative if this object's
+ value is negative (including a negative NaN).
 
 ### EqualsInternal
     public boolean EqualsInternal(ExtendedDecimal otherValue)
@@ -503,6 +509,13 @@ Creates a decimal number with the value exponent*10^mantissa.
 
 * An ExtendedDecimal object.
 
+### CreateNaN
+    public static ExtendedDecimal CreateNaN(BigInteger diag)
+### CreateNaN
+    public static ExtendedDecimal CreateNaN(BigInteger diag,
+                        boolean signaling,
+                        boolean negative,
+                        PrecisionContext ctx)
 ### Create
     public static ExtendedDecimal Create(BigInteger mantissa,
                      BigInteger exponent)
@@ -568,6 +581,11 @@ Converts this value to an arbitrary-precision integer. Any fractional
 **Returns:**
 
 * A BigInteger object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat()
@@ -848,9 +866,9 @@ Divides this object by another decimal number and returns the result.
 
 * The quotient of the two numbers. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0. Signals FlagInvalid and returns NaN if the result can't be exact
- because it would have a nonterminating decimal expansion.
+ Returns NaN if the divisor and the dividend are 0. Returns NaN if the
+ result can't be exact because it would have a nonterminating decimal
+ expansion.
 
 ### DivideToSameExponent
     public ExtendedDecimal DivideToSameExponent(ExtendedDecimal divisor,

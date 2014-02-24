@@ -1,0 +1,457 @@
+# com.upokecenter.util.ExtendedRational
+
+    public class ExtendedRational extends Object implements Comparable<ExtendedRational>
+
+Arbitrary-precision rational number.
+## Fields
+
+* `static ExtendedRational NaN`<br>
+  A not-a-number value.
+* `static ExtendedRational NegativeInfinity`<br>
+  Negative infinity, less than any other number.
+* `static ExtendedRational One`<br>
+* `static ExtendedRational PositiveInfinity`<br>
+  Positive infinity, greater than any other number.
+* `static ExtendedRational SignalingNaN`<br>
+  A signaling not-a-number value.
+* `static ExtendedRational Ten`<br>
+* `static ExtendedRational Zero`<br>
+
+## Constructors
+
+* `ExtendedRational(BigInteger numerator,
+                BigInteger denominator)`<br>
+
+## Methods
+
+* `ExtendedRational Abs()`<br>
+  Not documented yet.
+* `int compareTo(ExtendedRational other)`<br>
+  Compares a ExtendedRational object with this instance.
+* `int CompareToDecimal(ExtendedDecimal other)`<br>
+  Compares a ExtendedDecimal object with this instance.
+* `static ExtendedRational CreateNaN(BigInteger diag)`<br>
+* `static ExtendedRational CreateNaN(BigInteger diag,
+         boolean signaling,
+         boolean negative)`<br>
+* `boolean equals(ExtendedRational other)`<br>
+  Not documented yet.
+* `boolean equals(Object obj)`<br>
+* `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
+* `static ExtendedRational FromDouble(double flt)`<br>
+* `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
+* `static ExtendedRational FromExtendedFloat(ExtendedFloat ef)`<br>
+* `static ExtendedRational FromInt32(int smallint)`<br>
+* `static ExtendedRational FromInt64(long longInt)`<br>
+* `static ExtendedRational FromSingle(float flt)`<br>
+* `BigInteger getDenominator()`<br>
+  Gets a value not documented yet.
+* `BigInteger getNumerator()`<br>
+  Gets this object's numerator.
+* `BigInteger getUnsignedNumerator()`<br>
+  Gets a value not documented yet.
+* `int hashCode()`<br>
+  Returns the hash code for this instance.
+* `boolean isFinite()`<br>
+  Gets a value indicating whether this object is finite (not infinity
+ or NaN).
+* `boolean IsInfinity()`<br>
+  Not documented yet.
+* `boolean IsNaN()`<br>
+  Not documented yet.
+* `boolean isNegative()`<br>
+  Gets a value indicating whether this object's value is negative.
+* `boolean IsNegativeInfinity()`<br>
+  Not documented yet.
+* `boolean IsPositiveInfinity()`<br>
+  Not documented yet.
+* `boolean IsQuietNaN()`<br>
+  Not documented yet.
+* `boolean IsSignalingNaN()`<br>
+  Not documented yet.
+* `boolean isZero()`<br>
+  Gets a value indicating whether this object's value equals 0.
+* `ExtendedRational Negate()`<br>
+  Not documented yet.
+* `int signum()`<br>
+  Gets a value not documented yet.
+* `BigInteger ToBigInteger()`<br>
+  Converts this value to an arbitrary-precision integer.
+* `double ToDouble()`<br>
+  Converts this value to a 64-bit floating-point number.
+* `ExtendedDecimal ToExtendedDecimal()`<br>
+  Converts this rational number to a decimal number.
+* `ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)`<br>
+  Converts this rational number to a decimal number and rounds the result
+ to the given precision.
+* `ExtendedDecimal ToExtendedDecimalExactIfPossible(PrecisionContext ctx)`<br>
+  Converts this rational number to a decimal number, but if the result
+ would have a nonterminating decimal expansion, rounds that result
+ to the given precision.
+* `ExtendedFloat ToExtendedFloat()`<br>
+  Converts this rational number to a binary number.
+* `ExtendedFloat ToExtendedFloat(PrecisionContext ctx)`<br>
+  Converts this rational number to a binary number and rounds the result
+ to the given precision.
+* `ExtendedFloat ToExtendedFloatExactIfPossible(PrecisionContext ctx)`<br>
+  Converts this rational number to a binary number, but if the result
+ would have a nonterminating binary expansion, rounds that result
+ to the given precision.
+* `float ToSingle()`<br>
+  Converts this value to a 32-bit floating-point number.
+* `String toString()`<br>
+  Converts this object to a text string.
+
+## Field Details
+
+### Zero
+    public static final ExtendedRational Zero
+### One
+    public static final ExtendedRational One
+### Ten
+    public static final ExtendedRational Ten
+### NaN
+    public static final ExtendedRational NaN
+A not-a-number value.
+### SignalingNaN
+    public static final ExtendedRational SignalingNaN
+A signaling not-a-number value.
+### PositiveInfinity
+    public static final ExtendedRational PositiveInfinity
+Positive infinity, greater than any other number.
+### NegativeInfinity
+    public static final ExtendedRational NegativeInfinity
+Negative infinity, less than any other number.
+## Method Details
+
+### getNumerator
+    public BigInteger getNumerator()
+Gets this object's numerator.
+
+**Returns:**
+
+* This object's numerator. If this object is a not-a-number
+ value, returns the diagnostic information (which will be negative
+ if this object is negative).
+
+### getUnsignedNumerator
+    public BigInteger getUnsignedNumerator()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
+### getDenominator
+    public BigInteger getDenominator()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
+### equals
+    public boolean equals(Object obj)
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+### hashCode
+    public int hashCode()
+Returns the hash code for this instance.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A 32-bit hash code.
+
+### toString
+    public String toString()
+Converts this object to a text string.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Returns:**
+
+* A string representation of this object.
+
+### FromBigInteger
+    public static ExtendedRational FromBigInteger(BigInteger bigint)
+### ToExtendedDecimal
+    public ExtendedDecimal ToExtendedDecimal()
+Converts this rational number to a decimal number.
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN)
+ if the result can't be exact because it has a nonterminating decimal
+ expansion.
+
+### FromSingle
+    public static ExtendedRational FromSingle(float flt)
+### FromDouble
+    public static ExtendedRational FromDouble(double flt)
+### CreateNaN
+    public static ExtendedRational CreateNaN(BigInteger diag)
+### CreateNaN
+    public static ExtendedRational CreateNaN(BigInteger diag,
+                         boolean signaling,
+                         boolean negative)
+### FromExtendedFloat
+    public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
+### FromExtendedDecimal
+    public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
+### ToExtendedDecimal
+    public ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)
+Converts this rational number to a decimal number and rounds the result
+ to the given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### ToExtendedDecimalExactIfPossible
+    public ExtendedDecimal ToExtendedDecimalExactIfPossible(PrecisionContext ctx)
+Converts this rational number to a decimal number, but if the result
+ would have a nonterminating decimal expansion, rounds that result
+ to the given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### ToExtendedFloat
+    public ExtendedFloat ToExtendedFloat()
+Converts this rational number to a binary number.
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN)
+ if the result can't be exact because it has a nonterminating binary
+ expansion.
+
+### ToExtendedFloat
+    public ExtendedFloat ToExtendedFloat(PrecisionContext ctx)
+Converts this rational number to a binary number and rounds the result
+ to the given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### ToExtendedFloatExactIfPossible
+    public ExtendedFloat ToExtendedFloatExactIfPossible(PrecisionContext ctx)
+Converts this rational number to a binary number, but if the result
+ would have a nonterminating binary expansion, rounds that result
+ to the given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### isFinite
+    public boolean isFinite()
+Gets a value indicating whether this object is finite (not infinity
+ or NaN).
+
+**Returns:**
+
+* Whether this object is finite (not infinity or NaN).
+
+### ToBigInteger
+    public BigInteger ToBigInteger()
+Converts this value to an arbitrary-precision integer. Any fractional
+ part in this value will be discarded when converting to a big integer.
+
+**Returns:**
+
+* A BigInteger object.
+
+### FromInt32
+    public static ExtendedRational FromInt32(int smallint)
+### FromInt64
+    public static ExtendedRational FromInt64(long longInt)
+### ToDouble
+    public double ToDouble()
+Converts this value to a 64-bit floating-point number. The half-even
+ rounding mode is used.
+
+**Returns:**
+
+* The closest 64-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 64-bit floating point number.
+
+### ToSingle
+    public float ToSingle()
+Converts this value to a 32-bit floating-point number. The half-even
+ rounding mode is used.
+
+**Returns:**
+
+* The closest 32-bit floating-point number to this value.
+ The return value can be positive infinity or negative infinity if
+ this value exceeds the range of a 32-bit floating point number.
+
+### Abs
+    public ExtendedRational Abs()
+Not documented yet.
+
+**Returns:**
+
+* An ExtendedRational object.
+
+### Negate
+    public ExtendedRational Negate()
+Not documented yet.
+
+**Returns:**
+
+* An ExtendedRational object.
+
+### isZero
+    public boolean isZero()
+Gets a value indicating whether this object's value equals 0.
+
+**Returns:**
+
+* Whether this object's value equals 0.
+
+### signum
+    public int signum()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
+### compareTo
+    public int compareTo(ExtendedRational other)
+Compares a ExtendedRational object with this instance.
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
+
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance
+ is less, or a positive number if this instance is greater.
+
+### CompareToDecimal
+    public int CompareToDecimal(ExtendedDecimal other)
+Compares a ExtendedDecimal object with this instance.
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance
+ is less, or a positive number if this instance is greater.
+
+### equals
+    public boolean equals(ExtendedRational other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* A Boolean object.
+
+### IsNegativeInfinity
+    public boolean IsNegativeInfinity()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+
+### IsPositiveInfinity
+    public boolean IsPositiveInfinity()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+
+### IsNaN
+    public boolean IsNaN()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+
+### isNegative
+    public boolean isNegative()
+Gets a value indicating whether this object's value is negative.
+
+**Returns:**
+
+* Whether this object's value is negative.
+
+### IsInfinity
+    public boolean IsInfinity()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+
+### IsQuietNaN
+    public boolean IsQuietNaN()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+
+### IsSignalingNaN
+    public boolean IsSignalingNaN()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+

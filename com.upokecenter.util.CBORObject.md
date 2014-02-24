@@ -47,6 +47,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 
 ## Methods
 
+* `CBORObject Abs()`<br>
+  Not documented yet.
 * `CBORObject Add(CBORObject obj)`<br>
   Adds a new object to the end of this array.
 * `CBORObject Add(CBORObject key,
@@ -74,6 +76,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `ExtendedFloat AsExtendedFloat()`<br>
   Converts this object to an arbitrary-precision binary floating
  point number.
+* `ExtendedRational AsExtendedRational()`<br>
+  Converts this object to a decimal number.
 * `short AsInt16()`<br>
   Converts this object to a 16-bit signed integer.
 * `int AsInt32()`<br>
@@ -138,6 +142,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject FromObject(ExtendedFloat bigValue)`<br>
   Generates a CBOR object from an arbitrary-precision binary floating-point
  number.
+* `static CBORObject FromObject(ExtendedRational bigValue)`<br>
+  Generates a CBOR object from a rational number.
 * `static CBORObject FromObject(float value)`<br>
   Generates a CBOR object from a 32-bit floating-point number.
 * `static CBORObject FromObject(int value)`<br>
@@ -155,7 +161,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)`<br>
   Generates a CBOR object from a map of objects.
 * `static CBORObject FromObject(Object obj)`<br>
-  Generates a CBORObject from an arbitrary object.
 * `static CBORObject FromObject(short value)`<br>
   Generates a CBOR object from a 16-bit signed integer.
 * `static CBORObject FromObject(String strValue)`<br>
@@ -299,6 +304,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
  If the value is negative zero, infinity, or NaN, converts the
  number to a double and writes that double
  .
+* `static void Write(ExtendedRational rational,
+     OutputStream stream)`<br>
+  Writes a rational number in CBOR format to a data stream.
 * `static void Write(float value,
      OutputStream s)`<br>
   Writes a 32-bit floating-point number in CBOR format to a data stream.
@@ -399,6 +407,14 @@ Gets this object's value with the sign reversed.
 * <code>IllegalStateException</code> - This object's type is
  not a number type.
 
+### Abs
+    public CBORObject Abs()
+Not documented yet.
+
+**Returns:**
+
+* A CBORObject object.
+
 ### signum
     public int signum()
 Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
@@ -452,12 +468,15 @@ Gets a value indicating whether this CBOR object represents a not-a-number
 ### compareTo
     public int compareTo(CBORObject other)
 Compares two CBOR objects.<p> In this implementation:</p> <ul>
- <li> If either value is true, it is treated as the number 1.</li> <li>
- If either value is false, CBORObject.Null, or the undefined value,
- it is treated as the number 0.</li> <li> If both objects are numbers,
- their mathematical values are compared. Here, NaN (not-a-number)
- is considered greater than any number.</li> <li> If both objects
- are simple values other than true, false, null, and undefined, the
+ <li>The null pointer (null reference) is considered less than any
+ other object.</li> <li> If either object is true, false, CBORObject.Null,
+ or the undefined value, it is treated as less than the other value.
+ If both objects have one of these four values, then undefined is less
+ than CBORObject.Null, which is less than false, which is less than
+ true.</li> <li> If both objects are numbers, their mathematical
+ values are compared. Here, NaN (not-a-number) is considered greater
+ than any number.</li> <li> If both objects are simple values other
+ than true, false, CBORObject.Null, and the undefined value, the
  objects are compared according to their ordinal numbers.</li> <li>
  If both objects are arrays, each element is compared. If one array
  is shorter than the other and the other array begins with that array
@@ -637,7 +656,7 @@ Gets the value of a CBOR object by integer index in this array.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - Zero-based index of the element.
 
 
 **Returns:**
@@ -717,7 +736,7 @@ Gets the value of a CBOR object in this map, using a string as the key.
 
 **Parameters:**
 
-* <code>key</code> - A string object.
+* <code>key</code> - A key that points to the desired value.
 
 
 **Returns:**
@@ -786,9 +805,11 @@ Converts an object to a CBOR object and adds it to this map.
 
 **Parameters:**
 
-* <code>key</code> - A string representing the key.
+* <code>key</code> - A string representing the key. Can be null, in which case
+ this value is converted to CBORObject.Null.
 
-* <code>valueOb</code> - An arbitrary object.
+* <code>valueOb</code> - An arbitrary object. Can be null, in which case this
+ value is converted to CBORObject.Null.
 
 
 **Returns:**
@@ -915,7 +936,25 @@ Converts this object to a decimal number.
 
 **Returns:**
 
-* A decimal number for this object's value.
+* A decimal number for this object's value. If this object is
+ a rational number with a nonterminating decimal expansion, returns
+ a decimal number rounded to 34 digits.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object's type is
+ not a number type.
+
+### AsExtendedRational
+    public ExtendedRational AsExtendedRational()
+Converts this object to a decimal number.
+
+**Returns:**
+
+* A decimal number for this object's value. If this object is
+ a rational number with a nonterminating decimal expansion, returns
+ a decimal number rounded to 34 digits.
 
 
 **Throws:**
@@ -933,7 +972,8 @@ Converts this object to an arbitrary-precision binary floating
 * An arbitrary-precision binary floating point number for
  this object's value. Note that if this object is a decimal number with
  a fractional part, the conversion may lose information depending
- on the number.
+ on the number. If this object is a rational number with a nonterminating
+ binary expansion, returns a decimal number rounded to 113 digits.
 
 
 **Throws:**
@@ -971,6 +1011,9 @@ Converts this object to an arbitrary-precision integer. Fractional
 
 * <code>IllegalStateException</code> - This object's type is
  not a number type.
+
+* <code>ArithmeticException</code> - This object's value is infinity or not-a-number
+ (NaN).
 
 ### AsBoolean
     public boolean AsBoolean()
@@ -1206,6 +1249,26 @@ Writes a binary floating-point number in CBOR format to a data stream
 
 * <code>IllegalArgumentException</code> - The value's exponent is less
  than -(2^64) or greater than (2^64-1).
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(ExtendedRational rational,
+         OutputStream stream)
+                  throws IOException
+Writes a rational number in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>rational</code> - An ExtendedRational object.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -1714,6 +1777,19 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
  than -(2^64) or greater than (2^64-1).
 
 ### FromObject
+    public static CBORObject FromObject(ExtendedRational bigValue)
+Generates a CBOR object from a rational number.
+
+**Parameters:**
+
+* <code>bigValue</code> - A rational number.
+
+
+**Returns:**
+
+* A CBOR number object.
+
+### FromObject
     public static CBORObject FromObject(ExtendedDecimal otherValue)
 Generates a CBOR object from a decimal number.
 
@@ -1852,7 +1928,8 @@ Generates a CBOR object from a 64-bit floating-point number.
 ### FromObject
     public static CBORObject FromObject(byte[] bytes)
 Generates a CBOR object from a byte array. The byte array is copied
- to a new byte array.
+ to a new byte array. (This method can't be used to decode CBOR data from
+ a byte array; for that, use the DecodeFromBytes method instead.).
 
 **Parameters:**
 
@@ -1972,42 +2049,6 @@ Generates a CBOR object from a map of objects.
 
 ### FromObject
     public static CBORObject FromObject(Object obj)
-Generates a CBORObject from an arbitrary object. The following types
- are specially handled by this method: <code>null</code> , primitive
- types, strings, <code>CBORObject</code> , <code>ExtendedDecimal</code>
- , <code>ExtendedFloat</code> , the custom <code>BigInteger</code>
- , lists, <code>byte</code> arrays, <code>int</code> arrays, <code>long</code>
- arrays, <code>CBORObject</code> arrays, <code>string</code>
- maps to <code>CBORObject</code> , and <code>CBORObject</code>
- maps to <code>CBORObject</code> . <p>In the .NET version, if the
- object is a type not specially handled by this method, returns a CBOR
- map with the values of each of its read/write properties (or all properties
- in the case of an anonymous type). Properties are converted to their
- camel-case names (meaning if a name starts with A to Z, that letter
- is lower-cased). If the property name begins with the word "Is", that
- word is deleted from the name.</p> <p>In the Java version, if the object
- is a type not specially handled by this method, this method checks
- the CBOR object for methods starting with the word "get" or "is" that
- take no parameters, and returns a CBOR map with one entry for each such
- method found. For each method found, the starting word "get" or "is"
- is deleted from its name, and the name is converted to camel case (meaning
- if a name starts with A to Z, that letter is lower-cased).</p>
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
-
-
-**Returns:**
-
-* A CBOR object corresponding to the given object. Returns
- CBORObject.Null if the object is null.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The object's type is not supported.
-
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueOb,
                           BigInteger bigintTag)
