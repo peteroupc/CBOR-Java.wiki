@@ -779,9 +779,11 @@ Adds a new object to this map.
 
 **Parameters:**
 
-* <code>key</code> - A CBOR object representing the key.
+* <code>key</code> - A CBOR object representing the key. Can be null, in which
+ case this value is converted to CBORObject.Null.
 
-* <code>value</code> - A CBOR object representing the value.
+* <code>value</code> - A CBOR object representing the value. Can be null, in
+ which case this value is converted to CBORObject.Null.
 
 
 **Returns:**
@@ -790,9 +792,6 @@ Adds a new object to this map.
 
 
 **Throws:**
-
-* <code>NullPointerException</code> - Key or value is null (as opposed
- to CBORObject.Null).
 
 * <code>IllegalArgumentException</code> - Key already exists in this map.
 
