@@ -9,6 +9,7 @@ Arbitrary-precision rational number.
   A not-a-number value.
 * `static ExtendedRational NegativeInfinity`<br>
   Negative infinity, less than any other number.
+* `static ExtendedRational NegativeZero`<br>
 * `static ExtendedRational One`<br>
 * `static ExtendedRational PositiveInfinity`<br>
   Positive infinity, greater than any other number.
@@ -27,16 +28,17 @@ Arbitrary-precision rational number.
 * `ExtendedRational Abs()`<br>
   Not documented yet.
 * `ExtendedRational Add(ExtendedRational otherValue)`<br>
+  Not documented yet.
 * `int compareTo(ExtendedRational other)`<br>
-  Compares a ExtendedRational object with this instance.
+  Compares an ExtendedRational object with this instance.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
-  Compares a ExtendedDecimal object with this instance.
+  Compares an ExtendedDecimal object with this instance.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
 * `static ExtendedRational CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative)`<br>
 * `ExtendedRational Divide(ExtendedRational otherValue)`<br>
-  Divides this instance by the value of a ExtendedRational object.
+  Divides this instance by the value of an ExtendedRational object.
 * `boolean equals(ExtendedRational other)`<br>
   Not documented yet.
 * `boolean equals(Object obj)`<br>
@@ -75,13 +77,13 @@ Arbitrary-precision rational number.
 * `boolean isZero()`<br>
   Gets a value indicating whether this object's value equals 0.
 * `ExtendedRational Multiply(ExtendedRational otherValue)`<br>
-  Multiplies this instance by the value of a ExtendedRational object.
+  Multiplies this instance by the value of an ExtendedRational object.
 * `ExtendedRational Negate()`<br>
   Not documented yet.
 * `int signum()`<br>
   Gets a value not documented yet.
 * `ExtendedRational Subtract(ExtendedRational otherValue)`<br>
-  Subtracts a ExtendedRational object from this instance.
+  Subtracts an ExtendedRational object from this instance.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
@@ -113,6 +115,8 @@ Arbitrary-precision rational number.
 
 ### Zero
     public static final ExtendedRational Zero
+### NegativeZero
+    public static final ExtendedRational NegativeZero
 ### One
     public static final ExtendedRational One
 ### Ten
@@ -362,7 +366,7 @@ Gets a value not documented yet.
 
 ### compareTo
     public int compareTo(ExtendedRational other)
-Compares a ExtendedRational object with this instance.
+Compares an ExtendedRational object with this instance.
 
 **Specified by:**
 
@@ -381,7 +385,7 @@ Compares a ExtendedRational object with this instance.
 
 ### CompareToDecimal
     public int CompareToDecimal(ExtendedDecimal other)
-Compares a ExtendedDecimal object with this instance.
+Compares an ExtendedDecimal object with this instance.
 
 **Parameters:**
 
@@ -464,9 +468,20 @@ Not documented yet.
 
 ### Add
     public ExtendedRational Add(ExtendedRational otherValue)
+Not documented yet.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedRational object. (2).
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### Subtract
     public ExtendedRational Subtract(ExtendedRational otherValue)
-Subtracts a ExtendedRational object from this instance.
+Subtracts an ExtendedRational object from this instance.
 
 **Parameters:**
 
@@ -479,7 +494,7 @@ Subtracts a ExtendedRational object from this instance.
 
 ### Multiply
     public ExtendedRational Multiply(ExtendedRational otherValue)
-Multiplies this instance by the value of a ExtendedRational object.
+Multiplies this instance by the value of an ExtendedRational object.
 
 **Parameters:**
 
@@ -492,7 +507,7 @@ Multiplies this instance by the value of a ExtendedRational object.
 
 ### Divide
     public ExtendedRational Divide(ExtendedRational otherValue)
-Divides this instance by the value of a ExtendedRational object.
+Divides this instance by the value of an ExtendedRational object.
 
 **Parameters:**
 

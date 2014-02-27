@@ -59,6 +59,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `CBORObject Add(Object key,
    Object valueOb)`<br>
   Converts an object to a CBOR object and adds it to this map.
+* `static <T> void AddConverter(Type type,
+            ICBORConverter<T> converter)`<br>
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
   Finds the sum of two CBOR number objects.
@@ -189,7 +191,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets the last defined tag for this CBOR data item, or 0 if the item is
  untagged.
 * `Collection<CBORObject> getKeys()`<br>
-  Gets a collection of the keys of this CBOR object.
+  Gets a collection of the keys of this CBOR object in an undefined order.
 * `int getSimpleValue()`<br>
   Gets the simple value ID of this object, or -1 if this object is not a
  simple value (including if the value is a floating-point number).
@@ -197,6 +199,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets a list of all tags, from outermost to innermost.
 * `CBORType getType()`<br>
   Gets the general data type of this CBOR object.
+* `Collection<CBORObject> getValues()`<br>
+  Gets a collection of the values of this CBOR object.
 * `int hashCode()`<br>
   Calculates the hash code of this object.
 * `boolean isFalse()`<br>
@@ -344,6 +348,9 @@ Represents the value null.
 Represents the value undefined.
 ## Method Details
 
+### AddConverter
+    public static <T> void AddConverter(Type type,
+                    ICBORConverter<T> converter)
 ### getType
     public CBORType getType()
 Gets the general data type of this CBOR object.
@@ -684,7 +691,7 @@ Sets the value of a CBOR object by integer index in this array.
 
 ### getKeys
     public Collection<CBORObject> getKeys()
-Gets a collection of the keys of this CBOR object.
+Gets a collection of the keys of this CBOR object in an undefined order.
 
 **Returns:**
 
@@ -694,6 +701,23 @@ Gets a collection of the keys of this CBOR object.
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not a map.
+
+### getValues
+    public Collection<CBORObject> getValues()
+Gets a collection of the values of this CBOR object. If this object
+ is a map, returns one value for each key in the map in an undefined order.
+ If this is an array, returns all the values of the array in the order
+ they are listed.
+
+**Returns:**
+
+* A collection of the values of this CBOR object.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object is not a map
+ or an array.
 
 ### get
     public CBORObject get(CBORObject key)
@@ -1557,7 +1581,8 @@ Writes an arbitrary object to a CBOR data stream. Currently, the following
 Generates a CBOR object from a string in JavaScript Object Notation
  (JSON) format. This function only accepts maps and arrays. <p>If
  a JSON object has the same key, only the last given value will be used
- for each duplicated key.</p>
+ for each duplicated key. The JSON string may not begin with a byte order
+ mark (U + FEFF).</p>
 
 **Parameters:**
 
@@ -1581,8 +1606,11 @@ Generates a CBOR object from a string in JavaScript Object Notation
                            throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format and UTF-8 encoding. This function only accepts maps
- and arrays. <p>If a JSON object has the same key, only the last given
- value will be used for each duplicated key.</p>
+ and arrays. The JSON stream may begin with a byte order mark (U + FEFF);
+ however, this implementation's ToJSONString method will not place
+ this character at the beginning of a JSON text, since doing so is forbidden
+ under the revision to RFC 4627. <p>If a JSON object has the same key,
+ only the last given value will be used for each duplicated key.</p>
 
 **Parameters:**
 
