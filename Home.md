@@ -1,9 +1,5 @@
 # API Documentation
 
-* [com.upokecenter.util.ICBORConverter<T>](wiki/com.upokecenter.util.ICBORConverter<T>) - 
-Description of ICBORConverter.
-
-
 * [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) - 
 An arbitrary-precision integer.
 
