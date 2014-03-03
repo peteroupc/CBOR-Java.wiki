@@ -113,14 +113,6 @@ Arbitrary-precision rational number.
 
 ## Field Details
 
-### Zero
-    public static final ExtendedRational Zero
-### NegativeZero
-    public static final ExtendedRational NegativeZero
-### One
-    public static final ExtendedRational One
-### Ten
-    public static final ExtendedRational Ten
 ### NaN
     public static final ExtendedRational NaN
 A not-a-number value.
@@ -133,6 +125,14 @@ Positive infinity, greater than any other number.
 ### NegativeInfinity
     public static final ExtendedRational NegativeInfinity
 Negative infinity, less than any other number.
+### Zero
+    public static final ExtendedRational Zero
+### NegativeZero
+    public static final ExtendedRational NegativeZero
+### One
+    public static final ExtendedRational One
+### Ten
+    public static final ExtendedRational Ten
 ## Method Details
 
 ### getNumerator
