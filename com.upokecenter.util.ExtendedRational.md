@@ -80,6 +80,9 @@ Arbitrary-precision rational number.
   Multiplies this instance by the value of an ExtendedRational object.
 * `ExtendedRational Negate()`<br>
   Not documented yet.
+* `ExtendedRational Remainder(ExtendedRational otherValue)`<br>
+  Finds the remainder that results when this instance is divided by
+ the value of a ExtendedRational object.
 * `int signum()`<br>
   Gets a value not documented yet.
 * `ExtendedRational Subtract(ExtendedRational otherValue)`<br>
@@ -192,7 +195,9 @@ Converts this object to a text string.
 
 **Returns:**
 
-* A string representation of this object.
+* A string representation of this object. The result can be
+ Infinity, NaN, or sNaN (with a minus sign before it for negative values),
+ or a number of the following form: [-]numerator/denominator.
 
 ### FromBigInteger
     public static ExtendedRational FromBigInteger(BigInteger bigint)
@@ -517,4 +522,18 @@ Divides this instance by the value of an ExtendedRational object.
 **Returns:**
 
 * The quotient of the two objects.
+
+### Remainder
+    public ExtendedRational Remainder(ExtendedRational otherValue)
+Finds the remainder that results when this instance is divided by
+ the value of a ExtendedRational object.
+
+**Parameters:**
+
+* <code>otherValue</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* The remainder of the two objects.
 
