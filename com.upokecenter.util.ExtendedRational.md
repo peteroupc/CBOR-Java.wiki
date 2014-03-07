@@ -31,6 +31,8 @@ Arbitrary-precision rational number.
   Not documented yet.
 * `int compareTo(ExtendedRational other)`<br>
   Compares an ExtendedRational object with this instance.
+* `int CompareToBinary(ExtendedFloat other)`<br>
+  Compares an ExtendedFloat object with this instance.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
   Compares an ExtendedDecimal object with this instance.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
@@ -381,6 +383,20 @@ Compares an ExtendedRational object with this instance.
 **Parameters:**
 
 * <code>other</code> - An ExtendedRational object.
+
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance
+ is less, or a positive number if this instance is greater.
+
+### CompareToBinary
+    public int CompareToBinary(ExtendedFloat other)
+Compares an ExtendedFloat object with this instance.
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedFloat object.
 
 
 **Returns:**

@@ -79,6 +79,8 @@ Represents an arbitrary-precision decimal floating-point number.
 * `int compareTo(ExtendedDecimal other)`<br>
   Compares the mathematical values of this object and another object,
  accepting NaN values.
+* `int CompareToBinary(ExtendedFloat other)`<br>
+  Compares a ExtendedFloat object with this instance.
 * `ExtendedDecimal CompareToSignal(ExtendedDecimal other,
                PrecisionContext ctx)`<br>
   Compares the mathematical values of this object and another object,
@@ -572,6 +574,20 @@ Creates a decimal number from a string that represents a number.<p>
 
 * <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
+
+### CompareToBinary
+    public int CompareToBinary(ExtendedFloat other)
+Compares a ExtendedFloat object with this instance.
+
+**Parameters:**
+
+* <code>other</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance
+ is less, or a positive number if this instance is greater.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
