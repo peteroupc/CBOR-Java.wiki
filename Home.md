@@ -18,8 +18,20 @@ Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data.
 
 
+* [com.upokecenter.cbor.CBORTag25](wiki/com.upokecenter.cbor.CBORTag25) - 
+Description of CBORTag25.
+
+
+* [com.upokecenter.cbor.CBORTag256](wiki/com.upokecenter.cbor.CBORTag256) - 
+Description of CBORTag256.
+
+
 * [com.upokecenter.cbor.CBORTypeFilter](wiki/com.upokecenter.cbor.CBORTypeFilter) - 
 Description of CBORTypeFilter.
+
+
+* [com.upokecenter.cbor.StringRefs](wiki/com.upokecenter.cbor.StringRefs) - 
+Description of StringRefs.
 
 
 * [com.upokecenter.cbor.CBORType](wiki/com.upokecenter.cbor.CBORType) - 
