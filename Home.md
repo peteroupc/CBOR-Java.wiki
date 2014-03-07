@@ -30,10 +30,6 @@ Description of CBORTag256.
 Description of CBORTypeFilter.
 
 
-* [com.upokecenter.cbor.StringRefs](wiki/com.upokecenter.cbor.StringRefs) - 
-Description of StringRefs.
-
-
 * [com.upokecenter.cbor.CBORType](wiki/com.upokecenter.cbor.CBORType) - 
 Represents a type that a CBOR object can have.
 
