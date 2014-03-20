@@ -212,6 +212,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Calculates the hash code of this object.
 * `boolean isFalse()`<br>
   Gets a value indicating whether this value is a CBOR false value.
+* `boolean isFinite()`<br>
+  Gets a value not documented yet.
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this CBOR object represents infinity.
 * `boolean isIntegral()`<br>
@@ -470,6 +472,14 @@ Gets a value indicating whether this CBOR object represents infinity.
 **Returns:**
 
 * A Boolean object.
+
+### isFinite
+    public boolean isFinite()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()

@@ -42,8 +42,16 @@ Description of CBORTypeFilter.
   Not documented yet.
 * `CBORTypeFilter WithArray(int arrayLength,
          CBORTypeFilter... elements)`<br>
-  Not documented yet.
+  Deprecated. 
+Use WithArrayMaxLength instead.
+ Use WithArrayMaxLength instead.
 * `CBORTypeFilter WithArrayAnyLength()`<br>
+  Not documented yet.
+* `CBORTypeFilter WithArrayMaxLength(int arrayLength,
+                  CBORTypeFilter... elements)`<br>
+  Not documented yet.
+* `CBORTypeFilter WithArrayMinLength(int arrayLength,
+                  CBORTypeFilter... elements)`<br>
   Not documented yet.
 * `CBORTypeFilter WithByteString()`<br>
   Not documented yet.
@@ -145,8 +153,41 @@ Not documented yet.
 * A CBORTypeFilter object.
 
 ### WithArray
-    public CBORTypeFilter WithArray(int arrayLength,
-                       CBORTypeFilter... elements)
+    @Deprecated
+public CBORTypeFilter WithArray(int arrayLength,
+                                  CBORTypeFilter... elements)
+<span class="strong">Deprecated.</span>&nbsp;<i>Use WithArrayMaxLength instead.</i>
+
+**Parameters:**
+
+* <code>arrayLength</code> - A 32-bit signed integer.
+
+* <code>elements</code> - A params object.
+
+
+**Returns:**
+
+* A CBORTypeFilter object.
+
+### WithArrayMaxLength
+    public CBORTypeFilter WithArrayMaxLength(int arrayLength,
+                                CBORTypeFilter... elements)
+Not documented yet.
+
+**Parameters:**
+
+* <code>arrayLength</code> - A 32-bit signed integer.
+
+* <code>elements</code> - An array of CBORTypeFilter.
+
+
+**Returns:**
+
+* A CBORTypeFilter object.
+
+### WithArrayMinLength
+    public CBORTypeFilter WithArrayMinLength(int arrayLength,
+                                CBORTypeFilter... elements)
 Not documented yet.
 
 **Parameters:**
