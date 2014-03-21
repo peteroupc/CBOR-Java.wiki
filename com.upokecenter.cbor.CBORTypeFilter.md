@@ -162,7 +162,7 @@ public CBORTypeFilter WithArray(int arrayLength,
 
 * <code>arrayLength</code> - A 32-bit signed integer.
 
-* <code>elements</code> - A params object.
+* <code>elements</code> - An array of CBORTypeFilter.
 
 
 **Returns:**
