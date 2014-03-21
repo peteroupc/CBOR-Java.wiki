@@ -43,12 +43,12 @@ Description of CBORTypeFilter.
 * `CBORTypeFilter WithArray(int arrayLength,
          CBORTypeFilter... elements)`<br>
   Deprecated. 
-Use WithArrayMaxLength instead.
- Use WithArrayMaxLength instead.
+Use WithArrayExactLength instead.
+ Use WithArrayExactLength instead.
 * `CBORTypeFilter WithArrayAnyLength()`<br>
   Not documented yet.
-* `CBORTypeFilter WithArrayMaxLength(int arrayLength,
-                  CBORTypeFilter... elements)`<br>
+* `CBORTypeFilter WithArrayExactLength(int arrayLength,
+                    CBORTypeFilter... elements)`<br>
   Not documented yet.
 * `CBORTypeFilter WithArrayMinLength(int arrayLength,
                   CBORTypeFilter... elements)`<br>
@@ -156,7 +156,7 @@ Not documented yet.
     @Deprecated
 public CBORTypeFilter WithArray(int arrayLength,
                                   CBORTypeFilter... elements)
-<span class="strong">Deprecated.</span>&nbsp;<i>Use WithArrayMaxLength instead.</i>
+<span class="strong">Deprecated.</span>&nbsp;<i>Use WithArrayExactLength instead.</i>
 
 **Parameters:**
 
@@ -169,9 +169,9 @@ public CBORTypeFilter WithArray(int arrayLength,
 
 * A CBORTypeFilter object.
 
-### WithArrayMaxLength
-    public CBORTypeFilter WithArrayMaxLength(int arrayLength,
-                                CBORTypeFilter... elements)
+### WithArrayExactLength
+    public CBORTypeFilter WithArrayExactLength(int arrayLength,
+                                  CBORTypeFilter... elements)
 Not documented yet.
 
 **Parameters:**
