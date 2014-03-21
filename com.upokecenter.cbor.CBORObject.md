@@ -213,8 +213,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `boolean isFalse()`<br>
   Gets a value indicating whether this value is a CBOR false value.
 * `boolean isFinite()`<br>
-  Gets a value not documented yet.indicating whether this CBOR object
- represents a finite number.
+  Gets a value indicating whether this CBOR object represents a finite
+ number.
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this CBOR object represents infinity.
 * `boolean isIntegral()`<br>
@@ -476,13 +476,12 @@ Gets a value indicating whether this CBOR object represents infinity.
 
 ### isFinite
     public boolean isFinite()
-Gets a value not documented yet.indicating whether this CBOR object
- represents a finite number.
+Gets a value indicating whether this CBOR object represents a finite
+ number.
 
 **Returns:**
 
-* A value not documented yet.indicating whether this CBOR
- object represents a finite number.
+* Whether this CBOR object represents a finite number.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
