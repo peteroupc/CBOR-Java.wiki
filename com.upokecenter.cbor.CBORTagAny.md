@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORTagAny
 
-    public class CBORTagAny extends Object implements ICBORTag
+    public class CBORTagAny extends java.lang.Object implements ICBORTag
 
 Description of CBORTag256.
 ## Methods

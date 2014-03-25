@@ -1,6 +1,6 @@
 # com.upokecenter.util.PrecisionContext
 
-    public class PrecisionContext extends Object
+    public class PrecisionContext extends java.lang.Object
 
 Contains parameters for controlling the precision, rounding, and
  exponent range of arbitrary-precision numbers.
@@ -109,7 +109,7 @@ Contains parameters for controlling the precision, rounding, and
 * `void setFlags(int value)`<br>
   Sets the flags that occur from converting numbers according to this
  precision context.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Gets a string representation of this object.
 * `PrecisionContext WithBigExponentRange(BigInteger exponentMin,
                     BigInteger exponentMax)`<br>
@@ -348,7 +348,7 @@ Sets the flags that occur from converting numbers according to this
 
 **Throws:**
 
-* <code>IllegalStateException</code> - HasFlags is false.
+* <code>java.lang.IllegalStateException</code> - HasFlags is false.
 
 ### ExponentWithinRange
     public boolean ExponentWithinRange(BigInteger exponent)
@@ -364,13 +364,13 @@ Not documented yet.
 * A Boolean object.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Gets a string representation of this object. Note that the format
  is not intended to be parsed and may change at any time.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -530,7 +530,7 @@ Copies this PrecisionContext and gives it a particular precision
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code>
+* <code>java.lang.NullPointerException</code> - The parameter <code>bigintPrecision</code>
  is null.
 
 ### Copy

@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORTagUnsigned
 
-    public class CBORTagUnsigned extends Object implements ICBORTag
+    public class CBORTagUnsigned extends java.lang.Object implements ICBORTag
 
 Description of CBORTag25.
 ## Methods
