@@ -1,6 +1,6 @@
 # com.upokecenter.util.Rounding
 
-    public enum Rounding extends java.lang.Enum<Rounding>
+    public enum Rounding extends Enum<Rounding>
 
 Specifies the mode to use when "shortening" numbers that
  otherwise can't fit a given number of digits, so that the shortened
@@ -39,7 +39,7 @@ Specifies the mode to use when "shortening" numbers that
 
 ## Methods
 
-* `static Rounding valueOf(java.lang.String name)`<br>
+* `static Rounding valueOf(String name)`<br>
 * `static Rounding[] values()`<br>
 
 ## Enum Constant Details
@@ -90,4 +90,4 @@ If there is a fractional part and if the last digit before rounding
 ### values
     public static Rounding[] values()
 ### valueOf
-    public static Rounding valueOf(java.lang.String name)
+    public static Rounding valueOf(String name)

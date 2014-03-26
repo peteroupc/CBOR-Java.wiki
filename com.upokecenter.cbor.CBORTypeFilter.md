@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORTypeFilter
 
-    public class CBORTypeFilter extends java.lang.Object
+    public class CBORTypeFilter extends Object
 
 Description of CBORTypeFilter.
 ## Fields
