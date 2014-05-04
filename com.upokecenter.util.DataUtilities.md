@@ -47,6 +47,12 @@ Contains methods useful for reading and writing strings. It is designed
          int length,
          OutputStream stream,
          boolean replace)`<br>
+* `static int WriteUtf8(String str,
+         int offset,
+         int length,
+         OutputStream stream,
+         boolean replace,
+         boolean lenientLineBreaks)`<br>
   Writes a portion of a string in UTF-8 encoding to a data stream.
 * `static int WriteUtf8(String str,
          OutputStream stream,
@@ -205,6 +211,19 @@ Compares two strings in Unicode code point order. Unpaired surrogates
             OutputStream stream,
             boolean replace)
                      throws IOException
+
+**Throws:**
+
+* <code>IOException</code>
+
+### WriteUtf8
+    public static int WriteUtf8(String str,
+            int offset,
+            int length,
+            OutputStream stream,
+            boolean replace,
+            boolean lenientLineBreaks)
+                     throws IOException
 Writes a portion of a string in UTF-8 encoding to a data stream.
 
 **Parameters:**
@@ -221,6 +240,9 @@ Writes a portion of a string in UTF-8 encoding to a data stream.
 * <code>replace</code> - If true, replaces unpaired surrogate code points
  with the replacement character (U + FFFD). If false, stops processing
  when an unpaired surrogate code point is seen.
+
+* <code>lenientLineBreaks</code> - If true, replaces carriage return (CR)
+ not followed by line feed (LF) and LF not preceded by CR with CR-LF pairs.
 
 
 **Returns:**
