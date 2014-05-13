@@ -84,7 +84,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts this object to an arbitrary-precision binary floating
  point number.
 * `ExtendedRational AsExtendedRational()`<br>
-  Converts this object to a decimal number.
+  Converts this object to a rational number.
 * `short AsInt16()`<br>
   Converts this object to a 16-bit signed integer.
 * `int AsInt32()`<br>
@@ -116,6 +116,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `int compareTo(CBORObject other)`<br>
   Compares two CBOR objects.
 * `boolean ContainsKey(CBORObject key)`<br>
+  Determines whether a value of the given key exists in this object.
+* `boolean ContainsKey(String key)`<br>
   Determines whether a value of the given key exists in this object.
 * `static CBORObject DecodeFromBytes(byte[] data)`<br>
   Generates a CBOR object from an array of CBOR-encoded bytes.
@@ -195,10 +197,12 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets the byte array used in this object, if this object is a byte string,
  without copying the data to a new one.
 * `BigInteger getInnermostTag()`<br>
-  Gets the last defined tag for this CBOR data item, or 0 if the item is
+  Gets the last defined tag for this CBOR data item, or -1 if the item is
  untagged.
 * `Collection<CBORObject> getKeys()`<br>
   Gets a collection of the keys of this CBOR object in an undefined order.
+* `BigInteger getOutermostTag()`<br>
+  Gets the outermost tag for this CBOR data item, or -1 if the item is untagged.
 * `int getSimpleValue()`<br>
   Gets the simple value ID of this object, or -1 if this object is not a
  simple value (including if the value is a floating-point number).
@@ -210,6 +214,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets a collection of the values of this CBOR object.
 * `int hashCode()`<br>
   Calculates the hash code of this object.
+* `boolean HasTag(BigInteger bigTagValue)`<br>
+  Not documented yet.
+* `boolean HasTag(int tagValue)`<br>
+  Not documented yet.
 * `boolean isFalse()`<br>
   Gets a value indicating whether this value is a CBOR false value.
 * `boolean isFinite()`<br>
@@ -669,22 +677,57 @@ Gets the byte array used in this object, if this object is a byte string,
 
 * <code>IllegalStateException</code> - This object is not a byte string.
 
+### HasTag
+    public boolean HasTag(int tagValue)
+Not documented yet.
+
+**Parameters:**
+
+* <code>tagValue</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* A Boolean object.
+
+### HasTag
+    public boolean HasTag(BigInteger bigTagValue)
+Not documented yet.
+
+**Parameters:**
+
+* <code>bigTagValue</code> - A BigInteger object.
+
+
+**Returns:**
+
+* A Boolean object.
+
 ### GetTags
     public BigInteger[] GetTags()
 Gets a list of all tags, from outermost to innermost.
 
 **Returns:**
 
-* A BigInteger[] object.
+* An array of tags, or the empty string if this object is untagged.
+
+### getOutermostTag
+    public BigInteger getOutermostTag()
+Gets the outermost tag for this CBOR data item, or -1 if the item is untagged.
+
+**Returns:**
+
+* The outermost tag for this CBOR data item, or -1 if the item
+ is untagged.
 
 ### getInnermostTag
     public BigInteger getInnermostTag()
-Gets the last defined tag for this CBOR data item, or 0 if the item is
+Gets the last defined tag for this CBOR data item, or -1 if the item is
  untagged.
 
 **Returns:**
 
-* The last defined tag for this CBOR data item, or 0 if the item
+* The last defined tag for this CBOR data item, or -1 if the item
  is untagged.
 
 ### get
@@ -900,6 +943,26 @@ Determines whether a value of the given key exists in this object.
 * <code>NullPointerException</code> - Key is null (as opposed to
  CBORObject.Null).
 
+### ContainsKey
+    public boolean ContainsKey(String key)
+Determines whether a value of the given key exists in this object.
+
+**Parameters:**
+
+* <code>key</code> - A string that serves as the key.
+
+
+**Returns:**
+
+* True if the given key (as a CBOR object) is found, or false if
+ the given key is not found or this object is not a map.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - Key is null (as opposed to
+ CBORObject.Null).
+
 ### Add
     public CBORObject Add(CBORObject obj)
 Adds a new object to the end of this array.
@@ -1001,13 +1064,11 @@ Converts this object to a decimal number.
 
 ### AsExtendedRational
     public ExtendedRational AsExtendedRational()
-Converts this object to a decimal number.
+Converts this object to a rational number.
 
 **Returns:**
 
-* A decimal number for this object's value. If this object is
- a rational number with a nonterminating decimal expansion, returns
- a decimal number rounded to 34 digits.
+* A rational number for this object's value.
 
 
 **Throws:**

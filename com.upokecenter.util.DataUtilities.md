@@ -6,6 +6,20 @@ Contains methods useful for reading and writing strings. It is designed
  to have no dependencies other than the basic runtime class library.
 ## Methods
 
+* `static int CodePointAt(String str,
+           int index)`<br>
+  Gets the Unicode code point at the given index of the string.
+* `static int CodePointAt(String str,
+           int index,
+           int surrogateBehavior)`<br>
+  Gets the Unicode code point at the given index of the string.
+* `static int CodePointBefore(String str,
+               int index)`<br>
+  Gets the Unicode code point just before the given index of the string.
+* `static int CodePointBefore(String str,
+               int index,
+               int surrogateBehavior)`<br>
+  Gets the Unicode code point just before the given index of the string.
 * `static int CodePointCompare(String strA,
                 String strB)`<br>
   Compares two strings in Unicode code point order.
@@ -42,6 +56,9 @@ Contains methods useful for reading and writing strings. It is designed
                 boolean replace)`<br>
   Reads a string in UTF-8 encoding from a data stream and returns that
  string.
+* `static String ToLowerCaseAscii(String str)`<br>
+  Returns a string with upper-case ASCII letters (A to Z) converted
+ to lower-case.
 * `static int WriteUtf8(String str,
          int offset,
          int length,
@@ -181,6 +198,132 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 
 * <code>NullPointerException</code> - The parameter <code>str</code>
  is null.
+
+### CodePointBefore
+    public static int CodePointBefore(String str,
+                  int index)
+Gets the Unicode code point just before the given index of the string.
+
+**Parameters:**
+
+* <code>str</code> - A string.
+
+* <code>index</code> - Index of the current position into the string.
+
+
+**Returns:**
+
+* The Unicode code point at the previous position. Returns
+ -1 if <code>index</code> is 0 or less, or is greater than the string's length.
+ Returns the replacement character (U + FFFD) if the previous character
+ is an unpaired surrogate code point.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+### CodePointBefore
+    public static int CodePointBefore(String str,
+                  int index,
+                  int surrogateBehavior)
+Gets the Unicode code point just before the given index of the string.
+
+**Parameters:**
+
+* <code>str</code> - A string.
+
+* <code>index</code> - Index of the current position into the string.
+
+* <code>surrogateBehavior</code> - Specifies what kind of value to return
+ if the previous character is an unpaired surrogate code point: if
+ 0, return the replacement character (U + FFFD); if 1, return the value
+ of the surrogate code point; if neither 0 nor 1, return -1.
+
+
+**Returns:**
+
+* The Unicode code point at the previous position. Returns
+ -1 if <code>index</code> is 0 or less, or is greater than the string's length.
+ Returns a value as specified under <code>surrogateBehavior</code> if
+ the previous character is an unpaired surrogate code point.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+### CodePointAt
+    public static int CodePointAt(String str,
+              int index)
+Gets the Unicode code point at the given index of the string.
+
+**Parameters:**
+
+* <code>str</code> - A string.
+
+* <code>index</code> - Index of the current position into the string.
+
+
+**Returns:**
+
+* The Unicode code point at the given position. Returns -1 if
+ <code>index</code> is less than 0, or is the string's length or greater.
+ Returns the replacement character (U + FFFD) if the current character
+ is an unpaired surrogate code point.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+### CodePointAt
+    public static int CodePointAt(String str,
+              int index,
+              int surrogateBehavior)
+Gets the Unicode code point at the given index of the string.
+
+**Parameters:**
+
+* <code>str</code> - A string.
+
+* <code>index</code> - Index of the current position into the string.
+
+* <code>surrogateBehavior</code> - Specifies what kind of value to return
+ if the previous character is an unpaired surrogate code point: if
+ 0, return the replacement character (U + FFFD); if 1, return the value
+ of the surrogate code point; if neither 0 nor 1, return -1.
+
+
+**Returns:**
+
+* The Unicode code point at the current position. Returns -1
+ if <code>index</code> is less than 0, or is the string's length or greater.
+ Returns a value as specified under <code>surrogateBehavior</code> if
+ the previous character is an unpaired surrogate code point.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+### ToLowerCaseAscii
+    public static String ToLowerCaseAscii(String str)
+Returns a string with upper-case ASCII letters (A to Z) converted
+ to lower-case. Other characters remain unchanged.
+
+**Parameters:**
+
+* <code>str</code> - A string.
+
+
+**Returns:**
+
+* The converted string, or null if <code>str</code> is null.
 
 ### CodePointCompare
     public static int CodePointCompare(String strA,
