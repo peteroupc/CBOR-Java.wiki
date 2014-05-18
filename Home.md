@@ -22,6 +22,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
 Description of CBORTypeFilter.
 
 
+* [com.upokecenter.cbor.IPlatform](wiki/com.upokecenter.cbor.IPlatform) - 
+Description of IPlatform.
+
+
 * [com.upokecenter.cbor.CBORType](wiki/com.upokecenter.cbor.CBORType) - 
 Represents a type that a CBOR object can have.
 
