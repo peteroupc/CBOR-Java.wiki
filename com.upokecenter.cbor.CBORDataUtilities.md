@@ -1,14 +1,14 @@
 # com.upokecenter.cbor.CBORDataUtilities
 
-    public final class CBORDataUtilities extends Object
+    public final class CBORDataUtilities extends java.lang.Object
 
 Contains methods useful for reading and writing data, with a focus
  on CBOR.
 ## Methods
 
-* `static CBORObject ParseJSONNumber(String str)`<br>
+* `static CBORObject ParseJSONNumber(java.lang.String str)`<br>
   Parses a number whose format follows the JSON specification.
-* `static CBORObject ParseJSONNumber(String str,
+* `static CBORObject ParseJSONNumber(java.lang.String str,
                boolean integersOnly,
                boolean positiveOnly,
                boolean failOnExponentOverflow)`<br>
@@ -18,7 +18,7 @@ Contains methods useful for reading and writing data, with a focus
 ## Method Details
 
 ### ParseJSONNumber
-    public static CBORObject ParseJSONNumber(String str)
+    public static CBORObject ParseJSONNumber(java.lang.String str)
 Parses a number whose format follows the JSON specification. See
  #ParseJSONNumber(string, integersOnly, parseOnly) for more information.
 
@@ -35,7 +35,7 @@ Parses a number whose format follows the JSON specification. See
  will return zero if the exponent is less than -(2^64).
 
 ### ParseJSONNumber
-    public static CBORObject ParseJSONNumber(String str,
+    public static CBORObject ParseJSONNumber(java.lang.String str,
                          boolean integersOnly,
                          boolean positiveOnly,
                          boolean failOnExponentOverflow)

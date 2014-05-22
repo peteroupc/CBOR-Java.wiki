@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.IPlatform
 
-    public class IPlatform extends Object
+    public class IPlatform extends java.lang.Object
 
 Description of IPlatform.
 ## Methods

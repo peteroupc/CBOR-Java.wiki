@@ -1,6 +1,6 @@
 # com.upokecenter.util.BigInteger
 
-    public final class BigInteger extends Object implements Comparable<BigInteger>
+    public final class BigInteger extends java.lang.Object implements java.lang.Comparable<BigInteger>
 
 An arbitrary-precision integer.
 ## Fields
@@ -29,14 +29,14 @@ An arbitrary-precision integer.
   Divides this instance by the value of a BigInteger object.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
   Not documented yet.
-* `boolean equals(Object obj)`<br>
+* `boolean equals(java.lang.Object obj)`<br>
   Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
              boolean littleEndian)`<br>
   Initializes a BigInteger object from an array of bytes.
-* `static BigInteger fromString(String str)`<br>
+* `static BigInteger fromString(java.lang.String str)`<br>
   Not documented yet.
-* `static BigInteger fromSubstring(String str,
+* `static BigInteger fromSubstring(java.lang.String str,
              int index,
              int endIndex)`<br>
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
@@ -91,7 +91,7 @@ An arbitrary-precision integer.
   Not documented yet.
 * `byte[] toByteArray(boolean littleEndian)`<br>
   Returns a byte array of this object's value.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Converts this object to a text string.
 * `static BigInteger valueOf(long longerValue)`<br>
   Not documented yet.
@@ -291,12 +291,12 @@ Finds the number of decimal digits this number has.
  is 0.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -304,7 +304,7 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### fromString
-    public static BigInteger fromString(String str)
+    public static BigInteger fromString(java.lang.String str)
 Not documented yet.
 
 **Parameters:**
@@ -317,7 +317,7 @@ Not documented yet.
 * A BigInteger object.
 
 ### fromSubstring
-    public static BigInteger fromSubstring(String str,
+    public static BigInteger fromSubstring(java.lang.String str,
                        int index,
                        int endIndex)
 ### getLowestSetBit
@@ -359,12 +359,12 @@ Calculates the remainder when a BigInteger raised to a certain power
 * A BigInteger object.
 
 ### equals
-    public boolean equals(Object obj)
+    public boolean equals(java.lang.Object obj)
 Determines whether this object and another object are equal.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Parameters:**
@@ -382,7 +382,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -448,7 +448,7 @@ Divides this instance by the value of a BigInteger object. The result
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The divisor is zero.
+* <code>java.lang.ArithmeticException</code> - The divisor is zero.
 
 ### divideAndRemainder
     public BigInteger[] divideAndRemainder(BigInteger divisor)
@@ -482,7 +482,7 @@ Finds the modulus remainder that results when this instance is divided
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
+* <code>java.lang.ArithmeticException</code> - The parameter <code>divisor</code> is negative.
 
 ### remainder
     public BigInteger remainder(BigInteger divisor)
@@ -507,7 +507,7 @@ Compares a BigInteger object with this instance.
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;BigInteger&gt;</code>
 
 
 **Parameters:**
