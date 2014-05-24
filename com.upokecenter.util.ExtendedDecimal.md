@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedDecimal
 
-    public final class ExtendedDecimal extends java.lang.Object implements java.lang.Comparable<ExtendedDecimal>
+    public final class ExtendedDecimal extends Object implements Comparable<ExtendedDecimal>
 
 Represents an arbitrary-precision decimal floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
@@ -144,7 +144,7 @@ Represents an arbitrary-precision decimal floating-point number.
  with the same exponent as this object (the dividend).
 * `boolean equals(ExtendedDecimal other)`<br>
   Not documented yet.
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
   Determines whether this object's mantissa and exponent are
  equal to those of another object and that other object is a decimal
  fraction.
@@ -167,8 +167,8 @@ Represents an arbitrary-precision decimal floating-point number.
   Creates a decimal number from a 64-bit signed integer.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
-* `static ExtendedDecimal FromString(java.lang.String str)`<br>
-* `static ExtendedDecimal FromString(java.lang.String str,
+* `static ExtendedDecimal FromString(String str)`<br>
+* `static ExtendedDecimal FromString(String str,
           PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
@@ -367,17 +367,17 @@ Represents an arbitrary-precision decimal floating-point number.
   Converts this value to an arbitrary-precision integer.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
-* `java.lang.String ToEngineeringString()`<br>
+* `String ToEngineeringString()`<br>
   Same as toString(), except that when an exponent is used it will be
  a multiple of 3.
 * `ExtendedFloat ToExtendedFloat()`<br>
   Creates a binary floating-point number from this object's
  value.
-* `java.lang.String ToPlainString()`<br>
+* `String ToPlainString()`<br>
   Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
   Converts this value to a string.
 
 ## Field Details
@@ -463,14 +463,14 @@ Not documented yet.
 * A Boolean object.
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 Determines whether this object's mantissa and exponent are
  equal to those of another object and that other object is a decimal
  fraction.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Parameters:**
@@ -488,7 +488,7 @@ Calculates this object's hash code.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**
@@ -535,9 +535,9 @@ Creates a decimal number with the value exponent*10^mantissa.
 * An ExtendedDecimal object.
 
 ### FromString
-    public static ExtendedDecimal FromString(java.lang.String str)
+    public static ExtendedDecimal FromString(String str)
 ### FromString
-    public static ExtendedDecimal FromString(java.lang.String str,
+    public static ExtendedDecimal FromString(String str,
                          PrecisionContext ctx)
 Creates a decimal number from a string that represents a number.<p>
  The format of the string generally consists of:</p><ul> <li> An optional
@@ -569,10 +569,10 @@ Creates a decimal number from a string that represents a number.<p>
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code>
+* <code>NullPointerException</code> - The parameter <code>str</code>
  is null.
 
-* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### CompareToBinary
@@ -601,7 +601,7 @@ Converts this value to an arbitrary-precision integer. Any fractional
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat()
@@ -733,13 +733,13 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 * An ExtendedDecimal object.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this value to a string. Returns a value compatible with this
  class's FromString method.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**
@@ -747,7 +747,7 @@ Converts this value to a string. Returns a value compatible with this
 * A string representation of this object.
 
 ### ToEngineeringString
-    public java.lang.String ToEngineeringString()
+    public String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be
  a multiple of 3. The format of the return value follows the format of
  the java.math.BigDecimal.toEngineeringString() method.
@@ -757,7 +757,7 @@ Same as toString(), except that when an exponent is used it will be
 * A string object.
 
 ### ToPlainString
-    public java.lang.String ToPlainString()
+    public String ToPlainString()
 Converts this value to a string, but without an exponent part. The
  format of the return value follows the format of the java.math.BigDecimal.toPlainString()
  method.
@@ -1575,7 +1575,7 @@ Compares the mathematical values of this object and another object,
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;ExtendedDecimal&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedDecimal&gt;</code>
 
 
 **Parameters:**

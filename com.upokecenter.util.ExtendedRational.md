@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedRational
 
-    public class ExtendedRational extends java.lang.Object implements java.lang.Comparable<ExtendedRational>
+    public class ExtendedRational extends Object implements Comparable<ExtendedRational>
 
 Arbitrary-precision rational number.
 ## Fields
@@ -43,7 +43,7 @@ Arbitrary-precision rational number.
   Divides this instance by the value of an ExtendedRational object.
 * `boolean equals(ExtendedRational other)`<br>
   Not documented yet.
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
 * `static ExtendedRational FromDouble(double flt)`<br>
 * `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
@@ -113,7 +113,7 @@ Arbitrary-precision rational number.
  to the given precision.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
   Converts this object to a text string.
 
 ## Field Details
@@ -167,11 +167,11 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 ### hashCode
     public int hashCode()
@@ -179,7 +179,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**
@@ -187,12 +187,12 @@ Returns the hash code for this instance.
 * A 32-bit hash code.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**
@@ -377,7 +377,7 @@ Compares an ExtendedRational object with this instance.
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;ExtendedRational&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
 
 
 **Parameters:**
