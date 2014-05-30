@@ -128,7 +128,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from an array of CBOR-encoded bytes.
 * `static CBORObject Divide(CBORObject first,
       CBORObject second)`<br>
-  Not documented yet.
+  Divides a CBORObject object by the value of a CBORObject object.
 * `byte[] EncodeToBytes()`<br>
   Gets the binary representation of this data item.
 * `boolean equals(CBORObject other)`<br>
@@ -271,7 +271,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
  (JSON) format and UTF-8 encoding.
 * `static CBORObject Remainder(CBORObject first,
          CBORObject second)`<br>
-  Not documented yet.
+  Finds the remainder that results when a CBORObject object is divided
+ by the value of a CBORObject object.
 * `boolean Remove(CBORObject obj)`<br>
   If this object is an array, removes the first instance of the specified
  item from the array.
@@ -1864,7 +1865,7 @@ Multiplies two CBOR number objects.
 ### Divide
     public static CBORObject Divide(CBORObject first,
                 CBORObject second)
-Not documented yet.
+Divides a CBORObject object by the value of a CBORObject object.
 
 **Parameters:**
 
@@ -1880,7 +1881,8 @@ Not documented yet.
 ### Remainder
     public static CBORObject Remainder(CBORObject first,
                    CBORObject second)
-Not documented yet.
+Finds the remainder that results when a CBORObject object is divided
+ by the value of a CBORObject object.
 
 **Parameters:**
 

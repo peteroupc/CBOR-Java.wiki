@@ -51,10 +51,12 @@ Specifies what kinds of CBOR objects a tag can be.
   Not documented yet.
 * `CBORTypeFilter WithArrayExactLength(int arrayLength,
                     CBORTypeFilter... elements)`<br>
-  Not documented yet.
+  Copies this filter and includes CBOR arrays with an exact length to
+ the new filter.
 * `CBORTypeFilter WithArrayMinLength(int arrayLength,
                   CBORTypeFilter... elements)`<br>
-  Not documented yet.
+  Copies this filter and includes CBOR arrays with at least a given length
+ to the new filter.
 * `CBORTypeFilter WithByteString()`<br>
   Copies this filter and includes byte strings in the new filter.
 * `CBORTypeFilter WithFloatingPoint()`<br>
@@ -163,11 +165,12 @@ Not documented yet.
 ### WithArrayExactLength
     public CBORTypeFilter WithArrayExactLength(int arrayLength,
                                   CBORTypeFilter... elements)
-Not documented yet.
+Copies this filter and includes CBOR arrays with an exact length to
+ the new filter.
 
 **Parameters:**
 
-* <code>arrayLength</code> - A 32-bit signed integer.
+* <code>arrayLength</code> - The desired maximum length of an array.
 
 * <code>elements</code> - An array containing the allowed types for each element
  in the array. There must be at least as many elements here as given in
@@ -193,18 +196,33 @@ Not documented yet.
 ### WithArrayMinLength
     public CBORTypeFilter WithArrayMinLength(int arrayLength,
                                 CBORTypeFilter... elements)
-Not documented yet.
+Copies this filter and includes CBOR arrays with at least a given length
+ to the new filter.
 
 **Parameters:**
 
-* <code>arrayLength</code> - A 32-bit signed integer.
+* <code>arrayLength</code> - The desired minimum length of an array.
 
-* <code>elements</code> - A params object.
+* <code>elements</code> - An array containing the allowed types for each element
+ in the array. There must be at least as many elements here as given in
+ the arrayLength parameter.
 
 
 **Returns:**
 
 * A CBORTypeFilter object.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter arrayLength is
+ less than 0.
+
+* <code>NullPointerException</code> - The parameter elements
+ is null.
+
+* <code>IllegalArgumentException</code> - The parameter elements has fewer
+ elements than specified in arrayLength.
 
 ### WithArrayAnyLength
     public CBORTypeFilter WithArrayAnyLength()

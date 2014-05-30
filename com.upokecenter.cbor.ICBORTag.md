@@ -25,6 +25,17 @@ Gets a type filter specifying what kinds of CBOR objects are supported
 
 ### ValidateObject
     CBORObject ValidateObject(CBORObject obj)
-Generates a CBOR object based on the data of another object. Will be
- passed an object with the corresponding tag. If the data is not valid,
- should throw a CBORException.
+Generates a CBOR object based on the data of another object. If the
+ data is not valid, should throw a CBORException.
+
+**Parameters:**
+
+* <code>obj</code> - A CBOR object with the corresponding tag handled by the
+ ICBORTag object.
+
+
+**Returns:**
+
+* A CBORObject object. Note that this method may choose to return
+ the same object as the parameter.
+

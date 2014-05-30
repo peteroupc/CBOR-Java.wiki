@@ -51,7 +51,7 @@ Arbitrary-precision rational number.
 * `boolean equals(ExtendedRational other)`<br>
   Not documented yet.
 * `boolean equals(Object obj)`<br>
-  Not documented yet.
+  Determines whether this object and another object are equal.
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
   Not documented yet.
 * `static ExtendedRational FromDouble(double flt)`<br>
@@ -84,9 +84,9 @@ Arbitrary-precision rational number.
 * `boolean isNegative()`<br>
   Gets a value indicating whether this object's value is negative.
 * `boolean IsNegativeInfinity()`<br>
-  Not documented yet.
+  Returns whether this object is negative infinity.
 * `boolean IsPositiveInfinity()`<br>
-  Not documented yet.
+  Returns whether this object is positive infinity.
 * `boolean IsQuietNaN()`<br>
   Not documented yet.
 * `boolean IsSignalingNaN()`<br>
@@ -187,7 +187,7 @@ Gets a value not documented yet.
 
 ### equals
     public boolean equals(Object obj)
-Not documented yet.
+Determines whether this object and another object are equal.
 
 **Overrides:**
 
@@ -567,19 +567,19 @@ Not documented yet.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
-Not documented yet.
+Returns whether this object is negative infinity.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is negative infinity; otherwise, false.
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
-Not documented yet.
+Returns whether this object is positive infinity.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is positive infinity; otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()

@@ -169,9 +169,9 @@ Represents an arbitrary-precision binary floating-point number.
   Gets a value indicating whether this object is negative, including
  negative zero.
 * `boolean IsNegativeInfinity()`<br>
-  Not documented yet.
+  Returns whether this object is negative infinity.
 * `boolean IsPositiveInfinity()`<br>
-  Not documented yet.
+  Returns whether this object is positive infinity.
 * `boolean IsQuietNaN()`<br>
   Gets a value indicating whether this object is a quiet not-a-number
  value.
@@ -732,19 +732,19 @@ Converts this value to a string, but without an exponent part. The
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
-Not documented yet.
+Returns whether this object is negative infinity.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is negative infinity; otherwise, false.
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
-Not documented yet.
+Returns whether this object is positive infinity.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is positive infinity; otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
