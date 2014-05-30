@@ -47,11 +47,6 @@ Specifies what kinds of CBOR objects a tag can be.
   Not documented yet.
 * `boolean TagAllowed(long tag)`<br>
   Not documented yet.
-* `CBORTypeFilter WithArray(int arrayLength,
-         CBORTypeFilter... elements)`<br>
-  Deprecated. 
-Use WithArrayExactLength instead.
- Use WithArrayExactLength instead.
 * `CBORTypeFilter WithArrayAnyLength()`<br>
   Not documented yet.
 * `CBORTypeFilter WithArrayExactLength(int arrayLength,
@@ -161,11 +156,6 @@ Copies this filter and includes text strings in the new filter.
 
 * A CBORTypeFilter object.
 
-### WithArray
-    @Deprecated
-public CBORTypeFilter WithArray(int arrayLength,
-                                  CBORTypeFilter... elements)
-<span class="strong">Deprecated.</span>&nbsp;<i>Use WithArrayExactLength instead.</i>
 ### WithArrayExactLength
     public CBORTypeFilter WithArrayExactLength(int arrayLength,
                                   CBORTypeFilter... elements)

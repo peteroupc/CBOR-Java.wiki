@@ -216,8 +216,8 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
 
-* True if this object's value is Integer.MIN_VALUE or greater,
- and Integer.MAX_VALUE or less; otherwise, false.
+* True if this object's value is MinValue or greater, and MaxValue
+ or less; otherwise, false.
 
 ### longValue
     public long longValue()
