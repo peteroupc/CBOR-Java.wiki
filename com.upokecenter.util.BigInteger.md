@@ -39,6 +39,7 @@ An arbitrary-precision integer.
 * `static BigInteger fromSubstring(String str,
              int index,
              int endIndex)`<br>
+  Not documented yet.
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
   Returns the greatest common divisor of two integers.
 * `int getDigitCount()`<br>
@@ -85,6 +86,7 @@ An arbitrary-precision integer.
 * `BigInteger sqrt()`<br>
   Finds the square root of this instance's value, rounded down.
 * `BigInteger[] sqrtWithRemainder()`<br>
+  Not documented yet.
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
@@ -214,7 +216,7 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
 
-* True if this object's value is Integer.MAX_VALUE or greater,
+* True if this object's value is Integer.MIN_VALUE or greater,
  and Integer.MAX_VALUE or less; otherwise, false.
 
 ### longValue
@@ -333,6 +335,21 @@ Not documented yet.
     public static BigInteger fromSubstring(String str,
                        int index,
                        int endIndex)
+Not documented yet.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+* <code>index</code> - A 32-bit signed integer.
+
+* <code>endIndex</code> - A 32-bit signed integer. (2).
+
+
+**Returns:**
+
+* A BigInteger object.
+
 ### getLowestSetBit
     public int getLowestSetBit()
 Not documented yet.
@@ -560,6 +577,12 @@ Finds the square root of this instance's value, rounded down.
 
 ### sqrtWithRemainder
     public BigInteger[] sqrtWithRemainder()
+Not documented yet.
+
+**Returns:**
+
+* A BigInteger[] object.
+
 ### isEven
     public boolean isEven()
 Gets a value indicating whether this value is even.

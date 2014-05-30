@@ -10,6 +10,7 @@ Implemented by classes that validate CBOR objects belonging to a
   Gets a type filter specifying what kinds of CBOR objects are supported
  by this tag.
 * `CBORObject ValidateObject(CBORObject obj)`<br>
+  Not documented yet.
 
 ## Method Details
 
@@ -17,5 +18,11 @@ Implemented by classes that validate CBOR objects belonging to a
     CBORTypeFilter GetTypeFilter()
 Gets a type filter specifying what kinds of CBOR objects are supported
  by this tag.
+
+**Returns:**
+
+* A CBOR type filter.
+
 ### ValidateObject
     CBORObject ValidateObject(CBORObject obj)
+Not documented yet.

@@ -39,10 +39,13 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject False`<br>
   Represents the value false.
 * `static CBORObject NaN`<br>
+  Not documented yet.
 * `static CBORObject NegativeInfinity`<br>
+  Not documented yet.
 * `static CBORObject Null`<br>
   Represents the value null.
 * `static CBORObject PositiveInfinity`<br>
+  Not documented yet.
 * `static CBORObject True`<br>
   Represents the value true.
 * `static CBORObject Undefined`<br>
@@ -64,11 +67,13 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts an object to a CBOR object and adds it to this map.
 * `static <T> void AddConverter(Class<?> type,
             ICBORConverter<T> converter)`<br>
+  Not documented yet.
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
   Finds the sum of two CBOR number objects.
 * `static void AddTagHandler(BigInteger bigintTag,
              ICBORTag handler)`<br>
+  Not documented yet.
 * `BigInteger AsBigInteger()`<br>
   Converts this object to an arbitrary-precision integer.
 * `boolean AsBoolean()`<br>
@@ -123,6 +128,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Generates a CBOR object from an array of CBOR-encoded bytes.
 * `static CBORObject Divide(CBORObject first,
       CBORObject second)`<br>
+  Not documented yet.
 * `byte[] EncodeToBytes()`<br>
   Gets the binary representation of this data item.
 * `boolean equals(CBORObject other)`<br>
@@ -265,6 +271,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
  (JSON) format and UTF-8 encoding.
 * `static CBORObject Remainder(CBORObject first,
          CBORObject second)`<br>
+  Not documented yet.
 * `boolean Remove(CBORObject obj)`<br>
   If this object is an array, removes the first instance of the specified
  item from the array.
@@ -368,18 +375,37 @@ Represents the value null.
 Represents the value undefined.
 ### PositiveInfinity
     public static final CBORObject PositiveInfinity
+Not documented yet.
 ### NegativeInfinity
     public static final CBORObject NegativeInfinity
+Not documented yet.
 ### NaN
     public static final CBORObject NaN
+Not documented yet.
 ## Method Details
 
 ### AddConverter
     public static <T> void AddConverter(Class<?> type,
                     ICBORConverter<T> converter)
+Not documented yet.
+
+**Parameters:**
+
+* <code>type</code> - A Type object.
+
+* <code>converter</code> - An ICBORConverter object.
+
 ### AddTagHandler
     public static void AddTagHandler(BigInteger bigintTag,
                  ICBORTag handler)
+Not documented yet.
+
+**Parameters:**
+
+* <code>bigintTag</code> - A BigInteger object.
+
+* <code>handler</code> - An ICBORTag object.
+
 ### getType
     public CBORType getType()
 Gets the general data type of this CBOR object.
@@ -1833,9 +1859,35 @@ Multiplies two CBOR number objects.
 ### Divide
     public static CBORObject Divide(CBORObject first,
                 CBORObject second)
+Not documented yet.
+
+**Parameters:**
+
+* <code>first</code> - A CBORObject object.
+
+* <code>second</code> - A CBORObject object. (2).
+
+
+**Returns:**
+
+* The quotient of the two objects.
+
 ### Remainder
     public static CBORObject Remainder(CBORObject first,
                    CBORObject second)
+Not documented yet.
+
+**Parameters:**
+
+* <code>first</code> - A CBORObject object.
+
+* <code>second</code> - A CBORObject object. (2).
+
+
+**Returns:**
+
+* The remainder of the two objects.
+
 ### NewArray
     public static CBORObject NewArray()
 Creates a new empty CBOR array.

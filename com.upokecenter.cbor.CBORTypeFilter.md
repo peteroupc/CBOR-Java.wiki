@@ -21,6 +21,7 @@ Specifies what kinds of CBOR objects a tag can be.
 ## Constructors
 
 * `CBORTypeFilter()`<br>
+  Initializes a new instance of the CBORTypeFilter class.
 
 ## Methods
 
@@ -68,9 +69,7 @@ Use WithArrayExactLength instead.
 * `CBORTypeFilter WithNegativeInteger()`<br>
   Not documented yet.
 * `CBORTypeFilter WithTags(BigInteger... tags)`<br>
-  Not documented yet.
 * `CBORTypeFilter WithTags(int... tags)`<br>
-  Not documented yet.
 * `CBORTypeFilter WithTextString()`<br>
   Copies this filter and includes text strings in the new filter.
 * `CBORTypeFilter WithUnsignedInteger()`<br>
@@ -140,7 +139,6 @@ Copies this filter and includes text strings in the new filter.
 
 ### WithTags
     public CBORTypeFilter WithTags(int... tags)
-Not documented yet.
 
 **Parameters:**
 
@@ -153,7 +151,6 @@ Not documented yet.
 
 ### WithTags
     public CBORTypeFilter WithTags(BigInteger... tags)
-Not documented yet.
 
 **Parameters:**
 
@@ -169,18 +166,6 @@ Not documented yet.
 public CBORTypeFilter WithArray(int arrayLength,
                                   CBORTypeFilter... elements)
 <span class="strong">Deprecated.</span>&nbsp;<i>Use WithArrayExactLength instead.</i>
-
-**Parameters:**
-
-* <code>arrayLength</code> - A 32-bit signed integer.
-
-* <code>elements</code> - An array of CBORTypeFilter.
-
-
-**Returns:**
-
-* A CBORTypeFilter object.
-
 ### WithArrayExactLength
     public CBORTypeFilter WithArrayExactLength(int arrayLength,
                                   CBORTypeFilter... elements)
@@ -190,7 +175,7 @@ Not documented yet.
 
 * <code>arrayLength</code> - A 32-bit signed integer.
 
-* <code>elements</code> - An array of CBORTypeFilter.
+* <code>elements</code> - A params object.
 
 
 **Returns:**
@@ -206,7 +191,7 @@ Not documented yet.
 
 * <code>arrayLength</code> - A 32-bit signed integer.
 
-* <code>elements</code> - An array of CBORTypeFilter.
+* <code>elements</code> - A params object.
 
 
 **Returns:**

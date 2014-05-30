@@ -74,9 +74,12 @@ Contains parameters for controlling the precision, rounding, and
 * `boolean ExponentWithinRange(BigInteger exponent)`<br>
   Not documented yet.
 * `static PrecisionContext ForPrecision(int precision)`<br>
+  Not documented yet.
 * `static PrecisionContext ForPrecisionAndRounding(int precision,
                        Rounding rounding)`<br>
+  Not documented yet.
 * `static PrecisionContext ForRounding(Rounding rounding)`<br>
+  Not documented yet.
 * `boolean getClampNormalExponents()`<br>
   Gets a value indicating whether a converted number's Exponent
  property will not be higher than EMax + 1 - Precision.
@@ -546,8 +549,43 @@ Initializes a new PrecisionContext that is a copy of another PrecisionContext.
 
 ### ForPrecision
     public static PrecisionContext ForPrecision(int precision)
+Not documented yet.
+
+**Parameters:**
+
+* <code>precision</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### ForRounding
     public static PrecisionContext ForRounding(Rounding rounding)
+Not documented yet.
+
+**Parameters:**
+
+* <code>rounding</code> - A Rounding object.
+
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### ForPrecisionAndRounding
     public static PrecisionContext ForPrecisionAndRounding(int precision,
                                        Rounding rounding)
+Not documented yet.
+
+**Parameters:**
+
+* <code>precision</code> - A 32-bit signed integer.
+
+* <code>rounding</code> - A Rounding object.
+
+
+**Returns:**
+
+* A PrecisionContext object.
+

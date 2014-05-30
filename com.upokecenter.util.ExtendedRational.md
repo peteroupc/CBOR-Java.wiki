@@ -10,18 +10,23 @@ Arbitrary-precision rational number.
 * `static ExtendedRational NegativeInfinity`<br>
   Negative infinity, less than any other number.
 * `static ExtendedRational NegativeZero`<br>
+  Not documented yet.
 * `static ExtendedRational One`<br>
+  Not documented yet.
 * `static ExtendedRational PositiveInfinity`<br>
   Positive infinity, greater than any other number.
 * `static ExtendedRational SignalingNaN`<br>
   A signaling not-a-number value.
 * `static ExtendedRational Ten`<br>
+  Not documented yet.
 * `static ExtendedRational Zero`<br>
+  Not documented yet.
 
 ## Constructors
 
 * `ExtendedRational(BigInteger numerator,
                 BigInteger denominator)`<br>
+  Initializes a new instance of the ExtendedRational class.
 
 ## Methods
 
@@ -36,21 +41,31 @@ Arbitrary-precision rational number.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
   Compares an ExtendedDecimal object with this instance.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
+  Not documented yet.
 * `static ExtendedRational CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative)`<br>
+  Not documented yet.
 * `ExtendedRational Divide(ExtendedRational otherValue)`<br>
   Divides this instance by the value of an ExtendedRational object.
 * `boolean equals(ExtendedRational other)`<br>
   Not documented yet.
 * `boolean equals(Object obj)`<br>
+  Not documented yet.
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
+  Not documented yet.
 * `static ExtendedRational FromDouble(double flt)`<br>
+  Not documented yet.
 * `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
+  Not documented yet.
 * `static ExtendedRational FromExtendedFloat(ExtendedFloat ef)`<br>
+  Not documented yet.
 * `static ExtendedRational FromInt32(int smallint)`<br>
+  Not documented yet.
 * `static ExtendedRational FromInt64(long longInt)`<br>
+  Not documented yet.
 * `static ExtendedRational FromSingle(float flt)`<br>
+  Not documented yet.
 * `BigInteger getDenominator()`<br>
   Gets a value not documented yet.
 * `BigInteger getNumerator()`<br>
@@ -132,12 +147,16 @@ Positive infinity, greater than any other number.
 Negative infinity, less than any other number.
 ### Zero
     public static final ExtendedRational Zero
+Not documented yet.
 ### NegativeZero
     public static final ExtendedRational NegativeZero
+Not documented yet.
 ### One
     public static final ExtendedRational One
+Not documented yet.
 ### Ten
     public static final ExtendedRational Ten
+Not documented yet.
 ## Method Details
 
 ### getNumerator
@@ -168,10 +187,21 @@ Gets a value not documented yet.
 
 ### equals
     public boolean equals(Object obj)
+Not documented yet.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -203,6 +233,17 @@ Converts this object to a text string.
 
 ### FromBigInteger
     public static ExtendedRational FromBigInteger(BigInteger bigint)
+Not documented yet.
+
+**Parameters:**
+
+* <code>bigint</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal()
 Converts this rational number to a decimal number.
@@ -215,18 +256,88 @@ Converts this rational number to a decimal number.
 
 ### FromSingle
     public static ExtendedRational FromSingle(float flt)
+Not documented yet.
+
+**Parameters:**
+
+* <code>flt</code> - A 32-bit floating-point number.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### FromDouble
     public static ExtendedRational FromDouble(double flt)
+Not documented yet.
+
+**Parameters:**
+
+* <code>flt</code> - A 64-bit floating-point number.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag)
+Not documented yet.
+
+**Parameters:**
+
+* <code>diag</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag,
                          boolean signaling,
                          boolean negative)
+Not documented yet.
+
+**Parameters:**
+
+* <code>diag</code> - A BigInteger object.
+
+* <code>signaling</code> - A Boolean object.
+
+* <code>negative</code> - A Boolean object. (2).
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
+Not documented yet.
+
+**Parameters:**
+
+* <code>ef</code> - An ExtendedFloat object.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### FromExtendedDecimal
     public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
+Not documented yet.
+
+**Parameters:**
+
+* <code>ef</code> - An ExtendedDecimal object.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)
 Converts this rational number to a decimal number and rounds the result
@@ -316,8 +427,30 @@ Converts this value to an arbitrary-precision integer. Any fractional
 
 ### FromInt32
     public static ExtendedRational FromInt32(int smallint)
+Not documented yet.
+
+**Parameters:**
+
+* <code>smallint</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### FromInt64
     public static ExtendedRational FromInt64(long longInt)
+Not documented yet.
+
+**Parameters:**
+
+* <code>longInt</code> - A 64-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
 ### ToDouble
     public double ToDouble()
 Converts this value to a 64-bit floating-point number. The half-even

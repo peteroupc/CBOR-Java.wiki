@@ -52,6 +52,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal NegativeInfinity`<br>
   Negative infinity, less than any other number.
 * `static ExtendedDecimal NegativeZero`<br>
+  Not documented yet.
 * `static ExtendedDecimal One`<br>
   Represents the number 1.
 * `static ExtendedDecimal PositiveInfinity`<br>
@@ -95,10 +96,12 @@ Represents an arbitrary-precision decimal floating-point number.
       int exponentSmall)`<br>
   Creates a decimal number with the value exponent*10^mantissa.
 * `static ExtendedDecimal CreateNaN(BigInteger diag)`<br>
+  Not documented yet.
 * `static ExtendedDecimal CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
+  Not documented yet.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
   Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -168,6 +171,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
+  Not documented yet.
 * `static ExtendedDecimal FromString(String str,
           PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
@@ -390,6 +394,7 @@ Represents the number 1.
 Represents the number 0.
 ### NegativeZero
     public static final ExtendedDecimal NegativeZero
+Not documented yet.
 ### Ten
     public static final ExtendedDecimal Ten
 Represents the number 10.
@@ -514,11 +519,39 @@ Creates a decimal number with the value exponent*10^mantissa.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag)
+Not documented yet.
+
+**Parameters:**
+
+* <code>diag</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag,
                         boolean signaling,
                         boolean negative,
                         PrecisionContext ctx)
+Not documented yet.
+
+**Parameters:**
+
+* <code>diag</code> - A BigInteger object.
+
+* <code>signaling</code> - A Boolean object.
+
+* <code>negative</code> - A Boolean object. (2).
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### Create
     public static ExtendedDecimal Create(BigInteger mantissa,
                      BigInteger exponent)
@@ -537,6 +570,17 @@ Creates a decimal number with the value exponent*10^mantissa.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
+Not documented yet.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
 ### FromString
     public static ExtendedDecimal FromString(String str,
                          PrecisionContext ctx)

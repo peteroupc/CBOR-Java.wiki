@@ -32,6 +32,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat NegativeInfinity`<br>
   Negative infinity, less than any other number.
 * `static ExtendedFloat NegativeZero`<br>
+  Not documented yet.
 * `static ExtendedFloat One`<br>
   Represents the number 1.
 * `static ExtendedFloat PositiveInfinity`<br>
@@ -73,10 +74,12 @@ Represents an arbitrary-precision binary floating-point number.
       int exponentSmall)`<br>
   Creates a number with the value exponent*2^mantissa.
 * `static ExtendedFloat CreateNaN(BigInteger diag)`<br>
+  Not documented yet.
 * `static ExtendedFloat CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
+  Not documented yet.
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
   Divides this object by another binary float and returns the result.
 * `ExtendedFloat Divide(ExtendedFloat divisor,
@@ -132,14 +135,17 @@ Represents an arbitrary-precision binary floating-point number.
   Finds e (the base of natural logarithms) raised to the power of this
  object's value.
 * `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
+  Not documented yet.
 * `static ExtendedFloat FromDouble(double dbl)`<br>
   Creates a binary float from a 64-bit floating-point number.
 * `static ExtendedFloat FromInt32(int valueSmaller)`<br>
   Creates a binary float from a 32-bit signed integer.
 * `static ExtendedFloat FromInt64(long valueSmall)`<br>
+  Not documented yet.
 * `static ExtendedFloat FromSingle(float flt)`<br>
   Creates a binary float from a 32-bit floating-point number.
 * `static ExtendedFloat FromString(String str)`<br>
+  Not documented yet.
 * `static ExtendedFloat FromString(String str,
           PrecisionContext ctx)`<br>
   Creates a binary float from a string that represents a number.
@@ -348,6 +354,7 @@ Represents the number 1.
 Represents the number 0.
 ### NegativeZero
     public static final ExtendedFloat NegativeZero
+Not documented yet.
 ### Ten
     public static final ExtendedFloat Ten
 Represents the number 10.
@@ -456,11 +463,39 @@ Calculates this object's hash code.
 
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag)
+Not documented yet.
+
+**Parameters:**
+
+* <code>diag</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag,
                       boolean signaling,
                       boolean negative,
                       PrecisionContext ctx)
+Not documented yet.
+
+**Parameters:**
+
+* <code>diag</code> - A BigInteger object.
+
+* <code>signaling</code> - A Boolean object.
+
+* <code>negative</code> - A Boolean object. (2).
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
 ### Create
     public static ExtendedFloat Create(int mantissaSmall,
                    int exponentSmall)
@@ -526,6 +561,17 @@ Creates a binary float from a string that represents a number. Note
 
 ### FromString
     public static ExtendedFloat FromString(String str)
+Not documented yet.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
 ### ToBigInteger
     public BigInteger ToBigInteger()
 Converts this value to an arbitrary-precision integer. Any fractional
@@ -590,8 +636,30 @@ Creates a binary float from a 32-bit floating-point number. This
 
 ### FromBigInteger
     public static ExtendedFloat FromBigInteger(BigInteger bigint)
+Not documented yet.
+
+**Parameters:**
+
+* <code>bigint</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
 ### FromInt64
     public static ExtendedFloat FromInt64(long valueSmall)
+Not documented yet.
+
+**Parameters:**
+
+* <code>valueSmall</code> - A 64-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
 ### FromInt32
     public static ExtendedFloat FromInt32(int valueSmaller)
 Creates a binary float from a 32-bit signed integer.

@@ -64,6 +64,7 @@ Contains methods useful for reading and writing strings. It is designed
          int length,
          OutputStream stream,
          boolean replace)`<br>
+  Writes a portion of a string in UTF-8 encoding to a data stream.
 * `static int WriteUtf8(String str,
          int offset,
          int length,
@@ -344,7 +345,7 @@ Compares two strings in Unicode code point order. Unpaired surrogates
  Both strings are equal or null. Less than 0: a is null and b isn't; or
  the first code point that's different is less in A than in B; or b starts
  with a and is longer than a. Greater than 0: b is null and a isn't; or the
- first code point that' s different is greater in A than in B; or a starts
+ first code point that's different is greater in A than in B; or a starts
  with b and is longer than b.
 
 ### WriteUtf8
@@ -354,10 +355,41 @@ Compares two strings in Unicode code point order. Unpaired surrogates
             OutputStream stream,
             boolean replace)
                      throws IOException
+Writes a portion of a string in UTF-8 encoding to a data stream.
+
+**Parameters:**
+
+* <code>str</code> - A string to write.
+
+* <code>offset</code> - The zero-based index where the string portion to write
+ begins.
+
+* <code>length</code> - The length of the string portion to write.
+
+* <code>stream</code> - A writable data stream.
+
+* <code>replace</code> - If true, replaces unpaired surrogate code points
+ with the replacement character (U + FFFD). If false, stops processing
+ when an unpaired surrogate code point is seen.
+
+
+**Returns:**
+
+* 0 if the entire string portion was written; or -1 if the string
+ portion contains an unpaired surrogate code point and <code>replace</code>
+ is false.
+
 
 **Throws:**
 
-* <code>IOException</code>
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null or <code>stream</code> is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>offset</code>
+ is less than 0, <code>length</code> is less than 0, or <code>offset</code> plus
+ <code>length</code> is greater than the string's length.
+
+* <code>IOException</code> - An I/O error occurred.
 
 ### WriteUtf8
     public static int WriteUtf8(String str,
