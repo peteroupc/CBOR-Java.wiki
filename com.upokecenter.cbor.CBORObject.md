@@ -389,6 +389,11 @@ Not documented yet.
                     ICBORConverter<T> converter)
 Not documented yet.
 
+**Type Parameters:**
+
+* <code>T</code> - Must be the same as the "type" parameter.
+
+
 **Parameters:**
 
 * <code>type</code> - A Type object.

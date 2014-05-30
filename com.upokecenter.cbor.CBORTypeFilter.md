@@ -64,7 +64,9 @@ Specifies what kinds of CBOR objects a tag can be.
 * `CBORTypeFilter WithNegativeInteger()`<br>
   Not documented yet.
 * `CBORTypeFilter WithTags(BigInteger... tags)`<br>
+  Not documented yet.
 * `CBORTypeFilter WithTags(int... tags)`<br>
+  Not documented yet.
 * `CBORTypeFilter WithTextString()`<br>
   Copies this filter and includes text strings in the new filter.
 * `CBORTypeFilter WithUnsignedInteger()`<br>
@@ -134,6 +136,7 @@ Copies this filter and includes text strings in the new filter.
 
 ### WithTags
     public CBORTypeFilter WithTags(int... tags)
+Not documented yet.
 
 **Parameters:**
 
@@ -146,6 +149,7 @@ Copies this filter and includes text strings in the new filter.
 
 ### WithTags
     public CBORTypeFilter WithTags(BigInteger... tags)
+Not documented yet.
 
 **Parameters:**
 
@@ -165,12 +169,26 @@ Not documented yet.
 
 * <code>arrayLength</code> - A 32-bit signed integer.
 
-* <code>elements</code> - A params object.
+* <code>elements</code> - An array containing the allowed types for each element
+ in the array. There must be at least as many elements here as given in
+ the arrayLength parameter.
 
 
 **Returns:**
 
 * A CBORTypeFilter object.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter arrayLength is
+ less than 0.
+
+* <code>NullPointerException</code> - The parameter elements
+ is null.
+
+* <code>IllegalArgumentException</code> - The parameter elements has fewer
+ elements than specified in arrayLength.
 
 ### WithArrayMinLength
     public CBORTypeFilter WithArrayMinLength(int arrayLength,
