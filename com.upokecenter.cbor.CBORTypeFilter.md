@@ -6,11 +6,17 @@ Specifies what kinds of CBOR objects a tag can be.
 ## Fields
 
 * `static CBORTypeFilter Any`<br>
+  A filter that allows any CBOR object.
 * `static CBORTypeFilter ByteString`<br>
+  A filter that allows byte strings.
 * `static CBORTypeFilter NegativeInteger`<br>
+  A filter that allows negative integers.
 * `static CBORTypeFilter None`<br>
+  A filter that allows no CBOR types.
 * `static CBORTypeFilter TextString`<br>
+  A filter that allows text strings.
 * `static CBORTypeFilter UnsignedInteger`<br>
+  A filter that allows unsigned integers.
 
 ## Constructors
 
@@ -74,16 +80,22 @@ Use WithArrayExactLength instead.
 
 ### None
     public static final CBORTypeFilter None
+A filter that allows no CBOR types.
 ### UnsignedInteger
     public static final CBORTypeFilter UnsignedInteger
+A filter that allows unsigned integers.
 ### NegativeInteger
     public static final CBORTypeFilter NegativeInteger
+A filter that allows negative integers.
 ### Any
     public static final CBORTypeFilter Any
+A filter that allows any CBOR object.
 ### ByteString
     public static final CBORTypeFilter ByteString
+A filter that allows byte strings.
 ### TextString
     public static final CBORTypeFilter TextString
+A filter that allows text strings.
 ## Method Details
 
 ### WithUnsignedInteger

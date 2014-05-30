@@ -217,7 +217,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `boolean HasTag(BigInteger bigTagValue)`<br>
   Returns whether this object has a tag of the given number.
 * `boolean HasTag(int tagValue)`<br>
-  Not documented yet.
+  Returns whether this object has a tag of the given number.
 * `boolean isFalse()`<br>
   Gets a value indicating whether this value is a CBOR false value.
 * `boolean isFinite()`<br>
@@ -394,7 +394,7 @@ Gets a value indicating whether this value is a CBOR true value.
 
 **Returns:**
 
-* True if this value is a CBOR true value; otherwise, false..
+* True if this value is a CBOR true value; otherwise, false.
 
 ### isFalse
     public boolean isFalse()
@@ -402,7 +402,7 @@ Gets a value indicating whether this value is a CBOR false value.
 
 **Returns:**
 
-* True if this value is a CBOR false value; otherwise, false..
+* True if this value is a CBOR false value; otherwise, false.
 
 ### isNull
     public boolean isNull()
@@ -410,7 +410,7 @@ Gets a value indicating whether this value is a CBOR null value.
 
 **Returns:**
 
-* True if this value is a CBOR null value; otherwise, false..
+* True if this value is a CBOR null value; otherwise, false.
 
 ### isUndefined
     public boolean isUndefined()
@@ -418,7 +418,7 @@ Gets a value indicating whether this value is a CBOR undefined value.
 
 **Returns:**
 
-* True if this value is a CBOR undefined value; otherwise, false..
+* True if this value is a CBOR undefined value; otherwise, false.
 
 ### isZero
     public boolean isZero()
@@ -427,7 +427,7 @@ Gets a value indicating whether this object's value equals
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false..
+* True if this object's value equals 0; otherwise, false.
 
 ### Negate
     public CBORObject Negate()
@@ -498,7 +498,7 @@ Gets a value indicating whether this CBOR object represents a finite
 **Returns:**
 
 * True if this CBOR object represents a finite number; otherwise,
- false..
+ false.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -671,7 +671,7 @@ Gets a value indicating whether this data item has at least one tag.
 
 **Returns:**
 
-* True if this data item has at least one tag; otherwise, false..
+* True if this data item has at least one tag; otherwise, false.
 
 ### GetByteString
     public byte[] GetByteString()
@@ -691,16 +691,22 @@ Gets the byte array used in this object, if this object is a byte string,
 
 ### HasTag
     public boolean HasTag(int tagValue)
-Not documented yet.
+Returns whether this object has a tag of the given number.
 
 **Parameters:**
 
-* <code>tagValue</code> - A 32-bit signed integer.
+* <code>tagValue</code> - The tag value to search for.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if this object has a tag of the given number; otherwise,
+ false.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - TagValue is less than 0.
 
 ### HasTag
     public boolean HasTag(BigInteger bigTagValue)
@@ -715,6 +721,13 @@ Returns whether this object has a tag of the given number.
 
 * True if this object has a tag of the given number; otherwise,
  false.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - BigTagValue is null.
+
+* <code>IllegalArgumentException</code> - BigTagValue is less than 0.
 
 ### GetTags
     public BigInteger[] GetTags()
@@ -1213,9 +1226,10 @@ Returns whether this object's value can be converted to a 32-bit floating
 
 **Returns:**
 
-* A Boolean value. Returns true if this is a not-a-number value,
- even if the value's diagnostic information can't fit in a 32-bit floating
- point number.
+* Whether this object's value can be converted to a 32-bit floating
+ point number without loss of its numerical value. Returns true if
+ this is a not-a-number value, even if the value's diagnostic information
+ can't fit in a 32-bit floating point number.
 
 ### CanFitInDouble
     public boolean CanFitInDouble()
@@ -1224,9 +1238,10 @@ Returns whether this object's value can be converted to a 64-bit floating
 
 **Returns:**
 
-* A Boolean value. Returns true if this is a not-a-number value,
- even if the value's diagnostic information can't fit in a 64-bit floating
- point number.
+* Whether this object's value can be converted to a 64-bit floating
+ point number without loss of its numerical value. Returns true if
+ this is a not-a-number value, even if the value's diagnostic information
+ can't fit in a 64-bit floating point number.
 
 ### CanFitInInt32
     public boolean CanFitInInt32()
@@ -1277,7 +1292,7 @@ Gets a value indicating whether this object represents an integral
 **Returns:**
 
 * True if this object represents an integral number, that is,
- a number without a fractional part; otherwise, false..
+ a number without a fractional part; otherwise, false.
 
 ### AsInt32
     public int AsInt32()

@@ -704,7 +704,7 @@ Gets a value indicating whether this object is finite (not infinity
 **Returns:**
 
 * True if this object is finite (not infinity or NaN); otherwise,
- false..
+ false.
 
 ### isNegative
     public boolean isNegative()
@@ -714,7 +714,7 @@ Gets a value indicating whether this object is negative, including
 **Returns:**
 
 * True if this object is negative, including negative zero;
- otherwise, false..
+ otherwise, false.
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -751,7 +751,7 @@ Gets a value indicating whether this object's value equals
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false..
+* True if this object's value equals 0; otherwise, false.
 
 ### Abs
     public ExtendedFloat Abs()

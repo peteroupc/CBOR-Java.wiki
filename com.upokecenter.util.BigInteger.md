@@ -547,7 +547,7 @@ Gets a value indicating whether this value is 0.
 
 **Returns:**
 
-* True if this value is 0; otherwise, false..
+* True if this value is 0; otherwise, false.
 
 ### sqrt
     public BigInteger sqrt()
@@ -566,5 +566,5 @@ Gets a value indicating whether this value is even.
 
 **Returns:**
 
-* True if this value is even; otherwise, false..
+* True if this value is even; otherwise, false.
 
