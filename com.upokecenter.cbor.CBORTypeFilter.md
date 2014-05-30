@@ -40,7 +40,8 @@ Specifies what kinds of CBOR objects a tag can be.
 * `boolean MajorTypeMatches(int type)`<br>
   Not documented yet.
 * `boolean NonFPSimpleValueAllowed()`<br>
-  Not documented yet.
+  Returns whether this filter allows simple values that are not floating-point
+ numbers.
 * `boolean TagAllowed(BigInteger bigTag)`<br>
   Not documented yet.
 * `boolean TagAllowed(int tag)`<br>
@@ -64,7 +65,7 @@ Specifies what kinds of CBOR objects a tag can be.
 * `CBORTypeFilter WithMap()`<br>
   Copies this filter and includes maps in the new filter.
 * `CBORTypeFilter WithNegativeInteger()`<br>
-  Not documented yet.
+  Copies this filter and includes negative integers in the new filter.
 * `CBORTypeFilter WithTags(BigInteger... tags)`<br>
   Not documented yet.
 * `CBORTypeFilter WithTags(int... tags)`<br>
@@ -72,7 +73,7 @@ Specifies what kinds of CBOR objects a tag can be.
 * `CBORTypeFilter WithTextString()`<br>
   Copies this filter and includes text strings in the new filter.
 * `CBORTypeFilter WithUnsignedInteger()`<br>
-  Not documented yet.
+  Copies this filter and includes unsigned integers in the new filter.
 
 ## Field Details
 
@@ -98,7 +99,7 @@ A filter that allows text strings.
 
 ### WithUnsignedInteger
     public CBORTypeFilter WithUnsignedInteger()
-Not documented yet.
+Copies this filter and includes unsigned integers in the new filter.
 
 **Returns:**
 
@@ -106,7 +107,7 @@ Not documented yet.
 
 ### WithNegativeInteger
     public CBORTypeFilter WithNegativeInteger()
-Not documented yet.
+Copies this filter and includes negative integers in the new filter.
 
 **Returns:**
 
@@ -372,9 +373,11 @@ Not documented yet.
 
 ### NonFPSimpleValueAllowed
     public boolean NonFPSimpleValueAllowed()
-Not documented yet.
+Returns whether this filter allows simple values that are not floating-point
+ numbers.
 
 **Returns:**
 
-* A Boolean object.
+* True if this filter allows simple values that are not floating-point
+ numbers; otherwise, false.
 

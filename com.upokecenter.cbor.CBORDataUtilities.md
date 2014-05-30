@@ -10,10 +10,16 @@ Contains methods useful for reading and writing data, with a focus
   Parses a number whose format follows the JSON specification.
 * `static CBORObject ParseJSONNumber(String str,
                boolean integersOnly,
-               boolean positiveOnly,
-               boolean failOnExponentOverflow)`<br>
+               boolean positiveOnly)`<br>
   Parses a number whose format follows the JSON specification (RFC
  7159).
+* `static CBORObject ParseJSONNumber(String str,
+               boolean integersOnly,
+               boolean positiveOnly,
+               boolean failOnExponentOverflow)`<br>
+  Deprecated. 
+Use the three-argument version instead; the 'failOnExponentOverflow' parameter now has no effect.
+ Use the three-argument version instead; the 'failOnExponentOverflow' parameter now has no effect.
 
 ## Method Details
 
@@ -29,16 +35,13 @@ Parses a number whose format follows the JSON specification. See
 
 **Returns:**
 
-* A CBOR object that represents the parsed number. This function
- will return a CBOR object representing positive or negative infinity
- if the exponent is greater than 2^64-1 (unless the value is 0), and
- will return zero if the exponent is less than -(2^64).
+* A CBOR object that represents the parsed number. Returns
+ null if the parsing fails.
 
 ### ParseJSONNumber
     public static CBORObject ParseJSONNumber(String str,
                          boolean integersOnly,
-                         boolean positiveOnly,
-                         boolean failOnExponentOverflow)
+                         boolean positiveOnly)
 Parses a number whose format follows the JSON specification (RFC
  7159). Roughly speaking, a valid number consists of an optional minus
  sign, one or more digits (starting with 1 to 9 unless the only digit
@@ -55,12 +58,31 @@ Parses a number whose format follows the JSON specification (RFC
 * <code>positiveOnly</code> - If true, only positive numbers are allowed (the
  leading minus is disallowed).
 
-* <code>failOnExponentOverflow</code> - If true, this function will return
- null if the exponent is less than -(2^64) or greater than 2^64-1 (unless
- the value is 0). If false, this function will return a CBOR object representing
- positive or negative infinity if the exponent is greater than 2^64-1
- (unless the value is 0), and will return zero if the exponent is less
- than -(2^64).
+
+**Returns:**
+
+* A CBOR object that represents the parsed number. Returns
+ null if the parsing fails.
+
+### ParseJSONNumber
+    @Deprecated
+public static CBORObject ParseJSONNumber(String str,
+                                    boolean integersOnly,
+                                    boolean positiveOnly,
+                                    boolean failOnExponentOverflow)
+<span class="strong">Deprecated.</span>&nbsp;<i>Use the three-argument version instead; the 'failOnExponentOverflow' parameter now has no effect.</i>
+
+**Parameters:**
+
+* <code>str</code> - A string to parse.
+
+* <code>integersOnly</code> - If true, no decimal points or exponents are allowed
+ in the string.
+
+* <code>positiveOnly</code> - If true, only positive numbers are allowed (the
+ leading minus is disallowed).
+
+* <code>failOnExponentOverflow</code> - Has no effect.
 
 
 **Returns:**

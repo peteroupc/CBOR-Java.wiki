@@ -15,7 +15,7 @@ An arbitrary-precision integer.
 ## Methods
 
 * `BigInteger abs()`<br>
-  Not documented yet.
+  Returns the absolute value of this object's value.
 * `BigInteger add(BigInteger bigintAugend)`<br>
   Adds this object and another object.
 * `int bitLength()`<br>
@@ -35,7 +35,7 @@ An arbitrary-precision integer.
              boolean littleEndian)`<br>
   Initializes a BigInteger object from an array of bytes.
 * `static BigInteger fromString(String str)`<br>
-  Not documented yet.
+  Converts a string to an arbitrary-precision integer.
 * `static BigInteger fromSubstring(String str,
              int index,
              int endIndex)`<br>
@@ -82,15 +82,16 @@ An arbitrary-precision integer.
 * `BigInteger shiftRight(int numberBits)`<br>
   Returns a big integer with the bits shifted to the right.
 * `int signum()`<br>
-  Gets a value not documented yet.
+  Gets the sign of this object's value.
 * `BigInteger sqrt()`<br>
   Finds the square root of this instance's value, rounded down.
 * `BigInteger[] sqrtWithRemainder()`<br>
-  Not documented yet.
+  Calculates the square root and the remainder.
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
-  Not documented yet.
+  Returns whether a bit is set in the two's-complement representation
+ of this object's value.
 * `byte[] toByteArray(boolean littleEndian)`<br>
   Returns a byte array of this object's value.
 * `String toString()`<br>
@@ -129,16 +130,18 @@ Initializes a BigInteger object from an array of bytes.
 
 ### testBit
     public boolean testBit(int index)
-Not documented yet.
+Returns whether a bit is set in the two's-complement representation
+ of this object's value.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit unsigned integer.
+* <code>index</code> - Zero based index of the bit to test. 0 means the least significant
+ bit.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if the specified bit is set; otherwise, false.
 
 ### toByteArray
     public byte[] toByteArray(boolean littleEndian)
@@ -269,11 +272,11 @@ Not documented yet.
 
 ### abs
     public BigInteger abs()
-Not documented yet.
+Returns the absolute value of this object's value.
 
 **Returns:**
 
-* A BigInteger object.
+* This object's value with the sign removed.
 
 ### getUnsignedBitLength
     public int getUnsignedBitLength()
@@ -320,16 +323,17 @@ Converts this object to a text string.
 
 ### fromString
     public static BigInteger fromString(String str)
-Not documented yet.
+Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string containing only digits, except that it may start
+ with a minus sign.
 
 
 **Returns:**
 
-* A BigInteger object.
+* A BigInteger object with the same value as given in the string.
 
 ### fromSubstring
     public static BigInteger fromSubstring(String str,
@@ -552,11 +556,12 @@ Compares a BigInteger object with this instance.
 
 ### signum
     public int signum()
-Gets a value not documented yet.
+Gets the sign of this object's value.
 
 **Returns:**
 
-* A value not documented yet.
+* 0 if this value is zero; -1 if this value is negative, or 1 if
+ this value is positive.
 
 ### isZero
     public boolean isZero()
@@ -577,11 +582,14 @@ Finds the square root of this instance's value, rounded down.
 
 ### sqrtWithRemainder
     public BigInteger[] sqrtWithRemainder()
-Not documented yet.
+Calculates the square root and the remainder.
 
 **Returns:**
 
-* A BigInteger[] object.
+* An array of two big integers: the first integer is the square
+ root, and the second is the difference between this value and the last
+ square of the first integer, before this value. Returns two zeros
+ if this value is 0 or less, or two ones if this value equals 1.
 
 ### isEven
     public boolean isEven()

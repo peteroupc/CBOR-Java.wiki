@@ -39,13 +39,13 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static CBORObject False`<br>
   Represents the value false.
 * `static CBORObject NaN`<br>
-  Not documented yet.
+  A not-a-number value.
 * `static CBORObject NegativeInfinity`<br>
-  Not documented yet.
+  The value negative infinity.
 * `static CBORObject Null`<br>
   Represents the value null.
 * `static CBORObject PositiveInfinity`<br>
-  Not documented yet.
+  The value positive infinity.
 * `static CBORObject True`<br>
   Represents the value true.
 * `static CBORObject Undefined`<br>
@@ -376,13 +376,13 @@ Represents the value null.
 Represents the value undefined.
 ### PositiveInfinity
     public static final CBORObject PositiveInfinity
-Not documented yet.
+The value positive infinity.
 ### NegativeInfinity
     public static final CBORObject NegativeInfinity
-Not documented yet.
+The value negative infinity.
 ### NaN
     public static final CBORObject NaN
-Not documented yet.
+A not-a-number value.
 ## Method Details
 
 ### AddConverter
@@ -1425,9 +1425,6 @@ Writes a binary floating-point number in CBOR format to a data stream
 * <code>NullPointerException</code> - The parameter <code>stream</code>
  is null.
 
-* <code>IllegalArgumentException</code> - The value's exponent is less
- than -(2^64) or greater than (2^64-1).
-
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
@@ -1478,9 +1475,6 @@ Writes a decimal floating-point number in CBOR format to a data stream,
  is null.
 
 * <code>IOException</code> - An I/O error occurred.
-
-* <code>IllegalArgumentException</code> - The value's exponent is less
- than -(2^64) or greater than (2^64-1).
 
 ### Write
     public static void Write(BigInteger bigint,
@@ -1984,12 +1978,6 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
 
 * A CBOR number object.
 
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The value's exponent is less
- than -(2^64) or greater than (2^64-1).
-
 ### FromObject
     public static CBORObject FromObject(ExtendedRational bigValue)
 Generates a CBOR object from a rational number.
@@ -2015,12 +2003,6 @@ Generates a CBOR object from a decimal number.
 **Returns:**
 
 * A CBOR number object.
-
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The value's exponent is less
- than -(2^64) or greater than (2^64-1).
 
 ### FromObject
     public static CBORObject FromObject(String strValue)

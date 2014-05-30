@@ -164,7 +164,7 @@ Represents an arbitrary-precision binary floating-point number.
   Gets a value indicating whether this object is positive or negative
  infinity.
 * `boolean IsNaN()`<br>
-  Not documented yet.
+  Returns whether this object is a not-a-number value.
 * `boolean isNegative()`<br>
   Gets a value indicating whether this object is negative, including
  negative zero.
@@ -748,11 +748,11 @@ Returns whether this object is positive infinity.
 
 ### IsNaN
     public boolean IsNaN()
-Not documented yet.
+Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is a not-a-number value; otherwise, false.
 
 ### IsInfinity
     public boolean IsInfinity()

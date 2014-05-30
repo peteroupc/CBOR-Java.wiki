@@ -52,7 +52,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal NegativeInfinity`<br>
   Negative infinity, less than any other number.
 * `static ExtendedDecimal NegativeZero`<br>
-  Not documented yet.
+  Represents the number negative zero.
 * `static ExtendedDecimal One`<br>
   Represents the number 1.
 * `static ExtendedDecimal PositiveInfinity`<br>
@@ -394,7 +394,7 @@ Represents the number 1.
 Represents the number 0.
 ### NegativeZero
     public static final ExtendedDecimal NegativeZero
-Not documented yet.
+Represents the number negative zero.
 ### Ten
     public static final ExtendedDecimal Ten
 Represents the number 10.
