@@ -2,7 +2,7 @@
 
     public class CBORTypeFilter extends Object
 
-Description of CBORTypeFilter.
+Specifies what kinds of CBOR objects a tag can be.
 ## Fields
 
 * `static CBORTypeFilter Any`<br>
@@ -54,11 +54,11 @@ Use WithArrayExactLength instead.
                   CBORTypeFilter... elements)`<br>
   Not documented yet.
 * `CBORTypeFilter WithByteString()`<br>
-  Not documented yet.
+  Copies this filter and includes byte strings in the new filter.
 * `CBORTypeFilter WithFloatingPoint()`<br>
   Not documented yet.
 * `CBORTypeFilter WithMap()`<br>
-  Not documented yet.
+  Copies this filter and includes maps in the new filter.
 * `CBORTypeFilter WithNegativeInteger()`<br>
   Not documented yet.
 * `CBORTypeFilter WithTags(BigInteger... tags)`<br>
@@ -66,7 +66,7 @@ Use WithArrayExactLength instead.
 * `CBORTypeFilter WithTags(int... tags)`<br>
   Not documented yet.
 * `CBORTypeFilter WithTextString()`<br>
-  Not documented yet.
+  Copies this filter and includes text strings in the new filter.
 * `CBORTypeFilter WithUnsignedInteger()`<br>
   Not documented yet.
 
@@ -104,7 +104,7 @@ Not documented yet.
 
 ### WithByteString
     public CBORTypeFilter WithByteString()
-Not documented yet.
+Copies this filter and includes byte strings in the new filter.
 
 **Returns:**
 
@@ -112,7 +112,7 @@ Not documented yet.
 
 ### WithMap
     public CBORTypeFilter WithMap()
-Not documented yet.
+Copies this filter and includes maps in the new filter.
 
 **Returns:**
 
@@ -120,7 +120,7 @@ Not documented yet.
 
 ### WithTextString
     public CBORTypeFilter WithTextString()
-Not documented yet.
+Copies this filter and includes text strings in the new filter.
 
 **Returns:**
 

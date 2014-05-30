@@ -258,7 +258,8 @@ Gets a value indicating whether this context defines a minimum and
 
 **Returns:**
 
-* Whether this context defines a minimum and maximum exponent.
+* True if this context defines a minimum and maximum exponent;
+ otherwise, false..
 
 ### getHasMaxPrecision
     public boolean getHasMaxPrecision()
@@ -266,7 +267,8 @@ Gets a value indicating whether this context defines a maximum precision.
 
 **Returns:**
 
-* Whether this context defines a maximum precision.
+* True if this context defines a maximum precision; otherwise,
+ false..
 
 ### getEMin
     public BigInteger getEMin()
@@ -324,7 +326,8 @@ Gets a value indicating whether this context has a mutable Flags field.
 
 **Returns:**
 
-* Whether this context has a mutable Flags field.
+* True if this context has a mutable Flags field; otherwise,
+ false..
 
 ### getFlags
     public int getFlags()
@@ -476,7 +479,7 @@ Gets a value indicating whether to use a "simplified" arithmetic.
 
 **Returns:**
 
-* Whether to use a "simplified" arithmetic.
+* True if to use a "simplified" arithmetic; otherwise, false..
 
 ### WithSimplified
     public PrecisionContext WithSimplified(boolean simplified)

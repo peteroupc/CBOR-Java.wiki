@@ -22,7 +22,7 @@ An arbitrary-precision integer.
   Finds the minimum number of bits needed to represent this object's
  value, except for its sign.
 * `boolean canFitInInt()`<br>
-  Not documented yet.
+  Returns whether this object's value can fit in a 32-bit signed integer.
 * `int compareTo(BigInteger other)`<br>
   Compares a BigInteger object with this instance.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
@@ -51,13 +51,13 @@ An arbitrary-precision integer.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `int intValue()`<br>
-  Not documented yet.
+  Converts this object's value to a 32-bit signed integer.
 * `boolean isEven()`<br>
   Gets a value indicating whether this value is even.
 * `boolean isZero()`<br>
   Gets a value indicating whether this value is 0.
 * `long longValue()`<br>
-  Not documented yet.
+  Converts this object's value to a 64-bit signed integer.
 * `BigInteger mod(BigInteger divisor)`<br>
   Finds the modulus remainder that results when this instance is divided
  by the value of a BigInteger object.
@@ -79,7 +79,7 @@ An arbitrary-precision integer.
 * `BigInteger shiftLeft(int numberBits)`<br>
   Shifts this object's value by a number of bits.
 * `BigInteger shiftRight(int numberBits)`<br>
-  Not documented yet.
+  Returns a big integer with the bits shifted to the right.
 * `int signum()`<br>
   Gets a value not documented yet.
 * `BigInteger sqrt()`<br>
@@ -94,7 +94,7 @@ An arbitrary-precision integer.
 * `String toString()`<br>
   Converts this object to a text string.
 * `static BigInteger valueOf(long longerValue)`<br>
-  Not documented yet.
+  Converts a 64-bit signed integer to a big integer.
 
 ## Field Details
 
@@ -170,11 +170,11 @@ Shifts this object's value by a number of bits. A value of 1 doubles
 
 ### shiftRight
     public BigInteger shiftRight(int numberBits)
-Not documented yet.
+Returns a big integer with the bits shifted to the right.
 
 **Parameters:**
 
-* <code>numberBits</code> - A 32-bit signed integer.
+* <code>numberBits</code> - Number of bits to shift right.
 
 
 **Returns:**
@@ -183,7 +183,7 @@ Not documented yet.
 
 ### valueOf
     public static BigInteger valueOf(long longerValue)
-Not documented yet.
+Converts a 64-bit signed integer to a big integer.
 
 **Parameters:**
 
@@ -192,31 +192,44 @@ Not documented yet.
 
 **Returns:**
 
-* A BigInteger object.
+* A BigInteger object with the same value as the 64-bit number.
 
 ### intValue
     public int intValue()
-Not documented yet.
+Converts this object's value to a 32-bit signed integer.
 
 **Returns:**
 
 * A 32-bit signed integer.
 
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 32-bit signed integer.
+
 ### canFitInInt
     public boolean canFitInInt()
-Not documented yet.
+Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's value is Integer.MAX_VALUE or greater,
+ and Integer.MAX_VALUE or less; otherwise, false.
 
 ### longValue
     public long longValue()
-Not documented yet.
+Converts this object's value to a 64-bit signed integer.
 
 **Returns:**
 
 * A 64-bit signed integer.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 64-bit signed integer.
 
 ### PowBigIntVar
     public BigInteger PowBigIntVar(BigInteger power)
@@ -374,7 +387,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if the objects are equal; false otherwise.
+* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -534,7 +547,7 @@ Gets a value indicating whether this value is 0.
 
 **Returns:**
 
-* Whether this value is 0.
+* True if this value is 0; otherwise, false..
 
 ### sqrt
     public BigInteger sqrt()
@@ -553,5 +566,5 @@ Gets a value indicating whether this value is even.
 
 **Returns:**
 
-* Whether this value is even.
+* True if this value is even; otherwise, false..
 

@@ -51,7 +51,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 ## Methods
 
 * `CBORObject Abs()`<br>
-  Not documented yet.
+  Gets this object's absolute value.
 * `CBORObject Add(CBORObject obj)`<br>
   Adds a new object to the end of this array.
 * `CBORObject Add(CBORObject key,
@@ -215,7 +215,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `int hashCode()`<br>
   Calculates the hash code of this object.
 * `boolean HasTag(BigInteger bigTagValue)`<br>
-  Not documented yet.
+  Returns whether this object has a tag of the given number.
 * `boolean HasTag(int tagValue)`<br>
   Not documented yet.
 * `boolean isFalse()`<br>
@@ -394,7 +394,7 @@ Gets a value indicating whether this value is a CBOR true value.
 
 **Returns:**
 
-* Whether this value is a CBOR true value.
+* True if this value is a CBOR true value; otherwise, false..
 
 ### isFalse
     public boolean isFalse()
@@ -402,7 +402,7 @@ Gets a value indicating whether this value is a CBOR false value.
 
 **Returns:**
 
-* Whether this value is a CBOR false value.
+* True if this value is a CBOR false value; otherwise, false..
 
 ### isNull
     public boolean isNull()
@@ -410,7 +410,7 @@ Gets a value indicating whether this value is a CBOR null value.
 
 **Returns:**
 
-* Whether this value is a CBOR null value.
+* True if this value is a CBOR null value; otherwise, false..
 
 ### isUndefined
     public boolean isUndefined()
@@ -418,7 +418,7 @@ Gets a value indicating whether this value is a CBOR undefined value.
 
 **Returns:**
 
-* Whether this value is a CBOR undefined value.
+* True if this value is a CBOR undefined value; otherwise, false..
 
 ### isZero
     public boolean isZero()
@@ -427,7 +427,7 @@ Gets a value indicating whether this object's value equals
 
 **Returns:**
 
-* Whether this object's value equals 0.
+* True if this object's value equals 0; otherwise, false..
 
 ### Negate
     public CBORObject Negate()
@@ -435,7 +435,7 @@ Gets this object's value with the sign reversed.
 
 **Returns:**
 
-* A CBORObject object.
+* The reversed-sign form of this number.
 
 
 **Throws:**
@@ -445,11 +445,17 @@ Gets this object's value with the sign reversed.
 
 ### Abs
     public CBORObject Abs()
-Not documented yet.
+Gets this object's absolute value.
 
 **Returns:**
 
-* A CBORObject object.
+* This object's absolute without its negative sign.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object's type is
+ not a number type.
 
 ### signum
     public int signum()
@@ -472,7 +478,8 @@ Gets a value indicating whether this CBOR object represents positive
 
 **Returns:**
 
-* A Boolean object.
+* True if this CBOR object represents positive infinity; otherwise,
+ false.
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -480,7 +487,8 @@ Gets a value indicating whether this CBOR object represents infinity.
 
 **Returns:**
 
-* A Boolean object.
+* True if this CBOR object represents infinity; otherwise,
+ false.
 
 ### isFinite
     public boolean isFinite()
@@ -489,7 +497,8 @@ Gets a value indicating whether this CBOR object represents a finite
 
 **Returns:**
 
-* Whether this CBOR object represents a finite number.
+* True if this CBOR object represents a finite number; otherwise,
+ false..
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -498,7 +507,8 @@ Gets a value indicating whether this CBOR object represents negative
 
 **Returns:**
 
-* A Boolean object.
+* True if this CBOR object represents negative infinity; otherwise,
+ false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -508,7 +518,9 @@ Gets a value indicating whether this CBOR object represents a not-a-number
 
 **Returns:**
 
-* A Boolean object.
+* True if this CBOR object represents a not-a-number value
+ (as opposed to whether this object's type is not a number type); otherwise,
+ false.
 
 ### compareTo
     public int compareTo(CBORObject other)
@@ -593,7 +605,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if the objects are equal; false otherwise.
+* True if the objects are equal; otherwise, false.
 
 ### equals
     public boolean equals(CBORObject other)
@@ -659,7 +671,7 @@ Gets a value indicating whether this data item has at least one tag.
 
 **Returns:**
 
-* Whether this data item has at least one tag.
+* True if this data item has at least one tag; otherwise, false..
 
 ### GetByteString
     public byte[] GetByteString()
@@ -692,16 +704,17 @@ Not documented yet.
 
 ### HasTag
     public boolean HasTag(BigInteger bigTagValue)
-Not documented yet.
+Returns whether this object has a tag of the given number.
 
 **Parameters:**
 
-* <code>bigTagValue</code> - A BigInteger object.
+* <code>bigTagValue</code> - The tag value to search for.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if this object has a tag of the given number; otherwise,
+ false.
 
 ### GetTags
     public BigInteger[] GetTags()
@@ -1222,7 +1235,8 @@ Returns whether this object's value is an integral value, is -(2^32)
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's value is an integral value, is -(2^32)
+ or greater, and is less than 2^32; otherwise, false.
 
 ### CanFitInInt64
     public boolean CanFitInInt64()
@@ -1231,7 +1245,8 @@ Returns whether this object's value is an integral value, is -(2^63)
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's value is an integral value, is -(2^63)
+ or greater, and is less than 2^63; otherwise, false.
 
 ### CanTruncatedIntFitInInt64
     public boolean CanTruncatedIntFitInInt64()
@@ -1240,7 +1255,8 @@ Returns whether this object's value, truncated to an integer, would
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's value, truncated to an integer, would
+ be -(2^63) or greater, and less than 2^63; otherwise, false.
 
 ### CanTruncatedIntFitInInt32
     public boolean CanTruncatedIntFitInInt32()
@@ -1249,7 +1265,8 @@ Returns whether this object's value, truncated to an integer, would
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's value, truncated to an integer, would
+ be -(2^31) or greater, and less than 2^31; otherwise, false.
 
 ### isIntegral
     public boolean isIntegral()
@@ -1259,8 +1276,8 @@ Gets a value indicating whether this object represents an integral
 
 **Returns:**
 
-* Whether this object represents an integral number, that
- is, a number without a fractional part.
+* True if this object represents an integral number, that is,
+ a number without a fractional part; otherwise, false..
 
 ### AsInt32
     public int AsInt32()
@@ -1730,7 +1747,7 @@ Converts this object to a JSON string. This function works not only
 
 **Returns:**
 
-* A string object.
+* A string object containing the converted object.
 
 ### Addition
     public static CBORObject Addition(CBORObject first,
@@ -2002,12 +2019,12 @@ Returns the CBOR true value or false value, depending on "value".
 
 **Parameters:**
 
-* <code>value</code> - A Boolean object.
+* <code>value</code> - Either True or False.
 
 
 **Returns:**
 
-* A CBORObject object.
+* CBORObject.True if value is true; otherwise CBORObject.False.
 
 ### FromObject
     public static CBORObject FromObject(byte value)
@@ -2015,7 +2032,7 @@ Generates a CBOR object from a byte (0 to 255).
 
 **Parameters:**
 
-* <code>value</code> - A Byte object.
+* <code>value</code> - A Byte object (0 to 255).
 
 
 **Returns:**
@@ -2117,7 +2134,7 @@ Generates a CBOR object from a list of objects.
 
 **Parameters:**
 
-* <code>value</code> - An array of CBOR objects.
+* <code>value</code> - An array of CBOR objects. Can be null.
 
 
 **Returns:**

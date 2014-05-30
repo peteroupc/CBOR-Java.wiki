@@ -302,7 +302,8 @@ Gets a value indicating whether this object is finite (not infinity
 
 **Returns:**
 
-* Whether this object is finite (not infinity or NaN).
+* True if this object is finite (not infinity or NaN); otherwise,
+ false..
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
@@ -361,7 +362,7 @@ Gets a value indicating whether this object's value equals 0.
 
 **Returns:**
 
-* Whether this object's value equals 0.
+* True if this object's value equals 0; otherwise, false..
 
 ### signum
     public int signum()
@@ -461,7 +462,7 @@ Gets a value indicating whether this object's value is negative.
 
 **Returns:**
 
-* Whether this object's value is negative.
+* True if this object's value is negative; otherwise, false..
 
 ### IsInfinity
     public boolean IsInfinity()

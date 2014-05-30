@@ -1,11 +1,13 @@
 # API Documentation
 
 * [com.upokecenter.cbor.ICBORConverter<T>](wiki/com.upokecenter.cbor.ICBORConverter<T>) - 
-Description of ICBORConverter.
+Interface implemented by classes that convert objects of arbitrary
+ types to CBOR objects.
 
 
 * [com.upokecenter.cbor.ICBORTag](wiki/com.upokecenter.cbor.ICBORTag) - 
-Description of ICBORTag.
+Implemented by classes that validate CBOR objects belonging to a
+ specific tag.
 
 
 * [com.upokecenter.cbor.CBORDataUtilities](wiki/com.upokecenter.cbor.CBORDataUtilities) - 
@@ -19,7 +21,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 
 
 * [com.upokecenter.cbor.CBORTypeFilter](wiki/com.upokecenter.cbor.CBORTypeFilter) - 
-Description of CBORTypeFilter.
+Specifies what kinds of CBOR objects a tag can be.
 
 
 * [com.upokecenter.cbor.CBORType](wiki/com.upokecenter.cbor.CBORType) - 

@@ -405,7 +405,8 @@ Determines whether this object's mantissa and exponent are
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's mantissa and exponent are equal to those
+ of another object; otherwise, false.
 
 ### equals
     public boolean equals(ExtendedFloat other)
@@ -438,7 +439,7 @@ Determines whether this object's mantissa and exponent are
 
 **Returns:**
 
-* True if the objects are equal; false otherwise.
+* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -692,7 +693,8 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is positive or negative infinity; otherwise,
+ false.
 
 ### isFinite
     public boolean isFinite()
@@ -701,7 +703,8 @@ Gets a value indicating whether this object is finite (not infinity
 
 **Returns:**
 
-* Whether this object is finite (not infinity or NaN).
+* True if this object is finite (not infinity or NaN); otherwise,
+ false..
 
 ### isNegative
     public boolean isNegative()
@@ -710,7 +713,8 @@ Gets a value indicating whether this object is negative, including
 
 **Returns:**
 
-* Whether this object is negative, including negative zero.
+* True if this object is negative, including negative zero;
+ otherwise, false..
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -719,7 +723,8 @@ Gets a value indicating whether this object is a quiet not-a-number
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is a quiet not-a-number value; otherwise,
+ false.
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
@@ -728,7 +733,8 @@ Gets a value indicating whether this object is a signaling not-a-number
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is a signaling not-a-number value; otherwise,
+ false.
 
 ### signum
     public int signum()
@@ -745,7 +751,7 @@ Gets a value indicating whether this object's value equals
 
 **Returns:**
 
-* Whether this object's value equals 0.
+* True if this object's value equals 0; otherwise, false..
 
 ### Abs
     public ExtendedFloat Abs()
