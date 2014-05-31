@@ -30,9 +30,9 @@ Specifies what kinds of CBOR objects a tag can be.
 * `boolean ArrayLengthMatches(BigInteger bigLength)`<br>
   Not documented yet.
 * `boolean ArrayLengthMatches(int length)`<br>
-  Mented yet.
+  Returns whether an array's length is allowed under this filter.
 * `boolean ArrayLengthMatches(long length)`<br>
-  Not documented yet.
+  Returns whether an array's length is allowed under a filter.
 * `CBORTypeFilter GetSubFilter(int index)`<br>
   Not documented yet.
 * `CBORTypeFilter GetSubFilter(long index)`<br>
@@ -261,29 +261,31 @@ Not documented yet.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(int length)
-Mented yet.
+Returns whether an array's length is allowed under this filter.
 
 **Parameters:**
 
-* <code>length</code> - A 32-bit signed integer.
+* <code>length</code> - The length of a CBOR array.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if an array's length is allowed under this filter; otherwise,
+ false.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(long length)
-Not documented yet.
+Returns whether an array's length is allowed under a filter.
 
 **Parameters:**
 
-* <code>length</code> - A 64-bit signed integer.
+* <code>length</code> - The length of a CBOR array.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if an array's length is allowed under a filter; otherwise,
+ false.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(BigInteger bigLength)

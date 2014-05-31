@@ -71,7 +71,7 @@ Arbitrary-precision rational number.
 * `BigInteger getNumerator()`<br>
   Gets this object's numerator.
 * `BigInteger getUnsignedNumerator()`<br>
-  Gets this object's numberator with the sign removed.
+  Gets this object's numerator with the sign removed.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `boolean isFinite()`<br>
@@ -172,7 +172,7 @@ Gets this object's numerator.
 
 ### getUnsignedNumerator
     public BigInteger getUnsignedNumerator()
-Gets this object's numberator with the sign removed.
+Gets this object's numerator with the sign removed.
 
 **Returns:**
 

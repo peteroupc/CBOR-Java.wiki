@@ -32,6 +32,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat NegativeInfinity`<br>
   Negative infinity, less than any other number.
 * `static ExtendedFloat NegativeZero`<br>
+  Represents the number negative zero.
 * `static ExtendedFloat One`<br>
   Represents the number 1.
 * `static ExtendedFloat PositiveInfinity`<br>
@@ -353,6 +354,7 @@ Represents the number 1.
 Represents the number 0.
 ### NegativeZero
     public static final ExtendedFloat NegativeZero
+Represents the number negative zero.
 ### Ten
     public static final ExtendedFloat Ten
 Represents the number 10.
