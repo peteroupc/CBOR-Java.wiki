@@ -74,7 +74,8 @@ Contains parameters for controlling the precision, rounding, and
 * `boolean ExponentWithinRange(BigInteger exponent)`<br>
   Not documented yet.
 * `static PrecisionContext ForPrecision(int precision)`<br>
-  Not documented yet.
+  Creates a new precision context using the given maximum number of
+ digits and an unlimited exponent range.
 * `static PrecisionContext ForPrecisionAndRounding(int precision,
                        Rounding rounding)`<br>
   Not documented yet.
@@ -549,11 +550,12 @@ Initializes a new PrecisionContext that is a copy of another PrecisionContext.
 
 ### ForPrecision
     public static PrecisionContext ForPrecision(int precision)
-Not documented yet.
+Creates a new precision context using the given maximum number of
+ digits and an unlimited exponent range.
 
 **Parameters:**
 
-* <code>precision</code> - A 32-bit signed integer.
+* <code>precision</code> - Maximum number of digits (precision).
 
 
 **Returns:**

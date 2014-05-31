@@ -39,7 +39,7 @@ An arbitrary-precision integer.
 * `static BigInteger fromSubstring(String str,
              int index,
              int endIndex)`<br>
-  Not documented yet.
+  Converts a portion of a string to an arbitrary-precision integer.
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
   Returns the greatest common divisor of two integers.
 * `int getDigitCount()`<br>
@@ -69,7 +69,7 @@ An arbitrary-precision integer.
 * `BigInteger multiply(BigInteger bigintMult)`<br>
   Multiplies this instance by the value of a BigInteger object.
 * `BigInteger negate()`<br>
-  Not documented yet.
+  Gets the value of this object with the sign reversed.
 * `BigInteger pow(int powerSmall)`<br>
   Not documented yet.
 * `BigInteger PowBigIntVar(BigInteger power)`<br>
@@ -264,11 +264,11 @@ Not documented yet.
 
 ### negate
     public BigInteger negate()
-Not documented yet.
+Gets the value of this object with the sign reversed.
 
 **Returns:**
 
-* A BigInteger object.
+* This object's value with the signe reversed.
 
 ### abs
     public BigInteger abs()
@@ -335,24 +335,40 @@ Converts a string to an arbitrary-precision integer.
 
 * A BigInteger object with the same value as given in the string.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter str is null.
+
+* <code>NumberFormatException</code> - The parameter str is in an invalid format.
+
 ### fromSubstring
     public static BigInteger fromSubstring(String str,
                        int index,
                        int endIndex)
-Not documented yet.
+Converts a portion of a string to an arbitrary-precision integer.
 
 **Parameters:**
 
 * <code>str</code> - A string object.
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - The index of the string that starts the string portion.
 
-* <code>endIndex</code> - A 32-bit signed integer. (2).
+* <code>endIndex</code> - The index of the string that ends the string portion.
+ The length will be index + endIndex - 1.
 
 
 **Returns:**
 
-* A BigInteger object.
+* A BigInteger object with the same value as given in the string
+ portion.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter str is null.
+
+* <code>NumberFormatException</code> - The string portion is in an invalid format.
 
 ### getLowestSetBit
     public int getLowestSetBit()
