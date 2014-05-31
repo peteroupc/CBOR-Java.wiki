@@ -2,7 +2,8 @@
 
     public final class BigInteger extends Object implements Comparable<BigInteger>
 
-An arbitrary-precision integer.
+An arbitrary-precision integer. Instances of this class are immutable,
+ so they are inherently safe for use by multiple threads.
 ## Fields
 
 * `static BigInteger ONE`<br>
