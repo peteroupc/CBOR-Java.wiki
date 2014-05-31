@@ -171,7 +171,7 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
-  Not documented yet.
+  Creates a decimal number from a string that represents a number.
 * `static ExtendedDecimal FromString(String str,
           PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
@@ -570,16 +570,27 @@ Creates a decimal number with the value exponent*10^mantissa.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
-Not documented yet.
+Creates a decimal number from a string that represents a number. See
+ FromString(string, PrecisionContext) for more information.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string that represents a number.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision decimal number with the same value
+ as the given string.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+ formatted number string.
 
 ### FromString
     public static ExtendedDecimal FromString(String str,
@@ -609,7 +620,8 @@ Creates a decimal number from a string that represents a number.<p>
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision decimal number with the same value
+ as the given string.
 
 
 **Throws:**

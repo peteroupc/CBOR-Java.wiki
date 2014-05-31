@@ -10,17 +10,17 @@ Arbitrary-precision rational number.
 * `static ExtendedRational NegativeInfinity`<br>
   Negative infinity, less than any other number.
 * `static ExtendedRational NegativeZero`<br>
-  Not documented yet.
+  A rational number for negative zero.
 * `static ExtendedRational One`<br>
-  Not documented yet.
+  The rational number one.
 * `static ExtendedRational PositiveInfinity`<br>
   Positive infinity, greater than any other number.
 * `static ExtendedRational SignalingNaN`<br>
   A signaling not-a-number value.
 * `static ExtendedRational Ten`<br>
-  Not documented yet.
+  The rational number ten.
 * `static ExtendedRational Zero`<br>
-  Not documented yet.
+  A rational number for zero.
 
 ## Constructors
 
@@ -55,7 +55,7 @@ Arbitrary-precision rational number.
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
   Not documented yet.
 * `static ExtendedRational FromDouble(double flt)`<br>
-  Not documented yet.
+  Converts a 64-bit floating-point number to a rational number.
 * `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
   Not documented yet.
 * `static ExtendedRational FromExtendedFloat(ExtendedFloat ef)`<br>
@@ -65,24 +65,25 @@ Arbitrary-precision rational number.
 * `static ExtendedRational FromInt64(long longInt)`<br>
   Not documented yet.
 * `static ExtendedRational FromSingle(float flt)`<br>
-  Not documented yet.
+  Converts a 32-bit floating-point number to a rational number.
 * `BigInteger getDenominator()`<br>
-  Gets a value not documented yet.
+  Gets this object's denominator.
 * `BigInteger getNumerator()`<br>
   Gets this object's numerator.
 * `BigInteger getUnsignedNumerator()`<br>
-  Gets a value not documented yet.
+  Gets this object's numberator with the sign removed.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `boolean isFinite()`<br>
   Gets a value indicating whether this object is finite (not infinity
  or NaN).
 * `boolean IsInfinity()`<br>
-  Not documented yet.
+  Gets a value indicating whether this object's value is infinity.
 * `boolean IsNaN()`<br>
   Not documented yet.
 * `boolean isNegative()`<br>
-  Gets a value indicating whether this object's value is negative.
+  Gets a value indicating whether this object's value is negative (including
+ negative zero).
 * `boolean IsNegativeInfinity()`<br>
   Returns whether this object is negative infinity.
 * `boolean IsPositiveInfinity()`<br>
@@ -147,16 +148,16 @@ Positive infinity, greater than any other number.
 Negative infinity, less than any other number.
 ### Zero
     public static final ExtendedRational Zero
-Not documented yet.
+A rational number for zero.
 ### NegativeZero
     public static final ExtendedRational NegativeZero
-Not documented yet.
+A rational number for negative zero.
 ### One
     public static final ExtendedRational One
-Not documented yet.
+The rational number one.
 ### Ten
     public static final ExtendedRational Ten
-Not documented yet.
+The rational number ten.
 ## Method Details
 
 ### getNumerator
@@ -171,19 +172,20 @@ Gets this object's numerator.
 
 ### getUnsignedNumerator
     public BigInteger getUnsignedNumerator()
-Gets a value not documented yet.
+Gets this object's numberator with the sign removed.
 
 **Returns:**
 
-* A value not documented yet.
+* This object's numerator. If this object is a not-a-number
+ value, returns the diagnostic information.
 
 ### getDenominator
     public BigInteger getDenominator()
-Gets a value not documented yet.
+Gets this object's denominator.
 
 **Returns:**
 
-* A value not documented yet.
+* This object's denominator.
 
 ### equals
     public boolean equals(Object obj)
@@ -256,7 +258,10 @@ Converts this rational number to a decimal number.
 
 ### FromSingle
     public static ExtendedRational FromSingle(float flt)
-Not documented yet.
+Converts a 32-bit floating-point number to a rational number. This
+ method computes the exact value of the floating point number, not
+ an approximation, as is often the case by converting the number to
+ a string.
 
 **Parameters:**
 
@@ -265,11 +270,14 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* A rational number with the same value as <code>flt</code>.
 
 ### FromDouble
     public static ExtendedRational FromDouble(double flt)
-Not documented yet.
+Converts a 64-bit floating-point number to a rational number. This
+ method computes the exact value of the floating point number, not
+ an approximation, as is often the case by converting the number to
+ a string.
 
 **Parameters:**
 
@@ -278,7 +286,7 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* A rational number with the same value as <code>flt</code>.
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag)
@@ -591,7 +599,8 @@ Not documented yet.
 
 ### isNegative
     public boolean isNegative()
-Gets a value indicating whether this object's value is negative.
+Gets a value indicating whether this object's value is negative (including
+ negative zero).
 
 **Returns:**
 
@@ -599,11 +608,11 @@ Gets a value indicating whether this object's value is negative.
 
 ### IsInfinity
     public boolean IsInfinity()
-Not documented yet.
+Gets a value indicating whether this object's value is infinity.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's value is infinity; otherwise, false.
 
 ### IsQuietNaN
     public boolean IsQuietNaN()

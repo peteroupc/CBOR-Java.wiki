@@ -30,7 +30,7 @@ Specifies what kinds of CBOR objects a tag can be.
 * `boolean ArrayLengthMatches(BigInteger bigLength)`<br>
   Not documented yet.
 * `boolean ArrayLengthMatches(int length)`<br>
-  Not documented yet.
+  Mented yet.
 * `boolean ArrayLengthMatches(long length)`<br>
   Not documented yet.
 * `CBORTypeFilter GetSubFilter(int index)`<br>
@@ -43,13 +43,16 @@ Specifies what kinds of CBOR objects a tag can be.
   Returns whether this filter allows simple values that are not floating-point
  numbers.
 * `boolean TagAllowed(BigInteger bigTag)`<br>
-  Not documented yet.
+  Gets a value indicating whether CBOR objects can have the given tag
+ number.
 * `boolean TagAllowed(int tag)`<br>
-  Not documented yet.
+  Gets a value indicating whether CBOR objects can have the given tag
+ number.
 * `boolean TagAllowed(long tag)`<br>
-  Not documented yet.
+  Gets a value indicating whether CBOR objects can have the given tag
+ number.
 * `CBORTypeFilter WithArrayAnyLength()`<br>
-  Not documented yet.
+  Copies this filter and includes arrays of any length in the new filter.
 * `CBORTypeFilter WithArrayExactLength(int arrayLength,
                     CBORTypeFilter... elements)`<br>
   Copies this filter and includes CBOR arrays with an exact length to
@@ -61,7 +64,8 @@ Specifies what kinds of CBOR objects a tag can be.
 * `CBORTypeFilter WithByteString()`<br>
   Copies this filter and includes byte strings in the new filter.
 * `CBORTypeFilter WithFloatingPoint()`<br>
-  Not documented yet.
+  Copies this filter and includes floating-point numbers in the new
+ filter.
 * `CBORTypeFilter WithMap()`<br>
   Copies this filter and includes maps in the new filter.
 * `CBORTypeFilter WithNegativeInteger()`<br>
@@ -227,7 +231,7 @@ Copies this filter and includes CBOR arrays with at least a given length
 
 ### WithArrayAnyLength
     public CBORTypeFilter WithArrayAnyLength()
-Not documented yet.
+Copies this filter and includes arrays of any length in the new filter.
 
 **Returns:**
 
@@ -235,7 +239,8 @@ Not documented yet.
 
 ### WithFloatingPoint
     public CBORTypeFilter WithFloatingPoint()
-Not documented yet.
+Copies this filter and includes floating-point numbers in the new
+ filter.
 
 **Returns:**
 
@@ -256,7 +261,7 @@ Not documented yet.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(int length)
-Not documented yet.
+Mented yet.
 
 **Parameters:**
 
@@ -295,42 +300,48 @@ Not documented yet.
 
 ### TagAllowed
     public boolean TagAllowed(int tag)
-Not documented yet.
+Gets a value indicating whether CBOR objects can have the given tag
+ number.
 
 **Parameters:**
 
-* <code>tag</code> - A 32-bit signed integer.
+* <code>tag</code> - A tag number. Returns false if this is less than 0.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if CBOR objects can have the given tag number; otherwise,
+ false.
 
 ### TagAllowed
     public boolean TagAllowed(long tag)
-Not documented yet.
+Gets a value indicating whether CBOR objects can have the given tag
+ number.
 
 **Parameters:**
 
-* <code>tag</code> - A 64-bit signed integer.
+* <code>tag</code> - A tag number. Returns false if this is less than 0.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if CBOR objects can have the given tag number; otherwise,
+ false.
 
 ### TagAllowed
     public boolean TagAllowed(BigInteger bigTag)
-Not documented yet.
+Gets a value indicating whether CBOR objects can have the given tag
+ number.
 
 **Parameters:**
 
-* <code>bigTag</code> - A BigInteger object.
+* <code>bigTag</code> - A tag number. Returns false if this is less than 0.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if CBOR objects can have the given tag number; otherwise,
+ false.
 
 ### ArrayIndexAllowed
     public boolean ArrayIndexAllowed(int index)

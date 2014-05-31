@@ -67,7 +67,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts an object to a CBOR object and adds it to this map.
 * `static <T> void AddConverter(Class<?> type,
             ICBORConverter<T> converter)`<br>
-  Not documented yet.
+  Registers an object that converts objects of a given type to CBOR objects
+ (called a CBOR converter).
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
   Finds the sum of two CBOR number objects.
@@ -388,7 +389,8 @@ A not-a-number value.
 ### AddConverter
     public static <T> void AddConverter(Class<?> type,
                     ICBORConverter<T> converter)
-Not documented yet.
+Registers an object that converts objects of a given type to CBOR objects
+ (called a CBOR converter).
 
 **Type Parameters:**
 
@@ -397,7 +399,8 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>type</code> - A Type object.
+* <code>type</code> - A Type object specifying the type that the converter converts
+ to CBOR objects.
 
 * <code>converter</code> - An ICBORConverter object.
 
