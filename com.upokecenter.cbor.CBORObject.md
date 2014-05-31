@@ -328,15 +328,13 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Writes a decimal floating-point number in CBOR format to a data stream,
  as follows:  If the value is null, writes the byte 0xF6.
  If the value is negative zero, infinity, or NaN, converts the
- number to a double and writes that double
- .
+ number to a double and writes that double .
 * `static void Write(ExtendedFloat bignum,
      OutputStream stream) double double`<br>
   Writes a binary floating-point number in CBOR format to a data stream
  as follows:  If the value is null, writes the byte 0xF6.
  If the value is negative zero, infinity, or NaN, converts the
- number to a double and writes that double
- .
+ number to a double and writes that double .
 * `static void Write(ExtendedRational rational,
      OutputStream stream)`<br>
   Writes a rational number in CBOR format to a data stream.
@@ -348,7 +346,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Writes a 32-bit signed integer in CBOR format to a data stream.
 * `static void Write(long value,
      OutputStream stream)`<br>
-  Writes a 64-bit unsigned integer in CBOR format to a data stream.
+  Writes a 64-bit signed integer in CBOR format to a data stream.
 * `static void Write(Object objValue,
      OutputStream stream)`<br>
   Writes an arbitrary object to a CBOR data stream.
@@ -1409,12 +1407,12 @@ Writes a string in CBOR format to a data stream.
 Writes a binary floating-point number in CBOR format to a data stream
  as follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
  <li>If the value is negative zero, infinity, or NaN, converts the
- number to a <code>double</code> and writes that <code>double</code>
- . If negative zero should not be written this way, use the Plus method
- to convert the value beforehand.</li> <li>If the value has an exponent
- of zero, writes the value as an unsigned integer or signed integer
- if the number can fit either type or as a big integer otherwise.</li>
- <li>In all other cases, writes the value as a big float.</li> </ul>
+ number to a <code>double</code> and writes that <code>double</code> . If negative
+ zero should not be written this way, use the Plus method to convert
+ the value beforehand.</li> <li>If the value has an exponent of zero,
+ writes the value as an unsigned integer or signed integer if the number
+ can fit either type or as a big integer otherwise.</li> <li>In all
+ other cases, writes the value as a big float.</li> </ul>
 
 **Parameters:**
 
@@ -1457,13 +1455,12 @@ Writes a rational number in CBOR format to a data stream.
 Writes a decimal floating-point number in CBOR format to a data stream,
  as follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
  <li>If the value is negative zero, infinity, or NaN, converts the
- number to a <code>double</code> and writes that <code>double</code>
- . If negative zero should not be written this way, use the Plus method
- to convert the value beforehand.</li> <li>If the value has an exponent
- of zero, writes the value as an unsigned integer or signed integer
- if the number can fit either type or as a big integer otherwise.</li>
- <li>In all other cases, writes the value as a decimal number.</li>
- </ul>
+ number to a <code>double</code> and writes that <code>double</code> . If negative
+ zero should not be written this way, use the Plus method to convert
+ the value beforehand.</li> <li>If the value has an exponent of zero,
+ writes the value as an unsigned integer or signed integer if the number
+ can fit either type or as a big integer otherwise.</li> <li>In all
+ other cases, writes the value as a decimal number.</li> </ul>
 
 **Parameters:**
 
@@ -1520,7 +1517,7 @@ Writes this CBOR object to a data stream.
     public static void Write(long value,
          OutputStream stream)
                   throws IOException
-Writes a 64-bit unsigned integer in CBOR format to a data stream.
+Writes a 64-bit signed integer in CBOR format to a data stream.
 
 **Parameters:**
 

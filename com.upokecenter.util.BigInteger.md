@@ -270,7 +270,7 @@ Gets the value of this object with the sign reversed.
 
 **Returns:**
 
-* This object's value with the signe reversed.
+* This object's value with the sign reversed.
 
 ### abs
     public BigInteger abs()
