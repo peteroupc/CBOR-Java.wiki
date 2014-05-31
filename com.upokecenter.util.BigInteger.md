@@ -370,7 +370,8 @@ Converts a portion of a string to an arbitrary-precision integer.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter str is null.
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
 
 * <code>NumberFormatException</code> - The string portion is in an invalid format.
 
