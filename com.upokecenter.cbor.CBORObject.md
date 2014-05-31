@@ -2088,7 +2088,7 @@ Generates a CBOR object from a byte (0 to 255).
 
 **Parameters:**
 
-* <code>value</code> - A Byte object (0 to 255).
+* <code>value</code> - A Byte object.
 
 
 **Returns:**

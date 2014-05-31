@@ -340,9 +340,11 @@ Converts a string to an arbitrary-precision integer.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter str is null.
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
 
-* <code>NumberFormatException</code> - The parameter str is in an invalid format.
+* <code>NumberFormatException</code> - The parameter <code>str</code> is in an invalid
+ format.
 
 ### fromSubstring
     public static BigInteger fromSubstring(String str,
