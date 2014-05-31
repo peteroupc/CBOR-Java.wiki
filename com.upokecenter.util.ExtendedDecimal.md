@@ -146,14 +146,12 @@ Represents an arbitrary-precision decimal floating-point number.
   Divides this object by another decimal number and returns a result
  with the same exponent as this object (the dividend).
 * `boolean equals(ExtendedDecimal other)`<br>
-  Not documented yet.
+  Determines whether this object's mantissa and exponent are
+ equal to those of another object.
 * `boolean equals(Object obj)`<br>
   Determines whether this object's mantissa and exponent are
  equal to those of another object and that other object is a decimal
  fraction.
-* `boolean EqualsInternal(ExtendedDecimal otherValue)`<br>
-  Determines whether this object's mantissa and exponent are
- equal to those of another object.
 * `ExtendedDecimal Exp(PrecisionContext ctx)`<br>
   Finds e (the base of natural logarithms) raised to the power of this
  object's value.
@@ -440,24 +438,10 @@ Gets this object's un-scaled value.
 * This object's un-scaled value. Will be negative if this object's
  value is negative (including a negative NaN).
 
-### EqualsInternal
-    public boolean EqualsInternal(ExtendedDecimal otherValue)
-Determines whether this object's mantissa and exponent are
- equal to those of another object.
-
-**Parameters:**
-
-* <code>otherValue</code> - An ExtendedDecimal object.
-
-
-**Returns:**
-
-* True if this object's mantissa and exponent are equal to those
- of another object; otherwise, false.
-
 ### equals
     public boolean equals(ExtendedDecimal other)
-Not documented yet.
+Determines whether this object's mantissa and exponent are
+ equal to those of another object.
 
 **Parameters:**
 
@@ -466,7 +450,8 @@ Not documented yet.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's mantissa and exponent are equal to those
+ of another object; otherwise, false.
 
 ### equals
     public boolean equals(Object obj)

@@ -28,7 +28,8 @@ An arbitrary-precision integer.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
   Divides this instance by the value of a BigInteger object.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
-  Not documented yet.
+  Divides this object by another big integer and returns the quotient
+ and remainder.
 * `boolean equals(Object obj)`<br>
   Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
@@ -502,16 +503,26 @@ Divides this instance by the value of a BigInteger object. The result
 
 ### divideAndRemainder
     public BigInteger[] divideAndRemainder(BigInteger divisor)
-Not documented yet.
+Divides this object by another big integer and returns the quotient
+ and remainder.
 
 **Parameters:**
 
-* <code>divisor</code> - A BigInteger object.
+* <code>divisor</code> - The divisor.
 
 
 **Returns:**
 
-* A BigInteger[] object.
+* An array with two big integers: the first is the quotient,
+ and the second is the remainder.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter divisor is
+ null.
+
+* <code>ArithmeticException</code> - The parameter divisor is 0.
 
 ### mod
     public BigInteger mod(BigInteger divisor)
