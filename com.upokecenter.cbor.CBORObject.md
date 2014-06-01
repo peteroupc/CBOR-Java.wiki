@@ -296,7 +296,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
         CBORObject second)`<br>
   Finds the difference between two CBOR number objects.
 * `String ToJSONString()`<br>
-  Not documented yet.
+  Converts this object to a string in JavaScript Object Notation (JSON)
+ format.
 * `String toString()`<br>
   Returns this CBOR object in string form.
 * `CBORObject Untag()`<br>
@@ -1779,11 +1780,29 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 ### ToJSONString
     public String ToJSONString()
-Not documented yet.
+Converts this object to a string in JavaScript Object Notation (JSON)
+ format. This function works not only with arrays and maps, but also
+ integers, strings, byte arrays, and other JSON data types. Notes:
+ <ul><li> If this object contains maps with non-string keys, the keys
+ are converted to JSON strings before writing the map as a JSON string.
+ </li> <li>If a number in the form of a big float has a very high binary
+ exponent, it will be converted to a double before being converted
+ to a JSON string. (The resulting double could overflow to infinity,
+ in which case the big float is converted to null.)</li> <li>The string
+ will not begin with a byte-order mark (U + FEFF); RFC 7159 (the JSON
+ specification) forbids placing a byte-order mark at the beginning
+ of a JSON string.</li> <li>Byte strings are converted to Base64 URL
+ by default.</li> <li>Rational numbers will be converted to their
+ exact form, if possible, otherwise to a high-precision approximation.
+ (The resulting approximation could overflow to infinity, in which
+ case the rational number is converted to null.)</li> <li>Simple
+ values other than true and false will be converted to null. (This doesn't
+ include floating-point numbers.)</li> <li>Infinity and not-a-number
+ will be converted to null.</li> </ul>
 
 **Returns:**
 
-* A string object.
+* A string object containing the converted object.
 
 ### Addition
     public static CBORObject Addition(CBORObject first,
