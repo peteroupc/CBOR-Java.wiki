@@ -296,7 +296,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
         CBORObject second)`<br>
   Finds the difference between two CBOR number objects.
 * `String ToJSONString()`<br>
-  Converts this object to a JSON string.
+  Not documented yet.
 * `String toString()`<br>
   Returns this CBOR object in string form.
 * `CBORObject Untag()`<br>
@@ -1754,11 +1754,8 @@ Generates a CBOR object from a string in JavaScript Object Notation
                            throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format and UTF-8 encoding. The JSON stream may begin with a
- byte order mark (U + FEFF); however, this implementation's ToJSONString
- method will not place this character at the beginning of a JSON text,
- since doing so is forbidden under RFC 7159. <p>If a JSON object has
- the same key, only the last given value will be used for each duplicated
- key.</p>
+ byte order mark (U + FEFF). <p>If a JSON object has the same key, only
+ the last given value will be used for each duplicated key.</p>
 
 **Parameters:**
 
@@ -1782,13 +1779,11 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 ### ToJSONString
     public String ToJSONString()
-Converts this object to a JSON string. This function works not only
- with arrays and maps, but also integers, strings, byte arrays, and
- other JSON data types.
+Not documented yet.
 
 **Returns:**
 
-* A string object containing the converted object.
+* A string object.
 
 ### Addition
     public static CBORObject Addition(CBORObject first,
