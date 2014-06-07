@@ -537,6 +537,12 @@ Not documented yet.
 
 * An ExtendedDecimal object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code>
+ is null.
+
 ### Create
     public static ExtendedDecimal Create(BigInteger mantissa,
                      BigInteger exponent)
@@ -552,6 +558,12 @@ Creates a decimal number with the value exponent*10^mantissa.
 **Returns:**
 
 * An ExtendedDecimal object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>mantissa</code>
+ or <code>exponent</code> is null.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
@@ -773,6 +785,12 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 **Returns:**
 
 * An ExtendedDecimal object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigfloat</code>
+ is null.
 
 ### toString
     public String toString()
@@ -1252,6 +1270,12 @@ Subtracts an ExtendedDecimal object from this instance.
 **Returns:**
 
 * The difference of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
 
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal otherValue)
@@ -2050,6 +2074,12 @@ Multiplies by one value, and then subtracts another value.
 **Returns:**
 
 * The result thisValue * multiplicand - subtrahend.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter "otherValue"
+ is null.
 
 ### RoundToPrecision
     public ExtendedDecimal RoundToPrecision(PrecisionContext ctx)

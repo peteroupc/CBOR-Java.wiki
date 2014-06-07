@@ -370,6 +370,12 @@ Not documented yet.
 
 * A Boolean object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>exponent</code>
+ is null.
+
 ### toString
     public String toString()
 Gets a string representation of this object. Note that the format
@@ -467,6 +473,12 @@ Copies this precision context and sets the copy's exponent
 **Returns:**
 
 * A PrecisionContext object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>exponentMin</code>
+ is null.
 
 ### WithNoFlags
     public PrecisionContext WithNoFlags()

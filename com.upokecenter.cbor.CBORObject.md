@@ -403,6 +403,12 @@ Registers an object that converts objects of a given type to CBOR objects
 
 * <code>converter</code> - An ICBORConverter object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>type</code>
+ or <code>converter</code> is null.
+
 ### AddTagHandler
     public static void AddTagHandler(BigInteger bigintTag,
                  ICBORTag handler)
@@ -413,6 +419,12 @@ Not documented yet.
 * <code>bigintTag</code> - A BigInteger object.
 
 * <code>handler</code> - An ICBORTag object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code>
+ or <code>handler</code> is null.
 
 ### getType
     public CBORType getType()
@@ -689,6 +701,9 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
  data. This includes cases where not all of the byte array represents
  a CBOR object.
 
+* <code>NullPointerException</code> - The parameter <code>data</code>
+ is null.
+
 ### size
     public int size()
 Gets the number of keys in this map, or the number of items in this array,
@@ -741,6 +756,8 @@ Returns whether this object has a tag of the given number.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - TagValue is less than 0.
+
+* <code>NullPointerException</code> - The parameter "obj" is null.
 
 ### HasTag
     public boolean HasTag(BigInteger bigTagValue)
@@ -808,6 +825,9 @@ Gets the value of a CBOR object by integer index in this array.
 
 * <code>IllegalStateException</code> - This object is not an
  array.
+
+* <code>NullPointerException</code> - The parameter "value" is
+ null.
 
 ### set
     public void set(int index,
@@ -1702,6 +1722,9 @@ Writes a CBOR object to a CBOR data stream.
 
 **Throws:**
 
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null.
+
 * <code>IOException</code>
 
 ### Write
@@ -1723,6 +1746,9 @@ Writes an arbitrary object to a CBOR data stream. Currently, the following
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The object's type is not supported.
+
+* <code>NullPointerException</code> - The parameter <code>stream</code>
+ is null.
 
 * <code>IOException</code>
 
@@ -2289,6 +2315,9 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 * <code>IllegalArgumentException</code> - The parameter <code>bigintTag</code>
  is less than 0 or greater than 2^64-1, or <code>valueOb</code>'s type is
  unsupported.
+
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code>
+ is null.
 
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueObValue,

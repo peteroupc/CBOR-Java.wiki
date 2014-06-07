@@ -495,6 +495,12 @@ Not documented yet.
 
 * An ExtendedFloat object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code>
+ is null.
+
 ### Create
     public static ExtendedFloat Create(int mantissaSmall,
                    int exponentSmall)
@@ -527,6 +533,12 @@ Creates a number with the value exponent*2^mantissa.
 
 * An ExtendedFloat object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>mantissa</code>
+ or <code>exponent</code> is null.
+
 ### FromString
     public static ExtendedFloat FromString(String str,
                        PrecisionContext ctx)
@@ -557,6 +569,12 @@ Creates a binary float from a string that represents a number. Note
 **Returns:**
 
 * An ExtendedFloat object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
 
 ### FromString
     public static ExtendedFloat FromString(String str)
@@ -1206,6 +1224,12 @@ Subtracts an ExtendedFloat object from this instance.
 **Returns:**
 
 * The difference of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
 
 ### Multiply
     public ExtendedFloat Multiply(ExtendedFloat otherValue)
@@ -1921,6 +1945,12 @@ Multiplies by one value, and then subtracts another value.
 **Returns:**
 
 * The result thisValue * multiplicand - subtrahend.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter "otherValue"
+ is null.
 
 ### RoundToPrecision
     public ExtendedFloat RoundToPrecision(PrecisionContext ctx)

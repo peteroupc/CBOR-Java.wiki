@@ -320,6 +320,12 @@ Not documented yet.
 
 * An ExtendedRational object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code>
+ is null.
+
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
 Not documented yet.
@@ -333,6 +339,12 @@ Not documented yet.
 
 * An ExtendedRational object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>ef</code>
+ is null.
+
 ### FromExtendedDecimal
     public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
 Not documented yet.
@@ -345,6 +357,12 @@ Not documented yet.
 **Returns:**
 
 * An ExtendedRational object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>ef</code>
+ is null.
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)
@@ -643,6 +661,12 @@ Not documented yet.
 
 * An ExtendedRational object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
+
 ### Subtract
     public ExtendedRational Subtract(ExtendedRational otherValue)
 Subtracts an ExtendedRational object from this instance.
@@ -655,6 +679,12 @@ Subtracts an ExtendedRational object from this instance.
 **Returns:**
 
 * The difference of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
 
 ### Multiply
     public ExtendedRational Multiply(ExtendedRational otherValue)
@@ -669,6 +699,12 @@ Multiplies this instance by the value of an ExtendedRational object.
 
 * The product of the two objects.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
+
 ### Divide
     public ExtendedRational Divide(ExtendedRational otherValue)
 Divides this instance by the value of an ExtendedRational object.
@@ -681,6 +717,12 @@ Divides this instance by the value of an ExtendedRational object.
 **Returns:**
 
 * The quotient of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
 
 ### Remainder
     public ExtendedRational Remainder(ExtendedRational otherValue)
@@ -695,4 +737,10 @@ Finds the remainder that results when this instance is divided by
 **Returns:**
 
 * The remainder of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code>
+ is null.
 

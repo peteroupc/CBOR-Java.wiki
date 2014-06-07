@@ -130,6 +130,12 @@ Initializes a BigInteger object from an array of bytes.
 
 * A BigInteger object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bytes</code>
+ is null.
+
 ### testBit
     public boolean testBit(int index)
 Returns whether a bit is set in the two's-complement representation
@@ -250,6 +256,12 @@ Not documented yet.
 **Returns:**
 
 * A BigInteger object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>power</code>
+ is null.
 
 ### pow
     public BigInteger pow(int powerSmall)
@@ -396,6 +408,12 @@ Returns the greatest common divisor of two integers.
 
 * A BigInteger object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintSecond</code>
+ is null.
+
 ### ModPow
     public BigInteger ModPow(BigInteger pow,
                 BigInteger mod)
@@ -412,6 +430,12 @@ Calculates the remainder when a BigInteger raised to a certain power
 **Returns:**
 
 * A BigInteger object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>pow</code>
+ is null.
 
 ### equals
     public boolean equals(Object obj)
@@ -457,6 +481,12 @@ Adds this object and another object.
 
 * The sum of the two objects.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintAugend</code>
+ is null.
+
 ### subtract
     public BigInteger subtract(BigInteger subtrahend)
 Subtracts a BigInteger from this BigInteger.
@@ -470,6 +500,12 @@ Subtracts a BigInteger from this BigInteger.
 
 * The difference of the two objects.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>subtrahend</code>
+ is null.
+
 ### multiply
     public BigInteger multiply(BigInteger bigintMult)
 Multiplies this instance by the value of a BigInteger object.
@@ -482,6 +518,12 @@ Multiplies this instance by the value of a BigInteger object.
 **Returns:**
 
 * The product of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintMult</code>
+ is null.
 
 ### divide
     public BigInteger divide(BigInteger bigintDivisor)
@@ -504,6 +546,11 @@ Divides this instance by the value of a BigInteger object. The result
 **Throws:**
 
 * <code>ArithmeticException</code> - The divisor is zero.
+
+* <code>NullPointerException</code> - The parameter <code>bigintDivisor</code>
+ is null.
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### divideAndRemainder
     public BigInteger[] divideAndRemainder(BigInteger divisor)
@@ -528,6 +575,8 @@ Divides this object by another big integer and returns the quotient
 
 * <code>ArithmeticException</code> - The parameter divisor is 0.
 
+* <code>ArithmeticException</code> - Attempted to divide by zero.
+
 ### mod
     public BigInteger mod(BigInteger divisor)
 Finds the modulus remainder that results when this instance is divided
@@ -549,6 +598,9 @@ Finds the modulus remainder that results when this instance is divided
 
 * <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
 
+* <code>NullPointerException</code> - The parameter <code>divisor</code>
+ is null.
+
 ### remainder
     public BigInteger remainder(BigInteger divisor)
 Finds the remainder that results when this instance is divided by
@@ -565,6 +617,14 @@ Finds the remainder that results when this instance is divided by
 **Returns:**
 
 * The remainder of the two objects.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code>
+ is null.
+
+* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### compareTo
     public int compareTo(BigInteger other)
@@ -618,9 +678,9 @@ Calculates the square root and the remainder.
 **Returns:**
 
 * An array of two big integers: the first integer is the square
- root, and the second is the difference between this value and the last
- square of the first integer, before this value. Returns two zeros
- if this value is 0 or less, or two ones if this value equals 1.
+ root, and the second is the difference between this value and the square
+ of the first integer. Returns two zeros if this value is 0 or less, or
+ one and zero if this value equals 1.
 
 ### isEven
     public boolean isEven()

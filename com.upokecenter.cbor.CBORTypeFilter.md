@@ -2,7 +2,8 @@
 
     public class CBORTypeFilter extends Object
 
-Specifies what kinds of CBOR objects a tag can be.
+Specifies what kinds of CBOR objects a tag can be. This class is used
+ when a CBOR object is being read from a data stream.
 ## Fields
 
 * `static CBORTypeFilter Any`<br>
@@ -167,6 +168,12 @@ Not documented yet.
 
 * A CBORTypeFilter object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter "tags[i]"
+ is null.
+
 ### WithArrayExactLength
     public CBORTypeFilter WithArrayExactLength(int arrayLength,
                                   CBORTypeFilter... elements)
@@ -300,6 +307,12 @@ Not documented yet.
 
 * A Boolean object.
 
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigLength</code>
+ is null.
+
 ### TagAllowed
     public boolean TagAllowed(int tag)
 Gets a value indicating whether CBOR objects can have the given tag
@@ -344,6 +357,12 @@ Gets a value indicating whether CBOR objects can have the given tag
 
 * True if CBOR objects can have the given tag number; otherwise,
  false.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigTag</code>
+ is null.
 
 ### ArrayIndexAllowed
     public boolean ArrayIndexAllowed(int index)
