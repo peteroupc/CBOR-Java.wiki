@@ -326,8 +326,9 @@ Represents an arbitrary-precision decimal floating-point number.
  absolute value.  This function is also known as the "IEEE
  Remainder" function.
 * `ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)`<br>
-  Rounds this object's value to a given maximum bit length, using
- the given rounding mode and range of exponent.
+  Deprecated. 
+Instead of this method, use RoundToPrecision and pass a precision context with the IsPrecisionInBits property set.
+ Instead of this method, use RoundToPrecision and pass a precision context with the IsPrecisionInBits property set.
 * `ExtendedDecimal RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object, and rounds
@@ -2117,9 +2118,9 @@ Rounds this object's value to a given precision, using the given
  null or the precision and exponent range are unlimited.
 
 ### RoundToBinaryPrecision
-    public ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)
-Rounds this object's value to a given maximum bit length, using
- the given rounding mode and range of exponent.
+    @Deprecated
+public ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)
+<span class="strong">Deprecated.</span>&nbsp;<i>Instead of this method, use RoundToPrecision and pass a precision context with the IsPrecisionInBits property set.</i>
 
 **Parameters:**
 
