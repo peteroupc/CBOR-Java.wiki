@@ -55,6 +55,8 @@ Contains parameters for controlling the precision, rounding, and
   Signals that the result's exponent, before rounding, is lower
  than the lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
+* `static PrecisionContext JavaBigDecimal`<br>
+  Precision context for Java's BigDecimal format.
 * `static PrecisionContext Unlimited`<br>
   No specific limit on precision.
 
@@ -81,6 +83,10 @@ Contains parameters for controlling the precision, rounding, and
   Not documented yet.
 * `static PrecisionContext ForRounding(Rounding rounding)`<br>
   Not documented yet.
+* `boolean getAdjustExponent()`<br>
+  Gets a value indicating whether the EMax and EMin properties refer
+ to the Exponent property adjusted to the number's precision, or just
+ the number's Exponent property.
 * `boolean getClampNormalExponents()`<br>
   Gets a value indicating whether a converted number's Exponent
  property will not be higher than EMax + 1 - Precision.
@@ -115,6 +121,9 @@ Contains parameters for controlling the precision, rounding, and
  precision context.
 * `String toString()`<br>
   Gets a string representation of this object.
+* `PrecisionContext WithAdjustExponent(boolean adjustExponent)`<br>
+  Copies this PrecisionContext and sets the "AdjustExponent" property
+ to the given value.
 * `PrecisionContext WithBigExponentRange(BigInteger exponentMin,
                     BigInteger exponentMax)`<br>
   Copies this precision context and sets the copy's exponent
@@ -141,7 +150,8 @@ Contains parameters for controlling the precision, rounding, and
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
   Copies this PrecisionContext with the specified rounding mode.
 * `PrecisionContext WithSimplified(boolean simplified)`<br>
-  Not documented yet.
+  Copies this PrecisionContext and sets the "IsSimplified" property
+ to the given value.
 * `PrecisionContext WithTraps(int traps)`<br>
   Copies this PrecisionContext with Traps set to the given value.
 * `PrecisionContext WithUnlimitedExponents()`<br>
@@ -220,6 +230,9 @@ Basic precision context, 9 digits precision, rounding mode half-up,
 Precision context for the Common Language Infrastructure (.NET
  Framework) decimal format, 96 bits precision. Use RoundToBinaryPrecision
  to round a decimal number to this format.
+### JavaBigDecimal
+    public static final PrecisionContext JavaBigDecimal
+Precision context for Java's BigDecimal format.
 ## Method Details
 
 ### getEMax
@@ -448,9 +461,9 @@ Copies this precision context and sets the copy's exponent
 
 **Parameters:**
 
-* <code>exponentMinSmall</code> - A 32-bit signed integer.
+* <code>exponentMinSmall</code> - Desired minimum exponent (EMin).
 
-* <code>exponentMaxSmall</code> - A 32-bit signed integer. (2).
+* <code>exponentMaxSmall</code> - Desired maximum exponent (EMax).
 
 
 **Returns:**
@@ -467,7 +480,7 @@ Copies this precision context and sets the copy's exponent
 
 * <code>exponentMin</code> - Desired minimum exponent (EMin).
 
-* <code>exponentMax</code> - Desired maximum exponent.
+* <code>exponentMax</code> - Desired maximum exponent (EMax).
 
 
 **Returns:**
@@ -492,18 +505,57 @@ Copies this PrecisionContext with HasFlags set to false and a Flags
 ### isSimplified
     public boolean isSimplified()
 Gets a value indicating whether to use a "simplified" arithmetic.
+ In the simplified arithmetic, infinity, not-a-number, and subnormal
+ numbers are not allowed, and negative zero is treated the same as positive
+ zero. For further details, see <code>http://speleotrove.com/decimal/dax3274.html</code>
 
 **Returns:**
 
-* True if to use a "simplified" arithmetic; otherwise, false.
+* True if a "simplified" arithmetic will be used; otherwise,
+ false.
 
 ### WithSimplified
     public PrecisionContext WithSimplified(boolean simplified)
-Not documented yet.
+Copies this PrecisionContext and sets the "IsSimplified" property
+ to the given value.
 
 **Parameters:**
 
 * <code>simplified</code> - A Boolean object.
+
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### getAdjustExponent
+    public boolean getAdjustExponent()
+Gets a value indicating whether the EMax and EMin properties refer
+ to the Exponent property adjusted to the number's precision, or just
+ the number's Exponent property. The default value is true, meaning
+ that EMax and EMin refer to the adjusted exponent. Setting this value
+ to false (using WithAdjustExponent) is useful for modeling floating
+ point representations with an integer mantissa and an integer exponent,
+ such as Java's BigDecimal.
+
+**Returns:**
+
+* True if the EMax and EMin properties refer to the Exponent
+ property adjusted to the number's precision, or just the number's
+ Exponent property; otherwise, false.. The default value is true,
+ meaning that EMax and EMin refer to the adjusted exponent. Setting
+ this value to false (using WithAdjustExponent) is useful for modeling
+ floating point representations with an integer mantissa and an integer
+ exponent, such as Java's BigDecimal.
+
+### WithAdjustExponent
+    public PrecisionContext WithAdjustExponent(boolean adjustExponent)
+Copies this PrecisionContext and sets the "AdjustExponent" property
+ to the given value.
+
+**Parameters:**
+
+* <code>adjustExponent</code> - A Boolean object.
 
 
 **Returns:**
