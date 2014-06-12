@@ -6,24 +6,24 @@ Represents an arbitrary-precision binary floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
  The value of the number equals mantissa * 2^exponent. This class also
  supports values for negative zero, not-a-number (NaN) values, and
- infinity.<p>Passing a signaling NaN to any arithmetic operation
+ infinity. <p> Passing a signaling NaN to any arithmetic operation
  shown here will signal the flag FlagInvalid and return a quiet NaN,
  even if another operand to that operation is a quiet NaN, unless noted
- otherwise.</p> <p>Passing a quiet NaN to any arithmetic operation
- shown here will return a quiet NaN, unless noted otherwise.</p> <p>Unless
- noted otherwise, passing a null ExtendedFloat argument to any method
- here will throw an exception.</p> <p>When an arithmetic operation
- signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
+ otherwise. </p> <p> Passing a quiet NaN to any arithmetic operation
+ shown here will return a quiet NaN, unless noted otherwise. </p> <p>
+ Unless noted otherwise, passing a null ExtendedFloat argument to
+ any method here will throw an exception. </p> <p> When an arithmetic
+ operation signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
  it will not throw an exception too, unless the operation's trap is
  enabled in the precision context (see PrecisionContext's Traps
- property).</p> <p>An ExtendedFloat value can be serialized in one
- of the following ways:</p> <ul> <li>By calling the toString() method.
+ property). </p> <p> An ExtendedFloat value can be serialized in one
+ of the following ways: </p> <ul> <li> By calling the toString() method.
  However, not all strings can be converted back to an ExtendedFloat
- without loss, especially if the string has a fractional part.</li>
- <li>By calling the UnsignedMantissa, Exponent, and IsNegative
+ without loss, especially if the string has a fractional part. </li>
+ <li> By calling the UnsignedMantissa, Exponent, and IsNegative
  properties, and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN
  methods. The return values combined will uniquely identify a particular
- ExtendedFloat value.</li> </ul>
+ ExtendedFloat value. </li> </ul>
 ## Fields
 
 * `static ExtendedFloat NaN`<br>
@@ -284,19 +284,7 @@ Represents an arbitrary-precision binary floating-point number.
              PrecisionContext ctx)`<br>
   Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
- value.  If this and the other object divide evenly, the result
- is 0. If the remainder's absolute value is less than half
- of the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple. If
- the remainder's absolute value is more than half of the divisor's
- absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple. If the remainder's
- absolute value is exactly half of the divisor's absolute value, the
- result has the opposite sign of this object if the quotient, rounded
- down, is odd, and has the same sign as this object if the quotient, rounded
- down, is even, and the result's absolute value is half of the divisor's
- absolute value.  This function is also known as the "IEEE
- Remainder" function.
+ value.
 * `ExtendedFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
   Deprecated. 
 Instead of this method, use RoundToPrecision and pass a precision context with the IsPrecisionInBits property set.
@@ -547,18 +535,18 @@ Creates a binary float from a string that represents a number. Note
  that if the string contains a negative exponent, the resulting value
  might not be exact. However, the resulting binary float will contain
  enough precision to accurately convert it to a 32-bit or 64-bit floating
- point number (float or double).<p> The format of the string generally
- consists of:</p><ul> <li> An optional '-' or '+' character (if '-', the
- value is negative.)</li> <li> One or more digits, with a single optional
- decimal point after the first digit and before the last digit.</li>
+ point number (float or double). <p> The format of the string generally
+ consists of: </p><ul> <li> An optional '-' or '+' character (if '-', the
+ value is negative.) </li> <li> One or more digits, with a single optional
+ decimal point after the first digit and before the last digit. </li>
  <li> Optionally, E+ (positive exponent) or E- (negative exponent)
- plus one or more digits specifying the exponent.</li> </ul> <p></p>
- <p>The string can also be "-INF", "-Infinity", "Infinity", "INF",
+ plus one or more digits specifying the exponent. </li> </ul> <p></p>
+ <p> The string can also be "-INF", "-Infinity", "Infinity", "INF",
  quiet NaN ("qNaN") followed by any number of digits, or signaling
  NaN ("sNaN") followed by any number of digits, all in any combination
- of upper and lower case.</p> <p> The format generally follows the
+ of upper and lower case. </p> <p> The format generally follows the
  definition in java.math.BigDecimal(), except that the digits must
- be ASCII digits ('0' through '9').</p>
+ be ASCII digits ('0' through '9'). </p>
 
 **Parameters:**
 
@@ -607,7 +595,7 @@ Converts this value to an arbitrary-precision integer. Any fractional
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used.<p>If this value is a NaN, sets the high bit of
+ rounding mode is used. <p> If this value is a NaN, sets the high bit of
  the 32-bit floating point number's mantissa for a quiet NaN, and clears
  it for a signaling NaN. Then the next highest bit of the mantissa is
  cleared for a quiet NaN, and set for a signaling NaN. Then the other
@@ -623,7 +611,7 @@ Converts this value to a 32-bit floating-point number. The half-even
 ### ToDouble
     public double ToDouble()
 Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used.<p>If this value is a NaN, sets the high bit of
+ rounding mode is used. <p> If this value is a NaN, sets the high bit of
  the 64-bit floating point number's mantissa for a quiet NaN, and clears
  it for a signaling NaN. Then the next highest bit of the mantissa is
  cleared for a quiet NaN, and set for a signaling NaN. Then the other
@@ -650,7 +638,7 @@ Creates a binary float from a 32-bit floating-point number. This
 
 **Returns:**
 
-* A binary float with the same value as <code>flt</code>.
+* A binary float with the same value as <code>flt</code> .
 
 ### FromBigInteger
     public static ExtendedFloat FromBigInteger(BigInteger bigint)
@@ -705,7 +693,7 @@ Creates a binary float from a 64-bit floating-point number. This
 
 **Returns:**
 
-* A binary float with the same value as <code>dbl</code>.
+* A binary float with the same value as <code>dbl</code> .
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal()
@@ -1038,7 +1026,7 @@ Divides this ExtendedFloat object by another ExtendedFloat object.
 
 **Throws:**
 
-* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code>'s precision is 0, and the result would have a nonterminating
+* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's precision is 0, and the result would have a nonterminating
  binary expansion; or, the rounding mode is Rounding.Unnecessary
  and the result is not exact.
 
@@ -1343,18 +1331,18 @@ Finds the remainder that results when dividing two ExtendedFloat
                           PrecisionContext ctx)
 Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
- value.<ul> <li> If this and the other object divide evenly, the result
- is 0.</li> <li>If the remainder's absolute value is less than half
+ value. <ul> <li> If this and the other object divide evenly, the result
+ is 0. </li> <li> If the remainder's absolute value is less than half
  of the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple.</li> <li>If
- the remainder's absolute value is more than half of the divisor's
+ object and will be the distance to the closest multiple. </li> <li>
+ If the remainder's absolute value is more than half of the divisor's
  absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple.</li> <li>If the remainder's
+ will be the distance to the closest multiple. </li> <li> If the remainder's
  absolute value is exactly half of the divisor's absolute value, the
  result has the opposite sign of this object if the quotient, rounded
  down, is odd, and has the same sign as this object if the quotient, rounded
  down, is even, and the result's absolute value is half of the divisor's
- absolute value.</li> </ul> This function is also known as the "IEEE
+ absolute value. </li> </ul> This function is also known as the "IEEE
  Remainder" function.
 
 **Parameters:**
@@ -1613,14 +1601,14 @@ Gets the lesser value between two values, ignoring their signs. If
 ### compareTo
     public int compareTo(ExtendedFloat other)
 Compares the mathematical values of this object and another object,
- accepting NaN values.<p> This method is not consistent with the Equals
+ accepting NaN values. <p> This method is not consistent with the Equals
  method because two different numbers with the same mathematical
- value, but different exponents, will compare as equal.</p> <p>In
- this method, negative zero and positive zero are considered equal.</p>
- <p>If this object or the other object is a quiet NaN or signaling NaN,
- this method will not trigger an error. Instead, NaN will compare greater
- than any other number, including infinity. Two different NaN values
- will be considered equal.</p>
+ value, but different exponents, will compare as equal. </p> <p> In
+ this method, negative zero and positive zero are considered equal.
+ </p> <p> If this object or the other object is a quiet NaN or signaling
+ NaN, this method will not trigger an error. Instead, NaN will compare
+ greater than any other number, including infinity. Two different
+ NaN values will be considered equal. </p>
 
 **Specified by:**
 
@@ -1641,11 +1629,11 @@ Compares the mathematical values of this object and another object,
 ### CompareToWithContext
     public ExtendedFloat CompareToWithContext(ExtendedFloat other,
                                  PrecisionContext ctx)
-Compares the mathematical values of this object and another object.<p>In
- this method, negative zero and positive zero are considered equal.</p>
- <p>If this object or the other object is a quiet NaN or signaling NaN,
- this method returns a quiet NaN, and will signal a FlagInvalid flag
- if either is a signaling NaN.</p>
+Compares the mathematical values of this object and another object.
+ <p> In this method, negative zero and positive zero are considered
+ equal. </p> <p> If this object or the other object is a quiet NaN or signaling
+ NaN, this method returns a quiet NaN, and will signal a FlagInvalid
+ flag if either is a signaling NaN. </p>
 
 **Parameters:**
 
@@ -1667,10 +1655,10 @@ Compares the mathematical values of this object and another object.<p>In
     public ExtendedFloat CompareToSignal(ExtendedFloat other,
                             PrecisionContext ctx)
 Compares the mathematical values of this object and another object,
- treating quiet NaN as signaling.<p>In this method, negative zero
- and positive zero are considered equal.</p> <p>If this object or
+ treating quiet NaN as signaling. <p> In this method, negative zero
+ and positive zero are considered equal. </p> <p> If this object or
  the other object is a quiet NaN or signaling NaN, this method will return
- a quiet NaN and will signal a FlagInvalid flag.</p>
+ a quiet NaN and will signal a FlagInvalid flag. </p>
 
 **Parameters:**
 

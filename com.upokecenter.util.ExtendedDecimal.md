@@ -4,7 +4,7 @@
 
 Represents an arbitrary-precision decimal floating-point number.
  Consists of an integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number equals mantissa * 10^exponent. <p>The mantissa
+ The value of the number equals mantissa * 10^exponent. <p> The mantissa
  is the value of the digits that make up a number, ignoring the decimal
  point and exponent. For example, in the number 2356.78, the mantissa
  is 235678. The exponent is where the "floating" decimal point of the
@@ -12,39 +12,39 @@ Represents an arbitrary-precision decimal floating-point number.
  and a negative exponent means "move it to the left." In the example
  2,356.78, the exponent is -2, since it has 2 decimal places and the
  decimal point is "moved to the left by 2." Therefore, in the ExtendedDecimal
- representation, this number would be stored as 235678 * 10^-2.</p>
- <p>The mantissa and exponent format preserves trailing zeros in
+ representation, this number would be stored as 235678 * 10^-2. </p>
+ <p> The mantissa and exponent format preserves trailing zeros in
  the number's value. This may give rise to multiple ways to store the
  same value. For example, 1.00 and 1 would be stored differently, even
  though they have the same value. In the first case, 100 * 10^-2 (100
  with decimal point moved left by 2), and in the second case, 1 * 10^0
- (1 with decimal point moved 0).</p> <p>This class also supports values
+ (1 with decimal point moved 0). </p> <p> This class also supports values
  for negative zero, not-a-number (NaN) values, and infinity. <b>Negative
  zero</b> is generally used when a negative number is rounded to 0;
  it has the same mathematical value as positive zero. <b>Infinity</b>
  is generally used when a non-zero number is divided by zero, or when
  a very high number can't be represented in a given exponent range.
- <b>Not-a-number</b> is generally used to signal errors. </p> <p>This
- class implements the General
- Decimal Arithmetic Specification version 1.70.</p> <p>Passing
+ <b>Not-a-number</b> is generally used to signal errors. </p> <p>
+ This class implements the General
+ Decimal Arithmetic Specification version 1.70. </p> <p> Passing
  a signaling NaN to any arithmetic operation shown here will signal
  the flag FlagInvalid and return a quiet NaN, even if another operand
- to that operation is a quiet NaN, unless noted otherwise.</p> <p>Passing
- a quiet NaN to any arithmetic operation shown here will return a quiet
- NaN, unless noted otherwise. Invalid operations will also return
- a quiet NaN, as stated in the individual methods.</p> <p>Unless noted
- otherwise, passing a null ExtendedDecimal argument to any method
- here will throw an exception.</p> <p>When an arithmetic operation
+ to that operation is a quiet NaN, unless noted otherwise. </p> <p>
+ Passing a quiet NaN to any arithmetic operation shown here will return
+ a quiet NaN, unless noted otherwise. Invalid operations will also
+ return a quiet NaN, as stated in the individual methods. </p> <p> Unless
+ noted otherwise, passing a null ExtendedDecimal argument to any
+ method here will throw an exception. </p> <p> When an arithmetic operation
  signals the flag FlagInvalid, FlagOverflow, or FlagDivideByZero,
  it will not throw an exception too, unless the flag's trap is enabled
- in the precision context (see PrecisionContext's Traps property).</p>
- <p>An ExtendedDecimal value can be serialized in one of the following
- ways:</p> <ul> <li>By calling the toString() method, which will
- always return distinct strings for distinct ExtendedDecimal values.</li>
- <li>By calling the UnsignedMantissa, Exponent, and IsNegative
+ in the precision context (see PrecisionContext's Traps property).
+ </p> <p> An ExtendedDecimal value can be serialized in one of the following
+ ways: </p> <ul> <li> By calling the toString() method, which will
+ always return distinct strings for distinct ExtendedDecimal values.
+ </li> <li> By calling the UnsignedMantissa, Exponent, and IsNegative
  properties, and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN
  methods. The return values combined will uniquely identify a particular
- ExtendedDecimal value.</li> </ul>
+ ExtendedDecimal value. </li> </ul>
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
@@ -312,19 +312,7 @@ Represents an arbitrary-precision decimal floating-point number.
              PrecisionContext ctx)`<br>
   Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
- value.  If this and the other object divide evenly, the result
- is 0. If the remainder's absolute value is less than half
- of the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple. If
- the remainder's absolute value is more than half of the divisor's
- absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple. If the remainder's
- absolute value is exactly half of the divisor's absolute value, the
- result has the opposite sign of this object if the quotient, rounded
- down, is odd, and has the same sign as this object if the quotient, rounded
- down, is even, and the result's absolute value is half of the divisor's
- absolute value.  This function is also known as the "IEEE
- Remainder" function.
+ value.
 * `ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)`<br>
   Deprecated. 
 Instead of this method, use RoundToPrecision and pass a precision context with the IsPrecisionInBits property set.
@@ -593,18 +581,18 @@ Creates a decimal number from a string that represents a number. See
 ### FromString
     public static ExtendedDecimal FromString(String str,
                          PrecisionContext ctx)
-Creates a decimal number from a string that represents a number.<p>
- The format of the string generally consists of:</p><ul> <li> An optional
- '-' or '+' character (if '-', the value is negative.)</li> <li> One
+Creates a decimal number from a string that represents a number. <p>
+ The format of the string generally consists of: </p><ul> <li> An optional
+ '-' or '+' character (if '-', the value is negative.) </li> <li> One
  or more digits, with a single optional decimal point after the first
- digit and before the last digit.</li> <li> Optionally, E+ (positive
+ digit and before the last digit. </li> <li> Optionally, E+ (positive
  exponent) or E- (negative exponent) plus one or more digits specifying
- the exponent.</li> </ul> <p></p> <p>The string can also be "-INF", "-Infinity",
+ the exponent. </li> </ul> <p></p> <p> The string can also be "-INF", "-Infinity",
  "Infinity", "INF", quiet NaN ("qNaN"/"-qNaN") followed by any number
  of digits, or signaling NaN ("sNaN"/"-sNaN") followed by any number
- of digits, all in any combination of upper and lower case.</p> <p>
+ of digits, all in any combination of upper and lower case. </p> <p>
  The format generally follows the definition in java.math.BigDecimal(),
- except that the digits must be ASCII digits ('0' through '9').</p>
+ except that the digits must be ASCII digits ('0' through '9'). </p>
 
 **Parameters:**
 
@@ -673,7 +661,7 @@ Creates a binary floating-point number from this object's
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used.<p>If this value is a NaN, sets the high bit of
+ rounding mode is used. <p> If this value is a NaN, sets the high bit of
  the 32-bit floating point number's mantissa for a quiet NaN, and clears
  it for a signaling NaN. Then the next highest bit of the mantissa is
  cleared for a quiet NaN, and set for a signaling NaN. Then the other
@@ -689,7 +677,7 @@ Converts this value to a 32-bit floating-point number. The half-even
 ### ToDouble
     public double ToDouble()
 Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used.<p>If this value is a NaN, sets the high bit of
+ rounding mode is used. <p> If this value is a NaN, sets the high bit of
  the 64-bit floating point number's mantissa for a quiet NaN, and clears
  it for a signaling NaN. Then the next highest bit of the mantissa is
  cleared for a quiet NaN, and set for a signaling NaN. Then the other
@@ -716,7 +704,7 @@ Creates a decimal number from a 32-bit floating-point number. This
 
 **Returns:**
 
-* A decimal number with the same value as <code>flt</code>.
+* A decimal number with the same value as <code>flt</code> .
 
 ### FromBigInteger
     public static ExtendedDecimal FromBigInteger(BigInteger bigint)
@@ -771,7 +759,7 @@ Creates a decimal number from a 64-bit floating-point number. This
 
 **Returns:**
 
-* A decimal number with the same value as <code>dbl</code>.
+* A decimal number with the same value as <code>dbl</code> .
 
 ### FromExtendedFloat
     public static ExtendedDecimal FromExtendedFloat(ExtendedFloat bigfloat)
@@ -1098,7 +1086,7 @@ Divides this ExtendedDecimal object by another ExtendedDecimal
 * The quotient of the two objects. Signals FlagDivideByZero
  and returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0; or, either <code>ctx</code> is null or <code>ctx</code>'s precision is
+ are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's precision is
  0, and the result would have a nonterminating decimal expansion;
  or, the rounding mode is Rounding.Unnecessary and the result is not
  exact.
@@ -1306,7 +1294,7 @@ Multiplies by one decimal number, and then adds another decimal number.
 
 **Returns:**
 
-* The result this * <code>multiplicand</code> + <code>augend</code>.
+* The result this * <code>multiplicand</code> + <code>augend</code> .
 
 ### DivideToIntegerNaturalScale
     public ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor,
@@ -1383,18 +1371,18 @@ Finds the remainder that results when dividing two ExtendedDecimal
                             PrecisionContext ctx)
 Finds the distance to the closest multiple of the given divisor, based
  on the result of dividing this object's value by another object's
- value.<ul> <li> If this and the other object divide evenly, the result
- is 0.</li> <li>If the remainder's absolute value is less than half
+ value. <ul> <li> If this and the other object divide evenly, the result
+ is 0. </li> <li> If the remainder's absolute value is less than half
  of the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple.</li> <li>If
- the remainder's absolute value is more than half of the divisor's
+ object and will be the distance to the closest multiple. </li> <li>
+ If the remainder's absolute value is more than half of the divisor's
  absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple.</li> <li>If the remainder's
+ will be the distance to the closest multiple. </li> <li> If the remainder's
  absolute value is exactly half of the divisor's absolute value, the
  result has the opposite sign of this object if the quotient, rounded
  down, is odd, and has the same sign as this object if the quotient, rounded
  down, is even, and the result's absolute value is half of the divisor's
- absolute value.</li> </ul> This function is also known as the "IEEE
+ absolute value. </li> </ul> This function is also known as the "IEEE
  Remainder" function.
 
 **Parameters:**
@@ -1636,14 +1624,14 @@ Gets the lesser value between two values, ignoring their signs. If
 ### compareTo
     public int compareTo(ExtendedDecimal other)
 Compares the mathematical values of this object and another object,
- accepting NaN values.<p> This method is not consistent with the Equals
+ accepting NaN values. <p> This method is not consistent with the Equals
  method because two different numbers with the same mathematical
- value, but different exponents, will compare as equal.</p> <p>In
- this method, negative zero and positive zero are considered equal.</p>
- <p>If this object or the other object is a quiet NaN or signaling NaN,
- this method will not trigger an error. Instead, NaN will compare greater
- than any other number, including infinity. Two different NaN values
- will be considered equal.</p>
+ value, but different exponents, will compare as equal. </p> <p> In
+ this method, negative zero and positive zero are considered equal.
+ </p> <p> If this object or the other object is a quiet NaN or signaling
+ NaN, this method will not trigger an error. Instead, NaN will compare
+ greater than any other number, including infinity. Two different
+ NaN values will be considered equal. </p>
 
 **Specified by:**
 
@@ -1664,11 +1652,11 @@ Compares the mathematical values of this object and another object,
 ### CompareToWithContext
     public ExtendedDecimal CompareToWithContext(ExtendedDecimal other,
                                    PrecisionContext ctx)
-Compares the mathematical values of this object and another object.<p>In
- this method, negative zero and positive zero are considered equal.</p>
- <p>If this object or the other object is a quiet NaN or signaling NaN,
- this method returns a quiet NaN, and will signal a FlagInvalid flag
- if either is a signaling NaN.</p>
+Compares the mathematical values of this object and another object.
+ <p> In this method, negative zero and positive zero are considered
+ equal. </p> <p> If this object or the other object is a quiet NaN or signaling
+ NaN, this method returns a quiet NaN, and will signal a FlagInvalid
+ flag if either is a signaling NaN. </p>
 
 **Parameters:**
 
@@ -1690,10 +1678,10 @@ Compares the mathematical values of this object and another object.<p>In
     public ExtendedDecimal CompareToSignal(ExtendedDecimal other,
                               PrecisionContext ctx)
 Compares the mathematical values of this object and another object,
- treating quiet NaN as signaling.<p>In this method, negative zero
- and positive zero are considered equal.</p> <p>If this object or
+ treating quiet NaN as signaling. <p> In this method, negative zero
+ and positive zero are considered equal. </p> <p> If this object or
  the other object is a quiet NaN or signaling NaN, this method will return
- a quiet NaN and will signal a FlagInvalid flag.</p>
+ a quiet NaN and will signal a FlagInvalid flag. </p>
 
 **Parameters:**
 
@@ -1734,12 +1722,13 @@ Finds the sum of this object and another object. The result's
 ### Quantize
     public ExtendedDecimal Quantize(BigInteger desiredExponent,
                        PrecisionContext ctx)
-Returns a decimal number with the same value but a new exponent. <p>Note
- that this is not always the same as rounding to a given number of decimal
- places, since it can fail if the difference between this value's exponent
- and the desired exponent is too big, depending on the maximum precision.
- If rounding to a number of decimal places is desired, it's better to
- use the RoundToExponent and RoundToIntegral methods instead.</p>
+Returns a decimal number with the same value but a new exponent. <p>
+ Note that this is not always the same as rounding to a given number of
+ decimal places, since it can fail if the difference between this value's
+ exponent and the desired exponent is too big, depending on the maximum
+ precision. If rounding to a number of decimal places is desired, it's
+ better to use the RoundToExponent and RoundToIntegral methods instead.
+ </p>
 
 **Parameters:**
 
@@ -1781,12 +1770,13 @@ Returns a decimal number with the same value as this one but a new exponent.
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall,
                        PrecisionContext ctx)
-Returns a decimal number with the same value but a new exponent.<p>Note
- that this is not always the same as rounding to a given number of decimal
- places, since it can fail if the difference between this value's exponent
- and the desired exponent is too big, depending on the maximum precision.
- If rounding to a number of decimal places is desired, it's better to
- use the RoundToExponent and RoundToIntegral methods instead.</p>
+Returns a decimal number with the same value but a new exponent. <p>
+ Note that this is not always the same as rounding to a given number of
+ decimal places, since it can fail if the difference between this value's
+ exponent and the desired exponent is too big, depending on the maximum
+ precision. If rounding to a number of decimal places is desired, it's
+ better to use the RoundToExponent and RoundToIntegral methods instead.
+ </p>
 
 **Parameters:**
 
