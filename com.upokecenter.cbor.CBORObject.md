@@ -4,36 +4,35 @@
 
 Represents an object in Concise Binary Object Representation (CBOR)
  and contains methods for reading and writing CBOR data. CBOR is defined
- in RFC 7049. <p> There are many ways to get a CBOR object, including
- from bytes, objects, streams and JSON, as described below. </p> <p>
- <b>To and from byte arrays:</b> The CBORObject.DecodeToBytes method
+ in RFC 7049. <p>There are many ways to get a CBOR object, including
+ from bytes, objects, streams and JSON, as described below.</p> <p><b>To
+ and from byte arrays:</b> The CBORObject.DecodeToBytes method
  converts a byte array in CBOR format to a CBOR object. The EncodeToBytes
  method converts a CBOR object to its corresponding byte array in CBOR
- format. </p> <p> <b>To and from data streams:</b> The CBORObject.Write
+ format.</p> <p><b>To and from data streams:</b> The CBORObject.Write
  methods write many kinds of objects to a data stream, including numbers,
  CBOR objects, strings, and arrays of numbers and strings. The CBORObject.Read
- method reads a CBOR object from a data stream. </p> <p> <b>To and from
+ method reads a CBOR object from a data stream.</p> <p><b>To and from
  other objects:</b> The CBORObject.FromObject methods converts
  many kinds of objects to a CBOR object, including numbers, strings,
  and arrays and maps of numbers and strings. Methods like AsDouble,
- AsByte, and AsString convert a CBOR object to different types of object.
- </p> <p> <b>To and from JSON:</b> This class also doubles as a reader
- and writer of JavaScript Object Notation (JSON). The CBORObject.FromJSONString
+ AsByte, and AsString convert a CBOR object to different types of object.</p>
+ <p><b>To and from JSON:</b> This class also doubles as a reader and
+ writer of JavaScript Object Notation (JSON). The CBORObject.FromJSONString
  method converts JSON to a CBOR object, and the ToJSONString method
- converts a CBOR object to a JSON string. </p> <p> Thread Safety: CBOR
+ converts a CBOR object to a JSON string.</p> <p>Thread Safety: CBOR
  objects that are numbers, "simple values", and text strings are immutable
  (their values can't be changed), so they are inherently safe for use
  by multiple threads. CBOR objects that are arrays, maps, and byte
  strings are mutable, but this class doesn't attempt to synchronize
  reads and writes to those objects by multiple threads, so those objects
- are not thread safe without such synchronization. </p> <p> One kind
+ are not thread safe without such synchronization.</p> <p>One kind
  of CBOR object is called a map, or a list of key-value pairs. Keys can
  be any kind of CBOR object, including numbers, strings, arrays, and
  maps. However, since byte strings, arrays, and maps are mutable,
  it is not advisable to use these three kinds of object as keys; they
  are much better used as map values instead, keeping in mind that they
- are not thread safe without synchronizing reads and writes to them.
- </p>
+ are not thread safe without synchronizing reads and writes to them.</p>
 ## Fields
 
 * `static CBORObject False`<br>
@@ -179,6 +178,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)`<br>
   Generates a CBOR object from a map of objects.
 * `static CBORObject FromObject(Object obj)`<br>
+  Not documented yet.
 * `static CBORObject FromObject(short value)`<br>
   Generates a CBOR object from a 16-bit signed integer.
 * `static CBORObject FromObject(String strValue)`<br>
@@ -327,14 +327,14 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(ExtendedDecimal bignum,
      OutputStream stream) double double`<br>
   Writes a decimal floating-point number in CBOR format to a data stream,
- as follows:  If the value is null, writes the byte 0xF6.
-  If the value is negative zero, infinity, or NaN, converts the
+ as follows: If the value is null, writes the byte 0xF6.
+ If the value is negative zero, infinity, or NaN, converts the
  number to a double and writes that double .
 * `static void Write(ExtendedFloat bignum,
      OutputStream stream) double double`<br>
   Writes a binary floating-point number in CBOR format to a data stream
- as follows:  If the value is null, writes the byte 0xF6.
-  If the value is negative zero, infinity, or NaN, converts the
+ as follows: If the value is null, writes the byte 0xF6.
+ If the value is negative zero, infinity, or NaN, converts the
  number to a double and writes that double .
 * `static void Write(ExtendedRational rational,
      OutputStream stream)`<br>
@@ -570,31 +570,31 @@ Gets a value indicating whether this CBOR object represents a not-a-number
 
 ### compareTo
     public int compareTo(CBORObject other)
-Compares two CBOR objects. <p> In this implementation:</p> <ul>
- <li> The null pointer (null reference) is considered less than any
- other object. </li> <li> If either object is true, false, CBORObject.Null,
- or the undefined value, it is treated as less than the other value.
- If both objects have one of these four values, then undefined is less
- than CBORObject.Null, which is less than false, which is less than
- true. </li> <li> If both objects are numbers, their mathematical
- values are compared. Here, NaN (not-a-number) is considered greater
- than any number. </li> <li> If both objects are simple values other
- than true, false, CBORObject.Null, and the undefined value, the
- objects are compared according to their ordinal numbers. </li> <li>
- If both objects are arrays, each element is compared. If one array
- is shorter than the other and the other array begins with that array
- (for the purposes of comparison), the shorter array is considered
- less than the longer array. </li> <li> If both objects are strings,
- compares each string code-point by code-point, as though by the DataUtilities.CodePointCompare
- method. </li> <li> If both objects are maps, compares each map as though
- each were an array with the sorted keys of that map as the array's elements.
- If both maps have the same keys, their values are compared in the order
- of the sorted keys. </li> <li> If each object is a different type, then
+Compares two CBOR objects. <p>In this implementation:</p> <ul><li>The
+ null pointer (null reference) is considered less than any other object.</li>
+ <li>If either object is true, false, CBORObject.Null, or the undefined
+ value, it is treated as less than the other value. If both objects have
+ one of these four values, then undefined is less than CBORObject.Null,
+ which is less than false, which is less than true.</li> <li>If both
+ objects are numbers, their mathematical values are compared. Here,
+ NaN (not-a-number) is considered greater than any number.</li>
+ <li>If both objects are simple values other than true, false, CBORObject.Null,
+ and the undefined value, the objects are compared according to their
+ ordinal numbers.</li> <li>If both objects are arrays, each element
+ is compared. If one array is shorter than the other and the other array
+ begins with that array (for the purposes of comparison), the shorter
+ array is considered less than the longer array.</li> <li>If both
+ objects are strings, compares each string code-point by code-point,
+ as though by the DataUtilities.CodePointCompare method.</li>
+ <li>If both objects are maps, compares each map as though each were
+ an array with the sorted keys of that map as the array's elements. If
+ both maps have the same keys, their values are compared in the order
+ of the sorted keys.</li> <li>If each object is a different type, then
  they are sorted by their type number, in the order given for the CBORType
- enumeration. </li> <li> If each object has different tags and both
+ enumeration.</li> <li>If each object has different tags and both
  objects are otherwise equal under this method, each element is compared
  as though each were an array with that object's tags listed in order
- from outermost to innermost. </li> </ul> <p> This method is not consistent
+ from outermost to innermost.</li> </ul> <p>This method is not consistent
  with the Equals method.</p>
 
 **Specified by:**
@@ -1426,13 +1426,13 @@ Writes a string in CBOR format to a data stream.
          OutputStream stream)
                   throws IOException
 Writes a binary floating-point number in CBOR format to a data stream
- as follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
- <li> If the value is negative zero, infinity, or NaN, converts the
+ as follows: <ul><li>If the value is null, writes the byte 0xF6.</li>
+ <li>If the value is negative zero, infinity, or NaN, converts the
  number to a <code>double</code> and writes that <code>double</code> . If negative
  zero should not be written this way, use the Plus method to convert
- the value beforehand. </li> <li> If the value has an exponent of zero,
+ the value beforehand.</li> <li>If the value has an exponent of zero,
  writes the value as an unsigned integer or signed integer if the number
- can fit either type or as a big integer otherwise. </li> <li>In all
+ can fit either type or as a big integer otherwise.</li> <li>In all
  other cases, writes the value as a big float.</li> </ul>
 
 **Parameters:**
@@ -1474,14 +1474,14 @@ Writes a rational number in CBOR format to a data stream.
          OutputStream stream)
                   throws IOException
 Writes a decimal floating-point number in CBOR format to a data stream,
- as follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
- <li> If the value is negative zero, infinity, or NaN, converts the
+ as follows: <ul><li>If the value is null, writes the byte 0xF6.</li>
+ <li>If the value is negative zero, infinity, or NaN, converts the
  number to a <code>double</code> and writes that <code>double</code> . If negative
  zero should not be written this way, use the Plus method to convert
- the value beforehand. </li> <li> If the value has an exponent of zero,
+ the value beforehand.</li> <li>If the value has an exponent of zero,
  writes the value as an unsigned integer or signed integer if the number
- can fit either type or as a big integer otherwise. </li> <li> In all
- other cases, writes the value as a decimal number. </li> </ul>
+ can fit either type or as a big integer otherwise.</li> <li>In all
+ other cases, writes the value as a decimal number.</li> </ul>
 
 **Parameters:**
 
@@ -1732,7 +1732,7 @@ Writes a CBOR object to a CBOR data stream.
          OutputStream stream)
                   throws IOException
 Writes an arbitrary object to a CBOR data stream. Currently, the following
- objects are supported: <ul> <li>Lists of CBORObject.</li> <li>Maps
+ objects are supported: <ul><li>Lists of CBORObject.</li> <li>Maps
  of CBORObject.</li> <li>Null.</li> <li>Any object accepted by
  the FromObject static methods.</li> </ul>
 
@@ -1755,9 +1755,9 @@ Writes an arbitrary object to a CBOR data stream. Currently, the following
 ### FromJSONString
     public static CBORObject FromJSONString(String str)
 Generates a CBOR object from a string in JavaScript Object Notation
- (JSON) format. <p> If a JSON object has the same key, only the last given
+ (JSON) format. <p>If a JSON object has the same key, only the last given
  value will be used for each duplicated key. The JSON string may not
- begin with a byte order mark (U + FEFF). </p>
+ begin with a byte order mark (U + FEFF).</p>
 
 **Parameters:**
 
@@ -1781,8 +1781,8 @@ Generates a CBOR object from a string in JavaScript Object Notation
                            throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format and UTF-8 encoding. The JSON stream may begin with a
- byte order mark (U + FEFF). <p> If a JSON object has the same key, only
- the last given value will be used for each duplicated key. </p>
+ byte order mark (U + FEFF). <p>If a JSON object has the same key, only
+ the last given value will be used for each duplicated key.</p>
 
 **Parameters:**
 
@@ -1809,22 +1809,21 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 Converts this object to a string in JavaScript Object Notation (JSON)
  format. This function works not only with arrays and maps, but also
  integers, strings, byte arrays, and other JSON data types. Notes:
- <ul> <li> If this object contains maps with non-string keys, the keys
- are converted to JSON strings before writing the map as a JSON string.
- </li> <li> If a number in the form of a big float has a very high binary
- exponent, it will be converted to a double before being converted
- to a JSON string. (The resulting double could overflow to infinity,
- in which case the big float is converted to null.) </li> <li> The string
- will not begin with a byte-order mark (U + FEFF); RFC 7159 (the JSON
- specification) forbids placing a byte-order mark at the beginning
- of a JSON string. </li> <li>Byte strings are converted to Base64 URL
- by default.</li> <li> Rational numbers will be converted to their
- exact form, if possible, otherwise to a high-precision approximation.
- (The resulting approximation could overflow to infinity, in which
- case the rational number is converted to null.) </li> <li> Simple
- values other than true and false will be converted to null. (This doesn't
- include floating-point numbers.) </li> <li>Infinity and not-a-number
- will be converted to null.</li> </ul>
+ <ul><li>If this object contains maps with non-string keys, the keys
+ are converted to JSON strings before writing the map as a JSON string.</li>
+ <li>If a number in the form of a big float has a very high binary exponent,
+ it will be converted to a double before being converted to a JSON string.
+ (The resulting double could overflow to infinity, in which case the
+ big float is converted to null.)</li> <li>The string will not begin
+ with a byte-order mark (U + FEFF); RFC 7159 (the JSON specification)
+ forbids placing a byte-order mark at the beginning of a JSON string.</li>
+ <li>Byte strings are converted to Base64 URL by default.</li> <li>Rational
+ numbers will be converted to their exact form, if possible, otherwise
+ to a high-precision approximation. (The resulting approximation
+ could overflow to infinity, in which case the rational number is converted
+ to null.)</li> <li>Simple values other than true and false will be
+ converted to null. (This doesn't include floating-point numbers.)</li>
+ <li>Infinity and not-a-number will be converted to null.</li> </ul>
 
 **Returns:**
 
@@ -2285,6 +2284,17 @@ Generates a CBOR object from a map of objects.
 
 ### FromObject
     public static CBORObject FromObject(Object obj)
+Not documented yet.
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueOb,
                           BigInteger bigintTag)
