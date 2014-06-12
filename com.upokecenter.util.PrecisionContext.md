@@ -75,15 +75,18 @@ Contains parameters for controlling the precision, rounding, and
 * `PrecisionContext Copy()`<br>
   Initializes a new PrecisionContext that is a copy of another PrecisionContext.
 * `boolean ExponentWithinRange(BigInteger exponent)`<br>
-  Not documented yet.
+  Determines whether a number can have the given Exponent property
+ under this precision context.
 * `static PrecisionContext ForPrecision(int precision)`<br>
   Creates a new precision context using the given maximum number of
  digits and an unlimited exponent range.
 * `static PrecisionContext ForPrecisionAndRounding(int precision,
                        Rounding rounding)`<br>
-  Not documented yet.
+  Creates a new PrecisionContext object initialized with unlimited
+ and exponent range, and the given rounding mode and maximum precision.
 * `static PrecisionContext ForRounding(Rounding rounding)`<br>
-  Not documented yet.
+  Creates a new PrecisionContext object initialized with unlimited
+ precision and exponent range, and the given rounding mode.
 * `boolean getAdjustExponent()`<br>
   Gets a value indicating whether the EMax and EMin properties refer
  to the number's Exponent property adjusted to the number's precision,
@@ -264,11 +267,11 @@ Gets the highest exponent possible when a converted number is expressed
     public int getTraps()
 Gets the traps that are set for each flag in the context. Whenever a
  flag is signaled, even if HasFlags is false, and the flag's trap is
- enabled, the operation will throw a TrapException. <p>For example,
+ enabled, the operation will throw a TrapException. <p> For example,
  if Traps equals FlagInexact and FlagSubnormal, a TrapException
  will be thrown if an operation's return value is not the same as the
  exact result (FlagInexact) or if the return value's exponent is lower
- than the lowest allowed (FlagSubnormal).</p>
+ than the lowest allowed (FlagSubnormal). </p>
 
 **Returns:**
 
@@ -379,16 +382,18 @@ Sets the flags that occur from converting numbers according to this
 
 ### ExponentWithinRange
     public boolean ExponentWithinRange(BigInteger exponent)
-Not documented yet.
+Determines whether a number can have the given Exponent property
+ under this precision context.
 
 **Parameters:**
 
-* <code>exponent</code> - A BigInteger object.
+* <code>exponent</code> - A BigInteger object indicating the desired exponent.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if a number can have the given Exponent property under
+ this precision context; otherwise, false.
 
 
 **Throws:**
@@ -655,11 +660,12 @@ Creates a new precision context using the given maximum number of
 
 ### ForRounding
     public static PrecisionContext ForRounding(Rounding rounding)
-Not documented yet.
+Creates a new PrecisionContext object initialized with unlimited
+ precision and exponent range, and the given rounding mode.
 
 **Parameters:**
 
-* <code>rounding</code> - A Rounding object.
+* <code>rounding</code> - The rounding mode for the new precision context.
 
 
 **Returns:**
@@ -669,11 +675,12 @@ Not documented yet.
 ### ForPrecisionAndRounding
     public static PrecisionContext ForPrecisionAndRounding(int precision,
                                        Rounding rounding)
-Not documented yet.
+Creates a new PrecisionContext object initialized with unlimited
+ and exponent range, and the given rounding mode and maximum precision.
 
 **Parameters:**
 
-* <code>precision</code> - A 32-bit signed integer.
+* <code>precision</code> - Maximum number of digits (precision).
 
 * <code>rounding</code> - A Rounding object.
 
