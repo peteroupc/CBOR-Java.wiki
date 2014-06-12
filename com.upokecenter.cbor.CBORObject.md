@@ -60,7 +60,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Converts an object to a CBOR object and adds it to the end of this array.
 * `CBORObject Add(Object key,
    Object valueOb)`<br>
-  Converts an object to a CBOR object and adds it to this map.
+  Adds a new key and its value to this CBOR map, or adds the value if the
+ key doesn't exist.
 * `static <T> void AddConverter(Class<?> type,
             ICBORConverter<T> converter)`<br>
   Registers an object that converts objects of a given type to CBOR objects
@@ -958,11 +959,13 @@ Maps an object to a key in this CBOR map, or adds the value if the key doesn't
 
 **Parameters:**
 
-* <code>key</code> - An object representing the key. Can be null, in which case
- this value is converted to CBORObject.Null.
+* <code>key</code> - An object representing the key, which will be converted
+ to a CBORObject. Can be null, in which case this value is converted
+ to CBORObject.Null.
 
-* <code>valueOb</code> - A CBOR object representing the value. Can be null,
- in which case this value is converted to CBORObject.Null.
+* <code>valueOb</code> - An object representing the value, which will be converted
+ to a CBORObject. Can be null, in which case this value is converted
+ to CBORObject.Null.
 
 
 **Returns:**
@@ -980,15 +983,18 @@ Maps an object to a key in this CBOR map, or adds the value if the key doesn't
 ### Add
     public CBORObject Add(Object key,
              Object valueOb)
-Converts an object to a CBOR object and adds it to this map.
+Adds a new key and its value to this CBOR map, or adds the value if the
+ key doesn't exist.
 
 **Parameters:**
 
-* <code>key</code> - A string representing the key. Can be null, in which case
- this value is converted to CBORObject.Null.
+* <code>key</code> - An object representing the key, which will be converted
+ to a CBORObject. Can be null, in which case this value is converted
+ to CBORObject.Null.
 
-* <code>valueOb</code> - An arbitrary object. Can be null, in which case this
- value is converted to CBORObject.Null.
+* <code>valueOb</code> - An object representing the value, which will be converted
+ to a CBORObject. Can be null, in which case this value is converted
+ to CBORObject.Null.
 
 
 **Returns:**
@@ -998,13 +1004,13 @@ Converts an object to a CBOR object and adds it to this map.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>key</code> or
- <code>valueOb</code> has an unsupported type.
-
 * <code>IllegalArgumentException</code> - The parameter <code>key</code> already
  exists in this map.
 
 * <code>IllegalStateException</code> - This object is not a map.
+
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or
+ <code>valueOb</code> has an unsupported type.
 
 ### ContainsKey
     public boolean ContainsKey(CBORObject key)
