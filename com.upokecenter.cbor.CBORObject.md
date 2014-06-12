@@ -56,9 +56,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Gets this object's absolute value.
 * `CBORObject Add(CBORObject obj)`<br>
   Adds a new object to the end of this array.
-* `CBORObject Add(CBORObject key,
-   CBORObject value)`<br>
-  Adds a new object to this map.
 * `CBORObject Add(Object obj)`<br>
   Converts an object to a CBOR object and adds it to the end of this array.
 * `CBORObject Add(Object key,
@@ -284,6 +281,10 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `void set(int index,
    CBORObject value)`<br>
   Sets the value of a CBOR object by integer index in this array.
+* `CBORObject Set(Object key,
+   Object valueOb)`<br>
+  Maps an object to a key in this CBOR map, or adds the value if the key doesn't
+ exist.
 * `void set(String key,
    CBORObject value)`<br>
   Sets the value of a CBOR object in this map, using a string as the key.
@@ -949,18 +950,19 @@ Gets the simple value ID of this object, or -1 if this object is not a
 * The simple value ID of this object, or -1 if this object is not
  a simple value (including if the value is a floating-point number).
 
-### Add
-    public CBORObject Add(CBORObject key,
-             CBORObject value)
-Adds a new object to this map.
+### Set
+    public CBORObject Set(Object key,
+             Object valueOb)
+Maps an object to a key in this CBOR map, or adds the value if the key doesn't
+ exist.
 
 **Parameters:**
 
-* <code>key</code> - A CBOR object representing the key. Can be null, in which
- case this value is converted to CBORObject.Null.
+* <code>key</code> - An object representing the key. Can be null, in which case
+ this value is converted to CBORObject.Null.
 
-* <code>value</code> - A CBOR object representing the value. Can be null, in
- which case this value is converted to CBORObject.Null.
+* <code>valueOb</code> - A CBOR object representing the value. Can be null,
+ in which case this value is converted to CBORObject.Null.
 
 
 **Returns:**
@@ -970,9 +972,10 @@ Adds a new object to this map.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - Key already exists in this map.
-
 * <code>IllegalStateException</code> - This object is not a map.
+
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or
+ <code>valueOb</code> has an unsupported type.
 
 ### Add
     public CBORObject Add(Object key,
@@ -996,7 +999,7 @@ Converts an object to a CBOR object and adds it to this map.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>key</code> or
- "value" has an unsupported type.
+ <code>valueOb</code> has an unsupported type.
 
 * <code>IllegalArgumentException</code> - The parameter <code>key</code> already
  exists in this map.
@@ -1381,7 +1384,9 @@ Gets the value of this object as a string object.
 
 ### Read
     public static CBORObject Read(InputStream stream)
-Reads an object in CBOR format from a data stream.
+Reads an object in CBOR format from a data stream. This method will
+ read from the stream until the end of the CBOR object is reached or an
+ error occurs, whichever happens first.
 
 **Parameters:**
 
