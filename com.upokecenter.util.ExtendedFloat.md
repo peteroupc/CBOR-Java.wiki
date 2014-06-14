@@ -279,7 +279,7 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)`<br>
   Not documented yet.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
-                     ExtendedFloat ctx)`<br>
+                     PrecisionContext ctx)`<br>
   Calculates the remainder of a number by the formula this - ((this /
  divisor) * divisor).
 * `ExtendedFloat RemainderNear(ExtendedFloat divisor,
@@ -957,7 +957,7 @@ Not documented yet.
 
 ### RemainderNaturalScale
     public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
-                                  ExtendedFloat ctx)
+                                  PrecisionContext ctx)
 Calculates the remainder of a number by the formula this - ((this /
  divisor) * divisor). This is meant to be similar to the remainder operation
  in Java's BigDecimal.

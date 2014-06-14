@@ -9,6 +9,8 @@ Contains parameters for controlling the precision, rounding, and
 * `static PrecisionContext Basic`<br>
   Basic precision context, 9 digits precision, rounding mode half-up,
  unlimited exponent range.
+* `static PrecisionContext BigDecimalJava`<br>
+  Precision context for Java's BigDecimal format.
 * `static PrecisionContext Binary128`<br>
   Precision context for the IEEE-754-2008 binary128 format, 113 bits
  precision.
@@ -57,7 +59,9 @@ Contains parameters for controlling the precision, rounding, and
  than the lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
 * `static PrecisionContext JavaBigDecimal`<br>
-  Precision context for Java's BigDecimal format.
+  Deprecated. 
+This context has the wrong settings. Use BigDecimalJava instead in the meantime. It may be corrected in version 2.
+ This context has the wrong settings. Use BigDecimalJava instead in the meantime. It may be corrected in version 2.
 * `static PrecisionContext Unlimited`<br>
   No specific limit on precision.
 
@@ -243,10 +247,14 @@ Basic precision context, 9 digits precision, rounding mode half-up,
 Precision context for the Common Language Infrastructure (.NET
  Framework) decimal format, 96 bits precision, and a valid exponent
  range of -28 to 0. The default rounding mode is HalfEven.
-### JavaBigDecimal
-    public static final PrecisionContext JavaBigDecimal
+### BigDecimalJava
+    public static final PrecisionContext BigDecimalJava
 Precision context for Java's BigDecimal format. The default rounding
- mode is HalfEven.
+ mode is HalfUp.
+### JavaBigDecimal
+    @Deprecated
+public static final PrecisionContext JavaBigDecimal
+<span class="strong">Deprecated.</span>&nbsp;<i>This context has the wrong settings. Use BigDecimalJava instead in the meantime. It may be corrected in version 2.</i>
 ## Method Details
 
 ### getEMax
