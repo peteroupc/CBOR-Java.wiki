@@ -307,7 +307,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Not documented yet.
 * `ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor,
                      PrecisionContext ctx)`<br>
-  Not documented yet.
+  Calculates the remainder of a number by the formula this - ((this.divide(divisor)).multiply(divisor)).
 * `ExtendedDecimal RemainderNear(ExtendedDecimal divisor,
              PrecisionContext ctx)`<br>
   Finds the distance to the closest multiple of the given divisor, based
@@ -1026,13 +1026,19 @@ Not documented yet.
 ### RemainderNaturalScale
     public ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor,
                                     PrecisionContext ctx)
-Not documented yet.
+Calculates the remainder of a number by the formula this - ((this.divide(divisor)).multiply(divisor)).
+ This is meant to be similar to the remainder operation in Java's BigDecimal.
 
 **Parameters:**
 
 * <code>divisor</code> - An ExtendedDecimal object. (2).
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the integer part of the result. This context
+ will be used only in the division portion of the remainder calculation.
+ Flags will be set on the given context only if the context's HasFlags
+ is true and the integer part of the result doesn't fit the precision
+ and exponent range without rounding.
 
 
 **Returns:**

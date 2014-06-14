@@ -80,7 +80,7 @@ Arbitrary-precision rational number.
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this object's value is infinity.
 * `boolean IsNaN()`<br>
-  Returns whether thi object is a not-a-number value.
+  Returns whether this object is a not-a-number value.
 * `boolean isNegative()`<br>
   Gets a value indicating whether this object's value is negative (including
  negative zero).
@@ -612,11 +612,11 @@ Returns whether this object is positive infinity.
 
 ### IsNaN
     public boolean IsNaN()
-Returns whether thi object is a not-a-number value.
+Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if thi object is a not-a-number value; otherwise, false.
+* True if this object is a not-a-number value; otherwise, false.
 
 ### isNegative
     public boolean isNegative()

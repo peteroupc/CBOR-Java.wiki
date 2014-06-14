@@ -279,8 +279,9 @@ Represents an arbitrary-precision binary floating-point number.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)`<br>
   Not documented yet.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
-                     PrecisionContext ctx)`<br>
-  Not documented yet.
+                     ExtendedFloat ctx)`<br>
+  Calculates the remainder of a number by the formula this - ((this /
+ divisor) * divisor).
 * `ExtendedFloat RemainderNear(ExtendedFloat divisor,
              PrecisionContext ctx)`<br>
   Finds the distance to the closest multiple of the given divisor, based
@@ -956,14 +957,21 @@ Not documented yet.
 
 ### RemainderNaturalScale
     public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
-                                  PrecisionContext ctx)
-Not documented yet.
+                                  ExtendedFloat ctx)
+Calculates the remainder of a number by the formula this - ((this /
+ divisor) * divisor). This is meant to be similar to the remainder operation
+ in Java's BigDecimal.
 
 **Parameters:**
 
 * <code>divisor</code> - An ExtendedFloat object. (2).
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the integer part of the result. This context
+ will be used only in the division portion of the remainder calculation.
+ Flags will be set on the given context only if the context's HasFlags
+ is true and the integer part of the result doesn't fit the precision
+ and exponent range without rounding.
 
 
 **Returns:**
