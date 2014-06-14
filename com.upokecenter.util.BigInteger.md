@@ -55,11 +55,19 @@ An arbitrary-precision integer. Instances of this class are immutable,
   Returns the hash code for this instance.
 * `int intValue()`<br>
   Converts this object's value to a 32-bit signed integer.
+* `int intValueChecked()`<br>
+  Converts this object's value to a 32-bit signed integer.
+* `int intValueUnchecked()`<br>
+  Converts this object's value to a 32-bit signed integer.
 * `boolean isEven()`<br>
   Gets a value indicating whether this value is even.
 * `boolean isZero()`<br>
   Gets a value indicating whether this value is 0.
 * `long longValue()`<br>
+  Converts this object's value to a 64-bit signed integer.
+* `long longValueChecked()`<br>
+  Converts this object's value to a 64-bit signed integer.
+* `long longValueUnchecked()`<br>
   Converts this object's value to a 64-bit signed integer.
 * `BigInteger mod(BigInteger divisor)`<br>
   Finds the modulus remainder that results when this instance is divided
@@ -207,9 +215,61 @@ Converts a 64-bit signed integer to a big integer.
 
 * A BigInteger object with the same value as the 64-bit number.
 
+### intValueChecked
+    public int intValueChecked()
+Converts this object's value to a 32-bit signed integer.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 32-bit signed integer.
+
+### intValueUnchecked
+    public int intValueUnchecked()
+Converts this object's value to a 32-bit signed integer. If the value
+ can't fit in a 32-bit integer, returns the lower 32 bits of this object's
+ two's complement representation (in which case the return value
+ might have a different sign than this object's value).
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### longValueChecked
+    public long longValueChecked()
+Converts this object's value to a 64-bit signed integer.
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 64-bit signed integer.
+
+### longValueUnchecked
+    public long longValueUnchecked()
+Converts this object's value to a 64-bit signed integer. If the value
+ can't fit in a 64-bit integer, returns the lower 64 bits of this object's
+ two's complement representation (in which case the return value
+ might have a different sign than this object's value).
+
+**Returns:**
+
+* A 64-bit signed integer.
+
 ### intValue
     public int intValue()
-Converts this object's value to a 32-bit signed integer.
+Converts this object's value to a 32-bit signed integer. This method
+ is obsoleted by the intValueChecked and intValueUnchecked methods,
+ which should be used instead.
 
 **Returns:**
 
@@ -232,7 +292,9 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 ### longValue
     public long longValue()
-Converts this object's value to a 64-bit signed integer.
+Converts this object's value to a 64-bit signed integer. This method
+ is obsoleted by the longValueChecked and longValueUnchecked methods,
+ which should be used instead.
 
 **Returns:**
 

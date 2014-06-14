@@ -171,6 +171,15 @@ Represents an arbitrary-precision decimal floating-point number.
 * `static ExtendedDecimal FromString(String str)`<br>
   Creates a decimal number from a string that represents a number.
 * `static ExtendedDecimal FromString(String str,
+          int offset,
+          int length)`<br>
+  Creates a decimal number from a string that represents a number.
+* `static ExtendedDecimal FromString(String str,
+          int offset,
+          int length,
+          PrecisionContext ctx)`<br>
+  Creates a decimal number from a string that represents a number.
+* `static ExtendedDecimal FromString(String str,
           PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
@@ -304,7 +313,7 @@ Represents an arbitrary-precision decimal floating-point number.
   Finds the remainder that results when dividing two ExtendedDecimal
  objects.
 * `ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor)`<br>
-  Not documented yet.
+  Calculates the remainder of a number by the formula this - ((this.divide(divisor)).multiply(divisor)).
 * `ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor,
                      PrecisionContext ctx)`<br>
   Calculates the remainder of a number by the formula this - ((this.divide(divisor)).multiply(divisor)).
@@ -337,7 +346,8 @@ Instead of this method, use RoundToPrecision and pass a precision context with t
  be inexact.
 * `ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded
- to an integer.
+ to an integer, and signals an invalid operation if the result would
+ be inexact.
 * `ExtendedDecimal RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded
  to an integer, without adding the FlagInexact or FlagRounded flags.
@@ -568,7 +578,7 @@ Creates a decimal number with the value exponent*10^mantissa.
 ### FromString
     public static ExtendedDecimal FromString(String str)
 Creates a decimal number from a string that represents a number. See
- FromString(string, PrecisionContext) for more information.
+ FromString(string, int, int, PrecisionContext) for more information.
 
 **Parameters:**
 
@@ -592,6 +602,65 @@ Creates a decimal number from a string that represents a number. See
 ### FromString
     public static ExtendedDecimal FromString(String str,
                          PrecisionContext ctx)
+Creates a decimal number from a string that represents a number. See
+ FromString(string, int, int, PrecisionContext) for more information.
+
+**Parameters:**
+
+* <code>str</code> - A string that represents a number.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An arbitrary-precision decimal number with the same value
+ as the given string.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+ formatted number string.
+
+### FromString
+    public static ExtendedDecimal FromString(String str,
+                         int offset,
+                         int length)
+Creates a decimal number from a string that represents a number. See
+ FromString(string, int, int, PrecisionContext) for more information.
+
+**Parameters:**
+
+* <code>str</code> - A string that represents a number.
+
+* <code>offset</code> - A 32-bit signed integer.
+
+* <code>length</code> - A 32-bit signed integer. (2).
+
+
+**Returns:**
+
+* An arbitrary-precision decimal number with the same value
+ as the given string.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+ formatted number string.
+
+### FromString
+    public static ExtendedDecimal FromString(String str,
+                         int offset,
+                         int length,
+                         PrecisionContext ctx)
 Creates a decimal number from a string that represents a number. <p>The
  format of the string generally consists of: </p><ul><li>An optional
  '-' or '+' character (if '-', the value is negative.)</li> <li>One
@@ -607,12 +676,13 @@ Creates a decimal number from a string that represents a number. <p>The
 
 **Parameters:**
 
-* <code>str</code> - A string that represents a number.
+* <code>str</code> - A string object.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true, will
- also store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>offset</code> - A 32-bit signed integer.
+
+* <code>length</code> - A 32-bit signed integer. (2).
+
+* <code>ctx</code> - A PrecisionContext object.
 
 
 **Returns:**
@@ -1012,7 +1082,8 @@ Removes trailing zeros from this object's mantissa. For example,
 
 ### RemainderNaturalScale
     public ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor)
-Not documented yet.
+Calculates the remainder of a number by the formula this - ((this.divide(divisor)).multiply(divisor)).
+ This is meant to be similar to the remainder operation in Java's BigDecimal.
 
 **Parameters:**
 
@@ -1034,11 +1105,12 @@ Calculates the remainder of a number by the formula this - ((this.divide(divisor
 * <code>divisor</code> - An ExtendedDecimal object. (2).
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
- and exponent range of the integer part of the result. This context
- will be used only in the division portion of the remainder calculation.
- Flags will be set on the given context only if the context's HasFlags
- is true and the integer part of the result doesn't fit the precision
- and exponent range without rounding.
+ and exponent range of the result. This context will be used only in
+ the division portion of the remainder calculation; as a result, it's
+ possible for the return value to have a higher precision than given
+ in this context. Flags will be set on the given context only if the context's
+ HasFlags is true and the integer part of the result doesn't fit
+ the precision and exponent range without rounding.
 
 
 **Returns:**
@@ -1558,9 +1630,9 @@ Gets the lesser value between two values, ignoring their signs. If
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedDecimal object. (2).
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An ExtendedDecimal object. (3).
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true, will
@@ -1821,7 +1893,12 @@ Returns a decimal number with the same value but a new exponent. <p>Note
     public ExtendedDecimal Quantize(ExtendedDecimal otherValue,
                        PrecisionContext ctx)
 Returns a decimal number with the same value as this object but with
- the same exponent as another decimal number.
+ the same exponent as another decimal number. <p>Note that this is
+ not always the same as rounding to a given number of decimal places,
+ since it can fail if the difference between this value's exponent
+ and the desired exponent is too big, depending on the maximum precision.
+ If rounding to a number of decimal places is desired, it's better to
+ use the RoundToExponent and RoundToIntegral methods instead.</p>
 
 **Parameters:**
 
@@ -1852,7 +1929,8 @@ Returns a decimal number with the same value as this object but with
 ### RoundToIntegralExact
     public ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)
 Returns a decimal number with the same value as this object but rounded
- to an integer.
+ to an integer, and signals an invalid operation if the result would
+ be inexact.
 
 **Parameters:**
 

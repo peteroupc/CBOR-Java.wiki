@@ -5,6 +5,14 @@
 ## Fields
 
 * `static JavaBigDecimal ONE`<br>
+* `static int ROUND_CEILING`<br>
+* `static int ROUND_DOWN`<br>
+* `static int ROUND_FLOOR`<br>
+* `static int ROUND_HALF_DOWN`<br>
+* `static int ROUND_HALF_EVEN`<br>
+* `static int ROUND_HALF_UP`<br>
+* `static int ROUND_UNNECESSARY`<br>
+* `static int ROUND_UP`<br>
 * `static JavaBigDecimal TEN`<br>
 * `static JavaBigDecimal ZERO`<br>
 
@@ -13,8 +21,29 @@
 * `JavaBigDecimal(BigInteger val)`<br>
 * `JavaBigDecimal(BigInteger fromString,
               int aScale)`<br>
-* `JavaBigDecimal(double value)`<br>
+* `JavaBigDecimal(BigInteger bA,
+              int aScale,
+              MathContext mc)`<br>
+* `JavaBigDecimal(BigInteger bA,
+              MathContext mc)`<br>
+* `JavaBigDecimal(char[] cs)`<br>
+* `JavaBigDecimal(char[] cs,
+              int offset,
+              int length)`<br>
+* `JavaBigDecimal(char[] value,
+              int offset,
+              int len,
+              MathContext mc)`<br>
+* `JavaBigDecimal(char[] cs,
+              MathContext mc)`<br>
+* `JavaBigDecimal(double a)`<br>
+* `JavaBigDecimal(int a,
+              MathContext mc)`<br>
+* `JavaBigDecimal(long a,
+              MathContext mc)`<br>
 * `JavaBigDecimal(String value)`<br>
+* `JavaBigDecimal(String a,
+              MathContext mc)`<br>
 
 ## Methods
 
@@ -70,6 +99,8 @@
 * `JavaBigDecimal scaleByPowerOfTen(int n)`<br>
 * `JavaBigDecimal setScale(int newScale)`<br>
 * `JavaBigDecimal setScale(int newScale,
+        int roundingMode)`<br>
+* `JavaBigDecimal setScale(int newScale,
         RoundingMode roundingMode)`<br>
 * `short shortValueExact()`<br>
 * `int signum()`<br>
@@ -97,6 +128,22 @@
     public static final JavaBigDecimal ONE
 ### TEN
     public static final JavaBigDecimal TEN
+### ROUND_UP
+    public static final int ROUND_UP
+### ROUND_DOWN
+    public static final int ROUND_DOWN
+### ROUND_CEILING
+    public static final int ROUND_CEILING
+### ROUND_FLOOR
+    public static final int ROUND_FLOOR
+### ROUND_HALF_UP
+    public static final int ROUND_HALF_UP
+### ROUND_HALF_DOWN
+    public static final int ROUND_HALF_DOWN
+### ROUND_HALF_EVEN
+    public static final int ROUND_HALF_EVEN
+### ROUND_UNNECESSARY
+    public static final int ROUND_UNNECESSARY
 ## Method Details
 
 ### add
@@ -242,3 +289,6 @@
     public static JavaBigDecimal valueOf(int value)
 ### valueOf
     public static JavaBigDecimal valueOf(long value)
+### setScale
+    public JavaBigDecimal setScale(int newScale,
+                      int roundingMode)

@@ -147,8 +147,17 @@ Represents an arbitrary-precision binary floating-point number.
 * `static ExtendedFloat FromString(String str)`<br>
   Not documented yet.
 * `static ExtendedFloat FromString(String str,
+          int offset,
+          int length)`<br>
+  Not documented yet.
+* `static ExtendedFloat FromString(String str,
+          int offset,
+          int length,
           PrecisionContext ctx)`<br>
   Creates a binary float from a string that represents a number.
+* `static ExtendedFloat FromString(String str,
+          PrecisionContext ctx)`<br>
+  Not documented yet.
 * `BigInteger getExponent()`<br>
   Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
@@ -542,6 +551,8 @@ Creates a number with the value exponent*2^mantissa.
 
 ### FromString
     public static ExtendedFloat FromString(String str,
+                       int offset,
+                       int length,
                        PrecisionContext ctx)
 Creates a binary float from a string that represents a number. Note
  that if the string contains a negative exponent, the resulting value
@@ -562,7 +573,11 @@ Creates a binary float from a string that represents a number. Note
 
 **Parameters:**
 
-* <code>str</code> - A string that represents a number.
+* <code>str</code> - A string object.
+
+* <code>offset</code> - A 32-bit signed integer.
+
+* <code>length</code> - A 32-bit signed integer. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -589,6 +604,59 @@ Not documented yet.
 **Returns:**
 
 * An ExtendedFloat object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+### FromString
+    public static ExtendedFloat FromString(String str,
+                       PrecisionContext ctx)
+Not documented yet.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
+
+### FromString
+    public static ExtendedFloat FromString(String str,
+                       int offset,
+                       int length)
+Not documented yet.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+* <code>offset</code> - A 32-bit signed integer.
+
+* <code>length</code> - A 32-bit signed integer. (2).
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code>
+ is null.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
