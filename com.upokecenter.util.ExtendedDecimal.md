@@ -96,7 +96,7 @@ Represents an arbitrary-precision decimal floating-point number.
       int exponentSmall)`<br>
   Creates a decimal number with the value exponent*10^mantissa.
 * `static ExtendedDecimal CreateNaN(BigInteger diag)`<br>
-  Not documented yet.
+  Creates a not-a-number ExtendedDecimal object.
 * `static ExtendedDecimal CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
@@ -493,16 +493,24 @@ Creates a decimal number with the value exponent*10^mantissa.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag)
-Not documented yet.
+Creates a not-a-number ExtendedDecimal object.
 
 **Parameters:**
 
-* <code>diag</code> - A BigInteger object.
+* <code>diag</code> - A number to use as diagnostic information associated
+ with this object. The sign will be ignored. If none is needed, should
+ be zero.
 
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* A quiet not-a-number object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code>
+ is null.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag,
@@ -513,9 +521,12 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>diag</code> - A BigInteger object.
+* <code>diag</code> - A number to use as diagnostic information associated
+ with this object. The sign will be ignored. If none is needed, should
+ be zero.
 
-* <code>signaling</code> - A Boolean object.
+* <code>signaling</code> - Whether the return value will be signaling (true)
+ or quiet (false).
 
 * <code>negative</code> - A Boolean object. (2).
 

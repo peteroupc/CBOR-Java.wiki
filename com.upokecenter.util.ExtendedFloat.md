@@ -73,7 +73,7 @@ Represents an arbitrary-precision binary floating-point number.
       int exponentSmall)`<br>
   Creates a number with the value exponent*2^mantissa.
 * `static ExtendedFloat CreateNaN(BigInteger diag)`<br>
-  Not documented yet.
+  Creates a not-a-number ExtendedFloat object.
 * `static ExtendedFloat CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
@@ -122,7 +122,8 @@ Represents an arbitrary-precision binary floating-point number.
   Divides this object by another binary float and returns a result with
  the same exponent as this object (the dividend).
 * `boolean equals(ExtendedFloat other)`<br>
-  Not documented yet.
+  Determines whether this object's mantissa and exponent are
+ equal to those of another object.
 * `boolean equals(Object obj)`<br>
   Determines whether this object's mantissa and exponent are
  equal to those of another object and that other object is a decimal
@@ -405,7 +406,8 @@ Determines whether this object's mantissa and exponent are
 
 ### equals
     public boolean equals(ExtendedFloat other)
-Not documented yet.
+Determines whether this object's mantissa and exponent are
+ equal to those of another object.
 
 **Parameters:**
 
@@ -414,7 +416,8 @@ Not documented yet.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object's mantissa and exponent are equal to those
+ of another object; otherwise, false.
 
 ### equals
     public boolean equals(Object obj)
@@ -451,16 +454,24 @@ Calculates this object's hash code.
 
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag)
-Not documented yet.
+Creates a not-a-number ExtendedFloat object.
 
 **Parameters:**
 
-* <code>diag</code> - A BigInteger object.
+* <code>diag</code> - A number to use as diagnostic information associated
+ with this object. The sign will be ignored. If none is needed, should
+ be zero.
 
 
 **Returns:**
 
-* An ExtendedFloat object.
+* A quiet not-a-number object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code>
+ is null.
 
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag,

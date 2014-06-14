@@ -27,9 +27,10 @@ Specifies what kinds of CBOR objects a tag can be. This class is used
 ## Methods
 
 * `boolean ArrayIndexAllowed(int index)`<br>
-  Not documented yet.
+  Determines whether this type filter allows CBOR arrays and the given
+ array index is allowed under this type filter.
 * `boolean ArrayLengthMatches(BigInteger bigLength)`<br>
-  Not documented yet.
+  Returns whether an array's length is allowed under a filter.
 * `boolean ArrayLengthMatches(int length)`<br>
   Returns whether an array's length is allowed under this filter.
 * `boolean ArrayLengthMatches(long length)`<br>
@@ -277,8 +278,8 @@ Returns whether an array's length is allowed under this filter.
 
 **Returns:**
 
-* True if an array's length is allowed under this filter; otherwise,
- false.
+* True if this filter allows CBOR arrays and an array's length
+ is allowed under this filter; otherwise, false.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(long length)
@@ -291,12 +292,12 @@ Returns whether an array's length is allowed under a filter.
 
 **Returns:**
 
-* True if an array's length is allowed under a filter; otherwise,
- false.
+* True if this filter allows CBOR arrays and an array's length
+ is allowed under a filter; otherwise, false.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(BigInteger bigLength)
-Not documented yet.
+Returns whether an array's length is allowed under a filter.
 
 **Parameters:**
 
@@ -305,7 +306,8 @@ Not documented yet.
 
 **Returns:**
 
-* A Boolean object.
+* True if this filter allows CBOR arrays and an array's length
+ is allowed under a filter; otherwise, false.
 
 
 **Throws:**
@@ -366,16 +368,18 @@ Gets a value indicating whether CBOR objects can have the given tag
 
 ### ArrayIndexAllowed
     public boolean ArrayIndexAllowed(int index)
-Not documented yet.
+Determines whether this type filter allows CBOR arrays and the given
+ array index is allowed under this type filter.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - An array index, starting from 0.
 
 
 **Returns:**
 
-* A Boolean object.
+* True if this type filter allows CBOR arrays and the given array
+ index is allowed under this type filter; otherwise, false.
 
 ### GetSubFilter
     public CBORTypeFilter GetSubFilter(int index)

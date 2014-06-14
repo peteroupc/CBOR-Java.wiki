@@ -33,7 +33,7 @@ Arbitrary-precision rational number.
 * `ExtendedRational Abs()`<br>
   Not documented yet.
 * `ExtendedRational Add(ExtendedRational otherValue)`<br>
-  Not documented yet.
+  Adds two rational numbers.
 * `int compareTo(ExtendedRational other)`<br>
   Compares an ExtendedRational object with this instance.
 * `int CompareToBinary(ExtendedFloat other)`<br>
@@ -80,7 +80,7 @@ Arbitrary-precision rational number.
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this object's value is infinity.
 * `boolean IsNaN()`<br>
-  Not documented yet.
+  Returns whether thi object is a not-a-number value.
 * `boolean isNegative()`<br>
   Gets a value indicating whether this object's value is negative (including
  negative zero).
@@ -89,9 +89,11 @@ Arbitrary-precision rational number.
 * `boolean IsPositiveInfinity()`<br>
   Returns whether this object is positive infinity.
 * `boolean IsQuietNaN()`<br>
-  Not documented yet.
+  Returns whether this object is a quiet not-a-number value.
 * `boolean IsSignalingNaN()`<br>
-  Not documented yet.
+  Returns whether this object is a signaling not-a-number value (which
+ causes an error if the value is passed to any arithmetic operation
+ in this class).
 * `boolean isZero()`<br>
   Gets a value indicating whether this object's value equals 0.
 * `ExtendedRational Multiply(ExtendedRational otherValue)`<br>
@@ -102,7 +104,7 @@ Arbitrary-precision rational number.
   Finds the remainder that results when this instance is divided by
  the value of a ExtendedRational object.
 * `int signum()`<br>
-  Gets a value not documented yet.
+  Gets the sign of this rational number.
 * `ExtendedRational Subtract(ExtendedRational otherValue)`<br>
   Subtracts an ExtendedRational object from this instance.
 * `BigInteger ToBigInteger()`<br>
@@ -525,11 +527,12 @@ Gets a value indicating whether this object's value equals 0.
 
 ### signum
     public int signum()
-Gets a value not documented yet.
+Gets the sign of this rational number.
 
 **Returns:**
 
-* A value not documented yet.
+* Zero if this value is zero or negative zero; -1 if this value
+ is less than 0; and 1 if this value is greater than 0.
 
 ### compareTo
     public int compareTo(ExtendedRational other)
@@ -609,11 +612,11 @@ Returns whether this object is positive infinity.
 
 ### IsNaN
     public boolean IsNaN()
-Not documented yet.
+Returns whether thi object is a not-a-number value.
 
 **Returns:**
 
-* A Boolean object.
+* True if thi object is a not-a-number value; otherwise, false.
 
 ### isNegative
     public boolean isNegative()
@@ -634,23 +637,28 @@ Gets a value indicating whether this object's value is infinity.
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
-Not documented yet.
+Returns whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is a quiet not-a-number value; otherwise,
+ false.
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
-Not documented yet.
+Returns whether this object is a signaling not-a-number value (which
+ causes an error if the value is passed to any arithmetic operation
+ in this class).
 
 **Returns:**
 
-* A Boolean object.
+* True if this object is a signaling not-a-number value (which
+ causes an error if the value is passed to any arithmetic operation
+ in this class); otherwise, false.
 
 ### Add
     public ExtendedRational Add(ExtendedRational otherValue)
-Not documented yet.
+Adds two rational numbers.
 
 **Parameters:**
 
@@ -659,7 +667,8 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* The sum of the two numbers. Returns NaN if either operand is
+ NaN.
 
 
 **Throws:**

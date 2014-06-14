@@ -71,7 +71,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Finds the sum of two CBOR number objects.
 * `static void AddTagHandler(BigInteger bigintTag,
              ICBORTag handler)`<br>
-  Not documented yet.
+  Registers an object that validates CBOR objects with new tags.
 * `BigInteger AsBigInteger()`<br>
   Converts this object to an arbitrary-precision integer.
 * `boolean AsBoolean()`<br>
@@ -176,7 +176,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)`<br>
   Generates a CBOR object from a map of objects.
 * `static CBORObject FromObject(Object obj)`<br>
-  Not documented yet.
 * `static CBORObject FromObject(short value)`<br>
   Generates a CBOR object from a 16-bit signed integer.
 * `static CBORObject FromObject(String strValue)`<br>
@@ -414,7 +413,7 @@ Registers an object that converts objects of a given type to CBOR objects
 ### AddTagHandler
     public static void AddTagHandler(BigInteger bigintTag,
                  ICBORTag handler)
-Not documented yet.
+Registers an object that validates CBOR objects with new tags.
 
 **Parameters:**
 
@@ -2295,17 +2294,6 @@ Generates a CBOR object from a map of objects.
 
 ### FromObject
     public static CBORObject FromObject(Object obj)
-Not documented yet.
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
-
-
-**Returns:**
-
-* A CBORObject object.
-
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueOb,
                           BigInteger bigintTag)
