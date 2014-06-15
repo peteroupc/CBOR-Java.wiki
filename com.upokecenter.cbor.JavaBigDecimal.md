@@ -27,9 +27,9 @@
 * `JavaBigDecimal(BigInteger bA,
               MathContext mc)`<br>
 * `JavaBigDecimal(char[] cs)`<br>
-* `JavaBigDecimal(char[] cs,
+* `JavaBigDecimal(char[] value,
               int offset,
-              int length)`<br>
+              int len)`<br>
 * `JavaBigDecimal(char[] value,
               int offset,
               int len,
@@ -37,11 +37,22 @@
 * `JavaBigDecimal(char[] cs,
               MathContext mc)`<br>
 * `JavaBigDecimal(double a)`<br>
+* `JavaBigDecimal(double a,
+              MathContext mc)`<br>
+* `JavaBigDecimal(int a)`<br>
 * `JavaBigDecimal(int a,
               MathContext mc)`<br>
+* `JavaBigDecimal(long a)`<br>
 * `JavaBigDecimal(long a,
               MathContext mc)`<br>
 * `JavaBigDecimal(String value)`<br>
+* `JavaBigDecimal(String value,
+              int offset,
+              int len)`<br>
+* `JavaBigDecimal(String value,
+              int offset,
+              int len,
+              MathContext mc)`<br>
 * `JavaBigDecimal(String a,
               MathContext mc)`<br>
 
@@ -55,6 +66,11 @@
 * `byte byteValueExact()`<br>
 * `int compareTo(JavaBigDecimal val)`<br>
 * `JavaBigDecimal divide(JavaBigDecimal divisor)`<br>
+* `JavaBigDecimal divide(JavaBigDecimal divisor,
+      int roundingMode)`<br>
+* `JavaBigDecimal divide(JavaBigDecimal divisor,
+      int scale,
+      int roundingMode)`<br>
 * `JavaBigDecimal divide(JavaBigDecimal divisor,
       int scale,
       RoundingMode roundingMode)`<br>
@@ -292,3 +308,10 @@
 ### setScale
     public JavaBigDecimal setScale(int newScale,
                       int roundingMode)
+### divide
+    public JavaBigDecimal divide(JavaBigDecimal divisor,
+                    int roundingMode)
+### divide
+    public JavaBigDecimal divide(JavaBigDecimal divisor,
+                    int scale,
+                    int roundingMode)

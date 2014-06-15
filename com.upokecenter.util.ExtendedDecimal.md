@@ -1082,7 +1082,8 @@ Divides two ExtendedDecimal objects, and returns the integer part
 ### Reduce
     public ExtendedDecimal Reduce(PrecisionContext ctx)
 Removes trailing zeros from this object's mantissa. For example,
- 1.000 becomes 1.
+ 1.000 becomes 1. Unlike the "stripTrailingZeros" method of Java's
+ BigDecimal, if this object's value is 0, changes the exponent to 0.
 
 **Parameters:**
 
@@ -1105,7 +1106,7 @@ Calculates the remainder of a number by the formula this - ((this.divide(divisor
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedDecimal object. (2).
+* <code>divisor</code> - The number to divide by.
 
 
 **Returns:**
@@ -1120,7 +1121,7 @@ Calculates the remainder of a number by the formula this - ((this.divide(divisor
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedDecimal object. (2).
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
