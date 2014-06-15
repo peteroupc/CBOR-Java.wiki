@@ -41,11 +41,11 @@ Arbitrary-precision rational number.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
   Compares an ExtendedDecimal object with this instance.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
-  Not documented yet.
+  Creates a not-a-number ExtendedRational object.
 * `static ExtendedRational CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative)`<br>
-  Not documented yet.
+  Creates a not-a-number ExtendedRational object.
 * `ExtendedRational Divide(ExtendedRational otherValue)`<br>
   Divides this instance by the value of an ExtendedRational object.
 * `boolean equals(ExtendedRational other)`<br>
@@ -292,30 +292,12 @@ Converts a 64-bit floating-point number to a rational number. This
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag)
-Not documented yet.
+Creates a not-a-number ExtendedRational object.
 
 **Parameters:**
 
-* <code>diag</code> - A BigInteger object.
-
-
-**Returns:**
-
-* An ExtendedRational object.
-
-### CreateNaN
-    public static ExtendedRational CreateNaN(BigInteger diag,
-                         boolean signaling,
-                         boolean negative)
-Not documented yet.
-
-**Parameters:**
-
-* <code>diag</code> - A BigInteger object.
-
-* <code>signaling</code> - A Boolean object.
-
-* <code>negative</code> - A Boolean object. (2).
+* <code>diag</code> - A number to use as diagnostic information associated
+ with this object. If none is needed, should be zero.
 
 
 **Returns:**
@@ -327,6 +309,39 @@ Not documented yet.
 
 * <code>NullPointerException</code> - The parameter <code>diag</code>
  is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is
+ less than 0.
+
+### CreateNaN
+    public static ExtendedRational CreateNaN(BigInteger diag,
+                         boolean signaling,
+                         boolean negative)
+Creates a not-a-number ExtendedRational object.
+
+**Parameters:**
+
+* <code>diag</code> - A number to use as diagnostic information associated
+ with this object. If none is needed, should be zero.
+
+* <code>signaling</code> - Whether the return value will be signaling (true)
+ or quiet (false).
+
+* <code>negative</code> - Whether the return value is negative.
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code>
+ is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is
+ less than 0.
 
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)

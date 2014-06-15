@@ -101,7 +101,7 @@ Represents an arbitrary-precision decimal floating-point number.
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
-  Not documented yet.
+  Creates a not-a-number ExtendedDecimal object.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
   Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
@@ -508,8 +508,7 @@ Creates a not-a-number ExtendedDecimal object.
 **Parameters:**
 
 * <code>diag</code> - A number to use as diagnostic information associated
- with this object. The sign will be ignored. If none is needed, should
- be zero.
+ with this object. If none is needed, should be zero.
 
 
 **Returns:**
@@ -520,25 +519,24 @@ Creates a not-a-number ExtendedDecimal object.
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>diag</code>
- is null.
+ is null or is less than 0.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag,
                         boolean signaling,
                         boolean negative,
                         PrecisionContext ctx)
-Not documented yet.
+Creates a not-a-number ExtendedDecimal object.
 
 **Parameters:**
 
 * <code>diag</code> - A number to use as diagnostic information associated
- with this object. The sign will be ignored. If none is needed, should
- be zero.
+ with this object. If none is needed, should be zero.
 
 * <code>signaling</code> - Whether the return value will be signaling (true)
  or quiet (false).
 
-* <code>negative</code> - A Boolean object. (2).
+* <code>negative</code> - Whether the return value is negative.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -551,7 +549,7 @@ Not documented yet.
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>diag</code>
- is null.
+ is null or is less than 0.
 
 ### Create
     public static ExtendedDecimal Create(BigInteger mantissa,

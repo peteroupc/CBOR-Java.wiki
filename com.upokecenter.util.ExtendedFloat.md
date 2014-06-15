@@ -78,7 +78,7 @@ Represents an arbitrary-precision binary floating-point number.
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
-  Not documented yet.
+  Creates a not-a-number ExtendedFloat object.
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
   Divides this object by another binary float and returns the result.
 * `ExtendedFloat Divide(ExtendedFloat divisor,
@@ -469,8 +469,7 @@ Creates a not-a-number ExtendedFloat object.
 **Parameters:**
 
 * <code>diag</code> - A number to use as diagnostic information associated
- with this object. The sign will be ignored. If none is needed, should
- be zero.
+ with this object. If none is needed, should be zero.
 
 
 **Returns:**
@@ -483,20 +482,25 @@ Creates a not-a-number ExtendedFloat object.
 * <code>NullPointerException</code> - The parameter <code>diag</code>
  is null.
 
+* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is
+ less than 0.
+
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag,
                       boolean signaling,
                       boolean negative,
                       PrecisionContext ctx)
-Not documented yet.
+Creates a not-a-number ExtendedFloat object.
 
 **Parameters:**
 
-* <code>diag</code> - A BigInteger object.
+* <code>diag</code> - A number to use as diagnostic information associated
+ with this object. If none is needed, should be zero.
 
-* <code>signaling</code> - A Boolean object.
+* <code>signaling</code> - Whether the return value will be signaling (true)
+ or quiet (false).
 
-* <code>negative</code> - A Boolean object. (2).
+* <code>negative</code> - Whether the return value is negative.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -510,6 +514,9 @@ Not documented yet.
 
 * <code>NullPointerException</code> - The parameter <code>diag</code>
  is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is
+ less than 0.
 
 ### Create
     public static ExtendedFloat Create(int mantissaSmall,
