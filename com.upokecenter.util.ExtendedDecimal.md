@@ -366,6 +366,9 @@ Instead of this method, use RoundToPrecision and pass a precision context with t
   Subtracts an ExtendedDecimal object from this instance.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
+* `BigInteger ToBigIntegerExact()`<br>
+  Converts this value to an arbitrary-precision integer, checking
+ whether the fractional part of the integer would be lost.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
@@ -724,6 +727,23 @@ Converts this value to an arbitrary-precision integer. Any fractional
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+### ToBigIntegerExact
+    public BigInteger ToBigIntegerExact()
+Converts this value to an arbitrary-precision integer, checking
+ whether the fractional part of the integer would be lost.
+
+**Returns:**
+
+* A BigInteger object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+* <code>ArithmeticException</code> - This object's value is not an exact
+ integer.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat()

@@ -40,6 +40,12 @@ Arbitrary-precision rational number.
   Compares an ExtendedFloat object with this instance.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
   Compares an ExtendedDecimal object with this instance.
+* `static ExtendedRational Create(BigInteger numerator,
+      BigInteger denominator)`<br>
+  Creates a number with the given numerator and denominator.
+* `static ExtendedRational Create(int numeratorSmall,
+      int denominatorSmall)`<br>
+  Creates a number with the given numerator and denominator.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
   Creates a not-a-number ExtendedRational object.
 * `static ExtendedRational CreateNaN(BigInteger diag,
@@ -109,6 +115,9 @@ Arbitrary-precision rational number.
   Subtracts an ExtendedRational object from this instance.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
+* `BigInteger ToBigIntegerExact()`<br>
+  Converts this value to an arbitrary-precision integer, checking
+ whether the value is an exact integer.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
@@ -219,6 +228,38 @@ Returns the hash code for this instance.
 **Returns:**
 
 * A 32-bit hash code.
+
+### Create
+    public static ExtendedRational Create(int numeratorSmall,
+                      int denominatorSmall)
+Creates a number with the given numerator and denominator.
+
+**Parameters:**
+
+* <code>numeratorSmall</code> - A 32-bit signed integer.
+
+* <code>denominatorSmall</code> - A 32-bit signed integer. (2).
+
+
+**Returns:**
+
+* An ExtendedRational object.
+
+### Create
+    public static ExtendedRational Create(BigInteger numerator,
+                      BigInteger denominator)
+Creates a number with the given numerator and denominator.
+
+**Parameters:**
+
+* <code>numerator</code> - A BigInteger object.
+
+* <code>denominator</code> - A BigInteger object. (2).
+
+
+**Returns:**
+
+* An ExtendedRational object.
 
 ### toString
     public String toString()
@@ -403,7 +444,13 @@ Converts this rational number to a decimal number, but if the result
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ This context will be used only if the exact result would have a nonterminating
+ decimal expansion. If HasFlags of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition
+ to the pre-existing flags). Can be null, in which case this method
+ is the same as ToExtendedDecimal.
 
 
 **Returns:**
@@ -442,7 +489,13 @@ Converts this rational number to a binary number, but if the result
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - A precision context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ This context will be used only if the exact result would have a nonterminating
+ binary expansion. If HasFlags of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition
+ to the pre-existing flags). Can be null, in which case this method
+ is the same as ToExtendedFloat.
 
 
 **Returns:**
@@ -467,6 +520,28 @@ Converts this value to an arbitrary-precision integer. Any fractional
 **Returns:**
 
 * A BigInteger object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+### ToBigIntegerExact
+    public BigInteger ToBigIntegerExact()
+Converts this value to an arbitrary-precision integer, checking
+ whether the value is an exact integer.
+
+**Returns:**
+
+* A BigInteger object.
+
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+* <code>ArithmeticException</code> - This object's value is not an exact
+ integer.
 
 ### FromInt32
     public static ExtendedRational FromInt32(int smallint)
