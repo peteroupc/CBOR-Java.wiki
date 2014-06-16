@@ -581,7 +581,8 @@ Creates a decimal number with the value exponent*10^mantissa.
 ### FromString
     public static ExtendedDecimal FromString(String str)
 Creates a decimal number from a string that represents a number. See
- FromString(string, int, int, PrecisionContext) for more information.
+ <code>FromString(string, int, int, PrecisionContext)</code> for more
+ information.
 
 **Parameters:**
 
@@ -606,7 +607,8 @@ Creates a decimal number from a string that represents a number. See
     public static ExtendedDecimal FromString(String str,
                          PrecisionContext ctx)
 Creates a decimal number from a string that represents a number. See
- FromString(string, int, int, PrecisionContext) for more information.
+ <code>FromString(string, int, int, PrecisionContext)</code> for more
+ information.
 
 **Parameters:**
 
