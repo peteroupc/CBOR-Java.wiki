@@ -358,6 +358,15 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(String str,
      OutputStream stream)`<br>
   Writes a string in CBOR format to a data stream.
+* `void WriteJSON(Object obj,
+         OutputStream outputStream)`<br>
+  Converts an arbitrary object to a string in JavaScript Object Notation
+ (JSON) format, as in the ToJSONString method, and writes that string
+ to a data stream in UTF-8.
+* `void WriteJSONTo(OutputStream outputStream)`<br>
+  Converts this object to a string in JavaScript Object Notation (JSON)
+ format, as in the ToJSONString method, and writes that string to a
+ data stream in UTF-8.
 * `void WriteTo(OutputStream stream)`<br>
   Writes this CBOR object to a data stream.
 
@@ -1813,6 +1822,41 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 * <code>CBORException</code> - The data stream contains invalid UTF-8 or
  is not in JSON format.
+
+### WriteJSON
+    public void WriteJSON(Object obj,
+             OutputStream outputStream)
+               throws IOException
+Converts an arbitrary object to a string in JavaScript Object Notation
+ (JSON) format, as in the ToJSONString method, and writes that string
+ to a data stream in UTF-8.
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+* <code>outputStream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>IOException</code>
+
+### WriteJSONTo
+    public void WriteJSONTo(OutputStream outputStream)
+                 throws IOException
+Converts this object to a string in JavaScript Object Notation (JSON)
+ format, as in the ToJSONString method, and writes that string to a
+ data stream in UTF-8.
+
+**Parameters:**
+
+* <code>outputStream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>IOException</code>
 
 ### ToJSONString
     public String ToJSONString()
