@@ -24,8 +24,6 @@ Represents an object in Concise Binary Object Representation (CBOR)
 Specifies what kinds of CBOR objects a tag can be.
 
 
-* [com.upokecenter.cbor.JavaBigDecimal](wiki/com.upokecenter.cbor.JavaBigDecimal) -  
-
 * [com.upokecenter.cbor.CBORType](wiki/com.upokecenter.cbor.CBORType) - 
 Represents a type that a CBOR object can have.
 
