@@ -709,7 +709,7 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 
 * <code>CBORException</code> - There was an error in reading or parsing the
  data. This includes cases where not all of the byte array represents
- a CBOR object.
+ a CBOR object, and cases where <code>data</code> is empty.
 
 * <code>NullPointerException</code> - The parameter <code>data</code>
  is null.
