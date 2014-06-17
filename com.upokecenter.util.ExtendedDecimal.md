@@ -636,7 +636,8 @@ Creates a decimal number from a string that represents a number. See
                          int offset,
                          int length)
 Creates a decimal number from a string that represents a number. See
- FromString(string, int, int, PrecisionContext) for more information.
+ <code>FromString(string, int, int, PrecisionContext)</code> for more
+ information.
 
 **Parameters:**
 
@@ -1134,8 +1135,8 @@ Calculates the remainder of a number by the formula "this" - (("this"
  the division portion of the remainder calculation; as a result, it's
  possible for the return value to have a higher precision than given
  in this context. Flags will be set on the given context only if the context's
- HasFlags is true and the integer part of the result doesn't fit
- the precision and exponent range without rounding.
+ HasFlags is true and the integer part of the division result doesn't
+ fit the precision and exponent range without rounding.
 
 
 **Returns:**

@@ -1066,8 +1066,8 @@ Calculates the remainder of a number by the formula this - ((this /
  and exponent range of the integer part of the result. This context
  will be used only in the division portion of the remainder calculation.
  Flags will be set on the given context only if the context's HasFlags
- is true and the integer part of the result doesn't fit the precision
- and exponent range without rounding.
+ is true and the integer part of the division result doesn't fit
+ the precision and exponent range without rounding.
 
 
 **Returns:**

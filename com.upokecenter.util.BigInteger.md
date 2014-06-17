@@ -129,7 +129,8 @@ Initializes a BigInteger object from an array of bytes.
 
 **Parameters:**
 
-* <code>bytes</code> - A byte array.
+* <code>bytes</code> - A byte array. Can be empty, in which case the return value
+ is 0.
 
 * <code>littleEndian</code> - A Boolean object.
 
@@ -268,8 +269,8 @@ Converts this object's value to a 64-bit signed integer. If the value
 ### intValue
     public int intValue()
 Converts this object's value to a 32-bit signed integer. This method
- is obsoleted by the intValueChecked and intValueUnchecked methods,
- which should be used instead.
+ is obsoleted by the <code>intValueChecked</code> and <code>intValueUnchecked</code>
+ methods, which should be used instead.
 
 **Returns:**
 
