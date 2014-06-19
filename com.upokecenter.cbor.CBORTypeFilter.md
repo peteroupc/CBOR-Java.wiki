@@ -22,7 +22,6 @@ Specifies what kinds of CBOR objects a tag can be. This class is used
 ## Constructors
 
 * `CBORTypeFilter()`<br>
-  Initializes a new instance of the CBORTypeFilter class.
 
 ## Methods
 

@@ -128,8 +128,6 @@ This context has the wrong settings. Use BigDecimalJava instead in the meantime.
 * `boolean isSimplified()`<br>
   Gets a value indicating whether to use a "simplified" arithmetic.
 * `void setFlags(int value)`<br>
-  Sets the flags that occur from converting numbers according to this
- precision context.
 * `String toString()`<br>
   Gets a string representation of this object.
 * `PrecisionContext WithAdjustExponent(boolean adjustExponent)`<br>
@@ -314,9 +312,9 @@ Gets a value indicating whether this context defines a maximum precision.
 Gets the lowest exponent possible when a converted number is expressed
  in scientific notation with one digit before the decimal point. For
  example, with a precision of 3 and an EMin of -100, the next value that
- comes after 0 is 0.001E-100. (This is not the same as the lowest possible
- Exponent property.) If HasExponentRange is false, this value will
- be 0.
+ comes after 0 is 0.001E-100. (If AdjustExponent is false, this property
+ specifies the lowest possible Exponent property instead.) If HasExponentRange
+ is false, this value will be 0.
 
 **Returns:**
 
@@ -385,13 +383,6 @@ Gets the flags that are set from converting numbers according to this
 
 ### setFlags
     public void setFlags(int value)
-Sets the flags that occur from converting numbers according to this
- precision context.
-
-**Throws:**
-
-* <code>IllegalStateException</code> - HasFlags is false.
-
 ### ExponentWithinRange
     public boolean ExponentWithinRange(BigInteger exponent)
 Determines whether a number can have the given Exponent property

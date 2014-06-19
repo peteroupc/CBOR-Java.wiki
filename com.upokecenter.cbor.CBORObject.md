@@ -13,15 +13,18 @@ Represents an object in Concise Binary Object Representation (CBOR)
  methods write many kinds of objects to a data stream, including numbers,
  CBOR objects, strings, and arrays of numbers and strings. The CBORObject.Read
  method reads a CBOR object from a data stream.</p> <p><b>To and from
- other objects:</b> The CBORObject.FromObject methods converts
+ other objects:</b> The CBORObject.FromObject method converts
  many kinds of objects to a CBOR object, including numbers, strings,
  and arrays and maps of numbers and strings. Methods like AsDouble,
  AsByte, and AsString convert a CBOR object to different types of object.</p>
  <p><b>To and from JSON:</b> This class also doubles as a reader and
  writer of JavaScript Object Notation (JSON). The CBORObject.FromJSONString
  method converts JSON to a CBOR object, and the ToJSONString method
- converts a CBOR object to a JSON string.</p> <p>Thread Safety: CBOR
- objects that are numbers, "simple values", and text strings are immutable
+ converts a CBOR object to a JSON string.</p> <p>Instances of CBORObject
+ should not be compared for equality using the "==" operator; it's
+ possible to create two CBOR objects with the same value but not the
+ same reference.</p> <p><b>Thread Safety:</b> </p> <p>CBOR objects
+ that are numbers, "simple values", and text strings are immutable
  (their values can't be changed), so they are inherently safe for use
  by multiple threads. CBOR objects that are arrays, maps, and byte
  strings are mutable, but this class doesn't attempt to synchronize
@@ -358,7 +361,7 @@ Represents an object in Concise Binary Object Representation (CBOR)
 * `static void Write(String str,
      OutputStream stream)`<br>
   Writes a string in CBOR format to a data stream.
-* `void WriteJSON(Object obj,
+* `static void WriteJSON(Object obj,
          OutputStream outputStream)`<br>
   Converts an arbitrary object to a string in JavaScript Object Notation
  (JSON) format, as in the ToJSONString method, and writes that string
@@ -837,20 +840,25 @@ Gets the value of a CBOR object by integer index in this array.
  array.
 
 * <code>NullPointerException</code> - The parameter "value" is
- null.
+ null (as opposed to CBORObject.Null).
 
 ### set
     public void set(int index,
        CBORObject value)
 Sets the value of a CBOR object by integer index in this array.
 
+**Parameters:**
+
+* <code>index</code> - Zero-based index of the element.
+
+
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not an
  array.
 
-* <code>NullPointerException</code> - Value is null (as opposed
- to CBORObject.Null).
+* <code>NullPointerException</code> - The parameter "value" is
+ null (as opposed to CBORObject.Null).
 
 ### getKeys
     public Collection<CBORObject> getKeys()
@@ -900,7 +908,7 @@ Gets the value of a CBOR object in this map, using a CBOR object as the
 **Throws:**
 
 * <code>NullPointerException</code> - The key is null (as opposed
- to CBORObject.Null).
+ to CBORObject.Null); or the set method is called and the value is null.
 
 * <code>IllegalStateException</code> - This object is not a map.
 
@@ -910,10 +918,15 @@ Gets the value of a CBOR object in this map, using a CBOR object as the
 Sets the value of a CBOR object in this map, using a CBOR object as the
  key.
 
+**Parameters:**
+
+* <code>key</code> - A CBORObject object. (2).
+
+
 **Throws:**
 
-* <code>NullPointerException</code> - The key or value is null (as
- opposed to CBORObject.Null).
+* <code>NullPointerException</code> - The key is null (as opposed
+ to CBORObject.Null); or the set method is called and the value is null.
 
 * <code>IllegalStateException</code> - This object is not a map.
 
@@ -942,10 +955,14 @@ Gets the value of a CBOR object in this map, using a string as the key.
        CBORObject value)
 Sets the value of a CBOR object in this map, using a string as the key.
 
+**Parameters:**
+
+* <code>key</code> - A key that points to the desired value.
+
+
 **Throws:**
 
-* <code>NullPointerException</code> - The key or value is null (as
- opposed to CBORObject.Null).
+* <code>NullPointerException</code> - The key is null.
 
 * <code>IllegalStateException</code> - This object is not a map.
 
@@ -1824,9 +1841,9 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
  is not in JSON format.
 
 ### WriteJSON
-    public void WriteJSON(Object obj,
+    public static void WriteJSON(Object obj,
              OutputStream outputStream)
-               throws IOException
+                      throws IOException
 Converts an arbitrary object to a string in JavaScript Object Notation
  (JSON) format, as in the ToJSONString method, and writes that string
  to a data stream in UTF-8.
@@ -1856,7 +1873,7 @@ Converts this object to a string in JavaScript Object Notation (JSON)
 
 **Throws:**
 
-* <code>IOException</code>
+* <code>IOException</code> - An I/O error occurred.
 
 ### ToJSONString
     public String ToJSONString()
