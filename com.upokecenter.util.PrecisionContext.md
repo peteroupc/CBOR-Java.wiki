@@ -508,6 +508,9 @@ Copies this precision context and sets the copy's exponent
 * <code>NullPointerException</code> - The parameter <code>exponentMin</code>
  is null.
 
+* <code>NullPointerException</code> - The parameter <code>exponentMax</code>
+ is null.
+
 ### WithNoFlags
     public PrecisionContext WithNoFlags()
 Copies this PrecisionContext with HasFlags set to false and a Flags
