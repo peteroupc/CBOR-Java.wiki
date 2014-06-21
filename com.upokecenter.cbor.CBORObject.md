@@ -1204,7 +1204,7 @@ Converts this object to a decimal number.
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
- not a number type.
+ not a number type, including if this object is CBORObject.Null.
 
 ### AsExtendedRational
     public ExtendedRational AsExtendedRational()
@@ -1218,7 +1218,7 @@ Converts this object to a rational number.
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
- not a number type.
+ not a number type, including if this object is CBORObject.Null.
 
 ### AsExtendedFloat
     public ExtendedFloat AsExtendedFloat()
@@ -1237,7 +1237,7 @@ Converts this object to an arbitrary-precision binary floating
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
- not a number type.
+ not a number type, including if this object is CBORObject.Null.
 
 ### AsSingle
     public float AsSingle()
@@ -1268,7 +1268,7 @@ Converts this object to an arbitrary-precision integer. Fractional
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is
- not a number type.
+ not a number type, including if this object is CBORObject.Null.
 
 * <code>ArithmeticException</code> - This object's value is infinity or not-a-number
  (NaN).
@@ -1442,7 +1442,8 @@ Gets the value of this object as a string object.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a string.
+* <code>IllegalStateException</code> - This object's type is not a string,
+ including if this object is CBORObject.Null.
 
 ### Read
     public static CBORObject Read(InputStream stream)
