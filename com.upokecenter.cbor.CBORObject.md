@@ -225,6 +225,9 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Returns whether this object has a tag of the given number.
 * `boolean HasTag(int tagValue)`<br>
   Returns whether this object has a tag of the given number.
+* `CBORObject Insert(int index,
+      Object valueOb)`<br>
+  Inserts an object at the specified position in this CBOR array.
 * `boolean isFalse()`<br>
   Gets a value indicating whether this value is a CBOR false value.
 * `boolean isFinite()`<br>
@@ -976,6 +979,33 @@ Gets the simple value ID of this object, or -1 if this object is not a
 * The simple value ID of this object, or -1 if this object is not
  a simple value (including if the value is a floating-point number).
 
+### Insert
+    public CBORObject Insert(int index,
+                Object valueOb)
+Inserts an object at the specified position in this CBOR array.
+
+**Parameters:**
+
+* <code>index</code> - Zero-based index to insert at.
+
+* <code>valueOb</code> - An object representing the value, which will be converted
+ to a CBORObject. Can be null, in which case this value is converted
+ to CBORObject.Null.
+
+
+**Returns:**
+
+* This object.
+
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object is not an array.
+
+* <code>IllegalArgumentException</code> - The parameter <code>valueOb</code>
+ has an unsupported type; or <code>index</code> is not a valid index into
+ this array.
+
 ### Set
     public CBORObject Set(Object key,
              Object valueOb)
@@ -1250,7 +1280,8 @@ Returns false if this object is False, Null, or Undefined; otherwise,
 
 **Returns:**
 
-* A Boolean object.
+* False if this object is False, Null, or Undefined; otherwise,
+ true.
 
 ### AsInt16
     public short AsInt16()

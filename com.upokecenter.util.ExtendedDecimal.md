@@ -91,10 +91,10 @@ Represents an arbitrary-precision decimal floating-point number.
   Compares the mathematical values of this object and another object.
 * `static ExtendedDecimal Create(BigInteger mantissa,
       BigInteger exponent)`<br>
-  Creates a decimal number with the value exponent*10^mantissa.
+  Creates a number with the value exponent*10^mantissa.
 * `static ExtendedDecimal Create(int mantissaSmall,
       int exponentSmall)`<br>
-  Creates a decimal number with the value exponent*10^mantissa.
+  Creates a number with the value exponent*10^mantissa.
 * `static ExtendedDecimal CreateNaN(BigInteger diag)`<br>
   Creates a not-a-number ExtendedDecimal object.
 * `static ExtendedDecimal CreateNaN(BigInteger diag,
@@ -493,7 +493,7 @@ Calculates this object's hash code.
 ### Create
     public static ExtendedDecimal Create(int mantissaSmall,
                      int exponentSmall)
-Creates a decimal number with the value exponent*10^mantissa.
+Creates a number with the value exponent*10^mantissa.
 
 **Parameters:**
 
@@ -505,6 +505,28 @@ Creates a decimal number with the value exponent*10^mantissa.
 **Returns:**
 
 * An ExtendedDecimal object.
+
+### Create
+    public static ExtendedDecimal Create(BigInteger mantissa,
+                     BigInteger exponent)
+Creates a number with the value exponent*10^mantissa.
+
+**Parameters:**
+
+* <code>mantissa</code> - The un-scaled value.
+
+* <code>exponent</code> - The decimal exponent.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>mantissa</code>
+ or <code>exponent</code> is null.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag)
@@ -555,28 +577,6 @@ Creates a not-a-number ExtendedDecimal object.
 
 * <code>NullPointerException</code> - The parameter <code>diag</code>
  is null or is less than 0.
-
-### Create
-    public static ExtendedDecimal Create(BigInteger mantissa,
-                     BigInteger exponent)
-Creates a decimal number with the value exponent*10^mantissa.
-
-**Parameters:**
-
-* <code>mantissa</code> - The un-scaled value.
-
-* <code>exponent</code> - The decimal exponent.
-
-
-**Returns:**
-
-* An ExtendedDecimal object.
-
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>mantissa</code>
- or <code>exponent</code> is null.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
