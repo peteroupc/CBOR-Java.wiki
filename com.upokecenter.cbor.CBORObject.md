@@ -758,11 +758,13 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - Data is null or empty.
+* <code>IllegalArgumentException</code> - Data is empty. Note: In version
+ 2.0, this method may change to throw CBORException instead if the
+ data is empty.
 
 * <code>CBORException</code> - There was an error in reading or parsing the
  data. This includes cases where not all of the byte array represents
- a CBOR object, and cases where <code>data</code> is empty.
+ a CBOR object.
 
 * <code>NullPointerException</code> - The parameter <code>data</code>
  is null.
