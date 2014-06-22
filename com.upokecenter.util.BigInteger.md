@@ -451,7 +451,12 @@ Converts a portion of a string to an arbitrary-precision integer.
 * <code>NullPointerException</code> - The parameter <code>str</code>
  is null.
 
-* <code>NumberFormatException</code> - The string portion is in an invalid format.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code>
+ is less than 0, <code>endIndex</code> is less than 0, or either is greater
+ than the string's length, or <code>endIndex</code> is less than <code>index</code> .
+
+* <code>NumberFormatException</code> - The string portion is empty or in an invalid
+ format.
 
 ### getLowestSetBit
     public int getLowestSetBit()
@@ -463,7 +468,8 @@ Not documented yet.
 
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
-Returns the greatest common divisor of two integers.
+Returns the greatest common divisor of two integers. The greatest
+ common divisor (GCD) is also known as the greatest common factor (GCF).
 
 **Parameters:**
 
