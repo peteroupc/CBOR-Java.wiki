@@ -20,22 +20,32 @@ Represents an object in Concise Binary Object Representation (CBOR)
  <p><b>To and from JSON:</b> This class also doubles as a reader and
  writer of JavaScript Object Notation (JSON). The CBORObject.FromJSONString
  method converts JSON to a CBOR object, and the ToJSONString method
- converts a CBOR object to a JSON string.</p> <p>Instances of CBORObject
- should not be compared for equality using the "==" operator; it's
- possible to create two CBOR objects with the same value but not the
- same reference.</p> <p><b>Thread Safety:</b> </p> <p>CBOR objects
- that are numbers, "simple values", and text strings are immutable
- (their values can't be changed), so they are inherently safe for use
- by multiple threads. CBOR objects that are arrays, maps, and byte
- strings are mutable, but this class doesn't attempt to synchronize
- reads and writes to those objects by multiple threads, so those objects
- are not thread safe without such synchronization.</p> <p>One kind
- of CBOR object is called a map, or a list of key-value pairs. Keys can
- be any kind of CBOR object, including numbers, strings, arrays, and
- maps. However, since byte strings, arrays, and maps are mutable,
+ converts a CBOR object to a JSON string.</p> <p>In addition, the CBORObject.WriteJSON
+ method writes many kinds of objects as JSON to a data stream, including
+ numbers, CBOR objects, strings, and arrays of numbers and strings.
+ The CBORObject.Read method reads a CBOR object from a JSON data stream.</p>
+ <p>Instances of CBORObject should not be compared for equality using
+ the "==" operator; it's possible to create two CBOR objects with the
+ same value but not the same reference.</p> <p><b>Thread Safety:</b>
+ </p> <p>CBOR objects that are numbers, "simple values", and text
+ strings are immutable (their values can't be changed), so they are
+ inherently safe for use by multiple threads. There could be multiple
+ instances of these kinds of objects with the same value, so they should
+ not be compared using the "==" operator (which only checks if each
+ side of the operator is the same instance).</p> <p>CBOR objects that
+ are arrays, maps, and byte strings are mutable, but this class doesn't
+ attempt to synchronize reads and writes to those objects by multiple
+ threads, so those objects are not thread safe without such synchronization.</p>
+ <p>One kind of CBOR object is called a map, or a list of key-value pairs.
+ Keys can be any kind of CBOR object, including numbers, strings, arrays,
+ and maps. However, since byte strings, arrays, and maps are mutable,
  it is not advisable to use these three kinds of object as keys; they
  are much better used as map values instead, keeping in mind that they
  are not thread safe without synchronizing reads and writes to them.</p>
+ <p>To find the type of a CBOR object, call its Type property (or "getType()"
+ in Java). The return value can be Number, Boolean, SimpleValue, or
+ TextString for immutable CBOR objects, and Array, Map, or ByteString
+ for mutable CBOR objects.</p>
 ## Fields
 
 * `static CBORObject False`<br>
@@ -105,8 +115,8 @@ Represents an object in Concise Binary Object Representation (CBOR)
   Returns whether this object's value can be converted to a 64-bit floating
  point number without loss of its numerical value.
 * `boolean CanFitInInt32()`<br>
-  Returns whether this object's value is an integral value, is -(2^32)
- or greater, and is less than 2^32.
+  Returns whether this object's value is an integral value, is -(2^31)
+ or greater, and is less than 2^31.
 * `boolean CanFitInInt64()`<br>
   Returns whether this object's value is an integral value, is -(2^63)
  or greater, and is less than 2^63.
@@ -1364,13 +1374,13 @@ Returns whether this object's value can be converted to a 64-bit floating
 
 ### CanFitInInt32
     public boolean CanFitInInt32()
-Returns whether this object's value is an integral value, is -(2^32)
- or greater, and is less than 2^32.
+Returns whether this object's value is an integral value, is -(2^31)
+ or greater, and is less than 2^31.
 
 **Returns:**
 
-* True if this object's value is an integral value, is -(2^32)
- or greater, and is less than 2^32; otherwise, false.
+* True if this object's value is an integral value, is -(2^31)
+ or greater, and is less than 2^31; otherwise, false.
 
 ### CanFitInInt64
     public boolean CanFitInInt64()
