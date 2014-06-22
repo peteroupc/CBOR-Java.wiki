@@ -271,9 +271,9 @@ Converts this object's value to a 64-bit signed integer. If the value
 
 ### intValue
     public int intValue()
-Converts this object's value to a 32-bit signed integer. This method
- is obsoleted by the <code>intValueChecked</code> and <code>intValueUnchecked</code>
- methods, which should be used instead.
+Converts this object's value to a 32-bit signed integer. To make the
+ conversion intention clearer, use the <code>intValueChecked</code>
+ and <code>intValueUnchecked</code> methods instead.
 
 **Returns:**
 
@@ -296,9 +296,9 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 ### longValue
     public long longValue()
-Converts this object's value to a 64-bit signed integer. This method
- is obsoleted by the longValueChecked and longValueUnchecked methods,
- which should be used instead.
+Converts this object's value to a 64-bit signed integer. To make the
+ conversion intention clearer, use the <code>longValueChecked</code>
+ and <code>longValueUnchecked</code> methods instead.
 
 **Returns:**
 
