@@ -60,8 +60,8 @@ Contains parameters for controlling the precision, rounding, and
  mathematical value, but as close as possible to the original.
 * `static PrecisionContext JavaBigDecimal`<br>
   Deprecated. 
-This context has the wrong settings. Use BigDecimalJava instead in the meantime. It may be corrected in version 2.
- This context has the wrong settings. Use BigDecimalJava instead in the meantime. It may be corrected in version 2.
+This context had the wrong settings in previous versions. Use BigDecimalJava instead.
+ This context had the wrong settings in previous versions. Use BigDecimalJava instead.
 * `static PrecisionContext Unlimited`<br>
   No specific limit on precision.
 
@@ -252,7 +252,7 @@ Precision context for Java's BigDecimal format. The default rounding
 ### JavaBigDecimal
     @Deprecated
 public static final PrecisionContext JavaBigDecimal
-<span class="strong">Deprecated.</span>&nbsp;<i>This context has the wrong settings. Use BigDecimalJava instead in the meantime. It may be corrected in version 2.</i>
+<span class="strong">Deprecated.</span>&nbsp;<i>This context had the wrong settings in previous versions. Use BigDecimalJava instead.</i>
 ## Method Details
 
 ### getEMax
