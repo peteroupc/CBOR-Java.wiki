@@ -10,8 +10,8 @@ Exception thrown for arithmetic trap errors.
              Object result)`<br>
   Initializes a new instance of the TrapException class.
 * `PrecisionContext getContext()`<br>
-  Gets the precision context used during the operation that triggered
- the trap.
+  Gets the precision context used during the operation that triggered the
+ trap.
 * `int getError()`<br>
   Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
 * `Object getResult()`<br>
@@ -27,17 +27,17 @@ Exception thrown for arithmetic trap errors.
 ## Method Details
 
 ### getContext
-    public PrecisionContext getContext()
-Gets the precision context used during the operation that triggered
- the trap. May be null.
+    public final PrecisionContext getContext()
+Gets the precision context used during the operation that triggered the
+ trap. May be null.
 
 **Returns:**
 
-* The precision context used during the operation that triggered
- the trap. May be null.
+* The precision context used during the operation that triggered the
+ trap. May be null.
 
 ### getResult
-    public Object getResult()
+    public final Object getResult()
 Gets the defined result of the operation that caused the trap.
 
 **Returns:**
@@ -45,12 +45,13 @@ Gets the defined result of the operation that caused the trap.
 * The defined result of the operation that caused the trap.
 
 ### getError
-    public int getError()
+    public final int getError()
 Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
  This will only be one flag, such as FlagInexact or FlagSubnormal.
 
 **Returns:**
 
-* The flag that specifies the kind of error (PrecisionContext.FlagXXX).
- This will only be one flag, such as FlagInexact or FlagSubnormal.
+* The flag that specifies the kind of error
+ (PrecisionContext.FlagXXX). This will only be one flag, such as
+ FlagInexact or FlagSubnormal.
 

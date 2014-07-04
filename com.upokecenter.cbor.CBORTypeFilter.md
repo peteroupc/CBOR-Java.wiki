@@ -1,9 +1,11 @@
 # com.upokecenter.cbor.CBORTypeFilter
 
-    public class CBORTypeFilter extends Object
+    public final class CBORTypeFilter extends Object
 
-Specifies what kinds of CBOR objects a tag can be. This class is used
- when a CBOR object is being read from a data stream.
+Specifies what kinds of CBOR objects a tag can be. This class is used when a
+ CBOR object is being read from a data stream. This class cannot be
+ inherited; this is a change in version 2.0 from previous versions,
+ where the class was inadvertently left inheritable.
 ## Fields
 
 * `static CBORTypeFilter Any`<br>
@@ -26,8 +28,8 @@ Specifies what kinds of CBOR objects a tag can be. This class is used
 ## Methods
 
 * `boolean ArrayIndexAllowed(int index)`<br>
-  Determines whether this type filter allows CBOR arrays and the given
- array index is allowed under this type filter.
+  Determines whether this type filter allows CBOR arrays and the given array
+ index is allowed under this type filter.
 * `boolean ArrayLengthMatches(BigInteger bigLength)`<br>
   Returns whether an array's length is allowed under a filter.
 * `boolean ArrayLengthMatches(int length)`<br>
@@ -44,29 +46,25 @@ Specifies what kinds of CBOR objects a tag can be. This class is used
   Returns whether this filter allows simple values that are not floating-point
  numbers.
 * `boolean TagAllowed(BigInteger bigTag)`<br>
-  Gets a value indicating whether CBOR objects can have the given tag
- number.
+  Gets a value indicating whether CBOR objects can have the given tag number.
 * `boolean TagAllowed(int tag)`<br>
-  Gets a value indicating whether CBOR objects can have the given tag
- number.
+  Gets a value indicating whether CBOR objects can have the given tag number.
 * `boolean TagAllowed(long tag)`<br>
-  Gets a value indicating whether CBOR objects can have the given tag
- number.
+  Gets a value indicating whether CBOR objects can have the given tag number.
 * `CBORTypeFilter WithArrayAnyLength()`<br>
   Copies this filter and includes arrays of any length in the new filter.
 * `CBORTypeFilter WithArrayExactLength(int arrayLength,
                     CBORTypeFilter... elements)`<br>
-  Copies this filter and includes CBOR arrays with an exact length to
- the new filter.
+  Copies this filter and includes CBOR arrays with an exact length to the new
+ filter.
 * `CBORTypeFilter WithArrayMinLength(int arrayLength,
                   CBORTypeFilter... elements)`<br>
-  Copies this filter and includes CBOR arrays with at least a given length
- to the new filter.
+  Copies this filter and includes CBOR arrays with at least a given length to
+ the new filter.
 * `CBORTypeFilter WithByteString()`<br>
   Copies this filter and includes byte strings in the new filter.
 * `CBORTypeFilter WithFloatingPoint()`<br>
-  Copies this filter and includes floating-point numbers in the new
- filter.
+  Copies this filter and includes floating-point numbers in the new filter.
 * `CBORTypeFilter WithMap()`<br>
   Copies this filter and includes maps in the new filter.
 * `CBORTypeFilter WithNegativeInteger()`<br>
@@ -171,21 +169,20 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter "tags[i]"
- is null.
+* <code>NullPointerException</code> - The parameter "tags[i]" is null.
 
 ### WithArrayExactLength
     public CBORTypeFilter WithArrayExactLength(int arrayLength,
                                   CBORTypeFilter... elements)
-Copies this filter and includes CBOR arrays with an exact length to
- the new filter.
+Copies this filter and includes CBOR arrays with an exact length to the new
+ filter.
 
 **Parameters:**
 
 * <code>arrayLength</code> - The desired maximum length of an array.
 
-* <code>elements</code> - An array containing the allowed types for each element
- in the array. There must be at least as many elements here as given in
+* <code>elements</code> - An array containing the allowed types for each element in
+ the array. There must be at least as many elements here as given in
  the arrayLength parameter.
 
 
@@ -196,27 +193,25 @@ Copies this filter and includes CBOR arrays with an exact length to
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter arrayLength is
- less than 0.
+* <code>IllegalArgumentException</code> - The parameter arrayLength is less than 0.
 
-* <code>NullPointerException</code> - The parameter elements
- is null.
+* <code>NullPointerException</code> - The parameter elements is null.
 
-* <code>IllegalArgumentException</code> - The parameter elements has fewer
- elements than specified in arrayLength.
+* <code>IllegalArgumentException</code> - The parameter elements has fewer elements than
+ specified in arrayLength.
 
 ### WithArrayMinLength
     public CBORTypeFilter WithArrayMinLength(int arrayLength,
                                 CBORTypeFilter... elements)
-Copies this filter and includes CBOR arrays with at least a given length
- to the new filter.
+Copies this filter and includes CBOR arrays with at least a given length to
+ the new filter.
 
 **Parameters:**
 
 * <code>arrayLength</code> - The desired minimum length of an array.
 
-* <code>elements</code> - An array containing the allowed types for each element
- in the array. There must be at least as many elements here as given in
+* <code>elements</code> - An array containing the allowed types for each element in
+ the array. There must be at least as many elements here as given in
  the arrayLength parameter.
 
 
@@ -227,14 +222,12 @@ Copies this filter and includes CBOR arrays with at least a given length
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter arrayLength is
- less than 0.
+* <code>IllegalArgumentException</code> - The parameter arrayLength is less than 0.
 
-* <code>NullPointerException</code> - The parameter elements
- is null.
+* <code>NullPointerException</code> - The parameter elements is null.
 
-* <code>IllegalArgumentException</code> - The parameter elements has fewer
- elements than specified in arrayLength.
+* <code>IllegalArgumentException</code> - The parameter elements has fewer elements than
+ specified in arrayLength.
 
 ### WithArrayAnyLength
     public CBORTypeFilter WithArrayAnyLength()
@@ -246,8 +239,7 @@ Copies this filter and includes arrays of any length in the new filter.
 
 ### WithFloatingPoint
     public CBORTypeFilter WithFloatingPoint()
-Copies this filter and includes floating-point numbers in the new
- filter.
+Copies this filter and includes floating-point numbers in the new filter.
 
 **Returns:**
 
@@ -277,8 +269,8 @@ Returns whether an array's length is allowed under this filter.
 
 **Returns:**
 
-* True if this filter allows CBOR arrays and an array's length
- is allowed under this filter; otherwise, false.
+* True if this filter allows CBOR arrays and an array's length is
+ allowed under this filter; otherwise, false.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(long length)
@@ -291,8 +283,8 @@ Returns whether an array's length is allowed under a filter.
 
 **Returns:**
 
-* True if this filter allows CBOR arrays and an array's length
- is allowed under a filter; otherwise, false.
+* True if this filter allows CBOR arrays and an array's length is
+ allowed under a filter; otherwise, false.
 
 ### ArrayLengthMatches
     public boolean ArrayLengthMatches(BigInteger bigLength)
@@ -305,19 +297,17 @@ Returns whether an array's length is allowed under a filter.
 
 **Returns:**
 
-* True if this filter allows CBOR arrays and an array's length
- is allowed under a filter; otherwise, false.
+* True if this filter allows CBOR arrays and an array's length is
+ allowed under a filter; otherwise, false.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigLength</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bigLength</code> is null.
 
 ### TagAllowed
     public boolean TagAllowed(int tag)
-Gets a value indicating whether CBOR objects can have the given tag
- number.
+Gets a value indicating whether CBOR objects can have the given tag number.
 
 **Parameters:**
 
@@ -331,8 +321,7 @@ Gets a value indicating whether CBOR objects can have the given tag
 
 ### TagAllowed
     public boolean TagAllowed(long tag)
-Gets a value indicating whether CBOR objects can have the given tag
- number.
+Gets a value indicating whether CBOR objects can have the given tag number.
 
 **Parameters:**
 
@@ -346,8 +335,7 @@ Gets a value indicating whether CBOR objects can have the given tag
 
 ### TagAllowed
     public boolean TagAllowed(BigInteger bigTag)
-Gets a value indicating whether CBOR objects can have the given tag
- number.
+Gets a value indicating whether CBOR objects can have the given tag number.
 
 **Parameters:**
 
@@ -362,13 +350,12 @@ Gets a value indicating whether CBOR objects can have the given tag
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigTag</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bigTag</code> is null.
 
 ### ArrayIndexAllowed
     public boolean ArrayIndexAllowed(int index)
-Determines whether this type filter allows CBOR arrays and the given
- array index is allowed under this type filter.
+Determines whether this type filter allows CBOR arrays and the given array
+ index is allowed under this type filter.
 
 **Parameters:**
 

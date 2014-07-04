@@ -2,10 +2,10 @@
 
     public final class BigInteger extends Object implements Comparable<BigInteger>
 
-An arbitrary-precision integer. <p>Instances of this class are
- immutable, so they are inherently safe for use by multiple threads.
- Multiple instances of this object with the same value are interchangeable,
- so they should not be compared using the "==" operator (which only
+An arbitrary-precision integer. <p>Instances of this class are immutable, so
+ they are inherently safe for use by multiple threads. Multiple
+ instances of this object with the same value are interchangeable, so
+ they should not be compared using the "==" operator (which only
  checks if each side of the operator is the same instance).</p>
 ## Fields
 
@@ -32,8 +32,8 @@ An arbitrary-precision integer. <p>Instances of this class are
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
   Divides this instance by the value of a BigInteger object.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
-  Divides this object by another big integer and returns the quotient
- and remainder.
+  Divides this object by another big integer and returns the quotient and
+ remainder.
 * `boolean equals(Object obj)`<br>
   Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
@@ -73,12 +73,12 @@ An arbitrary-precision integer. <p>Instances of this class are
 * `long longValueUnchecked()`<br>
   Converts this object's value to a 64-bit signed integer.
 * `BigInteger mod(BigInteger divisor)`<br>
-  Finds the modulus remainder that results when this instance is divided
- by the value of a BigInteger object.
+  Finds the modulus remainder that results when this instance is divided by
+ the value of a BigInteger object.
 * `BigInteger ModPow(BigInteger pow,
       BigInteger mod)`<br>
-  Calculates the remainder when a BigInteger raised to a certain power
- is divided by another BigInteger.
+  Calculates the remainder when a BigInteger raised to a certain power is
+ divided by another BigInteger.
 * `BigInteger multiply(BigInteger bigintMult)`<br>
   Multiplies this instance by the value of a BigInteger object.
 * `BigInteger negate()`<br>
@@ -88,8 +88,8 @@ An arbitrary-precision integer. <p>Instances of this class are
 * `BigInteger PowBigIntVar(BigInteger power)`<br>
   Not documented yet.
 * `BigInteger remainder(BigInteger divisor)`<br>
-  Finds the remainder that results when this instance is divided by
- the value of a BigInteger object.
+  Finds the remainder that results when this instance is divided by the value
+ of a BigInteger object.
 * `BigInteger shiftLeft(int numberBits)`<br>
   Shifts this object's value by a number of bits.
 * `BigInteger shiftRight(int numberBits)`<br>
@@ -103,8 +103,8 @@ An arbitrary-precision integer. <p>Instances of this class are
 * `BigInteger subtract(BigInteger subtrahend)`<br>
   Subtracts a BigInteger from this BigInteger.
 * `boolean testBit(int index)`<br>
-  Returns whether a bit is set in the two's-complement representation
- of this object's value.
+  Returns whether a bit is set in the two's-complement representation of this
+ object's value.
 * `byte[] toByteArray(boolean littleEndian)`<br>
   Returns a byte array of this object's value.
 * `String toString()`<br>
@@ -132,8 +132,8 @@ Initializes a BigInteger object from an array of bytes.
 
 **Parameters:**
 
-* <code>bytes</code> - A byte array. Can be empty, in which case the return value
- is 0.
+* <code>bytes</code> - A byte array. Can be empty, in which case the return value is
+ 0.
 
 * <code>littleEndian</code> - A Boolean object.
 
@@ -145,18 +145,17 @@ Initializes a BigInteger object from an array of bytes.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bytes</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### testBit
     public boolean testBit(int index)
-Returns whether a bit is set in the two's-complement representation
- of this object's value.
+Returns whether a bit is set in the two's-complement representation of this
+ object's value.
 
 **Parameters:**
 
-* <code>index</code> - Zero based index of the bit to test. 0 means the least significant
- bit.
+* <code>index</code> - Zero based index of the bit to test. 0 means the least
+ significant bit.
 
 
 **Returns:**
@@ -179,13 +178,13 @@ Returns a byte array of this object's value.
 ### shiftLeft
     public BigInteger shiftLeft(int numberBits)
 Shifts this object's value by a number of bits. A value of 1 doubles
- this value, a value of 2 multiplies it by 4, a value of 3 by 8, a value of
- 4 by 16, and so on.
+ this value, a value of 2 multiplies it by 4, a value of 3 by 8, a
+ value of 4 by 16, and so on.
 
 **Parameters:**
 
-* <code>numberBits</code> - The number of bits to shift. Can be negative, in
- which case this is the same as shiftRight with the absolute value of
+* <code>numberBits</code> - The number of bits to shift. Can be negative, in which
+ case this is the same as shiftRight with the absolute value of
  numberBits.
 
 
@@ -230,15 +229,15 @@ Converts this object's value to a 32-bit signed integer.
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is too big to fit a
- 32-bit signed integer.
+* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
+ signed integer.
 
 ### intValueUnchecked
     public int intValueUnchecked()
-Converts this object's value to a 32-bit signed integer. If the value
- can't fit in a 32-bit integer, returns the lower 32 bits of this object's
- two's complement representation (in which case the return value
- might have a different sign than this object's value).
+Converts this object's value to a 32-bit signed integer. If the value can't
+ fit in a 32-bit integer, returns the lower 32 bits of this object's
+ two's complement representation (in which case the return value might
+ have a different sign than this object's value).
 
 **Returns:**
 
@@ -255,15 +254,15 @@ Converts this object's value to a 64-bit signed integer.
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is too big to fit a
- 64-bit signed integer.
+* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
+ signed integer.
 
 ### longValueUnchecked
     public long longValueUnchecked()
-Converts this object's value to a 64-bit signed integer. If the value
- can't fit in a 64-bit integer, returns the lower 64 bits of this object's
- two's complement representation (in which case the return value
- might have a different sign than this object's value).
+Converts this object's value to a 64-bit signed integer. If the value can't
+ fit in a 64-bit integer, returns the lower 64 bits of this object's
+ two's complement representation (in which case the return value might
+ have a different sign than this object's value).
 
 **Returns:**
 
@@ -272,8 +271,8 @@ Converts this object's value to a 64-bit signed integer. If the value
 ### intValue
     public int intValue()
 Converts this object's value to a 32-bit signed integer. To make the
- conversion intention clearer, use the <code>intValueChecked</code>
- and <code>intValueUnchecked</code> methods instead.
+ conversion intention clearer, use the <code>intValueChecked</code> and
+ <code>intValueUnchecked</code> methods instead.
 
 **Returns:**
 
@@ -282,8 +281,8 @@ Converts this object's value to a 32-bit signed integer. To make the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is too big to fit a
- 32-bit signed integer.
+* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
+ signed integer.
 
 ### canFitInInt
     public boolean canFitInInt()
@@ -291,14 +290,14 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
 
-* True if this object's value is MinValue or greater, and MaxValue
- or less; otherwise, false.
+* True if this object's value is MinValue or greater, and MaxValue or
+ less; otherwise, false.
 
 ### longValue
     public long longValue()
 Converts this object's value to a 64-bit signed integer. To make the
- conversion intention clearer, use the <code>longValueChecked</code>
- and <code>longValueUnchecked</code> methods instead.
+ conversion intention clearer, use the <code>longValueChecked</code> and
+ <code>longValueUnchecked</code> methods instead.
 
 **Returns:**
 
@@ -307,8 +306,8 @@ Converts this object's value to a 64-bit signed integer. To make the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is too big to fit a
- 64-bit signed integer.
+* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
+ signed integer.
 
 ### PowBigIntVar
     public BigInteger PowBigIntVar(BigInteger power)
@@ -326,8 +325,7 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>power</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>power</code> is null.
 
 ### pow
     public BigInteger pow(int powerSmall)
@@ -371,8 +369,9 @@ Finds the minimum number of bits needed to represent this object's
 ### bitLength
     public int bitLength()
 Finds the minimum number of bits needed to represent this object's
- value, except for its sign. If the value is negative, finds the number
- of bits in a value equal to this object's absolute value minus 1.
+ value, except for its sign. If the value is negative, finds the
+ number of bits in a value equal to this object's absolute value minus
+ 1.
 
 **Returns:**
 
@@ -385,8 +384,8 @@ Finds the number of decimal digits this number has.
 
 **Returns:**
 
-* The number of decimal digits. Returns 1 if this object' s value
- is 0.
+* The number of decimal digits. Returns 1 if this object' s value is
+ 0.
 
 ### toString
     public String toString()
@@ -407,8 +406,8 @@ Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string containing only digits, except that it may start
- with a minus sign.
+* <code>str</code> - A string containing only digits, except that it may start with a
+ minus sign.
 
 
 **Returns:**
@@ -418,11 +417,9 @@ Converts a string to an arbitrary-precision integer.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>NumberFormatException</code> - The parameter <code>str</code> is in an invalid
- format.
+* <code>NumberFormatException</code> - The parameter <code>str</code> is in an invalid format.
 
 ### fromSubstring
     public static BigInteger fromSubstring(String str,
@@ -436,8 +433,8 @@ Converts a portion of a string to an arbitrary-precision integer.
 
 * <code>index</code> - The index of the string that starts the string portion.
 
-* <code>endIndex</code> - The index of the string that ends the string portion.
- The length will be index + endIndex - 1.
+* <code>endIndex</code> - The index of the string that ends the string portion. The
+ length will be index + endIndex - 1.
 
 
 **Returns:**
@@ -448,15 +445,12 @@ Converts a portion of a string to an arbitrary-precision integer.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code>
- is less than 0, <code>endIndex</code> is less than 0, or either is greater
- than the string's length, or <code>endIndex</code> is less than <code>index</code> .
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
+ length, or <code>endIndex</code> is less than <code>index</code> .
 
-* <code>NumberFormatException</code> - The string portion is empty or in an invalid
- format.
+* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
 ### getLowestSetBit
     public int getLowestSetBit()
@@ -468,8 +462,8 @@ Not documented yet.
 
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
-Returns the greatest common divisor of two integers. The greatest
- common divisor (GCD) is also known as the greatest common factor (GCF).
+Returns the greatest common divisor of two integers. The greatest common
+ divisor (GCD) is also known as the greatest common factor (GCF).
 
 **Parameters:**
 
@@ -483,14 +477,13 @@ Returns the greatest common divisor of two integers. The greatest
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintSecond</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bigintSecond</code> is null.
 
 ### ModPow
     public BigInteger ModPow(BigInteger pow,
                 BigInteger mod)
-Calculates the remainder when a BigInteger raised to a certain power
- is divided by another BigInteger.
+Calculates the remainder when a BigInteger raised to a certain power is
+ divided by another BigInteger.
 
 **Parameters:**
 
@@ -506,8 +499,7 @@ Calculates the remainder when a BigInteger raised to a certain power
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>pow</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>pow</code> is null.
 
 ### equals
     public boolean equals(Object obj)
@@ -556,8 +548,7 @@ Adds this object and another object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintAugend</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bigintAugend</code> is null.
 
 ### subtract
     public BigInteger subtract(BigInteger subtrahend)
@@ -575,8 +566,7 @@ Subtracts a BigInteger from this BigInteger.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>subtrahend</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>subtrahend</code> is null.
 
 ### multiply
     public BigInteger multiply(BigInteger bigintMult)
@@ -594,16 +584,15 @@ Multiplies this instance by the value of a BigInteger object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintMult</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bigintMult</code> is null.
 
 ### divide
     public BigInteger divide(BigInteger bigintDivisor)
-Divides this instance by the value of a BigInteger object. The result
- is rounded down (the fractional part is discarded). Except if the
- result is 0, it will be negative if this object is positive and the other
- is negative, or vice versa, and will be positive if both are positive
- or both are negative.
+Divides this instance by the value of a BigInteger object. The result is
+ rounded down (the fractional part is discarded). Except if the result
+ is 0, it will be negative if this object is positive and the other is
+ negative, or vice versa, and will be positive if both are positive or
+ both are negative.
 
 **Parameters:**
 
@@ -619,15 +608,14 @@ Divides this instance by the value of a BigInteger object. The result
 
 * <code>ArithmeticException</code> - The divisor is zero.
 
-* <code>NullPointerException</code> - The parameter <code>bigintDivisor</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>bigintDivisor</code> is null.
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### divideAndRemainder
     public BigInteger[] divideAndRemainder(BigInteger divisor)
-Divides this object by another big integer and returns the quotient
- and remainder.
+Divides this object by another big integer and returns the quotient and
+ remainder.
 
 **Parameters:**
 
@@ -636,14 +624,13 @@ Divides this object by another big integer and returns the quotient
 
 **Returns:**
 
-* An array with two big integers: the first is the quotient,
- and the second is the remainder.
+* An array with two big integers: the first is the quotient, and the
+ second is the remainder.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter divisor is
- null.
+* <code>NullPointerException</code> - The parameter divisor is null.
 
 * <code>ArithmeticException</code> - The parameter divisor is 0.
 
@@ -651,10 +638,11 @@ Divides this object by another big integer and returns the quotient
 
 ### mod
     public BigInteger mod(BigInteger divisor)
-Finds the modulus remainder that results when this instance is divided
- by the value of a BigInteger object. The modulus remainder is the same
- as the normal remainder if the normal remainder is positive, and equals
- divisor plus normal remainder if the normal remainder is negative.
+Finds the modulus remainder that results when this instance is divided by
+ the value of a BigInteger object. The modulus remainder is the same
+ as the normal remainder if the normal remainder is positive, and
+ equals divisor plus normal remainder if the normal remainder is
+ negative.
 
 **Parameters:**
 
@@ -670,16 +658,15 @@ Finds the modulus remainder that results when this instance is divided
 
 * <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
 
-* <code>NullPointerException</code> - The parameter <code>divisor</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### remainder
     public BigInteger remainder(BigInteger divisor)
-Finds the remainder that results when this instance is divided by
- the value of a BigInteger object. The remainder is the value that remains
- when the absolute value of this object is divided by the absolute value
- of the other object; the remainder has the same sign (positive or negative)
- as this object.
+Finds the remainder that results when this instance is divided by the value
+ of a BigInteger object. The remainder is the value that remains when
+ the absolute value of this object is divided by the absolute value of
+ the other object; the remainder has the same sign (positive or
+ negative) as this object.
 
 **Parameters:**
 
@@ -693,8 +680,7 @@ Finds the remainder that results when this instance is divided by
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>divisor</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
@@ -714,20 +700,20 @@ Compares a BigInteger object with this instance.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number if this instance
- is less, or a positive number if this instance is greater.
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### signum
-    public int signum()
+    public final int signum()
 Gets the sign of this object's value.
 
 **Returns:**
 
-* 0 if this value is zero; -1 if this value is negative, or 1 if
- this value is positive.
+* 0 if this value is zero; -1 if this value is negative, or 1 if this
+ value is positive.
 
 ### isZero
-    public boolean isZero()
+    public final boolean isZero()
 Gets a value indicating whether this value is 0.
 
 **Returns:**
@@ -740,8 +726,8 @@ Finds the square root of this instance's value, rounded down.
 
 **Returns:**
 
-* The square root of this object's value. Returns 0 if this value
- is 0 or less.
+* The square root of this object's value. Returns 0 if this value is 0
+ or less.
 
 ### sqrtWithRemainder
     public BigInteger[] sqrtWithRemainder()
@@ -749,13 +735,13 @@ Calculates the square root and the remainder.
 
 **Returns:**
 
-* An array of two big integers: the first integer is the square
- root, and the second is the difference between this value and the square
- of the first integer. Returns two zeros if this value is 0 or less, or
+* An array of two big integers: the first integer is the square root,
+ and the second is the difference between this value and the square of
+ the first integer. Returns two zeros if this value is 0 or less, or
  one and zero if this value equals 1.
 
 ### isEven
-    public boolean isEven()
+    public final boolean isEven()
 Gets a value indicating whether this value is even.
 
 **Returns:**

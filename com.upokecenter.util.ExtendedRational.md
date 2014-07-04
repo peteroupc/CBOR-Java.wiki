@@ -1,8 +1,10 @@
 # com.upokecenter.util.ExtendedRational
 
-    public class ExtendedRational extends Object implements Comparable<ExtendedRational>
+    public final class ExtendedRational extends Object implements Comparable<ExtendedRational>
 
-Arbitrary-precision rational number.
+Arbitrary-precision rational number. This class cannot be inherited; this is
+ a change in version 2.0 from previous versions, where the class was
+ inadvertently left inheritable.
 ## Fields
 
 * `static ExtendedRational NaN`<br>
@@ -81,8 +83,7 @@ Arbitrary-precision rational number.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
 * `boolean isFinite()`<br>
-  Gets a value indicating whether this object is finite (not infinity
- or NaN).
+  Gets a value indicating whether this object is finite (not infinity or NaN).
 * `boolean IsInfinity()`<br>
   Gets a value indicating whether this object's value is infinity.
 * `boolean IsNaN()`<br>
@@ -97,9 +98,9 @@ Arbitrary-precision rational number.
 * `boolean IsQuietNaN()`<br>
   Returns whether this object is a quiet not-a-number value.
 * `boolean IsSignalingNaN()`<br>
-  Returns whether this object is a signaling not-a-number value (which
- causes an error if the value is passed to any arithmetic operation
- in this class).
+  Returns whether this object is a signaling not-a-number value (which causes
+ an error if the value is passed to any arithmetic operation in this
+ class).
 * `boolean isZero()`<br>
   Gets a value indicating whether this object's value equals 0.
 * `ExtendedRational Multiply(ExtendedRational otherValue)`<br>
@@ -107,8 +108,8 @@ Arbitrary-precision rational number.
 * `ExtendedRational Negate()`<br>
   Not documented yet.
 * `ExtendedRational Remainder(ExtendedRational otherValue)`<br>
-  Finds the remainder that results when this instance is divided by
- the value of a ExtendedRational object.
+  Finds the remainder that results when this instance is divided by the value
+ of a ExtendedRational object.
 * `int signum()`<br>
   Gets the sign of this rational number.
 * `ExtendedRational Subtract(ExtendedRational otherValue)`<br>
@@ -116,28 +117,28 @@ Arbitrary-precision rational number.
 * `BigInteger ToBigInteger()`<br>
   Converts this value to an arbitrary-precision integer.
 * `BigInteger ToBigIntegerExact()`<br>
-  Converts this value to an arbitrary-precision integer, checking
- whether the value is an exact integer.
+  Converts this value to an arbitrary-precision integer, checking whether the
+ value is an exact integer.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
   Converts this rational number to a decimal number.
 * `ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)`<br>
-  Converts this rational number to a decimal number and rounds the result
- to the given precision.
+  Converts this rational number to a decimal number and rounds the result to
+ the given precision.
 * `ExtendedDecimal ToExtendedDecimalExactIfPossible(PrecisionContext ctx)`<br>
-  Converts this rational number to a decimal number, but if the result
- would have a nonterminating decimal expansion, rounds that result
- to the given precision.
+  Converts this rational number to a decimal number, but if the result would
+ have a nonterminating decimal expansion, rounds that result to the
+ given precision.
 * `ExtendedFloat ToExtendedFloat()`<br>
   Converts this rational number to a binary number.
 * `ExtendedFloat ToExtendedFloat(PrecisionContext ctx)`<br>
-  Converts this rational number to a binary number and rounds the result
- to the given precision.
+  Converts this rational number to a binary number and rounds the result to
+ the given precision.
 * `ExtendedFloat ToExtendedFloatExactIfPossible(PrecisionContext ctx)`<br>
-  Converts this rational number to a binary number, but if the result
- would have a nonterminating binary expansion, rounds that result
- to the given precision.
+  Converts this rational number to a binary number, but if the result would
+ have a nonterminating binary expansion, rounds that result to the
+ given precision.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
@@ -172,26 +173,26 @@ The rational number ten.
 ## Method Details
 
 ### getNumerator
-    public BigInteger getNumerator()
+    public final BigInteger getNumerator()
 Gets this object's numerator.
 
 **Returns:**
 
-* This object's numerator. If this object is a not-a-number
- value, returns the diagnostic information (which will be negative
- if this object is negative).
+* This object's numerator. If this object is a not-a-number value,
+ returns the diagnostic information (which will be negative if this
+ object is negative).
 
 ### getUnsignedNumerator
-    public BigInteger getUnsignedNumerator()
+    public final BigInteger getUnsignedNumerator()
 Gets this object's numerator with the sign removed.
 
 **Returns:**
 
-* This object's numerator. If this object is a not-a-number
- value, returns the diagnostic information.
+* This object's numerator. If this object is a not-a-number value,
+ returns the diagnostic information.
 
 ### getDenominator
-    public BigInteger getDenominator()
+    public final BigInteger getDenominator()
 Gets this object's denominator.
 
 **Returns:**
@@ -272,9 +273,9 @@ Converts this object to a text string.
 
 **Returns:**
 
-* A string representation of this object. The result can be
- Infinity, NaN, or sNaN (with a minus sign before it for negative values),
- or a number of the following form: [-]numerator/denominator.
+* A string representation of this object. The result can be Infinity,
+ NaN, or sNaN (with a minus sign before it for negative values), or a
+ number of the following form: [-]numerator/denominator.
 
 ### FromBigInteger
     public static ExtendedRational FromBigInteger(BigInteger bigint)
@@ -295,16 +296,16 @@ Converts this rational number to a decimal number.
 
 **Returns:**
 
-* The exact value of the rational number, or not-a-number (NaN)
- if the result can't be exact because it has a nonterminating decimal
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating decimal
  expansion.
 
 ### FromSingle
     public static ExtendedRational FromSingle(float flt)
-Converts a 32-bit floating-point number to a rational number. This
- method computes the exact value of the floating point number, not
- an approximation, as is often the case by converting the number to
- a string.
+Converts a 32-bit floating-point number to a rational number. This method
+ computes the exact value of the floating point number, not an
+ approximation, as is often the case by converting the number to a
+ string.
 
 **Parameters:**
 
@@ -317,10 +318,10 @@ Converts a 32-bit floating-point number to a rational number. This
 
 ### FromDouble
     public static ExtendedRational FromDouble(double flt)
-Converts a 64-bit floating-point number to a rational number. This
- method computes the exact value of the floating point number, not
- an approximation, as is often the case by converting the number to
- a string.
+Converts a 64-bit floating-point number to a rational number. This method
+ computes the exact value of the floating point number, not an
+ approximation, as is often the case by converting the number to a
+ string.
 
 **Parameters:**
 
@@ -337,8 +338,8 @@ Creates a not-a-number ExtendedRational object.
 
 **Parameters:**
 
-* <code>diag</code> - A number to use as diagnostic information associated
- with this object. If none is needed, should be zero.
+* <code>diag</code> - A number to use as diagnostic information associated with this
+ object. If none is needed, should be zero.
 
 
 **Returns:**
@@ -348,11 +349,9 @@ Creates a not-a-number ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>diag</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is
- less than 0.
+* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag,
@@ -362,11 +361,11 @@ Creates a not-a-number ExtendedRational object.
 
 **Parameters:**
 
-* <code>diag</code> - A number to use as diagnostic information associated
- with this object. If none is needed, should be zero.
+* <code>diag</code> - A number to use as diagnostic information associated with this
+ object. If none is needed, should be zero.
 
-* <code>signaling</code> - Whether the return value will be signaling (true)
- or quiet (false).
+* <code>signaling</code> - Whether the return value will be signaling (true) or quiet
+ (false).
 
 * <code>negative</code> - Whether the return value is negative.
 
@@ -378,11 +377,9 @@ Creates a not-a-number ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>diag</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is
- less than 0.
+* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
@@ -400,8 +397,7 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>ef</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
 
 ### FromExtendedDecimal
     public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
@@ -419,13 +415,12 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>ef</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)
-Converts this rational number to a decimal number and rounds the result
- to the given precision.
+Converts this rational number to a decimal number and rounds the result to
+ the given precision.
 
 **Parameters:**
 
@@ -438,19 +433,19 @@ Converts this rational number to a decimal number and rounds the result
 
 ### ToExtendedDecimalExactIfPossible
     public ExtendedDecimal ToExtendedDecimalExactIfPossible(PrecisionContext ctx)
-Converts this rational number to a decimal number, but if the result
- would have a nonterminating decimal expansion, rounds that result
- to the given precision.
+Converts this rational number to a decimal number, but if the result would
+ have a nonterminating decimal expansion, rounds that result to the
+ given precision.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- This context will be used only if the exact result would have a nonterminating
- decimal expansion. If HasFlags of the context is true, will also store
- the flags resulting from the operation (the flags are in addition
- to the pre-existing flags). Can be null, in which case this method
- is the same as ToExtendedDecimal.
+* <code>ctx</code> - A precision context object to control the precision. The rounding
+ and exponent range settings of this context are ignored. This context
+ will be used only if the exact result would have a nonterminating
+ decimal expansion. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case this
+ method is the same as ToExtendedDecimal.
 
 
 **Returns:**
@@ -463,14 +458,14 @@ Converts this rational number to a binary number.
 
 **Returns:**
 
-* The exact value of the rational number, or not-a-number (NaN)
- if the result can't be exact because it has a nonterminating binary
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating binary
  expansion.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat(PrecisionContext ctx)
-Converts this rational number to a binary number and rounds the result
- to the given precision.
+Converts this rational number to a binary number and rounds the result to
+ the given precision.
 
 **Parameters:**
 
@@ -483,19 +478,19 @@ Converts this rational number to a binary number and rounds the result
 
 ### ToExtendedFloatExactIfPossible
     public ExtendedFloat ToExtendedFloatExactIfPossible(PrecisionContext ctx)
-Converts this rational number to a binary number, but if the result
- would have a nonterminating binary expansion, rounds that result
- to the given precision.
+Converts this rational number to a binary number, but if the result would
+ have a nonterminating binary expansion, rounds that result to the
+ given precision.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- This context will be used only if the exact result would have a nonterminating
+* <code>ctx</code> - A precision context object to control the precision. The rounding
+ and exponent range settings of this context are ignored. This context
+ will be used only if the exact result would have a nonterminating
  binary expansion. If HasFlags of the context is true, will also store
- the flags resulting from the operation (the flags are in addition
- to the pre-existing flags). Can be null, in which case this method
- is the same as ToExtendedFloat.
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null, in which case this method is
+ the same as ToExtendedFloat.
 
 
 **Returns:**
@@ -503,9 +498,8 @@ Converts this rational number to a binary number, but if the result
 * An ExtendedFloat object.
 
 ### isFinite
-    public boolean isFinite()
-Gets a value indicating whether this object is finite (not infinity
- or NaN).
+    public final boolean isFinite()
+Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
@@ -514,8 +508,8 @@ Gets a value indicating whether this object is finite (not infinity
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
-Converts this value to an arbitrary-precision integer. Any fractional
- part in this value will be discarded when converting to a big integer.
+Converts this value to an arbitrary-precision integer. Any fractional part
+ in this value will be discarded when converting to a big integer.
 
 **Returns:**
 
@@ -528,8 +522,8 @@ Converts this value to an arbitrary-precision integer. Any fractional
 
 ### ToBigIntegerExact
     public BigInteger ToBigIntegerExact()
-Converts this value to an arbitrary-precision integer, checking
- whether the value is an exact integer.
+Converts this value to an arbitrary-precision integer, checking whether the
+ value is an exact integer.
 
 **Returns:**
 
@@ -540,8 +534,7 @@ Converts this value to an arbitrary-precision integer, checking
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>ArithmeticException</code> - This object's value is not an exact
- integer.
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
 
 ### FromInt32
     public static ExtendedRational FromInt32(int smallint)
@@ -576,9 +569,9 @@ Converts this value to a 64-bit floating-point number. The half-even
 
 **Returns:**
 
-* The closest 64-bit floating-point number to this value.
- The return value can be positive infinity or negative infinity if
- this value exceeds the range of a 64-bit floating point number.
+* The closest 64-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 64-bit floating point number.
 
 ### ToSingle
     public float ToSingle()
@@ -587,9 +580,9 @@ Converts this value to a 32-bit floating-point number. The half-even
 
 **Returns:**
 
-* The closest 32-bit floating-point number to this value.
- The return value can be positive infinity or negative infinity if
- this value exceeds the range of a 32-bit floating point number.
+* The closest 32-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 32-bit floating point number.
 
 ### Abs
     public ExtendedRational Abs()
@@ -608,7 +601,7 @@ Not documented yet.
 * An ExtendedRational object.
 
 ### isZero
-    public boolean isZero()
+    public final boolean isZero()
 Gets a value indicating whether this object's value equals 0.
 
 **Returns:**
@@ -616,13 +609,13 @@ Gets a value indicating whether this object's value equals 0.
 * True if this object's value equals 0; otherwise, false.
 
 ### signum
-    public int signum()
+    public final int signum()
 Gets the sign of this rational number.
 
 **Returns:**
 
-* Zero if this value is zero or negative zero; -1 if this value
- is less than 0; and 1 if this value is greater than 0.
+* Zero if this value is zero or negative zero; -1 if this value is
+ less than 0; and 1 if this value is greater than 0.
 
 ### compareTo
     public int compareTo(ExtendedRational other)
@@ -640,8 +633,8 @@ Compares an ExtendedRational object with this instance.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number if this instance
- is less, or a positive number if this instance is greater.
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### CompareToBinary
     public int CompareToBinary(ExtendedFloat other)
@@ -654,8 +647,8 @@ Compares an ExtendedFloat object with this instance.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number if this instance
- is less, or a positive number if this instance is greater.
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### CompareToDecimal
     public int CompareToDecimal(ExtendedDecimal other)
@@ -668,8 +661,8 @@ Compares an ExtendedDecimal object with this instance.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number if this instance
- is less, or a positive number if this instance is greater.
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### equals
     public boolean equals(ExtendedRational other)
@@ -709,7 +702,7 @@ Returns whether this object is a not-a-number value.
 * True if this object is a not-a-number value; otherwise, false.
 
 ### isNegative
-    public boolean isNegative()
+    public final boolean isNegative()
 Gets a value indicating whether this object's value is negative (including
  negative zero).
 
@@ -731,20 +724,19 @@ Returns whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise,
- false.
+* True if this object is a quiet not-a-number value; otherwise, false.
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
-Returns whether this object is a signaling not-a-number value (which
- causes an error if the value is passed to any arithmetic operation
- in this class).
+Returns whether this object is a signaling not-a-number value (which causes
+ an error if the value is passed to any arithmetic operation in this
+ class).
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value (which
- causes an error if the value is passed to any arithmetic operation
- in this class); otherwise, false.
+* True if this object is a signaling not-a-number value (which causes
+ an error if the value is passed to any arithmetic operation in this
+ class); otherwise, false.
 
 ### Add
     public ExtendedRational Add(ExtendedRational otherValue)
@@ -757,14 +749,12 @@ Adds two rational numbers.
 
 **Returns:**
 
-* The sum of the two numbers. Returns NaN if either operand is
- NaN.
+* The sum of the two numbers. Returns NaN if either operand is NaN.
 
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Subtract
     public ExtendedRational Subtract(ExtendedRational otherValue)
@@ -782,8 +772,7 @@ Subtracts an ExtendedRational object from this instance.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Multiply
     public ExtendedRational Multiply(ExtendedRational otherValue)
@@ -801,8 +790,7 @@ Multiplies this instance by the value of an ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Divide
     public ExtendedRational Divide(ExtendedRational otherValue)
@@ -820,13 +808,12 @@ Divides this instance by the value of an ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Remainder
     public ExtendedRational Remainder(ExtendedRational otherValue)
-Finds the remainder that results when this instance is divided by
- the value of a ExtendedRational object.
+Finds the remainder that results when this instance is divided by the value
+ of a ExtendedRational object.
 
 **Parameters:**
 
@@ -840,6 +827,5 @@ Finds the remainder that results when this instance is divided by
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
 

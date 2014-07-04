@@ -14,11 +14,11 @@ Represents a type that a CBOR object can have.
 * `Map`<br>
   A map of CBOR objects.
 * `Number`<br>
-  A number of any kind, including integers, big integers, floating
- point numbers, and decimal numbers.
+  A number of any kind, including integers, big integers, floating point
+ numbers, and decimal numbers.
 * `SimpleValue`<br>
-  A "simple value" other than floating point values, true,
- and false.
+  A "simple value" other than floating point values, true, and
+ false.
 * `TextString`<br>
   A text string.
 
@@ -31,16 +31,16 @@ Represents a type that a CBOR object can have.
 
 ### Number
     public static final CBORType Number
-A number of any kind, including integers, big integers, floating
- point numbers, and decimal numbers. The floating-point value Not-a-Number
+A number of any kind, including integers, big integers, floating point
+ numbers, and decimal numbers. The floating-point value Not-a-Number
  is also included in the Number type.
 ### Boolean
     public static final CBORType Boolean
 The simple values true and false.
 ### SimpleValue
     public static final CBORType SimpleValue
-A "simple value" other than floating point values, true,
- and false.
+A "simple value" other than floating point values, true, and
+ false.
 ### ByteString
     public static final CBORType ByteString
 An array of bytes.

@@ -1,23 +1,22 @@
 # API Documentation
 
 * [com.upokecenter.cbor.ICBORConverter<T>](wiki/com.upokecenter.cbor.ICBORConverter<T>) - 
-Interface implemented by classes that convert objects of arbitrary
- types to CBOR objects.
+Interface implemented by classes that convert objects of arbitrary types to
+ CBOR objects.
 
 
 * [com.upokecenter.cbor.ICBORTag](wiki/com.upokecenter.cbor.ICBORTag) - 
-Implemented by classes that validate CBOR objects belonging to a
- specific tag.
+Implemented by classes that validate CBOR objects belonging to a specific
+ tag.
 
 
 * [com.upokecenter.cbor.CBORDataUtilities](wiki/com.upokecenter.cbor.CBORDataUtilities) - 
-Contains methods useful for reading and writing data, with a focus
- on CBOR.
+Contains methods useful for reading and writing data, with a focus on CBOR.
 
 
 * [com.upokecenter.cbor.CBORObject](wiki/com.upokecenter.cbor.CBORObject) - 
-Represents an object in Concise Binary Object Representation (CBOR)
- and contains methods for reading and writing CBOR data.
+Represents an object in Concise Binary Object Representation (CBOR) and
+ contains methods for reading and writing CBOR data.
 
 
 * [com.upokecenter.cbor.CBORTypeFilter](wiki/com.upokecenter.cbor.CBORTypeFilter) - 
@@ -53,14 +52,14 @@ Arbitrary-precision rational number.
 
 
 * [com.upokecenter.util.PrecisionContext](wiki/com.upokecenter.util.PrecisionContext) - 
-Contains parameters for controlling the precision, rounding, and
- exponent range of arbitrary-precision numbers.
+Contains parameters for controlling the precision, rounding, and exponent
+ range of arbitrary-precision numbers.
 
 
 * [com.upokecenter.util.Rounding](wiki/com.upokecenter.util.Rounding) - 
-Specifies the mode to use when "shortening" numbers that
- otherwise can't fit a given number of digits, so that the shortened
- number has about the same value.
+Specifies the mode to use when "shortening" numbers that otherwise
+ can't fit a given number of digits, so that the shortened number
+ has about the same value.
 
 
 * [com.upokecenter.util.TrapException](wiki/com.upokecenter.util.TrapException) - 
