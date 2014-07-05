@@ -302,7 +302,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
   Reads an object in CBOR format from a data stream.
 * `static CBORObject ReadJSON(InputStream stream)`<br>
   Generates a CBOR object from a data stream in JavaScript Object Notation
- (JSON) format and UTF-8 encoding.
+ (JSON) format.
 * `static CBORObject Remainder(CBORObject first,
          CBORObject second)`<br>
   Finds the remainder that results when a CBORObject object is divided by the
@@ -1855,9 +1855,11 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
     public static CBORObject ReadJSON(InputStream stream)
                            throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
- (JSON) format and UTF-8 encoding. The JSON stream may begin with a
- byte order mark (U + FEFF). <p>If a JSON object has the same key,
- only the last given value will be used for each duplicated key.</p>
+ (JSON) format. The JSON stream may begin with a byte order mark (U +
+ FEFF). Since version 2.0, the JSON stream can be in UTF-8, UTF-16, or
+ UTF-32 encoding. (In previous versions, only UTF-8 was allowed.)
+ <p>If a JSON object has the same key, only the last given value will
+ be used for each duplicated key.</p>
 
 **Parameters:**
 
