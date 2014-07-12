@@ -1917,6 +1917,9 @@ Converts this object to a string in JavaScript Object Notation (JSON)
 
 * <code>IOException</code> - An I/O error occurred.
 
+* <code>NullPointerException</code> - The parameter <code>outputStream</code> is
+ null.
+
 ### ToJSONString
     public String ToJSONString()
 Converts this object to a string in JavaScript Object Notation (JSON)
