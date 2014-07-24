@@ -1141,7 +1141,10 @@ Determines whether a value of the given key exists in this object.
 
 ### Add
     public CBORObject Add(CBORObject obj)
-Adds a new object to the end of this array.
+Adds a new object to the end of this array. (Used to throw
+ NullPointerException, but now converts the object to
+ CBORObject.Null, for convenience with the object overload of this
+ method.).
 
 **Parameters:**
 
@@ -1157,8 +1160,7 @@ Adds a new object to the end of this array.
 
 * <code>IllegalStateException</code> - This object is not an array.
 
-* <code>NullPointerException</code> - The parameter <code>obj</code> is null (as opposed
- to CBORObject.Null).
+* <code>NullPointerException</code> - The parameter <code>obj</code> is null.
 
 ### Add
     public CBORObject Add(Object obj)
