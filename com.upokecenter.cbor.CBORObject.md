@@ -1142,9 +1142,9 @@ Determines whether a value of the given key exists in this object.
 ### Add
     public CBORObject Add(CBORObject obj)
 Adds a new object to the end of this array. (Used to throw
- NullPointerException, but now converts the object to
- CBORObject.Null, for convenience with the object overload of this
- method.).
+ NullPointerException on a null reference, but now converts the
+ object to CBORObject.Null, for convenience with the object overload
+ of this method.).
 
 **Parameters:**
 
@@ -1159,8 +1159,6 @@ Adds a new object to the end of this array. (Used to throw
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not an array.
-
-* <code>NullPointerException</code> - The parameter <code>obj</code> is null.
 
 ### Add
     public CBORObject Add(Object obj)
@@ -1180,7 +1178,7 @@ Converts an object to a CBOR object and adds it to the end of this array.
 
 * <code>IllegalStateException</code> - This object is not an array.
 
-* <code>IllegalArgumentException</code> - The object's type is not supported.
+* <code>IllegalArgumentException</code> - The type of <code>obj</code> is not supported.
 
 ### Remove
     public boolean Remove(CBORObject obj)
