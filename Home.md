@@ -31,6 +31,10 @@ Represents a type that a CBOR object can have.
 Exception thrown for errors involving CBOR data.
 
 
+* [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) - 
+An arbitrary-precision integer.
+
+
 * [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) - 
 Contains methods useful for reading and writing strings.
 

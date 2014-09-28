@@ -293,6 +293,13 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `ExtendedDecimal Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a decimal number with the same value but a new exponent.
+* `ExtendedDecimal Quantize(ExtendedDecimal otherValue,
+        PrecisionContext ctx)`<br>
+  Returns a decimal number with the same value as this object but with the
+ same exponent as another decimal number.
+* `ExtendedDecimal Quantize(int desiredExponentSmall,
+        PrecisionContext ctx)`<br>
+  Returns a decimal number with the same value but a new exponent.
 * `ExtendedDecimal Quantize(int desiredExponentSmall,
         Rounding rounding)`<br>
   Returns a decimal number with the same value as this one but a new exponent.
@@ -323,7 +330,16 @@ Instead of this method use RoundToPrecision and pass a precision context
                PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object, and rounds it
  to a new exponent if necessary.
+* `ExtendedDecimal RoundToExponent(int exponentSmall,
+               PrecisionContext ctx)`<br>
+  Returns a decimal number with the same value as this object, and rounds it
+ to a new exponent if necessary.
 * `ExtendedDecimal RoundToExponentExact(BigInteger exponent,
+                    PrecisionContext ctx)`<br>
+  Returns a decimal number with the same value as this object but rounded to
+ an integer, and signals an invalid operation if the result would be
+ inexact.
+* `ExtendedDecimal RoundToExponentExact(int exponentSmall,
                     PrecisionContext ctx)`<br>
   Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
@@ -1858,6 +1874,78 @@ Returns a decimal number with the same value as this one but a new exponent.
  exponent changed. Returns NaN if the rounding mode is
  Rounding.Unnecessary and the result is not exact.
 
+### Quantize
+    public ExtendedDecimal Quantize(int desiredExponentSmall,
+                       PrecisionContext ctx)
+Returns a decimal number with the same value but a new exponent. <p>Note
+ that this is not always the same as rounding to a given number of
+ decimal places, since it can fail if the difference between this
+ value's exponent and the desired exponent is too big, depending on
+ the maximum precision. If rounding to a number of decimal places is
+ desired, it's better to use the RoundToExponent and RoundToIntegral
+ methods instead.</p>
+
+**Parameters:**
+
+* <code>desiredExponentSmall</code> - The desired exponent for the result. The
+ exponent is the number of fractional digits in the result, expressed
+ as a negative number. Can also be positive, which eliminates
+ lower-order places from the number. For example, -3 means round to
+ the thousandth (10^-3, 0.0001), and 3 means round to the thousand
+ (10^3, 1000). A value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision and rounding of the
+ result. If HasFlags of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A decimal number with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the rounded result can't fit the given precision,
+ or if the context defines an exponent range and the given exponent is
+ outside that range.
+
+### Quantize
+    public ExtendedDecimal Quantize(ExtendedDecimal otherValue,
+                       PrecisionContext ctx)
+Returns a decimal number with the same value as this object but with the
+ same exponent as another decimal number. <p>Note that this is not
+ always the same as rounding to a given number of decimal places,
+ since it can fail if the difference between this value's exponent and
+ the desired exponent is too big, depending on the maximum precision.
+ If rounding to a number of decimal places is desired, it's better to
+ use the RoundToExponent and RoundToIntegral methods instead.</p>
+
+**Parameters:**
+
+* <code>otherValue</code> - A decimal number containing the desired exponent of the
+ result. The mantissa is ignored. The exponent is the number of
+ fractional digits in the result, expressed as a negative number. Can
+ also be positive, which eliminates lower-order places from the
+ number. For example, -3 means round to the thousandth (10^-3,
+ 0.0001), and 3 means round to the thousand (10^3, 1000). A value of 0
+ rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision and rounding of the
+ result. If HasFlags of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A decimal number with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision without
+ rounding. Signals FlagInvalid and returns NaN if the new exponent is
+ outside of the valid range of the precision context, if it defines an
+ exponent range.
+
 ### RoundToIntegralExact
     public ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)
 Returns a decimal number with the same value as this object but rounded to
@@ -1944,6 +2032,65 @@ Returns a decimal number with the same value as this object, and rounds it
 **Parameters:**
 
 * <code>exponent</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+
+**Returns:**
+
+* A decimal number rounded to the closest value representable in the
+ given precision, meaning if the result can't fit the precision,
+ additional digits are discarded to make it fit. Signals FlagInvalid
+ and returns NaN if the new exponent must be changed when rounding and
+ the new exponent is outside of the valid range of the precision
+ context, if it defines an exponent range.
+
+### RoundToExponentExact
+    public ExtendedDecimal RoundToExponentExact(int exponentSmall,
+                                   PrecisionContext ctx)
+Returns a decimal number with the same value as this object but rounded to
+ an integer, and signals an invalid operation if the result would be
+ inexact.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* A decimal number with the same value as this object but rounded to
+ an integer. Signals FlagInvalid and returns NaN if an overflow error
+ occurred, or the result can't fit the given precision without
+ rounding. Signals FlagInvalid and returns NaN if the new exponent is
+ outside of the valid range of the precision context, if it defines an
+ exponent range.
+
+### RoundToExponent
+    public ExtendedDecimal RoundToExponent(int exponentSmall,
+                              PrecisionContext ctx)
+Returns a decimal number with the same value as this object, and rounds it
+ to a new exponent if necessary.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
  maximum number of fractional digits in the result, expressed as a
  negative number. Can also be positive, which eliminates lower-order
  places from the number. For example, -3 means round to the thousandth

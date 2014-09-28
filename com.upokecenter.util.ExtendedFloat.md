@@ -269,6 +269,13 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 * `ExtendedFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
   Returns a binary float with the same value but a new exponent.
+* `ExtendedFloat Quantize(ExtendedFloat otherValue,
+        PrecisionContext ctx)`<br>
+  Returns a binary float with the same value as this object but with the same
+ exponent as another binary float.
+* `ExtendedFloat Quantize(int desiredExponentSmall,
+        PrecisionContext ctx)`<br>
+  Returns a binary float with the same value but a new exponent.
 * `ExtendedFloat Reduce(PrecisionContext ctx)`<br>
   Removes trailing zeros from this object's mantissa.
 * `ExtendedFloat Remainder(ExtendedFloat divisor,
@@ -1807,6 +1814,58 @@ Returns a binary float with the same value but a new exponent.
  error occurred, or the rounded result can't fit the given precision,
  or if the context defines an exponent range and the given exponent is
  outside that range.
+
+### Quantize
+    public ExtendedFloat Quantize(int desiredExponentSmall,
+                     PrecisionContext ctx)
+Returns a binary float with the same value but a new exponent.
+
+**Parameters:**
+
+* <code>desiredExponentSmall</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the rounded result can't fit the given precision,
+ or if the context defines an exponent range and the given exponent is
+ outside that range.
+
+### Quantize
+    public ExtendedFloat Quantize(ExtendedFloat otherValue,
+                     PrecisionContext ctx)
+Returns a binary float with the same value as this object but with the same
+ exponent as another binary float.
+
+**Parameters:**
+
+* <code>otherValue</code> - A binary float containing the desired exponent of the
+ result. The mantissa is ignored. The exponent is the number of
+ fractional digits in the result, expressed as a negative number. Can
+ also be positive, which eliminates lower-order places from the
+ number. For example, -3 means round to the thousandth (10^-3,
+ 0.0001), and 3 means round to the thousand (10^3, 1000). A value of 0
+ rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision and rounding of the
+ result. If HasFlags of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the default rounding
+ mode is HalfEven.
+
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns NaN if an overflow
+ error occurred, or the result can't fit the given precision without
+ rounding. Signals FlagInvalid and returns NaN if the new exponent is
+ outside of the valid range of the precision context, if it defines an
+ exponent range.
 
 ### RoundToIntegralExact
     public ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)

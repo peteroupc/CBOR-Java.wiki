@@ -172,12 +172,55 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  format.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
   Generates a CBOR object from an arbitrary-precision integer.
+* `static CBORObject FromObject(boolean value)`<br>
+  Returns the CBOR true value or false value, depending on "value".
+* `static CBORObject FromObject(byte value)`<br>
+  Generates a CBOR object from a byte (0 to 255).
+* `static CBORObject FromObject(byte[] bytes)`<br>
+  Generates a CBOR object from a byte array.
 * `static CBORObject FromObject(CBORObject value)`<br>
   Generates a CBOR object from a CBOR object.
+* `static CBORObject FromObject(CBORObject[] array)`<br>
+  Generates a CBOR object from an array of CBOR objects.
+* `static CBORObject FromObject(char value)`<br>
+  Generates a CBOR string object from a Unicode character.
+* `static CBORObject FromObject(double value)`<br>
+  Generates a CBOR object from a 64-bit floating-point number.
+* `static CBORObject FromObject(ExtendedDecimal otherValue)`<br>
+  Generates a CBOR object from a decimal number.
+* `static CBORObject FromObject(ExtendedFloat bigValue)`<br>
+  Generates a CBOR object from an arbitrary-precision binary floating-point
+ number.
+* `static CBORObject FromObject(ExtendedRational bigValue)`<br>
+  Generates a CBOR object from a rational number.
+* `static CBORObject FromObject(float value)`<br>
+  Generates a CBOR object from a 32-bit floating-point number.
+* `static CBORObject FromObject(int value)`<br>
+  Generates a CBOR object from a 32-bit signed integer.
+* `static CBORObject FromObject(int[] array)`<br>
+  Generates a CBOR object from an array of 32-bit integers.
+* `static <T> CBORObject FromObject(Iterable<T> value)`<br>
+  Generates a CBOR object from an enumerable set of objects.
+* `static <T> CBORObject FromObject(List<T> value)`<br>
+  Generates a CBOR object from a list of objects.
 * `static CBORObject FromObject(long value)`<br>
   Generates a CBOR object from a 64-bit signed integer.
+* `static CBORObject FromObject(long[] array)`<br>
+  Generates a CBOR object from an array of 64-bit integers.
+* `static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)`<br>
+  Generates a CBOR object from a map of objects.
+* `static CBORObject FromObject(Object obj)`<br>
+  Not documented yet.
+* `static CBORObject FromObject(short value)`<br>
+  Generates a CBOR object from a 16-bit signed integer.
+* `static CBORObject FromObject(String strValue)`<br>
+  Generates a CBOR object from a string.
 * `static CBORObject FromObjectAndTag(Object valueOb,
                 BigInteger bigintTag)`<br>
+  Generates a CBOR object from an arbitrary object and gives the resulting
+ object a tag.
+* `static CBORObject FromObjectAndTag(Object valueObValue,
+                int smallTag)`<br>
   Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 * `static CBORObject FromSimpleValue(int simpleValue)`<br>
@@ -302,6 +345,21 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static void Write(BigInteger bigint,
      OutputStream stream)`<br>
   Writes a big integer in CBOR format to a data stream.
+* `static void Write(boolean value,
+     OutputStream stream)`<br>
+  Writes a Boolean value in CBOR format to a data stream.
+* `static void Write(byte value,
+     OutputStream stream)`<br>
+  Writes a byte (0 to 255) in CBOR format to a data stream.
+* `static void Write(CBORObject value,
+     OutputStream stream)`<br>
+  Writes a CBOR object to a CBOR data stream.
+* `static void Write(char value,
+     OutputStream stream)`<br>
+  Writes a Unicode character as a string in CBOR format to a data stream.
+* `static void Write(double value,
+     OutputStream stream)`<br>
+  Writes a 64-bit floating-point number in CBOR format to a data stream.
 * `static void Write(ExtendedDecimal bignum,
      OutputStream stream) double double`<br>
   Writes a decimal floating-point number in CBOR format to a data stream, as
@@ -317,6 +375,21 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static void Write(ExtendedRational rational,
      OutputStream stream)`<br>
   Writes a rational number in CBOR format to a data stream.
+* `static void Write(float value,
+     OutputStream s)`<br>
+  Writes a 32-bit floating-point number in CBOR format to a data stream.
+* `static void Write(int value,
+     OutputStream stream)`<br>
+  Writes a 32-bit signed integer in CBOR format to a data stream.
+* `static void Write(long value,
+     OutputStream stream)`<br>
+  Writes a 64-bit signed integer in CBOR format to a data stream.
+* `static void Write(Object objValue,
+     OutputStream stream)`<br>
+  Writes an arbitrary object to a CBOR data stream.
+* `static void Write(short value,
+     OutputStream stream)`<br>
+  Writes a 16-bit signed integer in CBOR format to a data stream.
 * `static void Write(String str,
      OutputStream stream)`<br>
   Writes a string in CBOR format to a data stream.
@@ -1547,6 +1620,163 @@ Writes this CBOR object to a data stream.
 
 * <code>IOException</code> - An I/O error occurred.
 
+### Write
+    public static void Write(long value,
+         OutputStream stream)
+                  throws IOException
+Writes a 64-bit signed integer in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(int value,
+         OutputStream stream)
+                  throws IOException
+Writes a 32-bit signed integer in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(short value,
+         OutputStream stream)
+                  throws IOException
+Writes a 16-bit signed integer in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(char value,
+         OutputStream stream)
+                  throws IOException
+Writes a Unicode character as a string in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
+ point.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(boolean value,
+         OutputStream stream)
+                  throws IOException
+Writes a Boolean value in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(byte value,
+         OutputStream stream)
+                  throws IOException
+Writes a byte (0 to 255) in CBOR format to a data stream. If the value is
+ less than 24, writes that byte. If the value is 25 to 255, writes the
+ byte 24, then this byte's value.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(float value,
+         OutputStream s)
+                  throws IOException
+Writes a 32-bit floating-point number in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>s</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>s</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
+    public static void Write(double value,
+         OutputStream stream)
+                  throws IOException
+Writes a 64-bit floating-point number in CBOR format to a data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
 ### EncodeToBytes
     public byte[] EncodeToBytes()
 Gets the binary representation of this data item.
@@ -1554,6 +1784,49 @@ Gets the binary representation of this data item.
 **Returns:**
 
 * A byte array in CBOR format.
+
+### Write
+    public static void Write(CBORObject value,
+         OutputStream stream)
+                  throws IOException
+Writes a CBOR object to a CBOR data stream.
+
+**Parameters:**
+
+* <code>value</code> - The value to write. Can be null.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code>
+
+### Write
+    public static void Write(Object objValue,
+         OutputStream stream)
+                  throws IOException
+Writes an arbitrary object to a CBOR data stream. Currently, the following
+ objects are supported: <ul><li>Lists of CBORObject.</li> <li>Maps of
+ CBORObject.</li> <li>Null.</li> <li>Any object accepted by the
+ FromObject static methods.</li> </ul>
+
+**Parameters:**
+
+* <code>objValue</code> - The value to write.
+
+* <code>stream</code> - A writable data stream.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The object's type is not supported.
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code>
 
 ### FromJSONString
     public static CBORObject FromJSONString(String str)
@@ -1846,6 +2119,298 @@ Generates a CBOR object from an arbitrary-precision integer.
 
 * A CBOR number object.
 
+### FromObject
+    public static CBORObject FromObject(ExtendedFloat bigValue)
+Generates a CBOR object from an arbitrary-precision binary floating-point
+ number.
+
+**Parameters:**
+
+* <code>bigValue</code> - An arbitrary-precision binary floating-point number.
+
+
+**Returns:**
+
+* A CBOR number object.
+
+### FromObject
+    public static CBORObject FromObject(ExtendedRational bigValue)
+Generates a CBOR object from a rational number.
+
+**Parameters:**
+
+* <code>bigValue</code> - A rational number.
+
+
+**Returns:**
+
+* A CBOR number object.
+
+### FromObject
+    public static CBORObject FromObject(ExtendedDecimal otherValue)
+Generates a CBOR object from a decimal number.
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision decimal number.
+
+
+**Returns:**
+
+* A CBOR number object.
+
+### FromObject
+    public static CBORObject FromObject(String strValue)
+Generates a CBOR object from a string.
+
+**Parameters:**
+
+* <code>strValue</code> - A string value. Can be null.
+
+
+**Returns:**
+
+* A CBOR object representing the string, or CBORObject.Null if
+ stringValue is null.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The string contains an unpaired surrogate code
+ point.
+
+### FromObject
+    public static CBORObject FromObject(int value)
+Generates a CBOR object from a 32-bit signed integer.
+
+**Parameters:**
+
+* <code>value</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* A CBORObject object.
+
+### FromObject
+    public static CBORObject FromObject(short value)
+Generates a CBOR object from a 16-bit signed integer.
+
+**Parameters:**
+
+* <code>value</code> - A 16-bit signed integer.
+
+
+**Returns:**
+
+* A CBORObject object.
+
+### FromObject
+    public static CBORObject FromObject(char value)
+Generates a CBOR string object from a Unicode character.
+
+**Parameters:**
+
+* <code>value</code> - A char object.
+
+
+**Returns:**
+
+* A CBORObject object.
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
+ point.
+
+### FromObject
+    public static CBORObject FromObject(boolean value)
+Returns the CBOR true value or false value, depending on "value".
+
+**Parameters:**
+
+* <code>value</code> - Either True or False.
+
+
+**Returns:**
+
+* CBORObject.True if value is true; otherwise CBORObject.False.
+
+### FromObject
+    public static CBORObject FromObject(byte value)
+Generates a CBOR object from a byte (0 to 255).
+
+**Parameters:**
+
+* <code>value</code> - A Byte object.
+
+
+**Returns:**
+
+* A CBORObject object.
+
+### FromObject
+    public static CBORObject FromObject(float value)
+Generates a CBOR object from a 32-bit floating-point number.
+
+**Parameters:**
+
+* <code>value</code> - A 32-bit floating-point number.
+
+
+**Returns:**
+
+* A CBORObject object.
+
+### FromObject
+    public static CBORObject FromObject(double value)
+Generates a CBOR object from a 64-bit floating-point number.
+
+**Parameters:**
+
+* <code>value</code> - A 64-bit floating-point number.
+
+
+**Returns:**
+
+* A CBORObject object.
+
+### FromObject
+    public static CBORObject FromObject(byte[] bytes)
+Generates a CBOR object from a byte array. The byte array is copied to a new
+ byte array. (This method can't be used to decode CBOR data from a
+ byte array; for that, use the DecodeFromBytes method instead.).
+
+**Parameters:**
+
+* <code>bytes</code> - A byte array. Can be null.
+
+
+**Returns:**
+
+* A CBOR byte string object where each byte of the given byte array is
+ copied to a new array, or CBORObject.Null if the value is null.
+
+### FromObject
+    public static CBORObject FromObject(CBORObject[] array)
+Generates a CBOR object from an array of CBOR objects.
+
+**Parameters:**
+
+* <code>array</code> - An array of CBOR objects.
+
+
+**Returns:**
+
+* A CBOR object where each element of the given array is copied to a
+ new array, or CBORObject.Null if the value is null.
+
+### FromObject
+    public static CBORObject FromObject(int[] array)
+Generates a CBOR object from an array of 32-bit integers.
+
+**Parameters:**
+
+* <code>array</code> - An array of 32-bit integers.
+
+
+**Returns:**
+
+* A CBOR array object where each element of the given array is copied
+ to a new array, or CBORObject.Null if the value is null.
+
+### FromObject
+    public static CBORObject FromObject(long[] array)
+Generates a CBOR object from an array of 64-bit integers.
+
+**Parameters:**
+
+* <code>array</code> - An array of 64-bit integers.
+
+
+**Returns:**
+
+* A CBOR array object where each element of the given array is copied
+ to a new array, or CBORObject.Null if the value is null.
+
+### FromObject
+    public static <T> CBORObject FromObject(List<T> value)
+Generates a CBOR object from a list of objects.
+
+**Type Parameters:**
+
+* <code>T</code> - A type convertible to CBORObject.
+
+
+**Parameters:**
+
+* <code>value</code> - An array of CBOR objects. Can be null.
+
+
+**Returns:**
+
+* A CBOR object where each element of the given array is converted to
+ a CBOR object and copied to a new array, or CBORObject.Null if the
+ value is null.
+
+### FromObject
+    public static <T> CBORObject FromObject(Iterable<T> value)
+Generates a CBOR object from an enumerable set of objects.
+
+**Type Parameters:**
+
+* <code>T</code> - A type convertible to CBORObject.
+
+
+**Parameters:**
+
+* <code>value</code> - An object that implements the Iterable interface. In the .NET
+ version, this can be the return value of an iterator or the result of
+ a LINQ query.
+
+
+**Returns:**
+
+* A CBOR object where each element of the given enumerable object is
+ converted to a CBOR object and copied to a new array, or
+ CBORObject.Null if the value is null.
+
+### FromObject
+    public static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)
+Generates a CBOR object from a map of objects.
+
+**Type Parameters:**
+
+* <code>TKey</code> - A type convertible to CBORObject; the type of the keys.
+
+* <code>TValue</code> - A type convertible to CBORObject; the type of the values.
+
+
+**Parameters:**
+
+* <code>dic</code> - A map of CBOR objects.
+
+
+**Returns:**
+
+* A CBOR object where each key and value of the given map is converted
+ to a CBOR object and copied to a new map, or CBORObject.Null if
+ <code>dic</code> is null.
+
+### FromObject
+    public static CBORObject FromObject(Object obj)
+Not documented yet.
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueOb,
                           BigInteger bigintTag)
@@ -1877,6 +2442,37 @@ Generates a CBOR object from an arbitrary object and gives the resulting
  greater than 2^64-1, or <code>valueOb</code> 's type is unsupported.
 
 * <code>NullPointerException</code> - The parameter <code>bigintTag</code> is null.
+
+### FromObjectAndTag
+    public static CBORObject FromObjectAndTag(Object valueObValue,
+                          int smallTag)
+Generates a CBOR object from an arbitrary object and gives the resulting
+ object a tag.
+
+**Parameters:**
+
+* <code>valueObValue</code> - An arbitrary object. If the tag number is 2 or 3, this
+ must be a byte string whose bytes represent an integer in
+ little-endian byte order, and the value of the number is 1 minus the
+ integer's value for tag 3. If the tag number is 4 or 5, this
+ must be an array with two elements: the first must be an integer
+ representing the exponent, and the second must be an integer
+ representing a mantissa.
+
+* <code>smallTag</code> - A 32-bit integer that specifies a tag number. The tag number
+ 55799 can be used to mark a "self-described CBOR" object.
+
+
+**Returns:**
+
+* A CBOR object where the object <code>valueObValue</code> is converted to
+ a CBOR object and given the tag <code>smallTag</code> .
+
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>smallTag</code> is less than 0 or
+ <code>valueObValue</code> 's type is unsupported.
 
 ### toString
     public String toString()
