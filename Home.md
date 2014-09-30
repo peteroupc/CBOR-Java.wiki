@@ -1,6 +1,6 @@
 # API Documentation
 
-* [com.upokecenter.cbor.ICBORConverter<T>](wiki/com.upokecenter.cbor.ICBORConverter<T>) - 
+* [com.upokecenter.cbor.ICBORConverter<T>](wiki/com.upokecenter.cbor.ICBORConverter) - 
 Interface implemented by classes that convert objects of arbitrary types to
  CBOR objects.
 
