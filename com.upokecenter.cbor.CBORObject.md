@@ -310,10 +310,6 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `boolean Remove(CBORObject obj)`<br>
   If this object is an array, removes the first instance of the specified item
  from the array.
-* `static <T> void RemoveConverter(ICBORConverter<T> converter)`<br>
-  Not documented yet.
-* `static void RemoveTagHandler(ICBORTag handler)`<br>
-  Not documented yet.
 * `void set(CBORObject key,
    CBORObject value)`<br>
   Sets the value of a CBOR object in this map, using a CBOR object as the key.
@@ -457,9 +453,6 @@ Registers an object that converts objects of a given type to CBOR objects
 
 * <code>NullPointerException</code> - The parameter <code>type</code> or <code>converter</code> is null.
 
-### RemoveConverter
-    public static <T> void RemoveConverter(ICBORConverter<T> converter)
-Not documented yet.
 ### AddTagHandler
     public static void AddTagHandler(BigInteger bigintTag,
                  ICBORTag handler)
@@ -476,9 +469,6 @@ Registers an object that validates CBOR objects with new tags.
 
 * <code>NullPointerException</code> - The parameter <code>bigintTag</code> or <code>handler</code> is null.
 
-### RemoveTagHandler
-    public static void RemoveTagHandler(ICBORTag handler)
-Not documented yet.
 ### getType
     public final CBORType getType()
 Gets the general data type of this CBOR object.
