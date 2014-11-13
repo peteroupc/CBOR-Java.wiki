@@ -1,6 +1,6 @@
 # com.upokecenter.util.Rounding
 
-    public enum Rounding extends Enum<Rounding>
+    public enum Rounding extends java.lang.Enum<Rounding>
 
 Specifies the mode to use when "shortening" numbers that otherwise
  can't fit a given number of digits, so that the shortened number
@@ -25,6 +25,11 @@ Specifies the mode to use when "shortening" numbers that otherwise
 * `HalfUp`<br>
   Rounded to the nearest number; if the fractional part is exactly half, the
  number is rounded to the closest representable number away from zero.
+* `Odd`<br>
+  If there is a fractional part and the whole number part is even, the number
+ is rounded to the closest representable odd number away from zero.
+* `OddOrZeroFiveUp`<br>
+  For binary floating point numbers, this is the same as Odd.
 * `Unnecessary`<br>
   Indicates that rounding will not be used.
 * `Up`<br>
@@ -37,7 +42,7 @@ Specifies the mode to use when "shortening" numbers that otherwise
 
 ## Methods
 
-* `static Rounding valueOf(String name)`<br>
+* `static Rounding valueOf(java.lang.String name)`<br>
 * `static Rounding[] values()`<br>
 
 ## Enum Constant Details
@@ -80,12 +85,21 @@ Indicates that rounding will not be used. If rounding is required, the
 If there is a fractional part and if the last digit before rounding is 0 or
  half the radix, the number is rounded to the closest representable
  number away from zero; otherwise the fractional part is discarded. In
- overflow, the fractional part is always discarded. This rounding mode
- is useful for rounding intermediate results at a slightly higher
- precision than the final precision.
+ overflow, the fractional part is always discarded.
+### Odd
+    public static final Rounding Odd
+If there is a fractional part and the whole number part is even, the number
+ is rounded to the closest representable odd number away from zero.
+### OddOrZeroFiveUp
+    public static final Rounding OddOrZeroFiveUp
+For binary floating point numbers, this is the same as Odd. For other bases
+ (including decimal numbers), this is the same as ZeroFiveUp. This
+ rounding mode is useful for rounding intermediate results at a
+ slightly higher precision (at least 2 bits more for binary) than the
+ final precision.
 ## Method Details
 
 ### values
     public static Rounding[] values()
 ### valueOf
-    public static Rounding valueOf(String name)
+    public static Rounding valueOf(java.lang.String name)

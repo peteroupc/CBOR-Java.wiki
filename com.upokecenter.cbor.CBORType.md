@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORType
 
-    public enum CBORType extends Enum<CBORType>
+    public enum CBORType extends java.lang.Enum<CBORType>
 
 Represents a type that a CBOR object can have.
 ## Enum Constants
@@ -24,7 +24,7 @@ Represents a type that a CBOR object can have.
 
 ## Methods
 
-* `static CBORType valueOf(String name)`<br>
+* `static CBORType valueOf(java.lang.String name)`<br>
 * `static CBORType[] values()`<br>
 
 ## Enum Constant Details
@@ -58,4 +58,4 @@ A map of CBOR objects.
 ### values
     public static CBORType[] values()
 ### valueOf
-    public static CBORType valueOf(String name)
+    public static CBORType valueOf(java.lang.String name)

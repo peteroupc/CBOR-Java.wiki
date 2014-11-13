@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedDecimal
 
-    public final class ExtendedDecimal extends Object implements Comparable<ExtendedDecimal>
+    public final class ExtendedDecimal extends java.lang.Object implements java.lang.Comparable<ExtendedDecimal>
 
 Represents an arbitrary-precision decimal floating-point number. Consists of
  an integer mantissa and an integer exponent, both
@@ -149,7 +149,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `boolean equals(ExtendedDecimal other)`<br>
   Determines whether this object's mantissa and exponent are equal to
  those of another object.
-* `boolean equals(Object obj)`<br>
+* `boolean equals(java.lang.Object obj)`<br>
   Determines whether this object's mantissa and exponent are equal to
  those of another object and that other object is a decimal fraction.
 * `ExtendedDecimal Exp(PrecisionContext ctx)`<br>
@@ -168,18 +168,18 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
   Creates a decimal number from a 64-bit signed integer.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
   Creates a decimal number from a 32-bit floating-point number.
-* `static ExtendedDecimal FromString(String str)`<br>
+* `static ExtendedDecimal FromString(java.lang.String str)`<br>
   Creates a decimal number from a string that represents a number.
-* `static ExtendedDecimal FromString(String str,
+* `static ExtendedDecimal FromString(java.lang.String str,
           int offset,
           int length)`<br>
   Creates a decimal number from a string that represents a number.
-* `static ExtendedDecimal FromString(String str,
+* `static ExtendedDecimal FromString(java.lang.String str,
           int offset,
           int length,
           PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
-* `static ExtendedDecimal FromString(String str,
+* `static ExtendedDecimal FromString(java.lang.String str,
           PrecisionContext ctx)`<br>
   Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
@@ -371,16 +371,16 @@ Instead of this method use RoundToPrecision and pass a precision context
  fractional part of the integer would be lost.
 * `double ToDouble()`<br>
   Converts this value to a 64-bit floating-point number.
-* `String ToEngineeringString()`<br>
+* `java.lang.String ToEngineeringString()`<br>
   Same as toString(), except that when an exponent is used it will be a
  multiple of 3.
 * `ExtendedFloat ToExtendedFloat()`<br>
   Creates a binary floating-point number from this object's value.
-* `String ToPlainString()`<br>
+* `java.lang.String ToPlainString()`<br>
   Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Converts this value to a string.
 
 ## Field Details
@@ -455,13 +455,13 @@ Determines whether this object's mantissa and exponent are equal to
  another object; otherwise, false.
 
 ### equals
-    public boolean equals(Object obj)
+    public boolean equals(java.lang.Object obj)
 Determines whether this object's mantissa and exponent are equal to
  those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Parameters:**
@@ -479,7 +479,7 @@ Calculates this object's hash code.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -521,7 +521,7 @@ Creates a number with the value exponent*10^mantissa.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag)
@@ -540,7 +540,7 @@ Creates a not-a-number ExtendedDecimal object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null or is less
+* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null or is less
  than 0.
 
 ### CreateNaN
@@ -570,11 +570,11 @@ Creates a not-a-number ExtendedDecimal object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null or is less
+* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null or is less
  than 0.
 
 ### FromString
-    public static ExtendedDecimal FromString(String str)
+    public static ExtendedDecimal FromString(java.lang.String str)
 Creates a decimal number from a string that represents a number. See
  <code>FromString(string, int, int, PrecisionContext)</code> for more
  information.
@@ -592,13 +592,13 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### FromString
-    public static ExtendedDecimal FromString(String str,
+    public static ExtendedDecimal FromString(java.lang.String str,
                          PrecisionContext ctx)
 Creates a decimal number from a string that represents a number. See
  <code>FromString(string, int, int, PrecisionContext)</code> for more
@@ -619,13 +619,13 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### FromString
-    public static ExtendedDecimal FromString(String str,
+    public static ExtendedDecimal FromString(java.lang.String str,
                          int offset,
                          int length)
 Creates a decimal number from a string that represents a number. See
@@ -649,13 +649,13 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### FromString
-    public static ExtendedDecimal FromString(String str,
+    public static ExtendedDecimal FromString(java.lang.String str,
                          int offset,
                          int length,
                          PrecisionContext ctx)
@@ -692,9 +692,9 @@ Creates a decimal number from a string that represents a number. <p>The
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### CompareToBinary
@@ -723,7 +723,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToBigIntegerExact
     public BigInteger ToBigIntegerExact()
@@ -737,9 +737,9 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
+* <code>java.lang.ArithmeticException</code> - This object's value is not an exact integer.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat()
@@ -874,16 +874,16 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigfloat</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>bigfloat</code> is null.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this value to a string. Returns a value compatible with this
  class's FromString method.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -891,7 +891,7 @@ Converts this value to a string. Returns a value compatible with this
 * A string representation of this object.
 
 ### ToEngineeringString
-    public String ToEngineeringString()
+    public java.lang.String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be a
  multiple of 3. The format of the return value follows the format of
  the java.math.BigDecimal.toEngineeringString() method.
@@ -901,7 +901,7 @@ Same as toString(), except that when an exponent is used it will be a
 * A string object.
 
 ### ToPlainString
-    public String ToPlainString()
+    public java.lang.String ToPlainString()
 Converts this value to a string, but without an exponent part. The format of
  the return value follows the format of the
  java.math.BigDecimal.toPlainString() method.
@@ -1370,7 +1370,7 @@ Subtracts an ExtendedDecimal object from this instance.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal otherValue)
@@ -1742,7 +1742,7 @@ Compares the mathematical values of this object and another object,
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedDecimal&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;ExtendedDecimal&gt;</code>
 
 
 **Parameters:**
@@ -1851,10 +1851,9 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns NaN if an overflow
- error occurred, or the rounded result can't fit the given precision,
- or if the context defines an exponent range and the given exponent is
- outside that range.
+ exponent changed. Signals FlagInvalid and returns NaN if the rounded
+ result can't fit the given precision, or if the context defines an
+ exponent range and the given exponent is outside that range.
 
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall,
@@ -1904,10 +1903,9 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns NaN if an overflow
- error occurred, or the rounded result can't fit the given precision,
- or if the context defines an exponent range and the given exponent is
- outside that range.
+ exponent changed. Signals FlagInvalid and returns NaN if the rounded
+ result can't fit the given precision, or if the context defines an
+ exponent range and the given exponent is outside that range.
 
 ### Quantize
     public ExtendedDecimal Quantize(ExtendedDecimal otherValue,
@@ -1940,11 +1938,10 @@ Returns a decimal number with the same value as this object but with the
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns NaN if an overflow
- error occurred, or the result can't fit the given precision without
- rounding. Signals FlagInvalid and returns NaN if the new exponent is
- outside of the valid range of the precision context, if it defines an
- exponent range.
+ exponent changed. Signals FlagInvalid and returns NaN if the result
+ can't fit the given precision without rounding, or if the precision
+ context defines an exponent range and the given exponent is outside
+ that range.
 
 ### RoundToIntegralExact
     public ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)
@@ -1963,12 +1960,12 @@ Returns a decimal number with the same value as this object but rounded to
 
 **Returns:**
 
-* A decimal number with the same value as this object but rounded to
- an integer. Signals FlagInvalid and returns NaN if an overflow error
- occurred, or the result can't fit the given precision without
- rounding. Signals FlagInvalid and returns NaN if the new exponent
- must be changed to 0 when rounding and 0 is outside of the valid
- range of the precision context, if it defines an exponent range.
+* A decimal number rounded to the closest integer representable in the
+ given precision. Signals FlagInvalid and returns NaN if the result
+ can't fit the given precision without rounding. Signals FlagInvalid
+ and returns NaN if the precision context defines an exponent range,
+ the new exponent must be changed to 0 when rounding, and 0 is outside
+ of the valid range of the precision context.
 
 ### RoundToIntegralNoRoundedFlag
     public ExtendedDecimal RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
@@ -1988,12 +1985,12 @@ Returns a decimal number with the same value as this object but rounded to
 
 **Returns:**
 
-* A decimal number with the same value as this object but rounded to
- an integer. Signals FlagInvalid and returns NaN if an overflow error
- occurred, or the result can't fit the given precision without
- rounding. Signals FlagInvalid and returns NaN if the new exponent
- must be changed to 0 when rounding and 0 is outside of the valid
- range of the precision context, if it defines an exponent range.
+* A decimal number rounded to the closest integer representable in the
+ given precision, meaning if the result can't fit the precision,
+ additional digits are discarded to make it fit. Signals FlagInvalid
+ and returns NaN if the precision context defines an exponent range,
+ the new exponent must be changed to 0 when rounding, and 0 is outside
+ of the valid range of the precision context.
 
 ### RoundToExponentExact
     public ExtendedDecimal RoundToExponentExact(BigInteger exponent,
@@ -2016,12 +2013,13 @@ Returns a decimal number with the same value as this object but rounded to
 
 **Returns:**
 
-* A decimal number with the same value as this object but rounded to
- an integer. Signals FlagInvalid and returns NaN if an overflow error
- occurred, or the result can't fit the given precision without
- rounding. Signals FlagInvalid and returns NaN if the new exponent is
- outside of the valid range of the precision context, if it defines an
- exponent range.
+* A decimal number rounded to the closest value representable in the
+ given precision. Signals FlagInvalid and returns NaN if the result
+ can't fit the given precision without rounding. Signals FlagInvalid
+ and returns NaN if the precision context defines an exponent range,
+ the new exponent must be changed to the given exponent when rounding,
+ and the given exponent is outside of the valid range of the precision
+ context.
 
 ### RoundToExponent
     public ExtendedDecimal RoundToExponent(BigInteger exponent,
@@ -2050,9 +2048,10 @@ Returns a decimal number with the same value as this object, and rounds it
 * A decimal number rounded to the closest value representable in the
  given precision, meaning if the result can't fit the precision,
  additional digits are discarded to make it fit. Signals FlagInvalid
- and returns NaN if the new exponent must be changed when rounding and
- the new exponent is outside of the valid range of the precision
- context, if it defines an exponent range.
+ and returns NaN if the precision context defines an exponent range,
+ the new exponent must be changed to the given exponent when rounding,
+ and the given exponent is outside of the valid range of the precision
+ context.
 
 ### RoundToExponentExact
     public ExtendedDecimal RoundToExponentExact(int exponentSmall,
@@ -2075,12 +2074,13 @@ Returns a decimal number with the same value as this object but rounded to
 
 **Returns:**
 
-* A decimal number with the same value as this object but rounded to
- an integer. Signals FlagInvalid and returns NaN if an overflow error
- occurred, or the result can't fit the given precision without
- rounding. Signals FlagInvalid and returns NaN if the new exponent is
- outside of the valid range of the precision context, if it defines an
- exponent range.
+* A decimal number rounded to the closest value representable in the
+ given precision. Signals FlagInvalid and returns NaN if the result
+ can't fit the given precision without rounding. Signals FlagInvalid
+ and returns NaN if the precision context defines an exponent range,
+ the new exponent must be changed to the given exponent when rounding,
+ and the given exponent is outside of the valid range of the precision
+ context.
 
 ### RoundToExponent
     public ExtendedDecimal RoundToExponent(int exponentSmall,
@@ -2109,9 +2109,10 @@ Returns a decimal number with the same value as this object, and rounds it
 * A decimal number rounded to the closest value representable in the
  given precision, meaning if the result can't fit the precision,
  additional digits are discarded to make it fit. Signals FlagInvalid
- and returns NaN if the new exponent must be changed when rounding and
- the new exponent is outside of the valid range of the precision
- context, if it defines an exponent range.
+ and returns NaN if the precision context defines an exponent range,
+ the new exponent must be changed to the given exponent when rounding,
+ and the given exponent is outside of the valid range of the precision
+ context.
 
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal op,
@@ -2182,7 +2183,7 @@ Multiplies by one value, and then subtracts another value.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter "otherValue" is null.
+* <code>java.lang.NullPointerException</code> - The parameter "otherValue" is null.
 
 ### RoundToPrecision
     public ExtendedDecimal RoundToPrecision(PrecisionContext ctx)

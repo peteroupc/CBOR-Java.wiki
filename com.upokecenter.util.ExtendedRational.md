@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedRational
 
-    public final class ExtendedRational extends Object implements Comparable<ExtendedRational>
+    public final class ExtendedRational extends java.lang.Object implements java.lang.Comparable<ExtendedRational>
 
 Arbitrary-precision rational number. This class cannot be inherited; this is
  a change in version 2.0 from previous versions, where the class was
@@ -58,7 +58,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
   Divides this instance by the value of an ExtendedRational object.
 * `boolean equals(ExtendedRational other)`<br>
   Not documented yet.
-* `boolean equals(Object obj)`<br>
+* `boolean equals(java.lang.Object obj)`<br>
   Determines whether this object and another object are equal.
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
   Not documented yet.
@@ -141,7 +141,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
  given precision.
 * `float ToSingle()`<br>
   Converts this value to a 32-bit floating-point number.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Converts this object to a text string.
 
 ## Field Details
@@ -200,12 +200,12 @@ Gets this object's denominator.
 * This object's denominator.
 
 ### equals
-    public boolean equals(Object obj)
+    public boolean equals(java.lang.Object obj)
 Determines whether this object and another object are equal.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Parameters:**
@@ -223,7 +223,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -263,12 +263,12 @@ Creates a number with the given numerator and denominator.
 * An ExtendedRational object.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -349,9 +349,9 @@ Creates a not-a-number ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag,
@@ -377,9 +377,9 @@ Creates a not-a-number ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
@@ -397,7 +397,7 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>ef</code> is null.
 
 ### FromExtendedDecimal
     public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
@@ -415,7 +415,7 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>ef</code> is null.
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)
@@ -518,7 +518,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToBigIntegerExact
     public BigInteger ToBigIntegerExact()
@@ -532,9 +532,9 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
+* <code>java.lang.ArithmeticException</code> - This object's value is not an exact integer.
 
 ### FromInt32
     public static ExtendedRational FromInt32(int smallint)
@@ -623,7 +623,7 @@ Compares an ExtendedRational object with this instance.
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;ExtendedRational&gt;</code>
 
 
 **Parameters:**
@@ -754,7 +754,7 @@ Adds two rational numbers.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Subtract
     public ExtendedRational Subtract(ExtendedRational otherValue)
@@ -772,7 +772,7 @@ Subtracts an ExtendedRational object from this instance.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Multiply
     public ExtendedRational Multiply(ExtendedRational otherValue)
@@ -790,7 +790,7 @@ Multiplies this instance by the value of an ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Divide
     public ExtendedRational Divide(ExtendedRational otherValue)
@@ -808,7 +808,7 @@ Divides this instance by the value of an ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Remainder
     public ExtendedRational Remainder(ExtendedRational otherValue)
@@ -827,5 +827,5 @@ Finds the remainder that results when this instance is divided by the value
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
