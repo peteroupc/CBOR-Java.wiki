@@ -223,6 +223,34 @@ Represents an arbitrary-precision binary floating-point number. Consists of
             ExtendedFloat second,
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
+* `ExtendedFloat MovePointLeft(BigInteger bigPlaces)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointLeft(BigInteger bigPlaces,
+             PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointLeft(int places)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointLeft(int places,
+             PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointRight(BigInteger bigPlaces)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointRight(BigInteger bigPlaces,
+              PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointRight(int places)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
+* `ExtendedFloat MovePointRight(int places,
+              PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the radix point moved to
+ the right.
 * `ExtendedFloat Multiply(ExtendedFloat otherValue)`<br>
   Multiplies two binary floats.
 * `ExtendedFloat Multiply(ExtendedFloat op,
@@ -2356,4 +2384,200 @@ Finds the constant pi.
 
 * <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0).
+
+### MovePointLeft
+    public ExtendedFloat MovePointLeft(int places)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointLeft
+    public ExtendedFloat MovePointLeft(int places,
+                          PrecisionContext ctx)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointLeft
+    public ExtendedFloat MovePointLeft(BigInteger bigPlaces)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointLeft
+    public ExtendedFloat MovePointLeft(BigInteger bigPlaces,
+                          PrecisionContext ctx)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointRight
+    public ExtendedFloat MovePointRight(int places)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointRight
+    public ExtendedFloat MovePointRight(int places,
+                           PrecisionContext ctx)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointRight
+    public ExtendedFloat MovePointRight(BigInteger bigPlaces)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
+
+### MovePointRight
+    public ExtendedFloat MovePointRight(BigInteger bigPlaces,
+                           PrecisionContext ctx)
+Returns a number similar to this number but with the radix point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedFloat object.
 

@@ -247,6 +247,34 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
             ExtendedDecimal second,
             PrecisionContext ctx)`<br>
   Gets the lesser value between two values, ignoring their signs.
+* `ExtendedDecimal MovePointLeft(BigInteger bigPlaces)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointLeft(BigInteger bigPlaces,
+             PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointLeft(int places)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointLeft(int places,
+             PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointRight(BigInteger bigPlaces)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointRight(BigInteger bigPlaces,
+              PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointRight(int places)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
+* `ExtendedDecimal MovePointRight(int places,
+              PrecisionContext ctx)`<br>
+  Returns a number similar to this number but with the decimal point moved to
+ the right.
 * `ExtendedDecimal Multiply(ExtendedDecimal otherValue)`<br>
   Multiplies two decimal numbers.
 * `ExtendedDecimal Multiply(ExtendedDecimal op,
@@ -2406,4 +2434,200 @@ Finds the constant pi.
 * Pi rounded to the given precision. Signals FlagInvalid and returns
  NaN if the parameter <code>ctx</code> is null or the precision is
  unlimited (the context's Precision property is 0).
+
+### MovePointLeft
+    public ExtendedDecimal MovePointLeft(int places)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointLeft
+    public ExtendedDecimal MovePointLeft(int places,
+                            PrecisionContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointLeft
+    public ExtendedDecimal MovePointLeft(BigInteger bigPlaces)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointLeft
+    public ExtendedDecimal MovePointLeft(BigInteger bigPlaces,
+                            PrecisionContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointRight
+    public ExtendedDecimal MovePointRight(int places)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointRight
+    public ExtendedDecimal MovePointRight(int places,
+                             PrecisionContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>places</code> - A 32-bit signed integer.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointRight
+    public ExtendedDecimal MovePointRight(BigInteger bigPlaces)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
+
+### MovePointRight
+    public ExtendedDecimal MovePointRight(BigInteger bigPlaces,
+                             PrecisionContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the right. <param name="ctx"></param>A precision context to control
+ precision, rounding, and exponent range of the result. If HasFlags of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
+
+* <code>bigPlaces</code> - A BigInteger object.
+
+* <code>ctx</code> - A PrecisionContext object.
+
+
+**Returns:**
+
+* An ExtendedDecimal object.
 
