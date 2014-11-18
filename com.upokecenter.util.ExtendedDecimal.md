@@ -9,7 +9,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  a number, ignoring the decimal point and exponent. For example, in
  the number 2356.78, the mantissa is 235678. The exponent is where the
  "floating" decimal point of the number is located. A positive
- exponent means "move it to the right" , and a negative exponent means
+ exponent means "move it to the right", and a negative exponent means
  "move it to the left." In the example 2, 356.78, the exponent is -2,
  since it has 2 decimal places and the decimal point is "moved to the
  left by 2." Therefore, in the ExtendedDecimal representation, this
