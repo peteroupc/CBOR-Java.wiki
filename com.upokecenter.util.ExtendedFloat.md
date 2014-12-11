@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedFloat
 
-    public final class ExtendedFloat extends java.lang.Object implements java.lang.Comparable<ExtendedFloat>
+    public final class ExtendedFloat extends Object implements Comparable<ExtendedFloat>
 
 Represents an arbitrary-precision binary floating-point number. Consists of
  an integer mantissa and an integer exponent, both
