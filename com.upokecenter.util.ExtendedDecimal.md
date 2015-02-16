@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedDecimal
 
-    public final class ExtendedDecimal extends java.lang.Object implements java.lang.Comparable<ExtendedDecimal>
+    public final class ExtendedDecimal extends Object implements Comparable<ExtendedDecimal>
 
 Represents an arbitrary-precision decimal floating-point number. Consists of
  an integer mantissa and an integer exponent, both

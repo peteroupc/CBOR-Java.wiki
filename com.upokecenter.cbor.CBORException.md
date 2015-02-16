@@ -1,5 +1,5 @@
 # com.upokecenter.cbor.CBORException
 
-    public class CBORException extends java.lang.RuntimeException
+    public class CBORException extends RuntimeException
 
 Exception thrown for errors involving CBOR data.

@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORObject
 
-    public final class CBORObject extends java.lang.Object implements java.lang.Comparable<CBORObject>
+    public final class CBORObject extends Object implements Comparable<CBORObject>
 
 Represents an object in Concise Binary Object Representation (CBOR) and
  contains methods for reading and writing CBOR data. CBOR is defined
