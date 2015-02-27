@@ -409,7 +409,6 @@ Determines whether this object's mantissa and exponent are equal to
 
 * <code>otherValue</code> - An ExtendedFloat object.
 
-
 **Returns:**
 
 * True if this object's mantissa and exponent are equal to those of
@@ -423,7 +422,6 @@ Determines whether this object's mantissa and exponent are equal to
 **Parameters:**
 
 * <code>other</code> - An ExtendedFloat object.
-
 
 **Returns:**
 
@@ -439,11 +437,9 @@ Determines whether this object's mantissa and exponent are equal to
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -456,7 +452,6 @@ Calculates this object's hash code.
 **Overrides:**
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
-
 
 **Returns:**
 
@@ -471,11 +466,9 @@ Creates a not-a-number ExtendedFloat object.
 * <code>diag</code> - A number to use as diagnostic information associated with this
  object. If none is needed, should be zero.
 
-
 **Returns:**
 
 * A quiet not-a-number object.
-
 
 **Throws:**
 
@@ -502,11 +495,9 @@ Creates a not-a-number ExtendedFloat object.
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
-
 
 **Throws:**
 
@@ -525,7 +516,6 @@ Creates a number with the value exponent*2^mantissa.
 
 * <code>exponentSmall</code> - The binary exponent.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
@@ -541,11 +531,9 @@ Creates a number with the value exponent*2^mantissa.
 
 * <code>exponent</code> - The binary exponent.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
-
 
 **Throws:**
 
@@ -583,11 +571,9 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
-
 
 **Throws:**
 
@@ -601,11 +587,9 @@ Not documented yet.
 
 * <code>str</code> - A string object.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
-
 
 **Throws:**
 
@@ -622,11 +606,9 @@ Not documented yet.
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
-
 
 **Throws:**
 
@@ -646,11 +628,9 @@ Not documented yet.
 
 * <code>length</code> - A 32-bit signed integer. (2).
 
-
 **Returns:**
 
 * An ExtendedFloat object.
-
 
 **Throws:**
 
@@ -665,7 +645,6 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 * A BigInteger object.
 
-
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
@@ -678,7 +657,6 @@ Converts this value to an arbitrary-precision integer, checking whether the
 **Returns:**
 
 * A BigInteger object.
-
 
 **Throws:**
 
@@ -729,7 +707,6 @@ Creates a binary float from a 32-bit floating-point number. This method
 
 * <code>flt</code> - A 32-bit floating-point number.
 
-
 **Returns:**
 
 * A binary float with the same value as <code>flt</code> .
@@ -741,7 +718,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>bigint</code> - A BigInteger object.
-
 
 **Returns:**
 
@@ -755,7 +731,6 @@ Not documented yet.
 
 * <code>valueSmall</code> - A 64-bit signed integer.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
@@ -767,7 +742,6 @@ Creates a binary float from a 32-bit signed integer.
 **Parameters:**
 
 * <code>valueSmaller</code> - A 32-bit signed integer.
-
 
 **Returns:**
 
@@ -783,7 +757,6 @@ Creates a binary float from a 64-bit floating-point number. This method
 **Parameters:**
 
 * <code>dbl</code> - A 64-bit floating-point number.
-
 
 **Returns:**
 
@@ -804,7 +777,6 @@ Converts this value to a string.
 **Overrides:**
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
 
 **Returns:**
 
@@ -942,14 +914,12 @@ Divides this object by another binary float and returns the result. When
 
 * <code>divisor</code> - The divisor.
 
-
 **Returns:**
 
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0.
-
 
 **Throws:**
 
@@ -969,14 +939,12 @@ Divides this object by another binary float and returns a result with the
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0.
-
 
 **Throws:**
 
@@ -992,7 +960,6 @@ Divides two ExtendedFloat objects, and returns the integer part of the
 **Parameters:**
 
 * <code>divisor</code> - The divisor.
-
 
 **Returns:**
 
@@ -1015,7 +982,6 @@ Removes trailing zeros from this object's mantissa. For example, 1.000
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * This value with trailing zeros removed. Note that if the result has
@@ -1029,7 +995,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>divisor</code> - An ExtendedFloat object. (2).
-
 
 **Returns:**
 
@@ -1053,7 +1018,6 @@ Calculates the remainder of a number by the formula this - ((this / divisor)
  context's HasFlags is true and the integer part of the division
  result doesn't fit the precision and exponent range without
  rounding.
-
 
 **Returns:**
 
@@ -1085,7 +1049,6 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
  flags are in addition to the pre-existing flags). Can be null, in
  which case the default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * The quotient of the two objects. Signals FlagDivideByZero and
@@ -1093,7 +1056,6 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0. Signals FlagInvalid and returns NaN if the context defines an
  exponent range and the desired exponent is outside that range.
-
 
 **Throws:**
 
@@ -1116,14 +1078,12 @@ Divides this ExtendedFloat object by another ExtendedFloat object. The
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0.
-
 
 **Throws:**
 
@@ -1151,14 +1111,12 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0.
-
 
 **Throws:**
 
@@ -1190,7 +1148,6 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
  flags are in addition to the pre-existing flags). Can be null, in
  which case the default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * The quotient of the two objects. Signals FlagDivideByZero and
@@ -1198,7 +1155,6 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0. Signals FlagInvalid and returns NaN if the context defines an
  exponent range and the desired exponent is outside that range.
-
 
 **Throws:**
 
@@ -1224,14 +1180,12 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns NaN if the divisor and the dividend
  are 0.
-
 
 **Throws:**
 
@@ -1250,7 +1204,6 @@ Finds the absolute value of this object (if it's negative, it becomes
  will also store the flags resulting from the operation (the flags are
  in addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The absolute value of this object.
@@ -1267,7 +1220,6 @@ Returns a binary float with the same value as this object but with the sign
  will also store the flags resulting from the operation (the flags are
  in addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
@@ -1279,7 +1231,6 @@ Adds this object and another binary float and returns the result.
 **Parameters:**
 
 * <code>otherValue</code> - An ExtendedFloat object.
-
 
 **Returns:**
 
@@ -1293,7 +1244,6 @@ Subtracts an ExtendedFloat object from this instance and returns the
 **Parameters:**
 
 * <code>otherValue</code> - An ExtendedFloat object.
-
 
 **Returns:**
 
@@ -1313,11 +1263,9 @@ Subtracts an ExtendedFloat object from this instance.
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The difference of the two objects.
-
 
 **Throws:**
 
@@ -1331,7 +1279,6 @@ Multiplies two binary floats. The resulting exponent will be the sum of the
 **Parameters:**
 
 * <code>otherValue</code> - Another binary float.
-
 
 **Returns:**
 
@@ -1347,7 +1294,6 @@ Multiplies by one binary float, and then adds another binary float.
 * <code>multiplicand</code> - The value to multiply.
 
 * <code>augend</code> - The value to add.
-
 
 **Returns:**
 
@@ -1370,7 +1316,6 @@ Divides this object by another object, and returns the integer part of the
  and the integer part of the result doesn't fit the precision and
  exponent range without rounding.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects. Returns null if
@@ -1380,7 +1325,6 @@ Divides this object by another object, and returns the integer part of the
  operands have different signs. Signals FlagDivideByZero and returns
  infinity if the divisor is 0 and the dividend is nonzero. Signals
  FlagInvalid and returns NaN if the divisor and the dividend are 0.
-
 
 **Throws:**
 
@@ -1403,7 +1347,6 @@ Divides this object by another object, and returns the integer part of the
  operation (the flags are in addition to the pre-existing flags). Can
  be null.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects. The exponent
@@ -1422,7 +1365,6 @@ Finds the remainder that results when dividing two ExtendedFloat objects.
 * <code>divisor</code> - An ExtendedFloat object.
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -1458,7 +1400,6 @@ Finds the distance to the closest multiple of the given divisor, based on
  resulting from the operation (the flags are in addition to the
  pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The distance of the closest multiple. Signals FlagInvalid and
@@ -1478,12 +1419,10 @@ Finds the largest value that's smaller than the given value.
  resulting from the operation (the flags are in addition to the
  pre-existing flags).
 
-
 **Returns:**
 
 * Returns the largest value that's less than the given value. Returns
  negative infinity if the result is negative infinity.
-
 
 **Throws:**
 
@@ -1502,11 +1441,9 @@ Finds the smallest value that's greater than the given value.
  resulting from the operation (the flags are in addition to the
  pre-existing flags).
 
-
 **Returns:**
 
 * Returns the smallest value that's greater than the given value.
-
 
 **Throws:**
 
@@ -1529,12 +1466,10 @@ Finds the next value that is closer to the other object's value than
  resulting from the operation (the flags are in addition to the
  pre-existing flags).
 
-
 **Returns:**
 
 * Returns the next value that is closer to the other object' s value
  than this object's value.
-
 
 **Throws:**
 
@@ -1558,7 +1493,6 @@ Gets the greater value between two binary floats.
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The larger value of the two objects.
@@ -1580,7 +1514,6 @@ Gets the lesser value between two binary floats.
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The smaller value of the two objects.
@@ -1603,7 +1536,6 @@ Gets the greater value between two values, ignoring their signs. If the
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
@@ -1625,7 +1557,6 @@ Gets the lesser value between two values, ignoring their signs. If the
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -1642,7 +1573,6 @@ Gets the greater value between two binary floats.
 
 * <code>second</code> - An ExtendedFloat object. (2).
 
-
 **Returns:**
 
 * The larger value of the two objects.
@@ -1657,7 +1587,6 @@ Gets the lesser value between two binary floats.
 * <code>first</code> - An ExtendedFloat object.
 
 * <code>second</code> - An ExtendedFloat object. (2).
-
 
 **Returns:**
 
@@ -1675,7 +1604,6 @@ Gets the greater value between two values, ignoring their signs. If the
 
 * <code>second</code> - An ExtendedFloat object. (3).
 
-
 **Returns:**
 
 * An ExtendedFloat object.
@@ -1691,7 +1619,6 @@ Gets the lesser value between two values, ignoring their signs. If the
 * <code>first</code> - An ExtendedFloat object. (2).
 
 * <code>second</code> - An ExtendedFloat object. (3).
-
 
 **Returns:**
 
@@ -1713,11 +1640,9 @@ Compares the mathematical values of this object and another object,
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedFloat&gt;</code>
 
-
 **Parameters:**
 
 * <code>other</code> - An ExtendedFloat object.
-
 
 **Returns:**
 
@@ -1743,7 +1668,6 @@ Compares the mathematical values of this object and another object. <p>In
  resulting from the operation (the flags are in addition to the
  pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * Quiet NaN if this object or the other object is NaN, or 0 if both
@@ -1768,7 +1692,6 @@ Compares the mathematical values of this object and another object, treating
  resulting from the operation (the flags are in addition to the
  pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * Quiet NaN if this object or the other object is NaN, or 0 if both
@@ -1790,7 +1713,6 @@ Finds the sum of this object and another object. The result's exponent
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The sum of thisValue and the other object.
@@ -1805,7 +1727,6 @@ Returns a binary float with the same value but a new exponent.
 * <code>desiredExponent</code> - A BigInteger object.
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -1825,7 +1746,6 @@ Returns a binary float with the same value but a new exponent.
 * <code>desiredExponentSmall</code> - A 32-bit signed integer.
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -1857,7 +1777,6 @@ Returns a binary float with the same value as this object but with the same
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A binary float with the same value as this object but with the
@@ -1879,7 +1798,6 @@ Returns a binary float with the same value as this object but rounded to an
  resulting from the operation (the flags are in addition to the
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
-
 
 **Returns:**
 
@@ -1905,7 +1823,6 @@ Returns a binary float with the same value as this object but rounded to an
  and RoundToExponentExact). Can be null, in which case the default
  rounding mode is HalfEven.
 
-
 **Returns:**
 
 * A binary float with the same value as this object but rounded to an
@@ -1926,7 +1843,6 @@ Returns a binary float with the same value as this object but rounded to an
 * <code>exponent</code> - A BigInteger object.
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -1958,7 +1874,6 @@ Returns a binary float with the same value as this object, and rounds it to
  addition to the pre-existing flags). Can be null, in which case the
  default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * A binary float rounded to the closest value representable in the
@@ -1985,7 +1900,6 @@ Multiplies two binary floats. The resulting scale will be the sum of the
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The product of the two binary floats.
@@ -2006,7 +1920,6 @@ Multiplies by one value, and then adds another value.
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -2029,11 +1942,9 @@ Multiplies by one value, and then subtracts another value.
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The result thisValue * multiplicand - subtrahend.
-
 
 **Throws:**
 
@@ -2048,7 +1959,6 @@ Rounds this object's value to a given precision, using the given
 
 * <code>ctx</code> - A context for controlling the precision, rounding mode, and
  exponent range. Can be null.
-
 
 **Returns:**
 
@@ -2067,7 +1977,6 @@ Rounds this object's value to a given precision, using the given
 * <code>ctx</code> - A context for controlling the precision, rounding mode, and
  exponent range. Can be null.
 
-
 **Returns:**
 
 * The closest value to this object's value, rounded to the specified
@@ -2085,7 +1994,6 @@ public ExtendedFloat RoundToBinaryPrecision(PrecisionContext ctx)
 * <code>ctx</code> - A context for controlling the precision, rounding mode, and
  exponent range. The precision is interpreted as the maximum bit
  length of the mantissa. Can be null.
-
 
 **Returns:**
 
@@ -2106,13 +2014,11 @@ Finds the square root of this object's value.
  as the square root function's results are generally not exact
  for many inputs.--.
 
-
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns NaN if
  this object is less than 0 (the square root would be a complex
  number, but the return value is still NaN).
-
 
 **Throws:**
 
@@ -2133,12 +2039,10 @@ Finds e (the base of natural logarithms) raised to the power of this
  as the exponential function's results are generally not
  exact.--.
 
-
 **Returns:**
 
 * Exponential of this object. If this object's value is 1, returns an
  approximation to " e" within the given precision.
-
 
 **Throws:**
 
@@ -2159,14 +2063,12 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  addition to the pre-existing flags). --This parameter cannot be null,
  as the ln function's results are generally not exact.--.
 
-
 **Returns:**
 
 * Ln(this object). Signals the flag FlagInvalid and returns NaN if
  this object is less than 0 (the result would be a complex number with
  a real part equal to Ln of this object's absolute value and an
  imaginary part equal to pi, but the return value is still NaN.).
-
 
 **Throws:**
 
@@ -2187,7 +2089,6 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
  addition to the pre-existing flags). --This parameter cannot be null,
  as the ln function's results are generally not exact.--.
 
-
 **Returns:**
 
 * Ln(this object)/Ln(10). Signals the flag FlagInvalid and returns NaN
@@ -2206,13 +2107,11 @@ Raises this object's value to the given exponent.
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * This^exponent. Signals the flag FlagInvalid and returns NaN if this
  object and exponent are both 0; or if this value is less than 0 and
  the exponent either has a fractional part or is infinity.
-
 
 **Throws:**
 
@@ -2234,7 +2133,6 @@ Raises this object's value to the given exponent.
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags).
 
-
 **Returns:**
 
 * This^exponent. Signals the flag FlagInvalid and returns NaN if this
@@ -2247,7 +2145,6 @@ Raises this object's value to the given exponent.
 **Parameters:**
 
 * <code>exponentSmall</code> - A 32-bit signed integer.
-
 
 **Returns:**
 
@@ -2265,14 +2162,11 @@ Finds the constant pi.
  addition to the pre-existing flags). --This parameter cannot be null,
  as pi can never be represented exactly.--.
 
-
 **Returns:**
 
 * Pi rounded to the given precision.
-
 
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0).
-

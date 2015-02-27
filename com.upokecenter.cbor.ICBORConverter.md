@@ -19,7 +19,6 @@ Converts an object to a CBOR object.
 
 * <code>obj</code> - An object to convert to a CBOR object.
 
-
 **Returns:**
 
 * A CBOR object.
@@ -32,8 +31,6 @@ Converts an object to a CBOR object.
 
 * <code>obj</code> - An object to convert to a CBOR object.
 
-
 **Returns:**
 
 * A CBOR object.
-

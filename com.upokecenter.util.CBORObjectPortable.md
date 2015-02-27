@@ -9,4 +9,3 @@
 ## Constructors
 
 * `CBORObjectPortable()`<br>
-

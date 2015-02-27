@@ -25,7 +25,6 @@ Not documented yet.
 
 * <code>GetTypeFilter</code>&nbsp;in interface&nbsp;<code>ICBORTag</code>
 
-
 **Returns:**
 
 * A CBORTypeFilter object.
@@ -38,13 +37,10 @@ Not documented yet.
 
 * <code>ValidateObject</code>&nbsp;in interface&nbsp;<code>ICBORTag</code>
 
-
 **Parameters:**
 
 * <code>obj</code> - A CBORObject object. (2).
 
-
 **Returns:**
 
 * A CBORObject object.
-

@@ -45,7 +45,6 @@ Not documented yet.
 
 * <code>smallIndex</code> - A 64-bit signed integer.
 
-
 **Returns:**
 
 * A string object.
@@ -58,8 +57,6 @@ Not documented yet.
 
 * <code>smallIndex</code> - A BigInteger object.
 
-
 **Returns:**
 
 * A string object.
-

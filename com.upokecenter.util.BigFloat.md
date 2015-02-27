@@ -262,7 +262,6 @@
 
 * <code>other</code> - A BigFloat object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -275,11 +274,9 @@
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -293,7 +290,6 @@
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * This object's hash code.
@@ -306,7 +302,6 @@
 
 * <code>bigint</code> - A BigInteger object.
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -318,7 +313,6 @@
 **Parameters:**
 
 * <code>numberValue</code> - A 64-bit signed integer.
-
 
 **Returns:**
 
@@ -335,7 +329,6 @@
 
 * <code>str</code> - A string object.
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -348,11 +341,9 @@
 
 * <code>flt</code> - A 32-bit floating-point number.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as <code>flt</code>.
-
 
 **Throws:**
 
@@ -367,11 +358,9 @@
 
 * <code>dbl</code> - A 64-bit floating-point number.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as <code>dbl</code>.
-
 
 **Throws:**
 
@@ -413,7 +402,6 @@
 **Overrides:**
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
 
 **Returns:**
 
@@ -465,11 +453,9 @@
 
 * <code>divisor</code> - The divisor.
 
-
 **Returns:**
 
 * The quotient of the two numbers.
-
 
 **Throws:**
 
@@ -490,11 +476,9 @@
 * <code>rounding</code> - The rounding mode to use if the result must be scaled
  down to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two numbers.
-
 
 **Throws:**
 
@@ -511,11 +495,9 @@
 
 * <code>divisor</code> - The divisor.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects.
-
 
 **Throws:**
 
@@ -531,7 +513,6 @@
  exponent range of the result. If HasFlags of the context is true, will
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -549,7 +530,6 @@
 
 * <code>divisor</code> - A BigFloat object. (2).
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -564,7 +544,6 @@
 * <code>divisor</code> - A BigFloat object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -591,11 +570,9 @@
  operation (the flags are in addition to the pre-existing flags).
  Can be null, in which case the default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -625,11 +602,9 @@
 * <code>rounding</code> - The rounding mode to use if the result must be scaled
  down to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -659,11 +634,9 @@
  operation (the flags are in addition to the pre-existing flags).
  Can be null, in which case the default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -693,11 +666,9 @@
 * <code>rounding</code> - The rounding mode to use if the result must be scaled
  down to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -717,7 +688,6 @@
  will also store the flags resulting from the operation (the flags
  are in addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The absolute value of this object.
@@ -733,7 +703,6 @@
  will also store the flags resulting from the operation (the flags
  are in addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -746,7 +715,6 @@
 
 * <code>decfrac</code> - A BigFloat object.
 
-
 **Returns:**
 
 * The sum of the two objects.
@@ -758,7 +726,6 @@
 **Parameters:**
 
 * <code>decfrac</code> - A BigFloat object.
-
 
 **Returns:**
 
@@ -778,7 +745,6 @@
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The difference of the two objects. If a precision context
@@ -792,7 +758,6 @@
 **Parameters:**
 
 * <code>decfrac</code> - Another big floating-point number.
-
 
 **Returns:**
 
@@ -810,7 +775,6 @@
 * <code>multiplicand</code> - The value to multiply.
 
 * <code>augend</code> - The value to add.
-
 
 **Returns:**
 
@@ -831,13 +795,11 @@
  and the integer part of the result doesn't fit the precision
  and exponent range without rounding.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects. If a precision
  context is given, returns null if the result of the rounding overflowed
  the exponent range.
-
 
 **Throws:**
 
@@ -860,12 +822,10 @@
  No flags will be set from this operation even if HasFlags of the context
  is true. Can be null.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects. The exponent
  will be set to 0.
-
 
 **Throws:**
 
@@ -887,11 +847,9 @@
  No flags will be set from this operation even if HasFlags of the context
  is true. Can be null.
 
-
 **Returns:**
 
 * The remainder of the two objects.
-
 
 **Throws:**
 
@@ -915,11 +873,9 @@
  : null)). No flags will be set from this operation even if HasFlags
  of the context is true. Can be null.
 
-
 **Returns:**
 
 * The distance of the closest multiple.
-
 
 **Throws:**
 
@@ -939,12 +895,10 @@
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
 
-
 **Returns:**
 
 * Returns the largest value that's less than the given value.
  Returns null if the result is negative infinity.
-
 
 **Throws:**
 
@@ -963,12 +917,10 @@
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
 
-
 **Returns:**
 
 * Returns the smallest value that's greater than the given
  value. Returns null if the result is positive infinity.
-
 
 **Throws:**
 
@@ -990,12 +942,10 @@
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
 
-
 **Returns:**
 
 * Returns the next value that is closer to the other object'
  s value than this object's value. Returns null if the result is infinity.
-
 
 **Throws:**
 
@@ -1017,13 +967,11 @@
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The quotient of the two objects. If a precision context is
  given, returns null if the result of the rounding overflowed the exponent
  range.
-
 
 **Throws:**
 
@@ -1045,7 +993,6 @@
 
 * <code>second</code> - A BigFloat object. (2).
 
-
 **Returns:**
 
 * The larger value of the two objects.
@@ -1060,7 +1007,6 @@
 * <code>first</code> - A BigFloat object.
 
 * <code>second</code> - A BigFloat object. (2).
-
 
 **Returns:**
 
@@ -1077,7 +1023,6 @@
 
 * <code>second</code> - A BigFloat object. (3).
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -1093,7 +1038,6 @@
 
 * <code>second</code> - A BigFloat object. (3).
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -1106,11 +1050,9 @@
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigFloat&gt;</code>
 
-
 **Parameters:**
 
 * <code>other</code> - A BigFloat object.
-
 
 **Returns:**
 
@@ -1129,7 +1071,6 @@
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * A BigFloat object.
@@ -1144,7 +1085,6 @@
 * <code>other</code> - A BigFloat object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -1163,7 +1103,6 @@
  exponent range of the result. If HasFlags of the context is true, will
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -1186,12 +1125,10 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as this object
  but with the exponent changed.
-
 
 **Throws:**
 
@@ -1212,12 +1149,10 @@
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as this object
  but with the exponent changed.
-
 
 **Throws:**
 
@@ -1243,12 +1178,10 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as this object
  but with the exponent changed.
-
 
 **Throws:**
 
@@ -1271,12 +1204,10 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as this object
  but rounded to an integer.
-
 
 **Throws:**
 
@@ -1301,12 +1232,10 @@
  this and RoundToExponentExact). Can be null, in which case the default
  rounding mode is HalfEven.
 
-
 **Returns:**
 
 * A big floating-point number with the same value as this object
  but rounded to an integer.
-
 
 **Throws:**
 
@@ -1337,11 +1266,9 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A big floating-point number rounded to the given exponent.
-
 
 **Throws:**
 
@@ -1372,7 +1299,6 @@
  addition to the pre-existing flags). Can be null, in which case the
  default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * A big floating-point number rounded to the closest value
@@ -1380,7 +1306,6 @@
  fit the precision, additional digits are discarded to make it fit.
  If a precision context is given, returns null if the result of the rounding
  overflowed the exponent range.
-
 
 **Throws:**
 
@@ -1401,7 +1326,6 @@
  exponent range of the result. If HasFlags of the context is true, will
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -1426,7 +1350,6 @@
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The result thisValue * multiplicand + augend. If a precision
@@ -1441,7 +1364,6 @@
 
 * <code>ctx</code> - A context for controlling the precision, rounding mode,
  and exponent range. Can be null.
-
 
 **Returns:**
 
@@ -1461,11 +1383,9 @@
  and exponent range. The precision is interpreted as the maximum bit
  length of the mantissa. Can be null.
 
-
 **Returns:**
 
 * The closest value to this object's value, rounded to the specified
  precision. Returns the same value as this object if " context" is null
  or the precision and exponent range are unlimited. Returns null if
  the result of the rounding overflowed the exponent range.
-

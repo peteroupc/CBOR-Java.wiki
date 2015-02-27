@@ -261,7 +261,6 @@
 
 * <code>other</code> - A DecimalFraction object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -273,7 +272,6 @@
 **Parameters:**
 
 * <code>other</code> - A DecimalFraction object.
-
 
 **Returns:**
 
@@ -287,11 +285,9 @@
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -305,7 +301,6 @@
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * This object's hash code.
@@ -317,7 +312,6 @@
 **Parameters:**
 
 * <code>str</code> - A string that represents a number.
-
 
 **Returns:**
 
@@ -359,11 +353,9 @@
 
 * <code>flt</code> - A 32-bit floating-point number.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as <code>flt</code>.
-
 
 **Throws:**
 
@@ -384,11 +376,9 @@
 
 * <code>dbl</code> - A 64-bit floating-point number.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as <code>dbl</code>.
-
 
 **Throws:**
 
@@ -403,7 +393,6 @@
 
 * <code>bigfloat</code> - A big floating-point number.
 
-
 **Returns:**
 
 * A DecimalFraction object.
@@ -415,7 +404,6 @@
 **Overrides:**
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
 
 **Returns:**
 
@@ -467,11 +455,9 @@
 
 * <code>divisor</code> - The divisor.
 
-
 **Returns:**
 
 * The quotient of the two numbers.
-
 
 **Throws:**
 
@@ -492,11 +478,9 @@
 * <code>rounding</code> - The rounding mode to use if the result must be scaled
  down to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two numbers.
-
 
 **Throws:**
 
@@ -513,11 +497,9 @@
 
 * <code>divisor</code> - The divisor.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects.
-
 
 **Throws:**
 
@@ -533,7 +515,6 @@
  exponent range of the result. If HasFlags of the context is true, will
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -551,7 +532,6 @@
 
 * <code>divisor</code> - A DecimalFraction object. (2).
 
-
 **Returns:**
 
 * A DecimalFraction object.
@@ -566,7 +546,6 @@
 * <code>divisor</code> - A DecimalFraction object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -593,11 +572,9 @@
  operation (the flags are in addition to the pre-existing flags).
  Can be null, in which case the default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -627,11 +604,9 @@
 * <code>rounding</code> - The rounding mode to use if the result must be scaled
  down to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -661,11 +636,9 @@
  operation (the flags are in addition to the pre-existing flags).
  Can be null, in which case the default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -695,11 +668,9 @@
 * <code>rounding</code> - The rounding mode to use if the result must be scaled
  down to have the same exponent as this value.
 
-
 **Returns:**
 
 * The quotient of the two objects.
-
 
 **Throws:**
 
@@ -719,7 +690,6 @@
  will also store the flags resulting from the operation (the flags
  are in addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The absolute value of this object.
@@ -735,7 +705,6 @@
  will also store the flags resulting from the operation (the flags
  are in addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * A DecimalFraction object.
@@ -748,7 +717,6 @@
 
 * <code>decfrac</code> - A DecimalFraction object.
 
-
 **Returns:**
 
 * The sum of the two objects.
@@ -760,7 +728,6 @@
 **Parameters:**
 
 * <code>decfrac</code> - A DecimalFraction object.
-
 
 **Returns:**
 
@@ -780,7 +747,6 @@
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The difference of the two objects. If a precision context
@@ -794,7 +760,6 @@
 **Parameters:**
 
 * <code>decfrac</code> - Another decimal fraction.
-
 
 **Returns:**
 
@@ -812,7 +777,6 @@
 * <code>multiplicand</code> - The value to multiply.
 
 * <code>augend</code> - The value to add.
-
 
 **Returns:**
 
@@ -833,13 +797,11 @@
  and the integer part of the result doesn't fit the precision
  and exponent range without rounding.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects. If a precision
  context is given, returns null if the result of the rounding overflowed
  the exponent range.
-
 
 **Throws:**
 
@@ -862,12 +824,10 @@
  No flags will be set from this operation even if HasFlags of the context
  is true. Can be null.
 
-
 **Returns:**
 
 * The integer part of the quotient of the two objects. The exponent
  will be set to 0.
-
 
 **Throws:**
 
@@ -889,11 +849,9 @@
  No flags will be set from this operation even if HasFlags of the context
  is true. Can be null.
 
-
 **Returns:**
 
 * The remainder of the two objects.
-
 
 **Throws:**
 
@@ -917,11 +875,9 @@
  : null)). No flags will be set from this operation even if HasFlags
  of the context is true. Can be null.
 
-
 **Returns:**
 
 * The distance of the closest multiple.
-
 
 **Throws:**
 
@@ -941,12 +897,10 @@
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
 
-
 **Returns:**
 
 * Returns the largest value that's less than the given value.
  Returns null if the result is negative infinity.
-
 
 **Throws:**
 
@@ -965,12 +919,10 @@
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
 
-
 **Returns:**
 
 * Returns the smallest value that's greater than the given
  value. Returns null if the result is positive infinity.
-
 
 **Throws:**
 
@@ -992,12 +944,10 @@
  is ignored. No flags will be set from this operation even if HasFlags
  of the context is true.
 
-
 **Returns:**
 
 * Returns the next value that is closer to the other object'
  s value than this object's value. Returns null if the result is infinity.
-
 
 **Throws:**
 
@@ -1019,13 +969,11 @@
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The quotient of the two objects. If a precision context is
  given, returns null if the result of the rounding overflowed the exponent
  range.
-
 
 **Throws:**
 
@@ -1047,7 +995,6 @@
 
 * <code>second</code> - A DecimalFraction object. (2).
 
-
 **Returns:**
 
 * The larger value of the two objects.
@@ -1062,7 +1009,6 @@
 * <code>first</code> - A DecimalFraction object.
 
 * <code>second</code> - A DecimalFraction object. (2).
-
 
 **Returns:**
 
@@ -1079,7 +1025,6 @@
 
 * <code>second</code> - The second object to compare.
 
-
 **Returns:**
 
 * A DecimalFraction object.
@@ -1095,7 +1040,6 @@
 
 * <code>second</code> - A DecimalFraction object. (3).
 
-
 **Returns:**
 
 * A DecimalFraction object.
@@ -1108,11 +1052,9 @@
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;DecimalFraction&gt;</code>
 
-
 **Parameters:**
 
 * <code>other</code> - A DecimalFraction object.
-
 
 **Returns:**
 
@@ -1131,7 +1073,6 @@
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * A DecimalFraction object.
@@ -1146,7 +1087,6 @@
 * <code>other</code> - A DecimalFraction object. (2).
 
 * <code>ctx</code> - A PrecisionContext object.
-
 
 **Returns:**
 
@@ -1165,7 +1105,6 @@
  exponent range of the result. If HasFlags of the context is true, will
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -1188,12 +1127,10 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as this object but with
  the exponent changed.
-
 
 **Throws:**
 
@@ -1214,12 +1151,10 @@
 
 * <code>ctx</code> - A PrecisionContext object.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as this object but with
  the exponent changed.
-
 
 **Throws:**
 
@@ -1245,12 +1180,10 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as this object but with
  the exponent changed.
-
 
 **Throws:**
 
@@ -1273,12 +1206,10 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as this object but rounded
  to an integer.
-
 
 **Throws:**
 
@@ -1303,12 +1234,10 @@
  this and RoundToExponentExact). Can be null, in which case the default
  rounding mode is HalfEven.
 
-
 **Returns:**
 
 * A decimal fraction with the same value as this object but rounded
  to an integer.
-
 
 **Throws:**
 
@@ -1339,11 +1268,9 @@
  pre-existing flags). Can be null, in which case the default rounding
  mode is HalfEven.
 
-
 **Returns:**
 
 * A decimal fraction rounded to the given exponent.
-
 
 **Throws:**
 
@@ -1374,7 +1301,6 @@
  addition to the pre-existing flags). Can be null, in which case the
  default rounding mode is HalfEven.
 
-
 **Returns:**
 
 * A decimal fraction rounded to the closest value representable
@@ -1382,7 +1308,6 @@
  additional digits are discarded to make it fit. If a precision context
  is given, returns null if the result of the rounding overflowed the
  exponent range.
-
 
 **Throws:**
 
@@ -1403,7 +1328,6 @@
  exponent range of the result. If HasFlags of the context is true, will
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
-
 
 **Returns:**
 
@@ -1428,7 +1352,6 @@
  also store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null.
 
-
 **Returns:**
 
 * The result thisValue * multiplicand + augend. If a precision
@@ -1443,7 +1366,6 @@
 
 * <code>ctx</code> - A context for controlling the precision, rounding mode,
  and exponent range. Can be null.
-
 
 **Returns:**
 
@@ -1463,11 +1385,9 @@
  and exponent range. The precision is interpreted as the maximum bit
  length of the mantissa. Can be null.
 
-
 **Returns:**
 
 * The closest value to this object's value, rounded to the specified
  precision. Returns the same value as this object if " context" is null
  or the precision and exponent range are unlimited. Returns null if
  the result of the rounding overflowed the exponent range.
-

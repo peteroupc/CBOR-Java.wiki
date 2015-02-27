@@ -4,7 +4,7 @@
 
 Contains methods for reading and writing objects represented in
  BEncode, a serialization format used in the BitTorrent protocol.
- For more information, see: https://wiki.theory.org/BitTorrentSpecification#bencoding
+ For more information, see: [https://wiki.theory.org/BitTorrentSpecification#bencoding](https://wiki.theory.org/BitTorrentSpecification#bencoding)
  This class accepts BEncoded strings in UTF-8, and outputs BEncoded
  strings in UTF-8. This class also demonstrates how CBORObject supports
  predefined serialization formats.
@@ -32,4 +32,3 @@ Contains methods for reading and writing objects represented in
 **Throws:**
 
 * <code>IOException</code>
-

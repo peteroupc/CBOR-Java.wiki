@@ -71,7 +71,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -83,7 +82,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -97,7 +95,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -109,7 +106,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -123,7 +119,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A 64-bit floating-point number.
@@ -135,7 +130,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -149,7 +143,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * An ExtendedFloat object.
@@ -161,7 +154,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -175,7 +167,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A BigInteger object.
@@ -187,7 +178,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -201,7 +191,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -213,7 +202,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -227,7 +215,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -239,7 +226,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -253,7 +239,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object. (2).
 
-
 **Returns:**
 
 * An arbitrary object.
@@ -265,7 +250,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -279,7 +263,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -291,7 +274,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -305,7 +287,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A 32-bit signed integer.
@@ -318,7 +299,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -330,7 +310,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -350,7 +329,6 @@ Not documented yet.
 
 * <code>maxValue</code> - A 32-bit signed integer. (3).
 
-
 **Returns:**
 
 * A 32-bit signed integer.
@@ -362,7 +340,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object. (2).
-
 
 **Returns:**
 
@@ -376,8 +353,6 @@ Not documented yet.
 
 * <code>obj</code> - An arbitrary object.
 
-
 **Returns:**
 
 * An ExtendedRational object.
-

@@ -26,7 +26,6 @@ Parses a number whose format follows the JSON specification. See
 
 * <code>str</code> - A string to parse.
 
-
 **Returns:**
 
 * A CBOR object that represents the parsed number. This function
@@ -62,8 +61,6 @@ Parses a number whose format follows the JSON specification (RFC
  (unless the value is 0), and will return zero if the exponent is less
  than -(2^64).
 
-
 **Returns:**
 
 * A CBOR object that represents the parsed number.
-

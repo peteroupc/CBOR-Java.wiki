@@ -10,4 +10,3 @@ Description of IPlatform.
 ## Constructors
 
 * `IPlatform()`<br>
-

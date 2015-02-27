@@ -22,4 +22,3 @@ Exception thrown for errors involving CBOR data.
 * `CBORException(String message,
              Throwable innerException)`<br>
   Initializes a new instance of the CBORException class.
-
