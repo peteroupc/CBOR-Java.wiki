@@ -1,6 +1,6 @@
 # com.upokecenter.util.BigInteger
 
-    public final class BigInteger extends Object implements Comparable<BigInteger>
+    public final class BigInteger extends java.lang.Object implements java.lang.Comparable<BigInteger>
 
 An arbitrary-precision integer. <p>Instances of this class are immutable, so
  they are inherently safe for use by multiple threads. Multiple
