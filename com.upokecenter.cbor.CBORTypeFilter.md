@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORTypeFilter
 
-    public final class CBORTypeFilter extends Object
+    public final class CBORTypeFilter extends java.lang.Object
 
 Specifies what kinds of CBOR objects a tag can be. This class is used when a
  CBOR object is being read from a data stream. This class cannot be
