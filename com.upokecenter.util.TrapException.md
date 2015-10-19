@@ -54,3 +54,4 @@ Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
 * The flag that specifies the kind of error
  (PrecisionContext.FlagXXX). This will only be one flag, such as
  FlagInexact or FlagSubnormal.
+

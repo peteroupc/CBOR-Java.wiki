@@ -148,6 +148,7 @@ Not documented yet.
 
 * <code>tags</code> - An integer array of tags allowed.
 
+
 **Returns:**
 
 * A CBORTypeFilter object.
@@ -160,9 +161,11 @@ Not documented yet.
 
 * <code>tags</code> - A BigInteger[] object.
 
+
 **Returns:**
 
 * A CBORTypeFilter object.
+
 
 **Throws:**
 
@@ -182,9 +185,11 @@ Copies this filter and includes CBOR arrays with an exact length to the new
  the array. There must be at least as many elements here as given in
  the arrayLength parameter.
 
+
 **Returns:**
 
 * A CBORTypeFilter object.
+
 
 **Throws:**
 
@@ -209,9 +214,11 @@ Copies this filter and includes CBOR arrays with at least a given length to
  the array. There must be at least as many elements here as given in
  the arrayLength parameter.
 
+
 **Returns:**
 
 * A CBORTypeFilter object.
+
 
 **Throws:**
 
@@ -246,6 +253,7 @@ Not documented yet.
 
 * <code>type</code> - A 32-bit signed integer.
 
+
 **Returns:**
 
 * A Boolean object.
@@ -257,6 +265,7 @@ Returns whether an array's length is allowed under this filter.
 **Parameters:**
 
 * <code>length</code> - The length of a CBOR array.
+
 
 **Returns:**
 
@@ -271,6 +280,7 @@ Returns whether an array's length is allowed under a filter.
 
 * <code>length</code> - The length of a CBOR array.
 
+
 **Returns:**
 
 * True if this filter allows CBOR arrays and an array's length is
@@ -284,10 +294,12 @@ Returns whether an array's length is allowed under a filter.
 
 * <code>bigLength</code> - A BigInteger object.
 
+
 **Returns:**
 
 * True if this filter allows CBOR arrays and an array's length is
  allowed under a filter; otherwise, false.
+
 
 **Throws:**
 
@@ -300,6 +312,7 @@ Gets a value indicating whether CBOR objects can have the given tag number.
 **Parameters:**
 
 * <code>tag</code> - A tag number. Returns false if this is less than 0.
+
 
 **Returns:**
 
@@ -314,6 +327,7 @@ Gets a value indicating whether CBOR objects can have the given tag number.
 
 * <code>tag</code> - A tag number. Returns false if this is less than 0.
 
+
 **Returns:**
 
 * True if CBOR objects can have the given tag number; otherwise,
@@ -327,10 +341,12 @@ Gets a value indicating whether CBOR objects can have the given tag number.
 
 * <code>bigTag</code> - A tag number. Returns false if this is less than 0.
 
+
 **Returns:**
 
 * True if CBOR objects can have the given tag number; otherwise,
  false.
+
 
 **Throws:**
 
@@ -345,6 +361,7 @@ Determines whether this type filter allows CBOR arrays and the given array
 
 * <code>index</code> - An array index, starting from 0.
 
+
 **Returns:**
 
 * True if this type filter allows CBOR arrays and the given array
@@ -358,6 +375,7 @@ Not documented yet.
 
 * <code>index</code> - A 32-bit signed integer.
 
+
 **Returns:**
 
 * A CBORTypeFilter object.
@@ -369,6 +387,7 @@ Not documented yet.
 **Parameters:**
 
 * <code>index</code> - A 64-bit signed integer.
+
 
 **Returns:**
 
@@ -383,3 +402,4 @@ Returns whether this filter allows simple values that are not floating-point
 
 * True if this filter allows simple values that are not floating-point
  numbers; otherwise, false.
+

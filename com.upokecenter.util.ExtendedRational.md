@@ -207,9 +207,11 @@ Determines whether this object and another object are equal.
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
+
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
+
 
 **Returns:**
 
@@ -222,6 +224,7 @@ Returns the hash code for this instance.
 **Overrides:**
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
 
 **Returns:**
 
@@ -238,6 +241,7 @@ Creates a number with the given numerator and denominator.
 
 * <code>denominatorSmall</code> - A 32-bit signed integer. (2).
 
+
 **Returns:**
 
 * An ExtendedRational object.
@@ -253,6 +257,7 @@ Creates a number with the given numerator and denominator.
 
 * <code>denominator</code> - A BigInteger object. (2).
 
+
 **Returns:**
 
 * An ExtendedRational object.
@@ -264,6 +269,7 @@ Converts this object to a text string.
 **Overrides:**
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
 
 **Returns:**
 
@@ -278,6 +284,7 @@ Not documented yet.
 **Parameters:**
 
 * <code>bigint</code> - A BigInteger object.
+
 
 **Returns:**
 
@@ -304,6 +311,7 @@ Converts a 32-bit floating-point number to a rational number. This method
 
 * <code>flt</code> - A 32-bit floating-point number.
 
+
 **Returns:**
 
 * A rational number with the same value as <code>flt</code> .
@@ -319,6 +327,7 @@ Converts a 64-bit floating-point number to a rational number. This method
 
 * <code>flt</code> - A 64-bit floating-point number.
 
+
 **Returns:**
 
 * A rational number with the same value as <code>flt</code> .
@@ -332,9 +341,11 @@ Creates a not-a-number ExtendedRational object.
 * <code>diag</code> - A number to use as diagnostic information associated with this
  object. If none is needed, should be zero.
 
+
 **Returns:**
 
 * An ExtendedRational object.
+
 
 **Throws:**
 
@@ -358,9 +369,11 @@ Creates a not-a-number ExtendedRational object.
 
 * <code>negative</code> - Whether the return value is negative.
 
+
 **Returns:**
 
 * An ExtendedRational object.
+
 
 **Throws:**
 
@@ -376,9 +389,11 @@ Not documented yet.
 
 * <code>ef</code> - An ExtendedFloat object.
 
+
 **Returns:**
 
 * An ExtendedRational object.
+
 
 **Throws:**
 
@@ -392,9 +407,11 @@ Not documented yet.
 
 * <code>ef</code> - An ExtendedDecimal object.
 
+
 **Returns:**
 
 * An ExtendedRational object.
+
 
 **Throws:**
 
@@ -408,6 +425,7 @@ Converts this rational number to a decimal number and rounds the result to
 **Parameters:**
 
 * <code>ctx</code> - A PrecisionContext object.
+
 
 **Returns:**
 
@@ -428,6 +446,7 @@ Converts this rational number to a decimal number, but if the result would
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). Can be null, in which case this
  method is the same as ToExtendedDecimal.
+
 
 **Returns:**
 
@@ -452,6 +471,7 @@ Converts this rational number to a binary number and rounds the result to
 
 * <code>ctx</code> - A PrecisionContext object.
 
+
 **Returns:**
 
 * An ExtendedFloat object.
@@ -471,6 +491,7 @@ Converts this rational number to a binary number, but if the result would
  the flags resulting from the operation (the flags are in addition to
  the pre-existing flags). Can be null, in which case this method is
  the same as ToExtendedFloat.
+
 
 **Returns:**
 
@@ -494,6 +515,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 * A BigInteger object.
 
+
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
@@ -506,6 +528,7 @@ Converts this value to an arbitrary-precision integer, checking whether the
 **Returns:**
 
 * A BigInteger object.
+
 
 **Throws:**
 
@@ -521,6 +544,7 @@ Not documented yet.
 
 * <code>smallint</code> - A 32-bit signed integer.
 
+
 **Returns:**
 
 * An ExtendedRational object.
@@ -532,6 +556,7 @@ Not documented yet.
 **Parameters:**
 
 * <code>longInt</code> - A 64-bit signed integer.
+
 
 **Returns:**
 
@@ -600,9 +625,11 @@ Compares an ExtendedRational object with this instance.
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
 
+
 **Parameters:**
 
 * <code>other</code> - An ExtendedRational object.
+
 
 **Returns:**
 
@@ -617,6 +644,7 @@ Compares an ExtendedFloat object with this instance.
 
 * <code>other</code> - An ExtendedFloat object.
 
+
 **Returns:**
 
 * Zero if the values are equal; a negative number if this instance is
@@ -630,6 +658,7 @@ Compares an ExtendedDecimal object with this instance.
 
 * <code>other</code> - An ExtendedDecimal object.
 
+
 **Returns:**
 
 * Zero if the values are equal; a negative number if this instance is
@@ -642,6 +671,7 @@ Not documented yet.
 **Parameters:**
 
 * <code>other</code> - An ExtendedRational object.
+
 
 **Returns:**
 
@@ -716,9 +746,11 @@ Adds two rational numbers.
 
 * <code>otherValue</code> - An ExtendedRational object. (2).
 
+
 **Returns:**
 
 * The sum of the two numbers. Returns NaN if either operand is NaN.
+
 
 **Throws:**
 
@@ -732,9 +764,11 @@ Subtracts an ExtendedRational object from this instance.
 
 * <code>otherValue</code> - An ExtendedRational object.
 
+
 **Returns:**
 
 * The difference of the two objects.
+
 
 **Throws:**
 
@@ -748,9 +782,11 @@ Multiplies this instance by the value of an ExtendedRational object.
 
 * <code>otherValue</code> - An ExtendedRational object.
 
+
 **Returns:**
 
 * The product of the two objects.
+
 
 **Throws:**
 
@@ -764,9 +800,11 @@ Divides this instance by the value of an ExtendedRational object.
 
 * <code>otherValue</code> - An ExtendedRational object.
 
+
 **Returns:**
 
 * The quotient of the two objects.
+
 
 **Throws:**
 
@@ -781,10 +819,13 @@ Finds the remainder that results when this instance is divided by the value
 
 * <code>otherValue</code> - An ExtendedRational object.
 
+
 **Returns:**
 
 * The remainder of the two objects.
 
+
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+

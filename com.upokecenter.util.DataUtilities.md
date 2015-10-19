@@ -91,9 +91,11 @@ Generates a text string from a UTF-8 byte array.
  character (U + FFFD). If false, stops processing when invalid UTF-8
  is seen.
 
+
 **Returns:**
 
 * A string represented by the UTF-8 byte array.
+
 
 **Throws:**
 
@@ -121,9 +123,11 @@ Generates a text string from a portion of a UTF-8 byte array.
  character (U + FFFD). If false, stops processing when invalid UTF-8
  is seen.
 
+
 **Returns:**
 
 * A string represented by the UTF-8 byte array.
+
 
 **Throws:**
 
@@ -149,9 +153,11 @@ Encodes a string in UTF-8 as a byte array.
  replacement character (U + FFFD). If false, stops processing when an
  unpaired surrogate code point is seen.
 
+
 **Returns:**
 
 * The string encoded in UTF-8.
+
 
 **Throws:**
 
@@ -176,10 +182,12 @@ Calculates the number of bytes needed to encode a string in UTF-8.
 * <code>replace</code> - If true, treats unpaired surrogate code points as having 3
  UTF-8 bytes (the UTF-8 length of the replacement character U + FFFD).
 
+
 **Returns:**
 
 * The number of bytes needed to encode the given string in UTF-8, or
  -1 if the string contains an unpaired surrogate code point and <code>replace</code> is false.
+
 
 **Throws:**
 
@@ -196,12 +204,14 @@ Gets the Unicode code point just before the given index of the string.
 
 * <code>index</code> - Index of the current position into the string.
 
+
 **Returns:**
 
 * The Unicode code point at the previous position. Returns -1 if
  <code>index</code> is 0 or less, or is greater than the string's length.
  Returns the replacement character (U + FFFD) if the previous
  character is an unpaired surrogate code point.
+
 
 **Throws:**
 
@@ -224,12 +234,14 @@ Gets the Unicode code point just before the given index of the string.
  the replacement character (U + FFFD); if 1, return the value of the
  surrogate code point; if neither 0 nor 1, return -1.
 
+
 **Returns:**
 
 * The Unicode code point at the previous position. Returns -1 if
  <code>index</code> is 0 or less, or is greater than the string's length.
  Returns a value as specified under <code>surrogateBehavior</code> if the
  previous character is an unpaired surrogate code point.
+
 
 **Throws:**
 
@@ -246,11 +258,13 @@ Gets the Unicode code point at the given index of the string.
 
 * <code>index</code> - Index of the current position into the string.
 
+
 **Returns:**
 
 * The Unicode code point at the given position. Returns -1 if <code>index</code> is less than 0, or is the string's length or greater. Returns
  the replacement character (U + FFFD) if the current character is an
  unpaired surrogate code point.
+
 
 **Throws:**
 
@@ -273,11 +287,13 @@ Gets the Unicode code point at the given index of the string.
  the replacement character (U + FFFD); if 1, return the value of the
  surrogate code point; if neither 0 nor 1, return -1.
 
+
 **Returns:**
 
 * The Unicode code point at the current position. Returns -1 if <code>index</code> is less than 0, or is the string's length or greater. Returns
  a value as specified under <code>surrogateBehavior</code> if the previous
  character is an unpaired surrogate code point.
+
 
 **Throws:**
 
@@ -291,6 +307,7 @@ Returns a string with upper-case ASCII letters (A to Z) converted to
 **Parameters:**
 
 * <code>str</code> - A string.
+
 
 **Returns:**
 
@@ -307,6 +324,7 @@ Compares two strings in Unicode code point order. Unpaired surrogates are
 * <code>strA</code> - The first string. Can be null.
 
 * <code>strB</code> - The second string. Can be null.
+
 
 **Returns:**
 
@@ -340,11 +358,13 @@ Writes a portion of a string in UTF-8 encoding to a data stream.
  replacement character (U + FFFD). If false, stops processing when an
  unpaired surrogate code point is seen.
 
+
 **Returns:**
 
 * 0 if the entire string portion was written; or -1 if the string
  portion contains an unpaired surrogate code point and <code>replace</code>
  is false.
+
 
 **Throws:**
 
@@ -383,11 +403,13 @@ Writes a portion of a string in UTF-8 encoding to a data stream.
 * <code>lenientLineBreaks</code> - If true, replaces carriage return (CR) not followed
  by line feed (LF) and LF not preceded by CR with CR-LF pairs.
 
+
 **Returns:**
 
 * 0 if the entire string portion was written; or -1 if the string
  portion contains an unpaired surrogate code point and <code>replace</code>
  is false.
+
 
 **Throws:**
 
@@ -416,10 +438,12 @@ Writes a string in UTF-8 encoding to a data stream.
  replacement character (U + FFFD). If false, stops processing when an
  unpaired surrogate code point is seen.
 
+
 **Returns:**
 
 * 0 if the entire string was written; or -1 if the string contains an
  unpaired surrogate code point and <code>replace</code> is false.
+
 
 **Throws:**
 
@@ -450,10 +474,12 @@ Reads a string in UTF-8 encoding from a byte array.
  character (U + FFFD). If false, stops processing when invalid UTF-8
  is seen.
 
+
 **Returns:**
 
 * 0 if the entire string was read without errors, or -1 if the string
  is not valid UTF-8 and <code>replace</code> is false.
+
 
 **Throws:**
 
@@ -474,9 +500,11 @@ Reads a string in UTF-8 encoding from a data stream in full and returns that
 
 * <code>stream</code> - A readable data stream.
 
+
 **Returns:**
 
 * The string read.
+
 
 **Throws:**
 
@@ -502,9 +530,11 @@ Reads a string in UTF-8 encoding from a data stream and returns that string.
  character (U + FFFD). If false, throws an error if an unpaired
  surrogate code point is seen.
 
+
 **Returns:**
 
 * The string read.
+
 
 **Throws:**
 
@@ -535,6 +565,7 @@ Reads a string in UTF-8 encoding from a data stream.
  character (U + FFFD). If false, stops processing when an unpaired
  surrogate code point is seen.
 
+
 **Returns:**
 
 * 0 if the entire string was read without errors, -1 if the string is
@@ -542,8 +573,10 @@ Reads a string in UTF-8 encoding from a data stream.
  stream was reached before the last character was read completely
  (which is only the case if <code>bytesCount</code> is 0 or greater).
 
+
 **Throws:**
 
 * <code>IOException</code> - An I/O error occurred.
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null or <code>builder</code> is null.
+

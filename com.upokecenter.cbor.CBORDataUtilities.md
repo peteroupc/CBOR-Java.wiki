@@ -24,6 +24,7 @@ Parses a number whose format follows the JSON specification. See
 
 * <code>str</code> - A string to parse.
 
+
 **Returns:**
 
 * A CBOR object that represents the parsed number. Returns null if the
@@ -50,7 +51,9 @@ Parses a number whose format follows the JSON specification (RFC 7159).
 * <code>positiveOnly</code> - If true, only positive numbers are allowed (the leading
  minus is disallowed).
 
+
 **Returns:**
 
 * A CBOR object that represents the parsed number. Returns null if the
  parsing fails.
+

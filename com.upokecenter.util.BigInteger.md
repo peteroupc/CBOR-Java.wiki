@@ -137,9 +137,11 @@ Initializes a BigInteger object from an array of bytes.
 
 * <code>littleEndian</code> - A Boolean object.
 
+
 **Returns:**
 
 * A BigInteger object.
+
 
 **Throws:**
 
@@ -155,6 +157,7 @@ Returns whether a bit is set in the two's-complement representation of this
 * <code>index</code> - Zero based index of the bit to test. 0 means the least
  significant bit.
 
+
 **Returns:**
 
 * True if the specified bit is set; otherwise, false.
@@ -166,6 +169,7 @@ Returns a byte array of this object's value.
 **Parameters:**
 
 * <code>littleEndian</code> - A Boolean object.
+
 
 **Returns:**
 
@@ -183,6 +187,7 @@ Shifts this object's value by a number of bits. A value of 1 doubles
  case this is the same as shiftRight with the absolute value of
  numberBits.
 
+
 **Returns:**
 
 * A BigInteger object.
@@ -194,6 +199,7 @@ Returns a big integer with the bits shifted to the right.
 **Parameters:**
 
 * <code>numberBits</code> - Number of bits to shift right.
+
 
 **Returns:**
 
@@ -207,6 +213,7 @@ Converts a 64-bit signed integer to a big integer.
 
 * <code>longerValue</code> - A 64-bit signed integer.
 
+
 **Returns:**
 
 * A BigInteger object with the same value as the 64-bit number.
@@ -218,6 +225,7 @@ Converts this object's value to a 32-bit signed integer.
 **Returns:**
 
 * A 32-bit signed integer.
+
 
 **Throws:**
 
@@ -242,6 +250,7 @@ Converts this object's value to a 64-bit signed integer.
 **Returns:**
 
 * A 64-bit signed integer.
+
 
 **Throws:**
 
@@ -269,6 +278,7 @@ Converts this object's value to a 32-bit signed integer. To make the
 
 * A 32-bit signed integer.
 
+
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
@@ -293,6 +303,7 @@ Converts this object's value to a 64-bit signed integer. To make the
 
 * A 64-bit signed integer.
 
+
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
@@ -306,9 +317,11 @@ Not documented yet.
 
 * <code>power</code> - A BigInteger object. (2).
 
+
 **Returns:**
 
 * A BigInteger object.
+
 
 **Throws:**
 
@@ -321,6 +334,7 @@ Not documented yet.
 **Parameters:**
 
 * <code>powerSmall</code> - A 32-bit signed integer.
+
 
 **Returns:**
 
@@ -381,6 +395,7 @@ Converts this object to a text string.
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
+
 **Returns:**
 
 * A string representation of this object.
@@ -394,9 +409,11 @@ Converts a string to an arbitrary-precision integer.
 * <code>str</code> - A string containing only digits, except that it may start with a
  minus sign.
 
+
 **Returns:**
 
 * A BigInteger object with the same value as given in the string.
+
 
 **Throws:**
 
@@ -419,10 +436,12 @@ Converts a portion of a string to an arbitrary-precision integer.
 * <code>endIndex</code> - The index of the string that ends the string portion. The
  length will be index + endIndex - 1.
 
+
 **Returns:**
 
 * A BigInteger object with the same value as given in the string
  portion.
+
 
 **Throws:**
 
@@ -450,9 +469,11 @@ Returns the greatest common divisor of two integers. The greatest common
 
 * <code>bigintSecond</code> - A BigInteger object. (2).
 
+
 **Returns:**
 
 * A BigInteger object.
+
 
 **Throws:**
 
@@ -470,9 +491,11 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 * <code>mod</code> - A BigInteger object. (3).
 
+
 **Returns:**
 
 * A BigInteger object.
+
 
 **Throws:**
 
@@ -486,9 +509,11 @@ Determines whether this object and another object are equal.
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
+
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
+
 
 **Returns:**
 
@@ -502,6 +527,7 @@ Returns the hash code for this instance.
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
+
 **Returns:**
 
 * A 32-bit hash code.
@@ -514,9 +540,11 @@ Adds this object and another object.
 
 * <code>bigintAugend</code> - A BigInteger object.
 
+
 **Returns:**
 
 * The sum of the two objects.
+
 
 **Throws:**
 
@@ -530,9 +558,11 @@ Subtracts a BigInteger from this BigInteger.
 
 * <code>subtrahend</code> - A BigInteger object.
 
+
 **Returns:**
 
 * The difference of the two objects.
+
 
 **Throws:**
 
@@ -546,9 +576,11 @@ Multiplies this instance by the value of a BigInteger object.
 
 * <code>bigintMult</code> - A BigInteger object.
 
+
 **Returns:**
 
 * The product of the two objects.
+
 
 **Throws:**
 
@@ -566,9 +598,11 @@ Divides this instance by the value of a BigInteger object. The result is
 
 * <code>bigintDivisor</code> - A BigInteger object.
 
+
 **Returns:**
 
 * The quotient of the two objects.
+
 
 **Throws:**
 
@@ -587,10 +621,12 @@ Divides this object by another big integer and returns the quotient and
 
 * <code>divisor</code> - The divisor.
 
+
 **Returns:**
 
 * An array with two big integers: the first is the quotient, and the
  second is the remainder.
+
 
 **Throws:**
 
@@ -612,9 +648,11 @@ Finds the modulus remainder that results when this instance is divided by
 
 * <code>divisor</code> - A divisor greater than 0 (the modulus).
 
+
 **Returns:**
 
 * A BigInteger object.
+
 
 **Throws:**
 
@@ -634,9 +672,11 @@ Finds the remainder that results when this instance is divided by the value
 
 * <code>divisor</code> - A BigInteger object.
 
+
 **Returns:**
 
 * The remainder of the two objects.
+
 
 **Throws:**
 
@@ -652,9 +692,11 @@ Compares a BigInteger object with this instance.
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
 
+
 **Parameters:**
 
 * <code>other</code> - A BigInteger object.
+
 
 **Returns:**
 
@@ -705,3 +747,4 @@ Gets a value indicating whether this value is even.
 **Returns:**
 
 * True if this value is even; otherwise, false.
+
