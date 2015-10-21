@@ -1,6 +1,6 @@
 # com.upokecenter.util.BigInteger
 
-    public final class BigInteger extends java.lang.Object implements java.lang.Comparable<BigInteger>
+    public final class BigInteger extends Object implements Comparable<BigInteger>
 
 An arbitrary-precision integer. <p>Instances of this class are immutable, so
  they are inherently safe for use by multiple threads. Multiple
@@ -34,23 +34,23 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
  Divides this object by another big integer and returns the quotient and
  remainder.
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
              boolean littleEndian)`<br>
  Initializes a BigInteger object from an array of bytes.
-* `static BigInteger fromRadixString(java.lang.String str,
+* `static BigInteger fromRadixString(String str,
                int radix)`<br>
  Converts a portion of a string to an arbitrary-precision integer.
-* `static BigInteger fromRadixSubstring(java.lang.String str,
+* `static BigInteger fromRadixSubstring(String str,
                   int radix,
                   int index,
                   int endIndex)`<br>
  Converts a portion of a string to an arbitrary-precision integer in a given
  radix.
-* `static BigInteger fromString(java.lang.String str)`<br>
+* `static BigInteger fromString(String str)`<br>
  Converts a string to an arbitrary-precision integer.
-* `static BigInteger fromSubstring(java.lang.String str,
+* `static BigInteger fromSubstring(String str,
              int index,
              int endIndex)`<br>
  Converts a portion of a string to an arbitrary-precision integer.
@@ -116,10 +116,10 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
  object's value.
 * `byte[] toByteArray(boolean littleEndian)`<br>
  Returns a byte array of this object's value.
-* `java.lang.String toRadixString(int radix)`<br>
+* `String toRadixString(int radix)`<br>
  Generates a string representing the value of this object, in the given
  radix.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Converts this object to a text string in base 10.
 * `static BigInteger valueOf(long longerValue)`<br>
  Converts a 64-bit signed integer to a big integer.
@@ -154,7 +154,7 @@ Initializes a BigInteger object from an array of bytes.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### testBit
     public boolean testBit(int index)
@@ -232,7 +232,7 @@ Converts this object's value to a 32-bit signed integer.
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is too big to fit a 32-bit
+* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
  signed integer.
 
 ### intValueUnchecked
@@ -256,7 +256,7 @@ Converts this object's value to a 64-bit signed integer.
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is too big to fit a 64-bit
+* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
  signed integer.
 
 ### longValueUnchecked
@@ -282,7 +282,7 @@ Converts this object's value to a 32-bit signed integer. To make the
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is too big to fit a 32-bit
+* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
  signed integer.
 
 ### canFitInInt
@@ -306,7 +306,7 @@ Converts this object's value to a 64-bit signed integer. To make the
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is too big to fit a 64-bit
+* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
  signed integer.
 
 ### PowBigIntVar
@@ -323,7 +323,7 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>power</code> is null.
+* <code>NullPointerException</code> - The parameter <code>power</code> is null.
 
 ### pow
     public BigInteger pow(int powerSmall)
@@ -385,7 +385,7 @@ Finds the number of decimal digits this number has.
  0.
 
 ### toRadixString
-    public java.lang.String toRadixString(int radix)
+    public String toRadixString(int radix)
 Generates a string representing the value of this object, in the given
  radix.
 
@@ -401,25 +401,25 @@ Generates a string representing the value of this object, in the given
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
+* <code>IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
  is less than 0, or either is greater than the string's length, or
  "endIndex" is less than "index" ; or radix is less than 2 or greater
  than 36.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string in base 10.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
 * A string representation of this object.
 
 ### fromString
-    public static BigInteger fromString(java.lang.String str)
+    public static BigInteger fromString(String str)
 Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
@@ -433,12 +433,12 @@ Converts a string to an arbitrary-precision integer.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is in an invalid format.
+* <code>NumberFormatException</code> - The parameter <code>str</code> is in an invalid format.
 
 ### fromRadixString
-    public static BigInteger fromRadixString(java.lang.String str, int radix)
+    public static BigInteger fromRadixString(String str, int radix)
 Converts a portion of a string to an arbitrary-precision integer. The string
  portion can begin with a minus sign ('-') to indicate that it's
  negative.
@@ -456,17 +456,17 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
+* <code>IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
  is less than 0, or either is greater than the string's length, or
  "endIndex" is less than "index" ; or radix is less than 2 or greater
  than 36.
 
-* <code>java.lang.NumberFormatException</code> - The string portion is empty or in an invalid format.
+* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
 ### fromSubstring
-    public static BigInteger fromSubstring(java.lang.String str, int index, int endIndex)
+    public static BigInteger fromSubstring(String str, int index, int endIndex)
 Converts a portion of a string to an arbitrary-precision integer. The string
  portion can begin with a minus sign ('-') to indicate that it's
  negative.
@@ -487,15 +487,15 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
  length, or <code>endIndex</code> is less than <code>index</code> .
 
-* <code>java.lang.NumberFormatException</code> - The string portion is empty or in an invalid format.
+* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
 ### fromRadixSubstring
-    public static BigInteger fromRadixSubstring(java.lang.String str, int radix, int index, int endIndex)
+    public static BigInteger fromRadixSubstring(String str, int radix, int index, int endIndex)
 Converts a portion of a string to an arbitrary-precision integer in a given
  radix. The string portion can begin with a minus sign ('-') to
  indicate that it's negative.
@@ -520,12 +520,12 @@ Converts a portion of a string to an arbitrary-precision integer in a given
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
  length, or <code>endIndex</code> is less than <code>index</code> .
 
-* <code>java.lang.NumberFormatException</code> - The string portion is empty or in an invalid format.
+* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
 ### getLowestSetBit
     public int getLowestSetBit()
@@ -550,7 +550,7 @@ Returns the greatest common divisor of two integers. The greatest common
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigintSecond</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintSecond</code> is null.
 
 ### ModPow
     public BigInteger ModPow(BigInteger pow, BigInteger mod)
@@ -569,15 +569,15 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>pow</code> is null.
+* <code>NullPointerException</code> - The parameter <code>pow</code> is null.
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 Determines whether this object and another object are equal.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Parameters:**
 
@@ -593,7 +593,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
@@ -613,7 +613,7 @@ Adds this object and another object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigintAugend</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintAugend</code> is null.
 
 ### subtract
     public BigInteger subtract(BigInteger subtrahend)
@@ -629,7 +629,7 @@ Subtracts a BigInteger from this BigInteger.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>subtrahend</code> is null.
+* <code>NullPointerException</code> - The parameter <code>subtrahend</code> is null.
 
 ### multiply
     public BigInteger multiply(BigInteger bigintMult)
@@ -645,7 +645,7 @@ Multiplies this instance by the value of a BigInteger object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigintMult</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintMult</code> is null.
 
 ### divide
     public BigInteger divide(BigInteger bigintDivisor)
@@ -665,11 +665,11 @@ Divides this instance by the value of a BigInteger object. The result is
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - The divisor is zero.
+* <code>ArithmeticException</code> - The divisor is zero.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigintDivisor</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintDivisor</code> is null.
 
-* <code>java.lang.ArithmeticException</code> - Attempted to divide by zero.
+* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### divideAndRemainder
     public BigInteger[] divideAndRemainder(BigInteger divisor)
@@ -687,11 +687,11 @@ Divides this object by another big integer and returns the quotient and
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter divisor is null.
+* <code>NullPointerException</code> - The parameter divisor is null.
 
-* <code>java.lang.ArithmeticException</code> - The parameter divisor is 0.
+* <code>ArithmeticException</code> - The parameter divisor is 0.
 
-* <code>java.lang.ArithmeticException</code> - Attempted to divide by zero.
+* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### mod
     public BigInteger mod(BigInteger divisor)
@@ -711,9 +711,9 @@ Finds the modulus remainder that results when this instance is divided by
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - The parameter <code>divisor</code> is negative.
+* <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>divisor</code> is null.
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### remainder
     public BigInteger remainder(BigInteger divisor)
@@ -733,9 +733,9 @@ Finds the remainder that results when this instance is divided by the value
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>divisor</code> is null.
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
-* <code>java.lang.ArithmeticException</code> - Attempted to divide by zero.
+* <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### compareTo
     public int compareTo(BigInteger other)
@@ -743,7 +743,7 @@ Compares a BigInteger object with this instance.
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;BigInteger&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
 
 **Parameters:**
 
