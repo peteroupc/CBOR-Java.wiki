@@ -440,14 +440,12 @@ Registers an object that converts objects of a given type to CBOR objects
 
 * <code>T</code> - Must be the same as the "type" parameter.
 
-
 **Parameters:**
 
 * <code>type</code> - A Type object specifying the type that the converter converts to
  CBOR objects.
 
 * <code>converter</code> - An ICBORConverter object.
-
 
 **Throws:**
 
@@ -463,7 +461,6 @@ Registers an object that validates CBOR objects with new tags.
 * <code>bigintTag</code> - A BigInteger object.
 
 * <code>handler</code> - An ICBORTag object.
-
 
 **Throws:**
 
@@ -525,7 +522,6 @@ Gets this object's value with the sign reversed.
 
 * The reversed-sign form of this number.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -539,7 +535,6 @@ Gets this object's absolute value.
 
 * This object's absolute without its negative sign.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -552,7 +547,6 @@ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 **Returns:**
 
 * This value's sign: -1 if negative; 1 if positive; 0 if zero.
-
 
 **Throws:**
 
@@ -618,7 +612,6 @@ Compares this object and another CBOR object, ignoring the tags they have,
 
 * <code>other</code> - A value to compare with.
 
-
 **Returns:**
 
 * Less than 0, if this value is less than the other object; or 0, if
@@ -659,11 +652,9 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul><li>The null
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;CBORObject&gt;</code>
 
-
 **Parameters:**
 
 * <code>other</code> - A value to compare with.
-
 
 **Returns:**
 
@@ -701,11 +692,9 @@ Determines whether this object and another object are equal.
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -719,7 +708,6 @@ Compares the equality of two CBOR objects.
 
 * <code>other</code> - The object to compare.
 
-
 **Returns:**
 
 * True if the objects are equal; otherwise, false.
@@ -731,7 +719,6 @@ Calculates the hash code of this object.
 **Overrides:**
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
-
 
 **Returns:**
 
@@ -745,11 +732,9 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 
 * <code>data</code> - A byte array.
 
-
 **Returns:**
 
 * A CBOR object corresponding to the data.
-
 
 **Throws:**
 
@@ -789,7 +774,6 @@ Gets the byte array used in this object, if this object is a byte string,
 
 * A byte array.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not a byte string.
@@ -802,11 +786,9 @@ Returns whether this object has a tag of the given number.
 
 * <code>tagValue</code> - The tag value to search for.
 
-
 **Returns:**
 
 * True if this object has a tag of the given number; otherwise, false.
-
 
 **Throws:**
 
@@ -822,11 +804,9 @@ Returns whether this object has a tag of the given number.
 
 * <code>bigTagValue</code> - The tag value to search for.
 
-
 **Returns:**
 
 * True if this object has a tag of the given number; otherwise, false.
-
 
 **Throws:**
 
@@ -870,11 +850,9 @@ Gets the value of a CBOR object by integer index in this array.
 
 * <code>index</code> - Zero-based index of the element.
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -892,7 +870,6 @@ Sets the value of a CBOR object by integer index in this array.
 
 * <code>index</code> - Zero-based index of the element.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not an array.
@@ -907,7 +884,6 @@ Gets a collection of the keys of this CBOR object in an undefined order.
 **Returns:**
 
 * A collection of the keys of this CBOR object.
-
 
 **Throws:**
 
@@ -924,7 +900,6 @@ Gets a collection of the values of this CBOR object. If this object is a
 
 * A collection of the values of this CBOR object.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not a map or an
@@ -938,11 +913,9 @@ Gets the value of a CBOR object in this map, using a CBOR object as the key.
 
 * <code>key</code> - A CBORObject object. (2).
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -960,7 +933,6 @@ Sets the value of a CBOR object in this map, using a CBOR object as the key.
 
 * <code>key</code> - A CBORObject object. (2).
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The key is null (as opposed to
@@ -976,11 +948,9 @@ Gets the value of a CBOR object in this map, using a string as the key.
 
 * <code>key</code> - A key that points to the desired value.
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -996,7 +966,6 @@ Sets the value of a CBOR object in this map, using a string as the key.
 **Parameters:**
 
 * <code>key</code> - A key that points to the desired value.
-
 
 **Throws:**
 
@@ -1027,11 +996,9 @@ Inserts an object at the specified position in this CBOR array.
  a CBORObject. Can be null, in which case this value is converted to
  CBORObject.Null.
 
-
 **Returns:**
 
 * This object.
-
 
 **Throws:**
 
@@ -1056,11 +1023,9 @@ Maps an object to a key in this CBOR map, or adds the value if the key
  a CBORObject. Can be null, in which case this value is converted to
  CBORObject.Null.
 
-
 **Returns:**
 
 * This object.
-
 
 **Throws:**
 
@@ -1085,11 +1050,9 @@ Adds a new key and its value to this CBOR map, or adds the value if the key
  a CBORObject. Can be null, in which case this value is converted to
  CBORObject.Null.
 
-
 **Returns:**
 
 * This object.
-
 
 **Throws:**
 
@@ -1109,12 +1072,10 @@ Determines whether a value of the given key exists in this object.
 
 * <code>key</code> - An object that serves as the key.
 
-
 **Returns:**
 
 * True if the given key is found, or false if the given key is not
  found or this object is not a map.
-
 
 **Throws:**
 
@@ -1128,12 +1089,10 @@ Determines whether a value of the given key exists in this object.
 
 * <code>key</code> - A string that serves as the key.
 
-
 **Returns:**
 
 * True if the given key (as a CBOR object) is found, or false if the
  given key is not found or this object is not a map.
-
 
 **Throws:**
 
@@ -1150,11 +1109,9 @@ Adds a new object to the end of this array. (Used to throw
 
 * <code>obj</code> - A CBOR object.
 
-
 **Returns:**
 
 * This object.
-
 
 **Throws:**
 
@@ -1168,11 +1125,9 @@ Converts an object to a CBOR object and adds it to the end of this array.
 
 * <code>obj</code> - A CBOR object.
 
-
 **Returns:**
 
 * This object.
-
 
 **Throws:**
 
@@ -1190,11 +1145,9 @@ If this object is an array, removes the first instance of the specified item
 
 * <code>obj</code> - The item or key to remove.
 
-
 **Returns:**
 
 * True if the item was removed; otherwise, false.
-
 
 **Throws:**
 
@@ -1213,7 +1166,6 @@ Converts this object to a 64-bit floating point number.
  value can be positive infinity or negative infinity if this value
  exceeds the range of a 64-bit floating point number.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -1229,7 +1181,6 @@ Converts this object to a decimal number.
  rational number with a nonterminating decimal expansion, returns a
  decimal number rounded to 34 digits.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -1242,7 +1193,6 @@ Converts this object to a rational number.
 **Returns:**
 
 * A rational number for this object's value.
-
 
 **Throws:**
 
@@ -1261,7 +1211,6 @@ Converts this object to an arbitrary-precision binary floating point number.
  number. If this object is a rational number with a nonterminating
  binary expansion, returns a decimal number rounded to 113 digits.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -1277,7 +1226,6 @@ Converts this object to a 32-bit floating point number.
  value can be positive infinity or negative infinity if this object's
  value exceeds the range of a 32-bit floating point number.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -1291,7 +1239,6 @@ Converts this object to an arbitrary-precision integer. Fractional values
 **Returns:**
 
 * The closest big integer to this object.
-
 
 **Throws:**
 
@@ -1318,7 +1265,6 @@ Converts this object to a 16-bit signed integer. Floating point values are
 
 * The closest 16-bit signed integer to this object.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -1335,7 +1281,6 @@ Converts this object to a byte (0 to 255). Floating point values are
 **Returns:**
 
 * The closest byte-sized integer to this object.
-
 
 **Throws:**
 
@@ -1354,7 +1299,6 @@ Converts this object to a 64-bit signed integer. Floating point values are
 **Returns:**
 
 * The closest 64-bit signed integer to this object.
-
 
 **Throws:**
 
@@ -1448,7 +1392,6 @@ Converts this object to a 32-bit signed integer. Floating point values are
 
 * The closest big integer to this object.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a number
@@ -1465,7 +1408,6 @@ Gets the value of this object as a string object.
 
 * Gets this object's string.
 
-
 **Throws:**
 
 * <code>IllegalStateException</code> - This object's type is not a string, including
@@ -1481,11 +1423,9 @@ Reads an object in CBOR format from a data stream. This method will read
 
 * <code>stream</code> - A readable data stream.
 
-
 **Returns:**
 
 * A CBOR object that was read.
-
 
 **Throws:**
 
@@ -1504,7 +1444,6 @@ Writes a string in CBOR format to a data stream.
 * <code>str</code> - The string to write. Can be null.
 
 * <code>stream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1532,7 +1471,6 @@ Writes a binary floating-point number in CBOR format to a data stream as
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1550,7 +1488,6 @@ Writes a rational number in CBOR format to a data stream.
 * <code>rational</code> - An ExtendedRational object.
 
 * <code>stream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1578,7 +1515,6 @@ Writes a decimal floating-point number in CBOR format to a data stream, as
 
 * <code>stream</code> - InputStream to write to.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1597,7 +1533,6 @@ Writes a big integer in CBOR format to a data stream.
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1612,7 +1547,6 @@ Writes this CBOR object to a data stream.
 **Parameters:**
 
 * <code>stream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1632,7 +1566,6 @@ Writes a 64-bit signed integer in CBOR format to a data stream.
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1650,7 +1583,6 @@ Writes a 32-bit signed integer in CBOR format to a data stream.
 * <code>value</code> - The value to write.
 
 * <code>stream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1670,7 +1602,6 @@ Writes a 16-bit signed integer in CBOR format to a data stream.
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1688,7 +1619,6 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 * <code>value</code> - The value to write.
 
 * <code>stream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1711,7 +1641,6 @@ Writes a Boolean value in CBOR format to a data stream.
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1732,7 +1661,6 @@ Writes a byte (0 to 255) in CBOR format to a data stream. If the value is
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1751,7 +1679,6 @@ Writes a 32-bit floating-point number in CBOR format to a data stream.
 
 * <code>s</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>s</code> is null.
@@ -1769,7 +1696,6 @@ Writes a 64-bit floating-point number in CBOR format to a data stream.
 * <code>value</code> - The value to write.
 
 * <code>stream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1797,7 +1723,6 @@ Writes a CBOR object to a CBOR data stream.
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
@@ -1819,7 +1744,6 @@ Writes an arbitrary object to a CBOR data stream. Currently, the following
 
 * <code>stream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The object's type is not supported.
@@ -1839,11 +1763,9 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
 
 * <code>str</code> - A string in JSON format.
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -1867,11 +1789,9 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 * <code>stream</code> - A readable data stream.
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -1896,7 +1816,6 @@ Converts an arbitrary object to a string in JavaScript Object Notation
 
 * <code>outputStream</code> - A writable data stream.
 
-
 **Throws:**
 
 * <code>IOException</code>
@@ -1911,7 +1830,6 @@ Converts this object to a string in JavaScript Object Notation (JSON)
 **Parameters:**
 
 * <code>outputStream</code> - A writable data stream.
-
 
 **Throws:**
 
@@ -1957,11 +1875,9 @@ Finds the sum of two CBOR number objects.
 
 * <code>second</code> - A CBORObject object. (3).
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -1979,11 +1895,9 @@ Finds the difference between two CBOR number objects.
 
 * <code>second</code> - A CBORObject object. (2).
 
-
 **Returns:**
 
 * The difference of the two objects.
-
 
 **Throws:**
 
@@ -2001,11 +1915,9 @@ Multiplies two CBOR number objects.
 
 * <code>second</code> - A CBORObject object. (2).
 
-
 **Returns:**
 
 * The product of the two objects.
-
 
 **Throws:**
 
@@ -2023,7 +1935,6 @@ Divides a CBORObject object by the value of a CBORObject object.
 
 * <code>second</code> - A CBORObject object. (2).
 
-
 **Returns:**
 
 * The quotient of the two objects.
@@ -2039,7 +1950,6 @@ Finds the remainder that results when a CBORObject object is divided by the
 * <code>first</code> - A CBORObject object.
 
 * <code>second</code> - A CBORObject object. (2).
-
 
 **Returns:**
 
@@ -2069,11 +1979,9 @@ Creates a CBOR object from a simple value number.
 
 * <code>simpleValue</code> - A 32-bit signed integer.
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -2088,7 +1996,6 @@ Generates a CBOR object from a 64-bit signed integer.
 
 * <code>value</code> - A 64-bit signed integer.
 
-
 **Returns:**
 
 * A CBORObject object.
@@ -2101,7 +2008,6 @@ Generates a CBOR object from a CBOR object.
 
 * <code>value</code> - A CBOR object.
 
-
 **Returns:**
 
 * Same as.
@@ -2113,7 +2019,6 @@ Generates a CBOR object from an arbitrary-precision integer.
 **Parameters:**
 
 * <code>bigintValue</code> - An arbitrary-precision value.
-
 
 **Returns:**
 
@@ -2128,7 +2033,6 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
 
 * <code>bigValue</code> - An arbitrary-precision binary floating-point number.
 
-
 **Returns:**
 
 * A CBOR number object.
@@ -2140,7 +2044,6 @@ Generates a CBOR object from a rational number.
 **Parameters:**
 
 * <code>bigValue</code> - A rational number.
-
 
 **Returns:**
 
@@ -2154,7 +2057,6 @@ Generates a CBOR object from a decimal number.
 
 * <code>otherValue</code> - An arbitrary-precision decimal number.
 
-
 **Returns:**
 
 * A CBOR number object.
@@ -2167,12 +2069,10 @@ Generates a CBOR object from a string.
 
 * <code>strValue</code> - A string value. Can be null.
 
-
 **Returns:**
 
 * A CBOR object representing the string, or CBORObject.Null if
  stringValue is null.
-
 
 **Throws:**
 
@@ -2187,7 +2087,6 @@ Generates a CBOR object from a 32-bit signed integer.
 
 * <code>value</code> - A 32-bit signed integer.
 
-
 **Returns:**
 
 * A CBORObject object.
@@ -2199,7 +2098,6 @@ Generates a CBOR object from a 16-bit signed integer.
 **Parameters:**
 
 * <code>value</code> - A 16-bit signed integer.
-
 
 **Returns:**
 
@@ -2213,11 +2111,9 @@ Generates a CBOR string object from a Unicode character.
 
 * <code>value</code> - A char object.
 
-
 **Returns:**
 
 * A CBORObject object.
-
 
 **Throws:**
 
@@ -2232,7 +2128,6 @@ Returns the CBOR true value or false value, depending on "value".
 
 * <code>value</code> - Either True or False.
 
-
 **Returns:**
 
 * CBORObject.True if value is true; otherwise CBORObject.False.
@@ -2244,7 +2139,6 @@ Generates a CBOR object from a byte (0 to 255).
 **Parameters:**
 
 * <code>value</code> - A Byte object.
-
 
 **Returns:**
 
@@ -2258,7 +2152,6 @@ Generates a CBOR object from a 32-bit floating-point number.
 
 * <code>value</code> - A 32-bit floating-point number.
 
-
 **Returns:**
 
 * A CBORObject object.
@@ -2270,7 +2163,6 @@ Generates a CBOR object from a 64-bit floating-point number.
 **Parameters:**
 
 * <code>value</code> - A 64-bit floating-point number.
-
 
 **Returns:**
 
@@ -2286,7 +2178,6 @@ Generates a CBOR object from a byte array. The byte array is copied to a new
 
 * <code>bytes</code> - A byte array. Can be null.
 
-
 **Returns:**
 
 * A CBOR byte string object where each byte of the given byte array is
@@ -2299,7 +2190,6 @@ Generates a CBOR object from an array of CBOR objects.
 **Parameters:**
 
 * <code>array</code> - An array of CBOR objects.
-
 
 **Returns:**
 
@@ -2314,7 +2204,6 @@ Generates a CBOR object from an array of 32-bit integers.
 
 * <code>array</code> - An array of 32-bit integers.
 
-
 **Returns:**
 
 * A CBOR array object where each element of the given array is copied
@@ -2327,7 +2216,6 @@ Generates a CBOR object from an array of 64-bit integers.
 **Parameters:**
 
 * <code>array</code> - An array of 64-bit integers.
-
 
 **Returns:**
 
@@ -2342,11 +2230,9 @@ Generates a CBOR object from a list of objects.
 
 * <code>T</code> - A type convertible to CBORObject.
 
-
 **Parameters:**
 
 * <code>value</code> - An array of CBOR objects. Can be null.
-
 
 **Returns:**
 
@@ -2362,13 +2248,11 @@ Generates a CBOR object from an enumerable set of objects.
 
 * <code>T</code> - A type convertible to CBORObject.
 
-
 **Parameters:**
 
 * <code>value</code> - An object that implements the Iterable interface. In the .NET
  version, this can be the return value of an iterator or the result of
  a LINQ query.
-
 
 **Returns:**
 
@@ -2386,11 +2270,9 @@ Generates a CBOR object from a map of objects.
 
 * <code>TValue</code> - A type convertible to CBORObject; the type of the values.
 
-
 **Parameters:**
 
 * <code>dic</code> - A map of CBOR objects.
-
 
 **Returns:**
 
@@ -2405,7 +2287,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>obj</code> - An arbitrary object.
-
 
 **Returns:**
 
@@ -2429,12 +2310,10 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 * <code>bigintTag</code> - Tag number. The tag number 55799 can be used to mark a
  "self-described CBOR" object.
 
-
 **Returns:**
 
 * A CBOR object where the object <code>valueOb</code> is converted to a
  CBOR object and given the tag <code>bigintTag</code> .
-
 
 **Throws:**
 
@@ -2462,12 +2341,10 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 * <code>smallTag</code> - A 32-bit integer that specifies a tag number. The tag number
  55799 can be used to mark a "self-described CBOR" object.
 
-
 **Returns:**
 
 * A CBOR object where the object <code>valueObValue</code> is converted to
  a CBOR object and given the tag <code>smallTag</code> .
-
 
 **Throws:**
 
@@ -2484,8 +2361,6 @@ Returns this CBOR object in string form. The format is intended to be
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A text representation of this object.
-

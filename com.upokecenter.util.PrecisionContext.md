@@ -386,14 +386,12 @@ Determines whether a number can have the given Exponent property under this
 
 * <code>exponent</code> - A BigInteger object indicating the desired exponent.
 
-
 **Returns:**
 
 * True if a number can have the given Exponent property under this
  precision context; otherwise, false. If this context allows unlimited
  precision, returns true for the exponent EMax and any exponent less
  than EMax.
-
 
 **Throws:**
 
@@ -408,7 +406,6 @@ Gets a string representation of this object. Note that the format is not
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A string representation of this object.
@@ -420,7 +417,6 @@ Copies this PrecisionContext with the specified rounding mode.
 **Parameters:**
 
 * <code>rounding</code> - A Rounding object.
-
 
 **Returns:**
 
@@ -444,7 +440,6 @@ Copies this PrecisionContext with Traps set to the given value.
 * <code>traps</code> - Flags representing the traps to enable. See the property
  "Traps".
 
-
 **Returns:**
 
 * A PrecisionContext object.
@@ -457,7 +452,6 @@ Copies this precision context and sets the copy's
 **Parameters:**
 
 * <code>clamp</code> - A Boolean object.
-
 
 **Returns:**
 
@@ -474,7 +468,6 @@ Copies this precision context and sets the copy's exponent range.
 
 * <code>exponentMaxSmall</code> - Desired maximum exponent (EMax).
 
-
 **Returns:**
 
 * A PrecisionContext object.
@@ -490,11 +483,9 @@ Copies this precision context and sets the copy's exponent range.
 
 * <code>exponentMax</code> - Desired maximum exponent (EMax).
 
-
 **Returns:**
 
 * A PrecisionContext object.
-
 
 **Throws:**
 
@@ -530,7 +521,6 @@ Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
 
 * <code>isPrecisionBits</code> - A Boolean object.
 
-
 **Returns:**
 
 * A PrecisionContext object.
@@ -555,7 +545,6 @@ Copies this PrecisionContext and sets the copy's "IsSimplified" property to
 **Parameters:**
 
 * <code>simplified</code> - A Boolean object.
-
 
 **Returns:**
 
@@ -586,7 +575,6 @@ Copies this PrecisionContext and sets the copy's "AdjustExponent" property
 
 * <code>adjustExponent</code> - A Boolean object.
 
-
 **Returns:**
 
 * A PrecisionContext object.
@@ -607,7 +595,6 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 * <code>precision</code> - Desired precision. 0 means unlimited precision.
 
-
 **Returns:**
 
 * A PrecisionContext object.
@@ -620,11 +607,9 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 * <code>bigintPrecision</code> - A BigInteger object.
 
-
 **Returns:**
 
 * A PrecisionContext object.
-
 
 **Throws:**
 
@@ -648,7 +633,6 @@ Creates a new precision context using the given maximum number of digits and
 
 * <code>precision</code> - Maximum number of digits (precision).
 
-
 **Returns:**
 
 * A PrecisionContext object.
@@ -661,7 +645,6 @@ Creates a new PrecisionContext object initialized with unlimited precision
 **Parameters:**
 
 * <code>rounding</code> - The rounding mode for the new precision context.
-
 
 **Returns:**
 
@@ -679,8 +662,6 @@ Creates a new PrecisionContext object initialized with unlimited and
 
 * <code>rounding</code> - A Rounding object.
 
-
 **Returns:**
 
 * A PrecisionContext object.
-

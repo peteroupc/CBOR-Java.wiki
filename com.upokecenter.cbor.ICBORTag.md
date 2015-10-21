@@ -33,9 +33,7 @@ Generates a CBOR object based on the data of another object. If the data is
 * <code>obj</code> - A CBOR object with the corresponding tag handled by the ICBORTag
  object.
 
-
 **Returns:**
 
 * A CBORObject object. Note that this method may choose to return the
  same object as the parameter.
-
