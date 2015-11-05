@@ -363,7 +363,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>power</code> - Another BigInteger object.
+* <code>power</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -577,7 +577,7 @@ Returns the greatest common divisor of two integers. The greatest common
 
 **Parameters:**
 
-* <code>bigintSecond</code> - Another BigInteger object.
+* <code>bigintSecond</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -594,9 +594,9 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 **Parameters:**
 
-* <code>pow</code> - Another BigInteger object.
+* <code>pow</code> - A BigInteger object. (2).
 
-* <code>mod</code> - A BigInteger object. (2).
+* <code>mod</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -640,7 +640,7 @@ Adds this object and another object.
 
 **Parameters:**
 
-* <code>bigintAugend</code> - Another BigInteger object.
+* <code>bigintAugend</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -656,7 +656,7 @@ Subtracts a BigInteger from this BigInteger.
 
 **Parameters:**
 
-* <code>subtrahend</code> - Another BigInteger object.
+* <code>subtrahend</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -672,7 +672,7 @@ Multiplies this instance by the value of a BigInteger object.
 
 **Parameters:**
 
-* <code>bigintMult</code> - Another BigInteger object.
+* <code>bigintMult</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -692,7 +692,7 @@ Divides this instance by the value of a BigInteger object. The result is
 
 **Parameters:**
 
-* <code>bigintDivisor</code> - Another BigInteger object.
+* <code>bigintDivisor</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -737,7 +737,7 @@ Finds the modulus remainder that results when this instance is divided by
 
 **Parameters:**
 
-* <code>divisor</code> - Another BigInteger object.
+* <code>divisor</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -759,7 +759,7 @@ Finds the remainder that results when this instance is divided by the value
 
 **Parameters:**
 
-* <code>divisor</code> - Another BigInteger object.
+* <code>divisor</code> - A BigInteger object. (2).
 
 **Returns:**
 
