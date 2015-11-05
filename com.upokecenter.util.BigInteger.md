@@ -38,6 +38,11 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
  Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
              boolean littleEndian)`<br>
+ Deprecated.
+Renamed to 'fromBytes'.
+ Renamed to 'fromBytes'.
+* `static BigInteger fromBytes(byte[] bytes,
+         boolean littleEndian)`<br>
  Initializes a BigInteger object from an array of bytes.
 * `static BigInteger fromRadixString(java.lang.String str,
                int radix)`<br>
@@ -66,7 +71,13 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `int hashCode()`<br>
  Returns the hash code for this instance.
 * `int intValue()`<br>
- Converts this object's value to a 32-bit signed integer.
+ Deprecated.
+To make the conversion intention clearer, use the 'intValueChecked' and
+'intValueUnchecked' methods instead. Replace 'intValue' with
+'intValueChecked' in your code.
+ To make the conversion intention clearer, use the 'intValueChecked' and
+'intValueUnchecked' methods instead. Replace 'intValue' with
+'intValueChecked' in your code.
 * `int intValueChecked()`<br>
  Converts this object's value to a 32-bit signed integer.
 * `int intValueUnchecked()`<br>
@@ -76,7 +87,13 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `boolean isZero()`<br>
  Gets a value indicating whether this value is 0.
 * `long longValue()`<br>
- Converts this object's value to a 64-bit signed integer.
+ Deprecated.
+To make the conversion intention clearer, use the 'longValueChecked' and
+'longValueUnchecked' methods instead. Replace 'longValue' with
+'longValueChecked' in your code.
+ To make the conversion intention clearer, use the 'longValueChecked' and
+'longValueUnchecked' methods instead. Replace 'longValue' with
+'longValueChecked' in your code.
 * `long longValueChecked()`<br>
  Converts this object's value to a 64-bit signed integer.
 * `long longValueUnchecked()`<br>
@@ -115,6 +132,10 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
  Returns whether a bit is set in the two's-complement representation of this
  object's value.
 * `byte[] toByteArray(boolean littleEndian)`<br>
+ Deprecated.
+Renamed to 'toBytes'.
+ Renamed to 'toBytes'.
+* `byte[] toBytes(boolean littleEndian)`<br>
  Returns a byte array of this object's value.
 * `java.lang.String toRadixString(int radix)`<br>
  Generates a string representing the value of this object, in the given
@@ -138,13 +159,30 @@ BigInteger object for the number ten.
 ## Method Details
 
 ### fromByteArray
-    public static BigInteger fromByteArray(byte[] bytes, boolean littleEndian)
+    @Deprecated public static BigInteger fromByteArray(byte[] bytes, boolean littleEndian)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'fromBytes'.</span>
+
+**Parameters:**
+
+* <code>bytes</code> - A byte array.
+
+* <code>littleEndian</code> - A Boolean object.
+
+**Returns:**
+
+* A BigInteger object.
+
+**Throws:**
+
+* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
+
+### fromBytes
+    public static BigInteger fromBytes(byte[] bytes, boolean littleEndian)
 Initializes a BigInteger object from an array of bytes.
 
 **Parameters:**
 
-* <code>bytes</code> - A byte array. Can be empty, in which case the return value is
- 0.
+* <code>bytes</code> - A byte array.
 
 * <code>littleEndian</code> - A Boolean object.
 
@@ -163,15 +201,27 @@ Returns whether a bit is set in the two's-complement representation of this
 
 **Parameters:**
 
-* <code>index</code> - Zero based index of the bit to test. 0 means the least
- significant bit.
+* <code>index</code> - A 32-bit signed integer.
 
 **Returns:**
 
-* True if the specified bit is set; otherwise, false.
+* True if a bit is set in the two's-complement representation of this
+ object's value; otherwise, false.
 
 ### toByteArray
-    public byte[] toByteArray(boolean littleEndian)
+    @Deprecated public byte[] toByteArray(boolean littleEndian)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'toBytes'.</span>
+
+**Parameters:**
+
+* <code>littleEndian</code> - A Boolean object.
+
+**Returns:**
+
+* A byte array.
+
+### toBytes
+    public byte[] toBytes(boolean littleEndian)
 Returns a byte array of this object&#x27;s value.
 
 **Parameters:**
@@ -180,7 +230,7 @@ Returns a byte array of this object&#x27;s value.
 
 **Returns:**
 
-* A byte array that represents the value of this object.
+* A byte array.
 
 ### shiftLeft
     public BigInteger shiftLeft(int numberBits)
@@ -190,9 +240,7 @@ Shifts this object&#x27;s value by a number of bits. A value of 1 doubles
 
 **Parameters:**
 
-* <code>numberBits</code> - The number of bits to shift. Can be negative, in which
- case this is the same as shiftRight with the absolute value of
- numberBits.
+* <code>numberBits</code> - A 32-bit signed integer.
 
 **Returns:**
 
@@ -204,7 +252,7 @@ Returns a big integer with the bits shifted to the right.
 
 **Parameters:**
 
-* <code>numberBits</code> - Number of bits to shift right.
+* <code>numberBits</code> - A 32-bit signed integer.
 
 **Returns:**
 
@@ -220,7 +268,7 @@ Converts a 64-bit signed integer to a big integer.
 
 **Returns:**
 
-* A BigInteger object with the same value as the 64-bit number.
+* A BigInteger object.
 
 ### intValueChecked
     public int intValueChecked()
@@ -271,10 +319,10 @@ Converts this object's value to a 64-bit signed integer. If the value can't
 * A 64-bit signed integer.
 
 ### intValue
-    public int intValue()
-Converts this object's value to a 32-bit signed integer. To make the
- conversion intention clearer, use the <code>intValueChecked</code> and
- <code>intValueUnchecked</code> methods instead.
+    @Deprecated public int intValue()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer, use the 'intValueChecked' and
+'intValueUnchecked' methods instead. Replace 'intValue' with
+'intValueChecked' in your code.</span>
 
 **Returns:**
 
@@ -291,14 +339,14 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
 
-* True if this object's value is MinValue or greater, and MaxValue or
- less; otherwise, false.
+* True if this object's value can fit in a 32-bit signed integer;
+ otherwise, false.
 
 ### longValue
-    public long longValue()
-Converts this object's value to a 64-bit signed integer. To make the
- conversion intention clearer, use the <code>longValueChecked</code> and
- <code>longValueUnchecked</code> methods instead.
+    @Deprecated public long longValue()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer, use the 'longValueChecked' and
+'longValueUnchecked' methods instead. Replace 'longValue' with
+'longValueChecked' in your code.</span>
 
 **Returns:**
 
@@ -343,7 +391,7 @@ Gets the value of this object with the sign reversed.
 
 **Returns:**
 
-* This object's value with the sign reversed.
+* A BigInteger object.
 
 ### abs
     public BigInteger abs()
@@ -351,7 +399,7 @@ Returns the absolute value of this object's value.
 
 **Returns:**
 
-* This object's value with the sign removed.
+* A BigInteger object.
 
 ### getUnsignedBitLength
     public int getUnsignedBitLength()
@@ -360,8 +408,7 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 
 **Returns:**
 
-* The number of bits in this object's value. Returns 0 if this
- object's value is 0, and returns 1 if the value is negative 1.
+* A 32-bit signed integer.
 
 ### bitLength
     public int bitLength()
@@ -372,8 +419,7 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 
 **Returns:**
 
-* The number of bits in this object's value. Returns 0 if this
- object's value is 0 or negative 1.
+* A 32-bit signed integer.
 
 ### getDigitCount
     public int getDigitCount()
@@ -381,8 +427,7 @@ Finds the number of decimal digits this number has.
 
 **Returns:**
 
-* The number of decimal digits. Returns 1 if this object' s value is
- 0.
+* A 32-bit signed integer.
 
 ### toRadixString
     public java.lang.String toRadixString(int radix)
@@ -391,9 +436,7 @@ Generates a string representing the value of this object, in the given
 
 **Parameters:**
 
-* <code>radix</code> - A radix from 2 through 36. For example, to generate a
- hexadecimal string, specify 16. To generate a decimal string, specify
- 10.
+* <code>radix</code> - A 32-bit signed integer.
 
 **Returns:**
 
@@ -416,7 +459,7 @@ Converts this object to a text string in base 10.
 
 **Returns:**
 
-* A string representation of this object.
+* A string object.
 
 ### fromString
     public static BigInteger fromString(java.lang.String str)
@@ -424,12 +467,11 @@ Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string containing only digits, except that it may start with a
- minus sign.
+* <code>str</code> - A string object.
 
 **Returns:**
 
-* A BigInteger object with the same value as given in the string.
+* A BigInteger object.
 
 **Throws:**
 
@@ -451,8 +493,7 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 **Returns:**
 
-* A BigInteger object with the same value as given in the string
- portion.
+* A BigInteger object.
 
 **Throws:**
 
@@ -475,15 +516,13 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 * <code>str</code> - A string object.
 
-* <code>index</code> - The index of the string that starts the string portion.
+* <code>index</code> - A 32-bit signed integer.
 
-* <code>endIndex</code> - The index of the string that ends the string portion. The
- length will be index + endIndex - 1.
+* <code>endIndex</code> - A 32-bit signed integer. (2).
 
 **Returns:**
 
-* A BigInteger object with the same value as given in the string
- portion.
+* A BigInteger object.
 
 **Throws:**
 
@@ -504,19 +543,15 @@ Converts a portion of a string to an arbitrary-precision integer in a given
 
 * <code>str</code> - A string object.
 
-* <code>radix</code> - A base from 2 to 36. The possible digits start from 0 to 9,
- then from A to Z in base 36, and the possible digits start from 0 to
- 9, then from A to F in base 16.
+* <code>radix</code> - A 32-bit signed integer.
 
-* <code>index</code> - The index of the string that starts the string portion.
+* <code>index</code> - A 32-bit signed integer. (2).
 
-* <code>endIndex</code> - The index of the string that ends the string portion. The
- length will be index + endIndex - 1.
+* <code>endIndex</code> - A 32-bit signed integer. (3).
 
 **Returns:**
 
-* A BigInteger object with the same value as given in the string
- portion.
+* A BigInteger object.
 
 **Throws:**
 
@@ -561,7 +596,7 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 * <code>pow</code> - Another BigInteger object.
 
-* <code>mod</code> - A BigInteger object. (3).
+* <code>mod</code> - A BigInteger object. (2).
 
 **Returns:**
 
@@ -585,7 +620,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* True if this object and another object are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -597,7 +632,7 @@ Returns the hash code for this instance.
 
 **Returns:**
 
-* A 32-bit hash code.
+* A 32-bit signed integer.
 
 ### add
     public BigInteger add(BigInteger bigintAugend)
@@ -605,11 +640,11 @@ Adds this object and another object.
 
 **Parameters:**
 
-* <code>bigintAugend</code> - A BigInteger object.
+* <code>bigintAugend</code> - Another BigInteger object.
 
 **Returns:**
 
-* The sum of the two objects.
+* A BigInteger object.
 
 **Throws:**
 
@@ -621,11 +656,11 @@ Subtracts a BigInteger from this BigInteger.
 
 **Parameters:**
 
-* <code>subtrahend</code> - A BigInteger object.
+* <code>subtrahend</code> - Another BigInteger object.
 
 **Returns:**
 
-* The difference of the two objects.
+* A BigInteger object.
 
 **Throws:**
 
@@ -637,11 +672,11 @@ Multiplies this instance by the value of a BigInteger object.
 
 **Parameters:**
 
-* <code>bigintMult</code> - A BigInteger object.
+* <code>bigintMult</code> - Another BigInteger object.
 
 **Returns:**
 
-* The product of the two objects.
+* A BigInteger object.
 
 **Throws:**
 
@@ -657,11 +692,11 @@ Divides this instance by the value of a BigInteger object. The result is
 
 **Parameters:**
 
-* <code>bigintDivisor</code> - A BigInteger object.
+* <code>bigintDivisor</code> - Another BigInteger object.
 
 **Returns:**
 
-* The quotient of the two objects.
+* A BigInteger object.
 
 **Throws:**
 
@@ -678,12 +713,11 @@ Divides this object by another big integer and returns the quotient and
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - A BigInteger object.
 
 **Returns:**
 
-* An array with two big integers: the first is the quotient, and the
- second is the remainder.
+* A BigInteger[] object.
 
 **Throws:**
 
@@ -703,7 +737,7 @@ Finds the modulus remainder that results when this instance is divided by
 
 **Parameters:**
 
-* <code>divisor</code> - A divisor greater than 0 (the modulus).
+* <code>divisor</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -725,11 +759,11 @@ Finds the remainder that results when this instance is divided by the value
 
 **Parameters:**
 
-* <code>divisor</code> - A BigInteger object.
+* <code>divisor</code> - Another BigInteger object.
 
 **Returns:**
 
-* The remainder of the two objects.
+* A BigInteger object.
 
 **Throws:**
 
@@ -751,8 +785,7 @@ Compares a BigInteger object with this instance.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
+* A 32-bit signed integer.
 
 ### signum
     public final int signum()
@@ -777,8 +810,7 @@ Finds the square root of this instance&#x27;s value, rounded down.
 
 **Returns:**
 
-* The square root of this object's value. Returns 0 if this value is 0
- or less.
+* A BigInteger object.
 
 ### sqrtWithRemainder
     public BigInteger[] sqrtWithRemainder()
@@ -786,10 +818,7 @@ Calculates the square root and the remainder.
 
 **Returns:**
 
-* An array of two big integers: the first integer is the square root,
- and the second is the difference between this value and the square of
- the first integer. Returns two zeros if this value is 0 or less, or
- one and zero if this value equals 1.
+* A BigInteger[] object.
 
 ### isEven
     public final boolean isEven()

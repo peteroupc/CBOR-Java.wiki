@@ -155,10 +155,6 @@ Encodes a string in UTF-8 as a byte array.
 * <code>java.lang.IllegalArgumentException</code> - The string contains an unpaired surrogate code
  point and <code>replace</code> is false, or an internal error occurred.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter "offset" is less than 0,
- "bytesCount" is less than 0, or offset plus bytesCount is greater
- than the length of "data" .
-
 ### GetUtf8Length
     public static long GetUtf8Length(java.lang.String str, boolean replace)
 Calculates the number of bytes needed to encode a string in UTF-8.
