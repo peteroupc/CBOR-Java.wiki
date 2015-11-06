@@ -596,7 +596,7 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 * <code>pow</code> - Another BigInteger object.
 
-* <code>mod</code> - Another BigInteger object.
+* <code>mod</code> - A BigInteger object. (3).
 
 **Returns:**
 
