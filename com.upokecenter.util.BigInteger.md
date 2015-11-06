@@ -363,7 +363,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>power</code> - A BigInteger object. (2).
+* <code>power</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -518,7 +518,7 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 * <code>index</code> - A 32-bit signed integer.
 
-* <code>endIndex</code> - A 32-bit signed integer. (2).
+* <code>endIndex</code> - Another 32-bit signed integer.
 
 **Returns:**
 
@@ -545,7 +545,7 @@ Converts a portion of a string to an arbitrary-precision integer in a given
 
 * <code>radix</code> - A 32-bit signed integer.
 
-* <code>index</code> - A 32-bit signed integer. (2).
+* <code>index</code> - Another 32-bit signed integer.
 
 * <code>endIndex</code> - A 32-bit signed integer. (3).
 
@@ -577,7 +577,7 @@ Returns the greatest common divisor of two integers. The greatest common
 
 **Parameters:**
 
-* <code>bigintSecond</code> - A BigInteger object. (2).
+* <code>bigintSecond</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -594,7 +594,7 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 **Parameters:**
 
-* <code>pow</code> - A BigInteger object. (2).
+* <code>pow</code> - Another BigInteger object.
 
 * <code>mod</code> - Another BigInteger object.
 
@@ -640,7 +640,7 @@ Adds this object and another object.
 
 **Parameters:**
 
-* <code>bigintAugend</code> - A BigInteger object. (2).
+* <code>bigintAugend</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -656,7 +656,7 @@ Subtracts a BigInteger from this BigInteger.
 
 **Parameters:**
 
-* <code>subtrahend</code> - A BigInteger object. (2).
+* <code>subtrahend</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -672,7 +672,7 @@ Multiplies this instance by the value of a BigInteger object.
 
 **Parameters:**
 
-* <code>bigintMult</code> - A BigInteger object. (2).
+* <code>bigintMult</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -692,7 +692,7 @@ Divides this instance by the value of a BigInteger object. The result is
 
 **Parameters:**
 
-* <code>bigintDivisor</code> - A BigInteger object. (2).
+* <code>bigintDivisor</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -737,7 +737,7 @@ Finds the modulus remainder that results when this instance is divided by
 
 **Parameters:**
 
-* <code>divisor</code> - A BigInteger object. (2).
+* <code>divisor</code> - Another BigInteger object.
 
 **Returns:**
 
@@ -759,7 +759,7 @@ Finds the remainder that results when this instance is divided by the value
 
 **Parameters:**
 
-* <code>divisor</code> - A BigInteger object. (2).
+* <code>divisor</code> - Another BigInteger object.
 
 **Returns:**
 
