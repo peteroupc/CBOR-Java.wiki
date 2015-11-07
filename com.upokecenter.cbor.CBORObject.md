@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORObject
 
-    public final class CBORObject extends java.lang.Object implements java.lang.Comparable<CBORObject>
+    public final class CBORObject extends Object implements Comparable<CBORObject>
 
 Represents an object in Concise Binary Object Representation (CBOR) and
  contains methods for reading and writing CBOR data. CBOR is defined
@@ -89,13 +89,13 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets this object's absolute value.
 * `CBORObject Add(CBORObject obj)`<br>
  Adds a new object to the end of this array.
-* `CBORObject Add(java.lang.Object obj)`<br>
+* `CBORObject Add(Object obj)`<br>
  Converts an object to a CBOR object and adds it to the end of this array.
-* `CBORObject Add(java.lang.Object key,
-   java.lang.Object valueOb)`<br>
+* `CBORObject Add(Object key,
+   Object valueOb)`<br>
  Adds a new key and its value to this CBOR map, or adds the value if the key
  doesn't exist.
-* `static <T> void AddConverter(java.lang.Class<?> type,
+* `static <T> void AddConverter(Class<?> type,
             ICBORConverter<T> converter)`<br>
  Registers an object that converts objects of a given type to CBOR objects
  (called a CBOR converter).
@@ -127,7 +127,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Converts this object to a 64-bit signed integer.
 * `float AsSingle()`<br>
  Converts this object to a 32-bit floating point number.
-* `java.lang.String AsString()`<br>
+* `String AsString()`<br>
  Gets the value of this object as a string object.
 * `boolean CanFitInDouble()`<br>
  Returns whether this object's value can be converted to a 64-bit floating
@@ -154,7 +154,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  if any.
 * `boolean ContainsKey(CBORObject key)`<br>
  Determines whether a value of the given key exists in this object.
-* `boolean ContainsKey(java.lang.String key)`<br>
+* `boolean ContainsKey(String key)`<br>
  Determines whether a value of the given key exists in this object.
 * `static CBORObject DecodeFromBytes(byte[] data)`<br>
  Generates a CBOR object from an array of CBOR-encoded bytes.
@@ -167,9 +167,9 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets the binary representation of this data item.
 * `boolean equals(CBORObject other)`<br>
  Compares the equality of two CBOR objects.
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
-* `static CBORObject FromJSONString(java.lang.String str)`<br>
+* `static CBORObject FromJSONString(String str)`<br>
  Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
@@ -201,26 +201,26 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Generates a CBOR object from a 32-bit signed integer.
 * `static CBORObject FromObject(int[] array)`<br>
  Generates a CBOR object from an array of 32-bit integers.
-* `static <T> CBORObject FromObject(java.lang.Iterable<T> value)`<br>
+* `static <T> CBORObject FromObject(Iterable<T> value)`<br>
  Generates a CBOR object from an enumerable set of objects.
-* `static <T> CBORObject FromObject(java.util.List<T> value)`<br>
+* `static <T> CBORObject FromObject(List<T> value)`<br>
  Generates a CBOR object from a list of objects.
 * `static CBORObject FromObject(long value)`<br>
  Generates a CBOR object from a 64-bit signed integer.
 * `static CBORObject FromObject(long[] array)`<br>
  Generates a CBOR object from an array of 64-bit integers.
-* `static <TKey,TValue>CBORObject FromObject(java.util.Map<TKey,TValue> dic)`<br>
+* `static <TKey,TValue>CBORObject FromObject(Map<TKey,TValue> dic)`<br>
  Generates a CBOR object from a map of objects.
-* `static CBORObject FromObject(java.lang.Object obj)`<br>
+* `static CBORObject FromObject(Object obj)`<br>
 * `static CBORObject FromObject(short value)`<br>
  Generates a CBOR object from a 16-bit signed integer.
-* `static CBORObject FromObject(java.lang.String strValue)`<br>
+* `static CBORObject FromObject(String strValue)`<br>
  Generates a CBOR object from a string.
-* `static CBORObject FromObjectAndTag(java.lang.Object valueOb,
+* `static CBORObject FromObjectAndTag(Object valueOb,
                 BigInteger bigintTag)`<br>
  Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
-* `static CBORObject FromObjectAndTag(java.lang.Object valueObValue,
+* `static CBORObject FromObjectAndTag(Object valueObValue,
                 int smallTag)`<br>
  Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
@@ -230,7 +230,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets the value of a CBOR object in this map, using a CBOR object as the key.
 * `CBORObject get(int index)`<br>
  Gets the value of a CBOR object by integer index in this array.
-* `CBORObject get(java.lang.String key)`<br>
+* `CBORObject get(String key)`<br>
  Gets the value of a CBOR object in this map, using a string as the key.
 * `byte[] GetByteString()`<br>
  Gets the byte array used in this object, if this object is a byte string,
@@ -238,7 +238,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `BigInteger getInnermostTag()`<br>
  Gets the last defined tag for this CBOR data item, or -1 if the item is
  untagged.
-* `java.util.Collection<CBORObject> getKeys()`<br>
+* `Collection<CBORObject> getKeys()`<br>
  Gets a collection of the keys of this CBOR object in an undefined order.
 * `BigInteger getOutermostTag()`<br>
  Gets the outermost tag for this CBOR data item, or -1 if the item is
@@ -250,7 +250,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets a list of all tags, from outermost to innermost.
 * `CBORType getType()`<br>
  Gets the general data type of this CBOR object.
-* `java.util.Collection<CBORObject> getValues()`<br>
+* `Collection<CBORObject> getValues()`<br>
  Gets a collection of the values of this CBOR object.
 * `int hashCode()`<br>
  Calculates the hash code of this object.
@@ -259,7 +259,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `boolean HasTag(int tagValue)`<br>
  Returns whether this object has a tag of the given number.
 * `CBORObject Insert(int index,
-      java.lang.Object valueOb)`<br>
+      Object valueOb)`<br>
  Inserts an object at the specified position in this CBOR array.
 * `boolean isFalse()`<br>
  Gets a value indicating whether this value is a CBOR false value.
@@ -299,9 +299,9 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Creates a new empty CBOR array.
 * `static CBORObject NewMap()`<br>
  Creates a new empty CBOR map.
-* `static CBORObject Read(java.io.InputStream stream)`<br>
+* `static CBORObject Read(InputStream stream)`<br>
  Reads an object in CBOR format from a data stream.
-* `static CBORObject ReadJSON(java.io.InputStream stream)`<br>
+* `static CBORObject ReadJSON(InputStream stream)`<br>
  Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format.
 * `static CBORObject Remainder(CBORObject first,
@@ -317,11 +317,11 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `void set(int index,
    CBORObject value)`<br>
  Sets the value of a CBOR object by integer index in this array.
-* `CBORObject Set(java.lang.Object key,
-   java.lang.Object valueOb)`<br>
+* `CBORObject Set(Object key,
+   Object valueOb)`<br>
  Maps an object to a key in this CBOR map, or adds the value if the key
  doesn't exist.
-* `void set(java.lang.String key,
+* `void set(String key,
    CBORObject value)`<br>
  Sets the value of a CBOR object in this map, using a string as the key.
 * `int signum()`<br>
@@ -332,10 +332,10 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static CBORObject Subtract(CBORObject first,
         CBORObject second)`<br>
  Finds the difference between two CBOR number objects.
-* `java.lang.String ToJSONString()`<br>
+* `String ToJSONString()`<br>
  Converts this object to a string in JavaScript Object Notation (JSON)
  format.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Returns this CBOR object in string form.
 * `CBORObject Untag()`<br>
  Gets an object with the same value as this one but without the tags it has,
@@ -344,76 +344,76 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets an object with the same value as this one but without this object's
  outermost tag, if any.
 * `static void Write(BigInteger bigint,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a big integer in CBOR format to a data stream.
 * `static void Write(boolean value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a Boolean value in CBOR format to a data stream.
 * `static void Write(byte value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a byte (0 to 255) in CBOR format to a data stream.
 * `static void Write(CBORObject value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a CBOR object to a CBOR data stream.
 * `static void Write(char value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a Unicode character as a string in CBOR format to a data stream.
 * `static void Write(double value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a 64-bit floating-point number in CBOR format to a data stream.
 * `static void Write(ExtendedDecimal bignum,
-     java.io.OutputStream stream) double double`<br>
+     OutputStream stream) double double`<br>
  Writes a decimal floating-point number in CBOR format to a data stream, as
  follows: If the value is null, writes the byte 0xF6.
  If the value is negative zero, infinity, or NaN, converts the
  number to a double and writes that double .
 * `static void Write(ExtendedFloat bignum,
-     java.io.OutputStream stream) double double`<br>
+     OutputStream stream) double double`<br>
  Writes a binary floating-point number in CBOR format to a data stream as
  follows: If the value is null, writes the byte 0xF6.
  If the value is negative zero, infinity, or NaN, converts the
  number to a double and writes that double .
 * `static void Write(ExtendedRational rational,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a rational number in CBOR format to a data stream.
 * `static void Write(float value,
-     java.io.OutputStream s)`<br>
+     OutputStream s)`<br>
  Writes a 32-bit floating-point number in CBOR format to a data stream.
 * `static void Write(int value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a 32-bit signed integer in CBOR format to a data stream.
 * `static void Write(long value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a 64-bit signed integer in CBOR format to a data stream.
-* `static void Write(java.lang.Object objValue,
-     java.io.OutputStream stream)`<br>
+* `static void Write(Object objValue,
+     OutputStream stream)`<br>
  Not documented yet.
-* `static void Write(java.lang.Object objValue,
-     java.io.OutputStream stream,
+* `static void Write(Object objValue,
+     OutputStream stream,
      CBOREncodeOptions options)`<br>
  Writes an arbitrary object to a CBOR data stream.
 * `static void Write(short value,
-     java.io.OutputStream stream)`<br>
+     OutputStream stream)`<br>
  Writes a 16-bit signed integer in CBOR format to a data stream.
-* `static void Write(java.lang.String str,
-     java.io.OutputStream stream)`<br>
+* `static void Write(String str,
+     OutputStream stream)`<br>
  Writes a string in CBOR format to a data stream.
-* `static void Write(java.lang.String str,
-     java.io.OutputStream stream,
+* `static void Write(String str,
+     OutputStream stream,
      CBOREncodeOptions options)`<br>
  Writes a string in CBOR format to a data stream.
-* `static void WriteJSON(java.lang.Object obj,
-         java.io.OutputStream outputStream)`<br>
+* `static void WriteJSON(Object obj,
+         OutputStream outputStream)`<br>
  Converts an arbitrary object to a string in JavaScript Object Notation
  (JSON) format, as in the ToJSONString method, and writes that string
  to a data stream in UTF-8.
-* `void WriteJSONTo(java.io.OutputStream outputStream)`<br>
+* `void WriteJSONTo(OutputStream outputStream)`<br>
  Converts this object to a string in JavaScript Object Notation (JSON)
  format, as in the ToJSONString method, and writes that string to a
  data stream in UTF-8.
-* `void WriteTo(java.io.OutputStream stream)`<br>
+* `void WriteTo(OutputStream stream)`<br>
  Writes this CBOR object to a data stream.
-* `void WriteTo(java.io.OutputStream stream,
+* `void WriteTo(OutputStream stream,
        CBOREncodeOptions options)`<br>
  Writes this CBOR object to a data stream.
 
@@ -443,7 +443,7 @@ A not-a-number value.
 ## Method Details
 
 ### AddConverter
-    public static <T> void AddConverter(java.lang.Class<?> type, ICBORConverter<T> converter)
+    public static <T> void AddConverter(Class<?> type, ICBORConverter<T> converter)
 Registers an object that converts objects of a given type to CBOR objects
  (called a CBOR converter).
 
@@ -460,7 +460,7 @@ Registers an object that converts objects of a given type to CBOR objects
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>type</code> or <code>converter</code> is null.
+* <code>NullPointerException</code> - The parameter <code>type</code> or <code>converter</code> is null.
 
 ### AddTagHandler
     public static void AddTagHandler(BigInteger bigintTag, ICBORTag handler)
@@ -474,7 +474,7 @@ Registers an object that validates CBOR objects with new tags.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigintTag</code> or <code>handler</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> or <code>handler</code> is null.
 
 ### getType
     public final CBORType getType()
@@ -534,7 +534,7 @@ Gets this object&#x27;s value with the sign reversed.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
 ### Abs
@@ -547,7 +547,7 @@ Gets this object's absolute value.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
 ### signum
@@ -560,7 +560,7 @@ Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type, including the special not-a-number value (NaN).
 
 ### IsPositiveInfinity
@@ -660,7 +660,7 @@ Compares two CBOR objects. <p>In this implementation:</p> <ul><li>The null
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;CBORObject&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;CBORObject&gt;</code>
 
 **Parameters:**
 
@@ -695,12 +695,12 @@ Gets an object with the same value as this one but without this object's
 * A CBORObject object.
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 Determines whether this object and another object are equal.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Parameters:**
 
@@ -728,7 +728,7 @@ Calculates the hash code of this object.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
@@ -753,7 +753,7 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
  object. This exception is also thrown if the parameter <code>data</code>
  is empty.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>data</code> is null.
+* <code>NullPointerException</code> - The parameter <code>data</code> is null.
 
 ### size
     public final int size()
@@ -786,7 +786,7 @@ Gets the byte array used in this object, if this object is a byte string,
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not a byte string.
+* <code>IllegalStateException</code> - This object is not a byte string.
 
 ### HasTag
     public boolean HasTag(int tagValue)
@@ -802,9 +802,9 @@ Returns whether this object has a tag of the given number.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - TagValue is less than 0.
+* <code>IllegalArgumentException</code> - TagValue is less than 0.
 
-* <code>java.lang.NullPointerException</code> - The parameter "obj" is null.
+* <code>NullPointerException</code> - The parameter "obj" is null.
 
 ### HasTag
     public boolean HasTag(BigInteger bigTagValue)
@@ -820,9 +820,9 @@ Returns whether this object has a tag of the given number.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - BigTagValue is null.
+* <code>NullPointerException</code> - BigTagValue is null.
 
-* <code>java.lang.IllegalArgumentException</code> - BigTagValue is less than 0.
+* <code>IllegalArgumentException</code> - BigTagValue is less than 0.
 
 ### GetTags
     public BigInteger[] GetTags()
@@ -866,9 +866,9 @@ Gets the value of a CBOR object by integer index in this array.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not an array.
+* <code>IllegalStateException</code> - This object is not an array.
 
-* <code>java.lang.NullPointerException</code> - The parameter "value" is null (as opposed to
+* <code>NullPointerException</code> - The parameter "value" is null (as opposed to
  CBORObject.Null).
 
 ### set
@@ -881,13 +881,13 @@ Sets the value of a CBOR object by integer index in this array.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not an array.
+* <code>IllegalStateException</code> - This object is not an array.
 
-* <code>java.lang.NullPointerException</code> - The parameter "value" is null (as opposed to
+* <code>NullPointerException</code> - The parameter "value" is null (as opposed to
  CBORObject.Null).
 
 ### getKeys
-    public final java.util.Collection<CBORObject> getKeys()
+    public final Collection<CBORObject> getKeys()
 Gets a collection of the keys of this CBOR object in an undefined order.
 
 **Returns:**
@@ -896,10 +896,10 @@ Gets a collection of the keys of this CBOR object in an undefined order.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
 ### getValues
-    public final java.util.Collection<CBORObject> getValues()
+    public final Collection<CBORObject> getValues()
 Gets a collection of the values of this CBOR object. If this object is a
  map, returns one value for each key in the map in an undefined order.
  If this is an array, returns all the values of the array in the order
@@ -911,7 +911,7 @@ Gets a collection of the values of this CBOR object. If this object is a
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map or an
+* <code>IllegalStateException</code> - This object is not a map or an
  array.
 
 ### get
@@ -928,10 +928,10 @@ Gets the value of a CBOR object in this map, using a CBOR object as the key.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The key is null (as opposed to
+* <code>NullPointerException</code> - The key is null (as opposed to
  CBORObject.Null); or the set method is called and the value is null.
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
 ### set
     public void set(CBORObject key, CBORObject value)
@@ -943,13 +943,13 @@ Sets the value of a CBOR object in this map, using a CBOR object as the key.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The key is null (as opposed to
+* <code>NullPointerException</code> - The key is null (as opposed to
  CBORObject.Null); or the set method is called and the value is null.
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
 ### get
-    public CBORObject get(java.lang.String key)
+    public CBORObject get(String key)
 Gets the value of a CBOR object in this map, using a string as the key.
 
 **Parameters:**
@@ -962,12 +962,12 @@ Gets the value of a CBOR object in this map, using a string as the key.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The key is null.
+* <code>NullPointerException</code> - The key is null.
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
 ### set
-    public void set(java.lang.String key, CBORObject value)
+    public void set(String key, CBORObject value)
 Sets the value of a CBOR object in this map, using a string as the key.
 
 **Parameters:**
@@ -976,9 +976,9 @@ Sets the value of a CBOR object in this map, using a string as the key.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The key is null.
+* <code>NullPointerException</code> - The key is null.
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
 ### getSimpleValue
     public final int getSimpleValue()
@@ -991,7 +991,7 @@ Gets the simple value ID of this object, or -1 if this object is not a
  simple value (including if the value is a floating-point number).
 
 ### Insert
-    public CBORObject Insert(int index, java.lang.Object valueOb)
+    public CBORObject Insert(int index, Object valueOb)
 Inserts an object at the specified position in this CBOR array.
 
 **Parameters:**
@@ -1008,13 +1008,13 @@ Inserts an object at the specified position in this CBOR array.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not an array.
+* <code>IllegalStateException</code> - This object is not an array.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>valueOb</code> has an unsupported
+* <code>IllegalArgumentException</code> - The parameter <code>valueOb</code> has an unsupported
  type; or <code>index</code> is not a valid index into this array.
 
 ### Set
-    public CBORObject Set(java.lang.Object key, java.lang.Object valueOb)
+    public CBORObject Set(Object key, Object valueOb)
 Maps an object to a key in this CBOR map, or adds the value if the key
  doesn't exist.
 
@@ -1034,13 +1034,13 @@ Maps an object to a key in this CBOR map, or adds the value if the key
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has
  an unsupported type.
 
 ### Add
-    public CBORObject Add(java.lang.Object key, java.lang.Object valueOb)
+    public CBORObject Add(Object key, Object valueOb)
 Adds a new key and its value to this CBOR map, or adds the value if the key
  doesn't exist.
 
@@ -1060,12 +1060,12 @@ Adds a new key and its value to this CBOR map, or adds the value if the key
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>key</code> already exists in this
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> already exists in this
  map.
 
-* <code>java.lang.IllegalStateException</code> - This object is not a map.
+* <code>IllegalStateException</code> - This object is not a map.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has
  an unsupported type.
 
 ### ContainsKey
@@ -1083,10 +1083,10 @@ Determines whether a value of the given key exists in this object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - Key is null (as opposed to CBORObject.Null).
+* <code>NullPointerException</code> - Key is null (as opposed to CBORObject.Null).
 
 ### ContainsKey
-    public boolean ContainsKey(java.lang.String key)
+    public boolean ContainsKey(String key)
 Determines whether a value of the given key exists in this object.
 
 **Parameters:**
@@ -1100,7 +1100,7 @@ Determines whether a value of the given key exists in this object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - Key is null.
+* <code>NullPointerException</code> - Key is null.
 
 ### Add
     public CBORObject Add(CBORObject obj)
@@ -1119,10 +1119,10 @@ Adds a new object to the end of this array. (Used to throw
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not an array.
+* <code>IllegalStateException</code> - This object is not an array.
 
 ### Add
-    public CBORObject Add(java.lang.Object obj)
+    public CBORObject Add(Object obj)
 Converts an object to a CBOR object and adds it to the end of this array.
 
 **Parameters:**
@@ -1135,9 +1135,9 @@ Converts an object to a CBOR object and adds it to the end of this array.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object is not an array.
+* <code>IllegalStateException</code> - This object is not an array.
 
-* <code>java.lang.IllegalArgumentException</code> - The type of <code>obj</code> is not supported.
+* <code>IllegalArgumentException</code> - The type of <code>obj</code> is not supported.
 
 ### Remove
     public boolean Remove(CBORObject obj)
@@ -1155,10 +1155,10 @@ If this object is an array, removes the first instance of the specified item
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>obj</code> is null (as opposed
+* <code>NullPointerException</code> - The parameter <code>obj</code> is null (as opposed
  to CBORObject.Null).
 
-* <code>java.lang.IllegalStateException</code> - The object is not an array or map.
+* <code>IllegalStateException</code> - The object is not an array or map.
 
 ### AsDouble
     public double AsDouble()
@@ -1172,7 +1172,7 @@ Converts this object to a 64-bit floating point number.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
 ### AsExtendedDecimal
@@ -1187,7 +1187,7 @@ Converts this object to a decimal number.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
 ### AsExtendedRational
@@ -1200,7 +1200,7 @@ Converts this object to a rational number.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
 ### AsExtendedFloat
@@ -1217,7 +1217,7 @@ Converts this object to an arbitrary-precision binary floating point number.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
 ### AsSingle
@@ -1232,7 +1232,7 @@ Converts this object to a 32-bit floating point number.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
 ### AsBigInteger
@@ -1246,10 +1246,10 @@ Converts this object to an arbitrary-precision integer. Fractional values
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
-* <code>java.lang.ArithmeticException</code> - This object's value is infinity or not-a-number
+* <code>ArithmeticException</code> - This object's value is infinity or not-a-number
  (NaN).
 
 ### AsBoolean
@@ -1271,10 +1271,10 @@ Converts this object to a 16-bit signed integer. Floating point values are
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
-* <code>java.lang.ArithmeticException</code> - This object's value exceeds the range of a
+* <code>ArithmeticException</code> - This object's value exceeds the range of a
  16-bit signed integer.
 
 ### AsByte
@@ -1288,10 +1288,10 @@ Converts this object to a byte (0 to 255). Floating point values are
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
-* <code>java.lang.ArithmeticException</code> - This object's value exceeds the range of a
+* <code>ArithmeticException</code> - This object's value exceeds the range of a
  byte (would be less than 0 or greater than 255 when truncated to an
  integer).
 
@@ -1306,10 +1306,10 @@ Converts this object to a 64-bit signed integer. Floating point values are
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
-* <code>java.lang.ArithmeticException</code> - This object's value exceeds the range of a
+* <code>ArithmeticException</code> - This object's value exceeds the range of a
  64-bit signed integer.
 
 ### CanFitInSingle
@@ -1398,14 +1398,14 @@ Converts this object to a 32-bit signed integer. Floating point values are
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a number
+* <code>IllegalStateException</code> - This object's type is not a number
  type.
 
-* <code>java.lang.ArithmeticException</code> - This object's value exceeds the range of a
+* <code>ArithmeticException</code> - This object's value exceeds the range of a
  32-bit signed integer.
 
 ### AsString
-    public java.lang.String AsString()
+    public String AsString()
 Gets the value of this object as a string object.
 
 **Returns:**
@@ -1414,11 +1414,11 @@ Gets the value of this object as a string object.
 
 **Throws:**
 
-* <code>java.lang.IllegalStateException</code> - This object's type is not a string, including
+* <code>IllegalStateException</code> - This object's type is not a string, including
  if this object is CBORObject.Null.
 
 ### Read
-    public static CBORObject Read(java.io.InputStream stream)
+    public static CBORObject Read(InputStream stream)
 Reads an object in CBOR format from a data stream. This method will read
  from the stream until the end of the CBOR object is reached or an
  error occurs, whichever happens first.
@@ -1433,12 +1433,12 @@ Reads an object in CBOR format from a data stream. This method will read
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
 * <code>CBORException</code> - There was an error in reading or parsing the data.
 
 ### Write
-    public static void Write(java.lang.String str, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(String str, OutputStream stream) throws IOException
 Writes a string in CBOR format to a data stream.
 
 **Parameters:**
@@ -1449,12 +1449,12 @@ Writes a string in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(java.lang.String str, java.io.OutputStream stream, CBOREncodeOptions options) throws java.io.IOException
+    public static void Write(String str, OutputStream stream, CBOREncodeOptions options) throws IOException
 Writes a string in CBOR format to a data stream.
 
 **Parameters:**
@@ -1467,12 +1467,12 @@ Writes a string in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(ExtendedFloat bignum, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(ExtendedFloat bignum, OutputStream stream) throws IOException
 Writes a binary floating-point number in CBOR format to a data stream as
  follows: <ul><li>If the value is null, writes the byte 0xF6.</li>
  <li>If the value is negative zero, infinity, or NaN, converts the
@@ -1491,12 +1491,12 @@ Writes a binary floating-point number in CBOR format to a data stream as
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(ExtendedRational rational, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(ExtendedRational rational, OutputStream stream) throws IOException
 Writes a rational number in CBOR format to a data stream.
 
 **Parameters:**
@@ -1507,12 +1507,12 @@ Writes a rational number in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(ExtendedDecimal bignum, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(ExtendedDecimal bignum, OutputStream stream) throws IOException
 Writes a decimal floating-point number in CBOR format to a data stream, as
  follows: <ul><li>If the value is null, writes the byte 0xF6.</li>
  <li>If the value is negative zero, infinity, or NaN, converts the
@@ -1531,12 +1531,12 @@ Writes a decimal floating-point number in CBOR format to a data stream, as
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(BigInteger bigint, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(BigInteger bigint, OutputStream stream) throws IOException
 Writes a big integer in CBOR format to a data stream.
 
 **Parameters:**
@@ -1547,12 +1547,12 @@ Writes a big integer in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### WriteTo
-    public void WriteTo(java.io.OutputStream stream) throws java.io.IOException
+    public void WriteTo(OutputStream stream) throws IOException
 Writes this CBOR object to a data stream.
 
 **Parameters:**
@@ -1561,12 +1561,12 @@ Writes this CBOR object to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### WriteTo
-    public void WriteTo(java.io.OutputStream stream, CBOREncodeOptions options) throws java.io.IOException
+    public void WriteTo(OutputStream stream, CBOREncodeOptions options) throws IOException
 Writes this CBOR object to a data stream.
 
 **Parameters:**
@@ -1577,12 +1577,12 @@ Writes this CBOR object to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(long value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(long value, OutputStream stream) throws IOException
 Writes a 64-bit signed integer in CBOR format to a data stream.
 
 **Parameters:**
@@ -1593,12 +1593,12 @@ Writes a 64-bit signed integer in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(int value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(int value, OutputStream stream) throws IOException
 Writes a 32-bit signed integer in CBOR format to a data stream.
 
 **Parameters:**
@@ -1609,12 +1609,12 @@ Writes a 32-bit signed integer in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(short value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(short value, OutputStream stream) throws IOException
 Writes a 16-bit signed integer in CBOR format to a data stream.
 
 **Parameters:**
@@ -1625,12 +1625,12 @@ Writes a 16-bit signed integer in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(char value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(char value, OutputStream stream) throws IOException
 Writes a Unicode character as a string in CBOR format to a data stream.
 
 **Parameters:**
@@ -1641,15 +1641,15 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
+* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
  point.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(boolean value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(boolean value, OutputStream stream) throws IOException
 Writes a Boolean value in CBOR format to a data stream.
 
 **Parameters:**
@@ -1660,12 +1660,12 @@ Writes a Boolean value in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(byte value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(byte value, OutputStream stream) throws IOException
 Writes a byte (0 to 255) in CBOR format to a data stream. If the value is
  less than 24, writes that byte. If the value is 25 to 255, writes the
  byte 24, then this byte's value.
@@ -1678,12 +1678,12 @@ Writes a byte (0 to 255) in CBOR format to a data stream. If the value is
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(float value, java.io.OutputStream s) throws java.io.IOException
+    public static void Write(float value, OutputStream s) throws IOException
 Writes a 32-bit floating-point number in CBOR format to a data stream.
 
 **Parameters:**
@@ -1694,12 +1694,12 @@ Writes a 32-bit floating-point number in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>s</code> is null.
+* <code>NullPointerException</code> - The parameter <code>s</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### Write
-    public static void Write(double value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(double value, OutputStream stream) throws IOException
 Writes a 64-bit floating-point number in CBOR format to a data stream.
 
 **Parameters:**
@@ -1710,9 +1710,9 @@ Writes a 64-bit floating-point number in CBOR format to a data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 ### EncodeToBytes
     public byte[] EncodeToBytes()
@@ -1735,7 +1735,7 @@ Gets the binary representation of this data item.
 * A byte array in CBOR format.
 
 ### Write
-    public static void Write(CBORObject value, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(CBORObject value, OutputStream stream) throws IOException
 Writes a CBOR object to a CBOR data stream.
 
 **Parameters:**
@@ -1746,12 +1746,12 @@ Writes a CBOR object to a CBOR data stream.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code>
+* <code>IOException</code>
 
 ### Write
-    public static void Write(java.lang.Object objValue, java.io.OutputStream stream) throws java.io.IOException
+    public static void Write(Object objValue, OutputStream stream) throws IOException
 Not documented yet.
 
 **Parameters:**
@@ -1762,10 +1762,10 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.io.IOException</code>
+* <code>IOException</code>
 
 ### Write
-    public static void Write(java.lang.Object objValue, java.io.OutputStream stream, CBOREncodeOptions options) throws java.io.IOException
+    public static void Write(Object objValue, OutputStream stream, CBOREncodeOptions options) throws IOException
 Writes an arbitrary object to a CBOR data stream. Currently, the following
  objects are supported: <ul><li>Lists of CBORObject.</li> <li>Maps of
  CBORObject.</li> <li>Null.</li> <li>Any object accepted by the
@@ -1781,14 +1781,14 @@ Writes an arbitrary object to a CBOR data stream. Currently, the following
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The object's type is not supported.
+* <code>IllegalArgumentException</code> - The object's type is not supported.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code>
+* <code>IOException</code>
 
 ### FromJSONString
-    public static CBORObject FromJSONString(java.lang.String str)
+    public static CBORObject FromJSONString(String str)
 Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format. <p>If a JSON object has the same key, only the last given
  value will be used for each duplicated key. The JSON string may not
@@ -1804,12 +1804,12 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 * <code>CBORException</code> - The string is not in JSON format.
 
 ### ReadJSON
-    public static CBORObject ReadJSON(java.io.InputStream stream) throws java.io.IOException
+    public static CBORObject ReadJSON(InputStream stream) throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format. The JSON stream may begin with a byte order mark (U +
  FEFF). Since version 2.0, the JSON stream can be in UTF-8, UTF-16, or
@@ -1829,15 +1829,15 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
 * <code>CBORException</code> - The data stream contains invalid UTF-8 or is not in
  JSON format.
 
 ### WriteJSON
-    public static void WriteJSON(java.lang.Object obj, java.io.OutputStream outputStream) throws java.io.IOException
+    public static void WriteJSON(Object obj, OutputStream outputStream) throws IOException
 Converts an arbitrary object to a string in JavaScript Object Notation
  (JSON) format, as in the ToJSONString method, and writes that string
  to a data stream in UTF-8.
@@ -1850,10 +1850,10 @@ Converts an arbitrary object to a string in JavaScript Object Notation
 
 **Throws:**
 
-* <code>java.io.IOException</code>
+* <code>IOException</code>
 
 ### WriteJSONTo
-    public void WriteJSONTo(java.io.OutputStream outputStream) throws java.io.IOException
+    public void WriteJSONTo(OutputStream outputStream) throws IOException
 Converts this object to a string in JavaScript Object Notation (JSON)
  format, as in the ToJSONString method, and writes that string to a
  data stream in UTF-8.
@@ -1864,12 +1864,12 @@ Converts this object to a string in JavaScript Object Notation (JSON)
 
 **Throws:**
 
-* <code>java.io.IOException</code> - An I/O error occurred.
+* <code>IOException</code> - An I/O error occurred.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>outputStream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>outputStream</code> is null.
 
 ### ToJSONString
-    public java.lang.String ToJSONString()
+    public String ToJSONString()
 Converts this object to a string in JavaScript Object Notation (JSON)
  format. This function works not only with arrays and maps, but also
  integers, strings, byte arrays, and other JSON data types. Notes:
@@ -1911,7 +1911,7 @@ Finds the sum of two CBOR number objects.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - Either or both operands are not numbers (as
+* <code>IllegalArgumentException</code> - Either or both operands are not numbers (as
  opposed to Not-a-Number, NaN).
 
 ### Subtract
@@ -1930,7 +1930,7 @@ Finds the difference between two CBOR number objects.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - Either or both operands are not numbers (as
+* <code>IllegalArgumentException</code> - Either or both operands are not numbers (as
  opposed to Not-a-Number, NaN).
 
 ### Multiply
@@ -1949,7 +1949,7 @@ Multiplies two CBOR number objects.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - Either or both operands are not numbers (as
+* <code>IllegalArgumentException</code> - Either or both operands are not numbers (as
  opposed to Not-a-Number, NaN).
 
 ### Divide
@@ -2011,7 +2011,7 @@ Creates a CBOR object from a simple value number.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>simpleValue</code> is less than 0,
+* <code>IllegalArgumentException</code> - The parameter <code>simpleValue</code> is less than 0,
  greater than 255, or from 24 through 31.
 
 ### FromObject
@@ -2088,7 +2088,7 @@ Generates a CBOR object from a decimal number.
 * A CBOR number object.
 
 ### FromObject
-    public static CBORObject FromObject(java.lang.String strValue)
+    public static CBORObject FromObject(String strValue)
 Generates a CBOR object from a string.
 
 **Parameters:**
@@ -2102,7 +2102,7 @@ Generates a CBOR object from a string.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The string contains an unpaired surrogate code
+* <code>IllegalArgumentException</code> - The string contains an unpaired surrogate code
  point.
 
 ### FromObject
@@ -2143,7 +2143,7 @@ Generates a CBOR string object from a Unicode character.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
+* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
  point.
 
 ### FromObject
@@ -2249,7 +2249,7 @@ Generates a CBOR object from an array of 64-bit integers.
  to a new array, or CBORObject.Null if the value is null.
 
 ### FromObject
-    public static <T> CBORObject FromObject(java.util.List<T> value)
+    public static <T> CBORObject FromObject(List<T> value)
 Generates a CBOR object from a list of objects.
 
 **Type Parameters:**
@@ -2267,7 +2267,7 @@ Generates a CBOR object from a list of objects.
  value is null.
 
 ### FromObject
-    public static <T> CBORObject FromObject(java.lang.Iterable<T> value)
+    public static <T> CBORObject FromObject(Iterable<T> value)
 Generates a CBOR object from an enumerable set of objects.
 
 **Type Parameters:**
@@ -2287,7 +2287,7 @@ Generates a CBOR object from an enumerable set of objects.
  CBORObject.Null if the value is null.
 
 ### FromObject
-    public static <TKey,TValue> CBORObject FromObject(java.util.Map<TKey,TValue> dic)
+    public static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)
 Generates a CBOR object from a map of objects.
 
 **Type Parameters:**
@@ -2307,9 +2307,9 @@ Generates a CBOR object from a map of objects.
  <code>dic</code> is null.
 
 ### FromObject
-    public static CBORObject FromObject(java.lang.Object obj)
+    public static CBORObject FromObject(Object obj)
 ### FromObjectAndTag
-    public static CBORObject FromObjectAndTag(java.lang.Object valueOb, BigInteger bigintTag)
+    public static CBORObject FromObjectAndTag(Object valueOb, BigInteger bigintTag)
 Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 
@@ -2332,13 +2332,13 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>bigintTag</code> is less than 0 or
+* <code>IllegalArgumentException</code> - The parameter <code>bigintTag</code> is less than 0 or
  greater than 2^64-1, or <code>valueOb</code> 's type is unsupported.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigintTag</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> is null.
 
 ### FromObjectAndTag
-    public static CBORObject FromObjectAndTag(java.lang.Object valueObValue, int smallTag)
+    public static CBORObject FromObjectAndTag(Object valueObValue, int smallTag)
 Generates a CBOR object from an arbitrary object and gives the resulting
  object a tag.
 
@@ -2362,18 +2362,18 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>smallTag</code> is less than 0 or
+* <code>IllegalArgumentException</code> - The parameter <code>smallTag</code> is less than 0 or
  <code>valueObValue</code> 's type is unsupported.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Returns this CBOR object in string form. The format is intended to be
  human-readable, not machine-readable, and the format may change at
  any time.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
