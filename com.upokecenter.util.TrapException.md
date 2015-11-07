@@ -1,33 +1,33 @@
 # com.upokecenter.util.TrapException
 
-    public class TrapException extends ArithmeticException
+    public class TrapException extends java.lang.ArithmeticException
 
 Exception thrown for arithmetic trap errors.
 ## Methods
 
 * `TrapException(int flag,
              PrecisionContext ctx,
-             Object result)`<br>
+             java.lang.Object result)`<br>
  Initializes a new instance of the TrapException class.
 * `PrecisionContext getContext()`<br>
  Gets the precision context used during the operation that triggered the
  trap.
 * `int getError()`<br>
  Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
-* `Object getResult()`<br>
+* `java.lang.Object getResult()`<br>
  Gets the defined result of the operation that caused the trap.
 
 ## Constructors
 
 * `TrapException(int flag,
              PrecisionContext ctx,
-             Object result)`<br>
+             java.lang.Object result)`<br>
  Initializes a new instance of the TrapException class.
 
 ## Method Details
 
 ### TrapException
-    public TrapException(int flag, PrecisionContext ctx, Object result)
+    public TrapException(int flag, PrecisionContext ctx, java.lang.Object result)
 Initializes a new instance of the TrapException class.
 
 **Parameters:**
@@ -39,7 +39,7 @@ Initializes a new instance of the TrapException class.
 * <code>result</code> - An arbitrary object.
 
 ### TrapException
-    public TrapException(int flag, PrecisionContext ctx, Object result)
+    public TrapException(int flag, PrecisionContext ctx, java.lang.Object result)
 Initializes a new instance of the TrapException class.
 
 **Parameters:**
@@ -61,7 +61,7 @@ Gets the precision context used during the operation that triggered the
  trap. May be null.
 
 ### getResult
-    public final Object getResult()
+    public final java.lang.Object getResult()
 Gets the defined result of the operation that caused the trap.
 
 **Returns:**

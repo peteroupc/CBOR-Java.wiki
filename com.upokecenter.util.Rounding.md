@@ -1,6 +1,6 @@
 # com.upokecenter.util.Rounding
 
-    public enum Rounding extends Enum<Rounding>
+    public enum Rounding extends java.lang.Enum<Rounding>
 
 Specifies the mode to use when &#x22;shortening&#x22; numbers that otherwise
  can&#x27;t fit a given number of digits, so that the shortened number
@@ -42,7 +42,7 @@ Specifies the mode to use when &#x22;shortening&#x22; numbers that otherwise
 
 ## Methods
 
-* `static Rounding valueOf(String name)`<br>
+* `static Rounding valueOf(java.lang.String name)`<br>
  Returns the enum constant of this type with the specified name.
 * `static Rounding[] values()`<br>
  Returns an array containing the constants of this enum type, in
@@ -75,7 +75,7 @@ the order they are declared.
 ### values
     public static Rounding[] values()
 ### valueOf
-    public static Rounding valueOf(String name)
+    public static Rounding valueOf(java.lang.String name)
 ## Enum Constant Details
 
 ### Up
