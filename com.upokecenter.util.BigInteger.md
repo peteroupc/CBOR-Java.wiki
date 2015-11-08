@@ -72,10 +72,10 @@ Renamed to 'fromBytes'.
  Returns the hash code for this instance.
 * `int intValue()`<br>
  Deprecated.
-To make the conversion intention clearer, use the 'intValueChecked' and
+To make the conversion intention clearer use the 'intValueChecked' and
 'intValueUnchecked' methods instead. Replace 'intValue' with
 'intValueChecked' in your code.
- To make the conversion intention clearer, use the 'intValueChecked' and
+ To make the conversion intention clearer use the 'intValueChecked' and
 'intValueUnchecked' methods instead. Replace 'intValue' with
 'intValueChecked' in your code.
 * `int intValueChecked()`<br>
@@ -88,10 +88,10 @@ To make the conversion intention clearer, use the 'intValueChecked' and
  Gets a value indicating whether this value is 0.
 * `long longValue()`<br>
  Deprecated.
-To make the conversion intention clearer, use the 'longValueChecked' and
+To make the conversion intention clearer use the 'longValueChecked' and
 'longValueUnchecked' methods instead. Replace 'longValue' with
 'longValueChecked' in your code.
- To make the conversion intention clearer, use the 'longValueChecked' and
+ To make the conversion intention clearer use the 'longValueChecked' and
 'longValueUnchecked' methods instead. Replace 'longValue' with
 'longValueChecked' in your code.
 * `long longValueChecked()`<br>
@@ -323,7 +323,7 @@ Converts this object's value to a 64-bit signed integer. If the value can't
 
 ### intValue
     @Deprecated public int intValue()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer, use the 'intValueChecked' and
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'intValueChecked' and
 'intValueUnchecked' methods instead. Replace 'intValue' with
 'intValueChecked' in your code.</span>
 
@@ -347,7 +347,7 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 ### longValue
     @Deprecated public long longValue()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer, use the 'longValueChecked' and
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'longValueChecked' and
 'longValueUnchecked' methods instead. Replace 'longValue' with
 'longValueChecked' in your code.</span>
 
@@ -620,7 +620,8 @@ Calculates the remainder when a BigInteger raised to a certain power is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>pow</code> is null.
+* <code>NullPointerException</code> - The parameter <code>pow</code> or <code>mod</code> is
+ null.
 
 ### equals
     public boolean equals(Object obj)

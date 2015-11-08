@@ -730,7 +730,9 @@ Compares a ExtendedFloat object with this instance.
 **Returns:**
 
 * Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
+ less, or a positive number if this instance is greater. Returns 0 if
+ both values are NaN (even signaling NaN) and 1 if this value is NaN
+ (even signaling NaN) and the other isn't.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
