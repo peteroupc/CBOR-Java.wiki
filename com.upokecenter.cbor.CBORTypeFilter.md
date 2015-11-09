@@ -1,6 +1,6 @@
 # com.upokecenter.cbor.CBORTypeFilter
 
-    public final class CBORTypeFilter extends java.lang.Object
+    public final class CBORTypeFilter extends Object
 
 Specifies what kinds of CBOR objects a tag can be. This class is used when a
  CBOR object is being read from a data stream. This class cannot be
@@ -166,7 +166,7 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter "tags[i]" is null.
+* <code>NullPointerException</code> - The parameter "tags[i]" is null.
 
 ### WithArrayExactLength
     public CBORTypeFilter WithArrayExactLength(int arrayLength, CBORTypeFilter... elements)
@@ -187,11 +187,11 @@ Copies this filter and includes CBOR arrays with an exact length to the new
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter arrayLength is less than 0.
+* <code>IllegalArgumentException</code> - The parameter arrayLength is less than 0.
 
-* <code>java.lang.NullPointerException</code> - The parameter elements is null.
+* <code>NullPointerException</code> - The parameter elements is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter elements has fewer elements than
+* <code>IllegalArgumentException</code> - The parameter elements has fewer elements than
  specified in arrayLength.
 
 ### WithArrayMinLength
@@ -213,11 +213,11 @@ Copies this filter and includes CBOR arrays with at least a given length to
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter arrayLength is less than 0.
+* <code>IllegalArgumentException</code> - The parameter arrayLength is less than 0.
 
-* <code>java.lang.NullPointerException</code> - The parameter elements is null.
+* <code>NullPointerException</code> - The parameter elements is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter elements has fewer elements than
+* <code>IllegalArgumentException</code> - The parameter elements has fewer elements than
  specified in arrayLength.
 
 ### WithArrayAnyLength
@@ -289,7 +289,7 @@ Returns whether an array's length is allowed under a filter.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigLength</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigLength</code> is null.
 
 ### TagAllowed
     public boolean TagAllowed(int tag)
@@ -332,7 +332,7 @@ Gets a value indicating whether CBOR objects can have the given tag number.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigTag</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigTag</code> is null.
 
 ### ArrayIndexAllowed
     public boolean ArrayIndexAllowed(int index)
