@@ -698,9 +698,9 @@ Creates a decimal number from a string that represents a number. See
 
 * <code>str</code> - A string object, a portion of which represents a number.
 
-* <code>offset</code> - A 32-bit signed integer.
+* <code>offset</code> - A zero-based index that identifies the start of the number.
 
-* <code>length</code> - A 32-bit signed integer. (2).
+* <code>length</code> - The length of the number within the string.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
