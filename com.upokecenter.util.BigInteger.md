@@ -223,15 +223,20 @@ Returns whether a bit is set in the two's-complement representation of this
 
 ### toBytes
     public byte[] toBytes(boolean littleEndian)
-Returns a byte array of this object&#x27;s value.
+Returns a byte array of this object&#x27;s value. The byte array will take
+ the form of the number's two's-complement representation, using the
+ fewest bytes necessary to represent its value unambiguously. If this
+ value is negative, the bits that appear "before" the most significant
+ bit of the number will be all ones.
 
 **Parameters:**
 
-* <code>littleEndian</code> - A Boolean object.
+* <code>littleEndian</code> - If true, the least significant bits will appear first.
 
 **Returns:**
 
-* A byte array.
+* A byte array. If this value is 0, returns a byte array with the
+ single element 0.
 
 ### shiftLeft
     public BigInteger shiftLeft(int numberBits)
@@ -509,10 +514,8 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
- is less than 0, or either is greater than the string's length, or
- "endIndex" is less than "index" ; or radix is less than 2 or greater
- than 36.
+* <code>IllegalArgumentException</code> - The parameter <code>radix</code> is less than 2 or
+ greater than 36.
 
 * <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
