@@ -224,7 +224,7 @@ Returns whether a bit is set in the two's-complement representation of this
 ### toBytes
     public byte[] toBytes(boolean littleEndian)
 Returns a byte array of this object&#x27;s value. The byte array will take
- the form of the number's two's-complement representation, using the
+ the form of the number's two' s-complement representation, using the
  fewest bytes necessary to represent its value unambiguously. If this
  value is negative, the bits that appear "before" the most significant
  bit of the number will be all ones.
