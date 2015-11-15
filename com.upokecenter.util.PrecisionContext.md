@@ -509,7 +509,7 @@ Gets a value indicating whether this context's Precision property is in
 **Returns:**
 
 * True if this context's Precision property is in bits, rather than
- digits; otherwise, false.. The default is false.
+ digits; otherwise, false. The default is false.
 
 ### WithPrecisionInBits
     public PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)
