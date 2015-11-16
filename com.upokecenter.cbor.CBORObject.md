@@ -395,7 +395,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static void Write(Object objValue,
      OutputStream stream)`<br>
  Not documented yet.
-* `static void Write(Object objValue,
+* `static void write(Object objValue,
      OutputStream stream,
      CBOREncodeOptions options)`<br>
  Writes an arbitrary object to a CBOR data stream.
@@ -405,7 +405,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static void Write(String str,
      OutputStream stream)`<br>
  Writes a string in CBOR format to a data stream.
-* `static void Write(String str,
+* `static void write(String str,
      OutputStream stream,
      CBOREncodeOptions options)`<br>
  Writes a string in CBOR format to a data stream.
@@ -1460,8 +1460,8 @@ Writes a string in CBOR format to a data stream.
 
 * <code>IOException</code> - An I/O error occurred.
 
-### Write
-    public static void Write(String str, OutputStream stream, CBOREncodeOptions options) throws IOException
+### write
+    public static void write(String str, OutputStream stream, CBOREncodeOptions options) throws IOException
 Writes a string in CBOR format to a data stream.
 
 **Parameters:**
@@ -1771,8 +1771,8 @@ Not documented yet.
 
 * <code>IOException</code>
 
-### Write
-    public static void Write(Object objValue, OutputStream stream, CBOREncodeOptions options) throws IOException
+### write
+    public static void write(Object objValue, OutputStream stream, CBOREncodeOptions options) throws IOException
 Writes an arbitrary object to a CBOR data stream. Currently, the following
  objects are supported: <ul><li>Lists of CBORObject.</li> <li>Maps of
  CBORObject.</li> <li>Null.</li> <li>Any object accepted by the
