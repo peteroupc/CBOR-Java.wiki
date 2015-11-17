@@ -426,7 +426,7 @@ Reads a string in UTF-8 encoding from a byte array.
 
 * <code>IllegalArgumentException</code> - The parameter <code>offset</code> is less than 0,
  <code>bytesCount</code> is less than 0, or offset plus bytesCount is
- greater than the length of <code>data</code> .
+ greater than the length of <code>data</code>.
 
 ### ReadUtf8ToString
     public static String ReadUtf8ToString(InputStream stream) throws IOException
