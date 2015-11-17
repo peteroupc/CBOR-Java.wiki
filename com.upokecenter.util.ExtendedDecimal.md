@@ -687,7 +687,7 @@ Creates a decimal number from a string that represents a number. See
  the first digit and before the last digit.</li> <li>Optionally, E+
  (positive exponent) or E- (negative exponent) plus one or more digits
  specifying the exponent.</li></ul> <p>The string can also be "-INF",
- "-Infinity" , "Infinity" , "INF" , quiet NaN ("qNaN" /"-qNaN")
+ "-Infinity" , "Infinity", "INF" , quiet NaN ("qNaN" /"-qNaN")
  followed by any number of digits, or signaling NaN ("sNaN" /"-sNaN")
  followed by any number of digits, all in any combination of upper and
  lower case.</p> <p>The format generally follows the definition in
@@ -829,7 +829,7 @@ Creates a decimal number from a 32-bit floating-point number. This method
 
 **Returns:**
 
-* A decimal number with the same value as <code>flt</code> .
+* A decimal number with the same value as <code>flt</code>.
 
 ### FromBigInteger
     public static ExtendedDecimal FromBigInteger(BigInteger bigint)
@@ -888,7 +888,7 @@ Creates a decimal number from a 64-bit floating-point number. This method
 
 **Returns:**
 
-* A decimal number with the same value as <code>dbl</code> .
+* A decimal number with the same value as <code>dbl</code>.
 
 ### FromExtendedFloat
     public static ExtendedDecimal FromExtendedFloat(ExtendedFloat bigfloat)
@@ -1398,7 +1398,7 @@ Multiplies by one decimal number, and then adds another decimal number.
 
 **Returns:**
 
-* The result this * <code>multiplicand</code> + <code>augend</code> .
+* The result this * <code>multiplicand</code> + <code>augend</code>.
 
 ### DivideToIntegerNaturalScale
     public ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor, PrecisionContext ctx)
@@ -2448,7 +2448,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* A number whose scale is increased by <code>bigPlaces</code> , but not to
+* A number whose scale is increased by <code>bigPlaces</code>, but not to
  more than 0.
 
 ### ScaleByPowerOfTen
@@ -2507,7 +2507,7 @@ Returns a number similar to this number but with its scale adjusted.
 
 **Returns:**
 
-* A number whose scale is increased by <code>bigPlaces</code> .
+* A number whose scale is increased by <code>bigPlaces</code>.
 
 ### Precision
     public BigInteger Precision()

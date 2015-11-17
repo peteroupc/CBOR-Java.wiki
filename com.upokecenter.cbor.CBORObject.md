@@ -373,13 +373,13 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Writes a decimal floating-point number in CBOR format to a data stream, as
  follows:  If the value is null, writes the byte 0xF6.
  If the value is negative zero, infinity, or NaN, converts the
- number to a double and writes that double .
+ number to a double and writes that double.
 * `static void Write(ExtendedFloat bignum,
      OutputStream stream) double double`<br>
  Writes a binary floating-point number in CBOR format to a data stream as
  follows:  If the value is null, writes the byte 0xF6.
  If the value is negative zero, infinity, or NaN, converts the
- number to a double and writes that double .
+ number to a double and writes that double.
 * `static void Write(ExtendedRational rational,
      OutputStream stream)`<br>
  Writes a rational number in CBOR format to a data stream.
@@ -1483,7 +1483,7 @@ Writes a string in CBOR format to a data stream.
 Writes a binary floating-point number in CBOR format to a data stream as
  follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
  <li>If the value is negative zero, infinity, or NaN, converts the
- number to a <code>double</code> and writes that <code>double</code> . If negative
+ number to a <code>double</code> and writes that <code>double</code>. If negative
  zero should not be written this way, use the Plus method to convert
  the value beforehand.</li> <li>If the value has an exponent of zero,
  writes the value as an unsigned integer or signed integer if the
@@ -1523,7 +1523,7 @@ Writes a rational number in CBOR format to a data stream.
 Writes a decimal floating-point number in CBOR format to a data stream, as
  follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
  <li>If the value is negative zero, infinity, or NaN, converts the
- number to a <code>double</code> and writes that <code>double</code> . If negative
+ number to a <code>double</code> and writes that <code>double</code>. If negative
  zero should not be written this way, use the Plus method to convert
  the value beforehand.</li> <li>If the value has an exponent of zero,
  writes the value as an unsigned integer or signed integer if the
@@ -2335,7 +2335,7 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 **Returns:**
 
 * A CBOR object where the object <code>valueOb</code> is converted to a
- CBOR object and given the tag <code>bigintTag</code> .
+ CBOR object and given the tag <code>bigintTag</code>.
 
 **Throws:**
 
@@ -2365,7 +2365,7 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 **Returns:**
 
 * A CBOR object where the object <code>valueObValue</code> is converted to
- a CBOR object and given the tag <code>smallTag</code> .
+ a CBOR object and given the tag <code>smallTag</code>.
 
 **Throws:**
 

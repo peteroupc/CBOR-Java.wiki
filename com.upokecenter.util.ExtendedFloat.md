@@ -606,7 +606,7 @@ Creates a binary float from a string that represents a number. Note that if
  optional decimal point after the first digit and before the last
  digit.</li> <li>Optionally, E+ (positive exponent) or E- (negative
  exponent) plus one or more digits specifying the exponent.</li></ul>
- <p>The string can also be "-INF", "-Infinity" , "Infinity" , "INF",
+ <p>The string can also be "-INF", "-Infinity" , "Infinity", "INF",
  quiet NaN ("qNaN") followed by any number of digits, or signaling NaN
  ("sNaN") followed by any number of digits, all in any combination of
  upper and lower case.</p> <p>The format generally follows the
@@ -758,7 +758,7 @@ Creates a binary float from a 32-bit floating-point number. This method
 
 **Returns:**
 
-* A binary float with the same value as <code>flt</code> .
+* A binary float with the same value as <code>flt</code>.
 
 ### FromBigInteger
     public static ExtendedFloat FromBigInteger(BigInteger bigint)
@@ -809,7 +809,7 @@ Creates a binary float from a 64-bit floating-point number. This method
 
 **Returns:**
 
-* A binary float with the same value as <code>dbl</code> .
+* A binary float with the same value as <code>dbl</code>.
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal()
@@ -2363,7 +2363,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* A number whose scale is increased by <code>bigPlaces</code> , but not to
+* A number whose scale is increased by <code>bigPlaces</code>, but not to
  more than 0.
 
 ### ScaleByPowerOfTwo
@@ -2422,7 +2422,7 @@ Returns a number similar to this number but with its scale adjusted.
 
 **Returns:**
 
-* A number whose scale is increased by <code>bigPlaces</code> .
+* A number whose scale is increased by <code>bigPlaces</code>.
 
 ### Precision
     public BigInteger Precision()

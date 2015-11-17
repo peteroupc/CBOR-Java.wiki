@@ -304,7 +304,7 @@ Converts a 32-bit floating-point number to a rational number. This method
 
 **Returns:**
 
-* A rational number with the same value as <code>flt</code> .
+* A rational number with the same value as <code>flt</code>.
 
 ### FromDouble
     public static ExtendedRational FromDouble(double flt)
@@ -319,7 +319,7 @@ Converts a 64-bit floating-point number to a rational number. This method
 
 **Returns:**
 
-* A rational number with the same value as <code>flt</code> .
+* A rational number with the same value as <code>flt</code>.
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag)
