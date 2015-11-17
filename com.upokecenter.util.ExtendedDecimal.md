@@ -27,7 +27,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  very high number can't be represented in a given exponent range.
  <b>Not-a-number</b> is generally used to signal errors.</p> <p>This
  class implements the General Decimal Arithmetic Specification version
- 1.70: <code>http://speleotrove.com/decimal/decarith.html</code> </p>
+ 1.70: <code>http://speleotrove.com/decimal/decarith.html</code></p>
  <p>Passing a signaling NaN to any arithmetic operation shown here
  will signal the flag FlagInvalid and return a quiet NaN, even if
  another operand to that operation is a quiet NaN, unless noted
@@ -41,12 +41,12 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  exception too, unless the flag's trap is enabled in the precision
  context (see PrecisionContext's Traps property).</p> <p>An
  ExtendedDecimal value can be serialized in one of the following
- ways:</p> <ul><li>By calling the toString() method, which will always
- return distinct strings for distinct ExtendedDecimal values.</li>
- <li>By calling the UnsignedMantissa, Exponent, and IsNegative
- properties, and calling the IsInfinity, IsQuietNaN, and
+ ways:</p> <ul> <li>By calling the toString() method, which will
+ always return distinct strings for distinct ExtendedDecimal
+ values.</li> <li>By calling the UnsignedMantissa, Exponent, and
+ IsNegative properties, and calling the IsInfinity, IsQuietNaN, and
  IsSignalingNaN methods. The return values combined will uniquely
- identify a particular ExtendedDecimal value.</li> </ul>
+ identify a particular ExtendedDecimal value.</li></ul>
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
@@ -681,12 +681,12 @@ Creates a decimal number from a string that represents a number. See
 ### FromString
     public static ExtendedDecimal FromString(String str, int offset, int length, PrecisionContext ctx)
 <p>Creates a decimal number from a string that represents a number.</p>
- <p>The format of the string generally consists of:</p> <ul><li>An
+ <p>The format of the string generally consists of:</p> <ul> <li>An
  optional '-' or '+' character (if '-' , the value is negative.)</li>
  <li>One or more digits, with a single optional decimal point after
  the first digit and before the last digit.</li> <li>Optionally, E+
  (positive exponent) or E- (negative exponent) plus one or more digits
- specifying the exponent.</li> </ul> <p>The string can also be "-INF",
+ specifying the exponent.</li></ul> <p>The string can also be "-INF",
  "-Infinity" , "Infinity" , "INF" , quiet NaN ("qNaN" /"-qNaN")
  followed by any number of digits, or signaling NaN ("sNaN" /"-sNaN")
  followed by any number of digits, all in any combination of upper and
@@ -1467,7 +1467,7 @@ Finds the remainder that results when dividing two ExtendedDecimal objects.
     public ExtendedDecimal RemainderNear(ExtendedDecimal divisor, PrecisionContext ctx)
 Finds the distance to the closest multiple of the given divisor, based on
  the result of dividing this object&#x27;s value by another
- object&#x27;s value. <ul><li>If this and the other object divide
+ object&#x27;s value. <ul> <li>If this and the other object divide
  evenly, the result is 0.</li> <li>If the remainder's absolute value
  is less than half of the divisor's absolute value, the result has the
  same sign as this object and will be the distance to the closest
@@ -1478,8 +1478,9 @@ Finds the distance to the closest multiple of the given divisor, based on
  of the divisor's absolute value, the result has the opposite sign of
  this object if the quotient, rounded down, is odd, and has the same
  sign as this object if the quotient, rounded down, is even, and the
- result's absolute value is half of the divisor's absolute value.</li>
- </ul> This function is also known as the "IEEE Remainder" function.
+ result's absolute value is half of the divisor's absolute
+ value.</li></ul> This function is also known as the "IEEE Remainder"
+ function.
 
 **Parameters:**
 
