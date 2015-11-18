@@ -46,7 +46,7 @@ Renamed to 'fromBytes'.
  Initializes a BigInteger object from an array of bytes.
 * `static BigInteger fromRadixString(String str,
                int radix)`<br>
- Converts a portion of a string to an arbitrary-precision integer.
+ Converts a string to an arbitrary-precision integer.
 * `static BigInteger fromRadixSubstring(String str,
                   int radix,
                   int index,
@@ -495,20 +495,20 @@ Converts a string to an arbitrary-precision integer.
 
 ### fromRadixString
     public static BigInteger fromRadixString(String str, int radix)
-Converts a portion of a string to an arbitrary-precision integer. The string
- portion can begin with a minus sign ('-') to indicate that it's
- negative.
+Converts a string to an arbitrary-precision integer. The string portion can
+ begin with a minus sign ('-') to indicate that it's negative.
 
 **Parameters:**
 
 * <code>str</code> - A string object.
 
-* <code>radix</code> - A 32-bit signed integer.
+* <code>radix</code> - A base from 2 to 36. The possible digits start from 0 to 9,
+ then from A to Z in base 36, and the possible digits start from 0 to
+ 9, then from A to F in base 16.
 
 **Returns:**
 
-* A BigInteger object with the same value as given in the string
- portion.
+* A BigInteger object with the same value as given in the string.
 
 **Throws:**
 
@@ -517,7 +517,7 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 * <code>IllegalArgumentException</code> - The parameter <code>radix</code> is less than 2 or
  greater than 36.
 
-* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
+* <code>NumberFormatException</code> - The string is empty or in an invalid format.
 
 ### fromSubstring
     public static BigInteger fromSubstring(String str, int index, int endIndex)

@@ -26,6 +26,10 @@ Contains methods useful for reading and writing strings. It is designed to
 * `static byte[] GetUtf8Bytes(String str,
             boolean replace)`<br>
  Encodes a string in UTF-8 as a byte array.
+* `static byte[] GetUtf8Bytes(String str,
+            boolean replace,
+            boolean lenientLineBreaks)`<br>
+ Encodes a string in UTF-8 as a byte array.
 * `static long GetUtf8Length(String str,
              boolean replace)`<br>
  Calculates the number of bytes needed to encode a string in UTF-8.
@@ -143,6 +147,31 @@ Encodes a string in UTF-8 as a byte array.
 * <code>replace</code> - If true, replaces unpaired surrogate code points with the
  replacement character (U + FFFD). If false, stops processing when an
  unpaired surrogate code point is seen.
+
+**Returns:**
+
+* The string encoded in UTF-8.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>IllegalArgumentException</code> - The string contains an unpaired surrogate code
+ point and <code>replace</code> is false, or an internal error occurred.
+
+### GetUtf8Bytes
+    public static byte[] GetUtf8Bytes(String str, boolean replace, boolean lenientLineBreaks)
+Encodes a string in UTF-8 as a byte array.
+
+**Parameters:**
+
+* <code>str</code> - A text string.
+
+* <code>replace</code> - If true, replaces unpaired surrogate code points with the
+ replacement character (U + FFFD). If false, stops processing when an
+ unpaired surrogate code point is seen.
+
+* <code>lenientLineBreaks</code> - A Boolean object.
 
 **Returns:**
 
