@@ -631,6 +631,10 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
+* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
+ or greater than "str"'s length, or "str"'s length minus "offset" is
+ less than "length".
+
 ### FromString
     public static ExtendedFloat FromString(String str)
 Not documented yet.
@@ -684,6 +688,10 @@ Not documented yet.
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
+ or greater than "str"'s length, or "str"'s length minus "offset" is
+ less than "length".
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
