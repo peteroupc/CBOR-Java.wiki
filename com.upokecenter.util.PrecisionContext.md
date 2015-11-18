@@ -1,6 +1,6 @@
 # com.upokecenter.util.PrecisionContext
 
-    public class PrecisionContext extends Object
+    public class PrecisionContext extends java.lang.Object
 
 Contains parameters for controlling the precision, rounding, and exponent
  range of arbitrary-precision numbers. NOTE: This class is not
@@ -130,7 +130,7 @@ This context had the wrong settings in previous versions. Use BigDecimalJava
 * `boolean isSimplified()`<br>
  Gets a value indicating whether to use a "simplified" arithmetic.
 * `void setFlags(int value)`<br>
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
  Gets a string representation of this object.
 * `PrecisionContext WithAdjustExponent(boolean adjustExponent)`<br>
  Copies this PrecisionContext and sets the copy's "AdjustExponent" property
@@ -396,16 +396,16 @@ Determines whether a number can have the given Exponent property under this
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>exponent</code> is null.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Gets a string representation of this object. Note that the format is not
  intended to be parsed and may change at any time.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 **Returns:**
 
@@ -488,9 +488,9 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>exponentMin</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>exponentMin</code> is null.
 
-* <code>NullPointerException</code> - The parameter <code>exponentMax</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>exponentMax</code> is null.
 
 ### WithNoFlags
     public PrecisionContext WithNoFlags()
@@ -612,7 +612,7 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>bigintPrecision</code> is null.
 
 ### Copy
     public PrecisionContext Copy()
