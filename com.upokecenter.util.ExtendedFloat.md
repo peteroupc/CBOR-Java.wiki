@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedFloat
 
-    public final class ExtendedFloat extends Object implements Comparable<ExtendedFloat>
+    public final class ExtendedFloat extends java.lang.Object implements java.lang.Comparable<ExtendedFloat>
 
 Represents an arbitrary-precision binary floating-point number. Consists of
  an integer mantissa and an integer exponent, both
@@ -132,7 +132,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 * `boolean equals(ExtendedFloat other)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object.
-* `boolean equals(Object obj)`<br>
+* `boolean equals(java.lang.Object obj)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object and that other object is a decimal fraction.
 * `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
@@ -151,18 +151,18 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Not documented yet.
 * `static ExtendedFloat FromSingle(float flt)`<br>
  Creates a binary float from a 32-bit floating-point number.
-* `static ExtendedFloat FromString(String str)`<br>
+* `static ExtendedFloat FromString(java.lang.String str)`<br>
  Not documented yet.
-* `static ExtendedFloat FromString(String str,
+* `static ExtendedFloat FromString(java.lang.String str,
           int offset,
           int length)`<br>
  Not documented yet.
-* `static ExtendedFloat FromString(String str,
+* `static ExtendedFloat FromString(java.lang.String str,
           int offset,
           int length,
           PrecisionContext ctx)`<br>
  Creates a binary float from a string that represents a number.
-* `static ExtendedFloat FromString(String str,
+* `static ExtendedFloat FromString(java.lang.String str,
           PrecisionContext ctx)`<br>
  Not documented yet.
 * `BigInteger getExponent()`<br>
@@ -390,16 +390,16 @@ Instead of this method use RoundToPrecision and pass a precision context
  value contains a fractional part.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
-* `String ToEngineeringString()`<br>
+* `java.lang.String ToEngineeringString()`<br>
  Converts this value to an extended decimal, then returns the value of that
  decimal's ToEngineeringString method.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
  Not documented yet.
-* `String ToPlainString()`<br>
+* `java.lang.String ToPlainString()`<br>
  Converts this value to a string, but without an exponent part.
 * `float ToSingle()`<br>
  Converts this value to a 32-bit floating-point number.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
  Converts this value to a string.
 * `ExtendedFloat Ulp()`<br>
  Returns the unit in the last place.
@@ -489,13 +489,13 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
  another object; otherwise, false.
 
 ### equals
-    public boolean equals(Object obj)
+    public boolean equals(java.lang.Object obj)
 Determines whether this object&#x27;s mantissa and exponent are equal to
  those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 **Parameters:**
 
@@ -511,7 +511,7 @@ Calculates this object&#x27;s hash code.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 **Returns:**
 
@@ -532,9 +532,9 @@ Creates a not-a-number ExtendedFloat object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag, boolean signaling, boolean negative, PrecisionContext ctx)
@@ -558,9 +558,9 @@ Creates a not-a-number ExtendedFloat object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### Create
     public static ExtendedFloat Create(int mantissaSmall, int exponentSmall)
@@ -592,10 +592,10 @@ Creates a number with the value exponent*2^mantissa.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
 
 ### FromString
-    public static ExtendedFloat FromString(String str, int offset, int length, PrecisionContext ctx)
+    public static ExtendedFloat FromString(java.lang.String str, int offset, int length, PrecisionContext ctx)
 Creates a binary float from a string that represents a number. Note that if
  the string contains a negative exponent, the resulting value might
  not be exact. However, the resulting binary float will contain enough
@@ -631,30 +631,26 @@ Creates a binary float from a string that represents a number. Note that if
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+* <code>java.lang.IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
  than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### FromString
-    public static ExtendedFloat FromString(String str)
+    public static ExtendedFloat FromString(java.lang.String str)
 Not documented yet.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - Not documented yet.
 
 **Returns:**
 
 * An ExtendedFloat object.
 
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
-
 ### FromString
-    public static ExtendedFloat FromString(String str, PrecisionContext ctx)
+    public static ExtendedFloat FromString(java.lang.String str, PrecisionContext ctx)
 Not documented yet.
 
 **Parameters:**
@@ -669,10 +665,10 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### FromString
-    public static ExtendedFloat FromString(String str, int offset, int length)
+    public static ExtendedFloat FromString(java.lang.String str, int offset, int length)
 Not documented yet.
 
 **Parameters:**
@@ -691,9 +687,9 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+* <code>java.lang.IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
  than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
@@ -708,7 +704,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToBigIntegerExact
     public BigInteger ToBigIntegerExact()
@@ -721,9 +717,9 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
+* <code>java.lang.ArithmeticException</code> - This object's value is not an exact integer.
 
 ### ToSingle
     public float ToSingle()
@@ -832,12 +828,12 @@ Not documented yet.
 * An ExtendedDecimal object.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this value to a string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 **Returns:**
 
@@ -845,7 +841,7 @@ Converts this value to a string.
  decimal and the decimal form of this number's value is returned.
 
 ### ToEngineeringString
-    public String ToEngineeringString()
+    public java.lang.String ToEngineeringString()
 Converts this value to an extended decimal, then returns the value of that
  decimal's ToEngineeringString method.
 
@@ -854,7 +850,7 @@ Converts this value to an extended decimal, then returns the value of that
 * A string object.
 
 ### ToPlainString
-    public String ToPlainString()
+    public java.lang.String ToPlainString()
 Converts this value to a string, but without an exponent part. The format of
  the return value follows the format of the
  java.math.BigDecimal.toPlainString() method.
@@ -984,7 +980,7 @@ Divides this object by another binary float and returns the result. When
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The result can't be exact because it would have
+* <code>java.lang.ArithmeticException</code> - The result can't be exact because it would have
  a nonterminating binary expansion.
 
 ### DivideToSameExponent
@@ -1008,7 +1004,7 @@ Divides this object by another binary float and returns a result with the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+* <code>java.lang.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
 ### DivideToIntegerNaturalScale
@@ -1115,7 +1111,7 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+* <code>java.lang.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
 ### Divide
@@ -1142,7 +1138,7 @@ Divides this ExtendedFloat object by another ExtendedFloat object. The
 
 **Throws:**
 
-* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's
+* <code>java.lang.ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's
  precision is 0, and the result would have a nonterminating binary
  expansion; or, the rounding mode is Rounding.Unnecessary and the
  result is not exact.
@@ -1173,7 +1169,7 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+* <code>java.lang.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
 ### DivideToExponent
@@ -1209,7 +1205,7 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+* <code>java.lang.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
 ### DivideToExponent
@@ -1238,7 +1234,7 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+* <code>java.lang.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
 ### Abs
@@ -1317,7 +1313,7 @@ Subtracts an ExtendedFloat object from this instance.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Multiply
     public ExtendedFloat Multiply(ExtendedFloat otherValue)
@@ -1374,7 +1370,7 @@ Divides this object by another object, and returns the integer part of the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+* <code>java.lang.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
  the integer part of the result is not exact.
 
 ### DivideToIntegerZeroScale
@@ -1470,7 +1466,7 @@ Finds the largest value that&#x27;s smaller than the given value.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
  is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextPlus
@@ -1491,7 +1487,7 @@ Finds the smallest value that&#x27;s greater than the given value.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
  is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextToward
@@ -1516,7 +1512,7 @@ Finds the next value that is closer to the other object&#x27;s value than
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
  is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### Max
@@ -1669,7 +1665,7 @@ Compares the mathematical values of this object and another object,
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedFloat&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;ExtendedFloat&gt;</code>
 
 **Parameters:**
 
@@ -2032,7 +2028,7 @@ Multiplies by one value, and then subtracts another value.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code>
+* <code>java.lang.NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code>
  is null.
 
 ### RoundToPrecision
@@ -2106,7 +2102,7 @@ Finds the square root of this object&#x27;s value.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0).
 
 ### Exp
@@ -2129,7 +2125,7 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0).
 
 ### Log
@@ -2155,7 +2151,7 @@ Finds the natural logarithm of this object, that is, the power (exponent)
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0).
 
 ### Log10
@@ -2197,7 +2193,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0), and the
  exponent has a fractional part.
 
@@ -2249,7 +2245,7 @@ Finds the constant pi.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
+* <code>java.lang.IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
  is unlimited (the context's Precision property is 0).
 
 ### MovePointLeft
