@@ -617,12 +617,11 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of.
- <paramref name='str'/> begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of "str"
+ begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of.
- <paramref name='str'/> (but not more than <paramref name='str'/> 's
- length).
+* <code>length</code> - The length, in code units, of the desired portion of "str"
+ (but not more than "str" 's length).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -680,12 +679,11 @@ Not documented yet.
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of.
- <paramref name='str'/> begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of "str"
+ begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of.
- <paramref name='str'/> (but not more than <paramref name='str'/> 's
- length).
+* <code>length</code> - The length, in code units, of the desired portion of "str"
+ (but not more than "str" 's length).
 
 **Returns:**
 
@@ -1076,9 +1074,8 @@ Calculates the remainder of a number by the formula this - ((this / divisor)
  and exponent range of the integer part of the result. This context
  will be used only in the division portion of the remainder
  calculation. Flags will be set on the given context only if the
- context&#x27;s HasFlags is true and the integer part of the division
- result doesn&#x27;t fit the precision and exponent range without
- rounding.
+ context's HasFlags is true and the integer part of the division
+ result doesn't fit the precision and exponent range without rounding.
 
 **Returns:**
 
@@ -1103,10 +1100,10 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
  value. If the precision given in the context is other than 0, calls
  the Quantize method with both arguments equal to the result of the
  operation (and can signal FlagInvalid and return NaN if the result
- doesn&#x27;t fit the given precision). If HasFlags of the context is
- true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which case the default rounding mode is HalfEven.
+ doesn't fit the given precision). If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -1197,10 +1194,10 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
  value. If the precision given in the context is other than 0, calls
  the Quantize method with both arguments equal to the result of the
  operation (and can signal FlagInvalid and return NaN if the result
- doesn&#x27;t fit the given precision). If HasFlags of the context is
- true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which case the default rounding mode is HalfEven.
+ doesn't fit the given precision). If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -1361,9 +1358,9 @@ Divides this object by another object, and returns the integer part of the
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
- set on the given context only if the context&#x27;s HasFlags is true
- and the integer part of the result doesn&#x27;t fit the precision and
- exponent range without rounding.
+ set on the given context only if the context's HasFlags is true and
+ the integer part of the result doesn't fit the precision and exponent
+ range without rounding.
 
 **Returns:**
 
@@ -2098,8 +2095,8 @@ Finds the square root of this object&#x27;s value.
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). --This parameter cannot be null,
- as the square root function&#x27;s results are generally not exact
- for many inputs.--.
+ as the square root function's results are generally not exact for
+ many inputs.--.
 
 **Returns:**
 
@@ -2123,8 +2120,7 @@ Finds e (the base of natural logarithms) raised to the power of this
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). --This parameter cannot be null,
- as the exponential function&#x27;s results are generally not
- exact.--.
+ as the exponential function's results are generally not exact.--.
 
 **Returns:**
 
@@ -2148,7 +2144,7 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function&#x27;s results are generally not exact.--.
+ as the ln function's results are generally not exact.--.
 
 **Returns:**
 
@@ -2174,7 +2170,7 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function&#x27;s results are generally not exact.--.
+ as the ln function's results are generally not exact.--.
 
 **Returns:**
 
@@ -2485,12 +2481,11 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
- the division portion of the remainder calculation; as a result,
- it&#x27;s possible for the remainder to have a higher precision than
- given in this context. Flags will be set on the given context only if
- the context&#x27;s HasFlags is true and the integer part of the
- division result doesn&#x27;t fit the precision and exponent range
- without rounding.
+ the division portion of the remainder calculation; as a result, it's
+ possible for the remainder to have a higher precision than given in
+ this context. Flags will be set on the given context only if the
+ context's HasFlags is true and the integer part of the division
+ result doesn't fit the precision and exponent range without rounding.
 
 **Returns:**
 

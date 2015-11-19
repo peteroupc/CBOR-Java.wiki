@@ -439,7 +439,7 @@ Copies this PrecisionContext with Traps set to the given value.
 **Parameters:**
 
 * <code>traps</code> - Flags representing the traps to enable. See the property
- &#x22;Traps&#x22;.
+ "Traps".
 
 **Returns:**
 

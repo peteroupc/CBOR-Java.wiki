@@ -2324,13 +2324,13 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 * <code>valueOb</code> - An arbitrary object. If the tag number is 2 or 3, this must
  be a byte string whose bytes represent an integer in little-endian
- byte order, and the value of the number is 1 minus the integer&#x27;s
+ byte order, and the value of the number is 1 minus the integer's
  value for tag 3. If the tag number is 4 or 5, this must be an array
  with two elements: the first must be an integer representing the
  exponent, and the second must be an integer representing a mantissa.
 
 * <code>bigintTag</code> - Tag number. The tag number 55799 can be used to mark a
- &#x22;self-described CBOR&#x22; object.
+ "self-described CBOR" object.
 
 **Returns:**
 
@@ -2354,13 +2354,13 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 * <code>valueObValue</code> - An arbitrary object. If the tag number is 2 or 3, this
  must be a byte string whose bytes represent an integer in
  little-endian byte order, and the value of the number is 1 minus the
- integer&#x27;s value for tag 3. If the tag number is 4 or 5, this
- must be an array with two elements: the first must be an integer
- representing the exponent, and the second must be an integer
- representing a mantissa.
+ integer's value for tag 3. If the tag number is 4 or 5, this must be
+ an array with two elements: the first must be an integer representing
+ the exponent, and the second must be an integer representing a
+ mantissa.
 
 * <code>smallTag</code> - A 32-bit integer that specifies a tag number. The tag number
- 55799 can be used to mark a &#x22;self-described CBOR&#x22; object.
+ 55799 can be used to mark a "self-described CBOR" object.
 
 **Returns:**
 
