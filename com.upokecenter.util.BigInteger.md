@@ -112,7 +112,7 @@ To make the conversion intention clearer use the 'longValueChecked' and
 * `BigInteger pow(int powerSmall)`<br>
  Not documented yet.
 * `BigInteger PowBigIntVar(BigInteger power)`<br>
- Not documented yet.
+ Raises a big integer to a power, which is given as another big integer.
 * `BigInteger remainder(BigInteger divisor)`<br>
  Finds the remainder that results when this instance is divided by the value
  of a BigInteger object.
@@ -367,7 +367,7 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 ### PowBigIntVar
     public BigInteger PowBigIntVar(BigInteger power)
-Not documented yet.
+Raises a big integer to a power, which is given as another big integer.
 
 **Parameters:**
 
@@ -375,7 +375,7 @@ Not documented yet.
 
 **Returns:**
 
-* A BigInteger object.
+* The result. Returns 1 if "power" is 0.
 
 **Throws:**
 
@@ -391,7 +391,11 @@ Not documented yet.
 
 **Returns:**
 
-* A BigInteger object.
+* The result. Returns 1 if "powerSmall" is 0.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "powerSmall" is less than 0.
 
 ### negate
     public BigInteger negate()

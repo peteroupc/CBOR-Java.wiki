@@ -391,8 +391,8 @@ Instead of this method use RoundToPrecision and pass a precision context
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
 * `String ToEngineeringString()`<br>
- Same as toString(), except that when an exponent is used it will be a
- multiple of 3.
+ Converts this value to an extended decimal, then returns the value of that
+ decimal's ToEngineeringString method.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
  Not documented yet.
 * `String ToPlainString()`<br>
@@ -841,13 +841,13 @@ Converts this value to a string.
 
 **Returns:**
 
-* A string representation of this object.
+* A string representation of this object. The value is converted to
+ decimal and the decimal form of this number's value is returned.
 
 ### ToEngineeringString
     public String ToEngineeringString()
-Same as toString(), except that when an exponent is used it will be a
- multiple of 3. The format of the return value follows the format of
- the java.math.BigDecimal.toEngineeringString() method.
+Converts this value to an extended decimal, then returns the value of that
+ decimal's ToEngineeringString method.
 
 **Returns:**
 

@@ -61,7 +61,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 * `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
- Not documented yet.
+ Converts a big integer to a rational number.
 * `static ExtendedRational FromDouble(double flt)`<br>
  Converts a 64-bit floating-point number to a rational number.
 * `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
@@ -271,7 +271,7 @@ Converts this object to a text string.
 
 ### FromBigInteger
     public static ExtendedRational FromBigInteger(BigInteger bigint)
-Not documented yet.
+Converts a big integer to a rational number.
 
 **Parameters:**
 
@@ -279,7 +279,7 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* The exact value of the integer as a rational number.
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal()
