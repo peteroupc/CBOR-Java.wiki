@@ -662,9 +662,12 @@ Creates a decimal number from a string that represents a number. See
 
 * <code>str</code> - A string that represents a number.
 
-* <code>offset</code> - A 32-bit signed integer.
+* <code>offset</code> - A zero-based index showing where the desired portion of.
+ <paramref name='str'/> begins.
 
-* <code>length</code> - A 32-bit signed integer. (2).
+* <code>length</code> - The length, in code units, of the desired portion of.
+ <paramref name='str'/> (but not more than <paramref name='str'/> 's
+ length).
 
 **Returns:**
 

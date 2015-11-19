@@ -617,9 +617,12 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A 32-bit signed integer.
+* <code>offset</code> - A zero-based index showing where the desired portion of.
+ <paramref name='str'/> begins.
 
-* <code>length</code> - A 32-bit signed integer. (2).
+* <code>length</code> - The length, in code units, of the desired portion of.
+ <paramref name='str'/> (but not more than <paramref name='str'/> 's
+ length).
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -631,9 +634,9 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
- or greater than "str"'s length, or "str"'s length minus "offset" is
- less than "length".
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
 ### FromString
     public static ExtendedFloat FromString(String str)
@@ -677,9 +680,12 @@ Not documented yet.
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A 32-bit signed integer.
+* <code>offset</code> - A zero-based index showing where the desired portion of.
+ <paramref name='str'/> begins.
 
-* <code>length</code> - A 32-bit signed integer. (2).
+* <code>length</code> - The length, in code units, of the desired portion of.
+ <paramref name='str'/> (but not more than <paramref name='str'/> 's
+ length).
 
 **Returns:**
 
@@ -689,9 +695,9 @@ Not documented yet.
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
- or greater than "str"'s length, or "str"'s length minus "offset" is
- less than "length".
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToBigInteger
     public BigInteger ToBigInteger()
