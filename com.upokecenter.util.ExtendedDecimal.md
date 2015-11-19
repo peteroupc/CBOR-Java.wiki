@@ -1,6 +1,6 @@
 # com.upokecenter.util.ExtendedDecimal
 
-    public final class ExtendedDecimal extends java.lang.Object implements java.lang.Comparable<ExtendedDecimal>
+    public final class ExtendedDecimal extends Object implements Comparable<ExtendedDecimal>
 
 Represents an arbitrary-precision decimal floating-point number. Consists of
  an integer mantissa and an integer exponent, both
@@ -156,7 +156,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `boolean equals(ExtendedDecimal other)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object.
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object and that other object is a decimal fraction.
 * `ExtendedDecimal Exp(PrecisionContext ctx)`<br>
@@ -175,18 +175,18 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  Creates a decimal number from a 64-bit signed integer.
 * `static ExtendedDecimal FromSingle(float flt)`<br>
  Creates a decimal number from a 32-bit floating-point number.
-* `static ExtendedDecimal FromString(java.lang.String str)`<br>
+* `static ExtendedDecimal FromString(String str)`<br>
  Creates a decimal number from a string that represents a number.
-* `static ExtendedDecimal FromString(java.lang.String str,
+* `static ExtendedDecimal FromString(String str,
           int offset,
           int length)`<br>
  Creates a decimal number from a string that represents a number.
-* `static ExtendedDecimal FromString(java.lang.String str,
+* `static ExtendedDecimal FromString(String str,
           int offset,
           int length,
           PrecisionContext ctx)`<br>
  Creates a decimal number from a string that represents a number.
-* `static ExtendedDecimal FromString(java.lang.String str,
+* `static ExtendedDecimal FromString(String str,
           PrecisionContext ctx)`<br>
  Creates a decimal number from a string that represents a number.
 * `BigInteger getExponent()`<br>
@@ -418,16 +418,16 @@ Instead of this method use RoundToPrecision and pass a precision context
  fractional part of the integer would be lost.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
-* `java.lang.String ToEngineeringString()`<br>
+* `String ToEngineeringString()`<br>
  Same as toString(), except that when an exponent is used it will be a
  multiple of 3.
 * `ExtendedFloat ToExtendedFloat()`<br>
  Creates a binary floating-point number from this object's value.
-* `java.lang.String ToPlainString()`<br>
+* `String ToPlainString()`<br>
  Converts this value to a string, but without using exponential notation.
 * `float ToSingle()`<br>
  Converts this value to a 32-bit floating-point number.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Converts this value to a string.
 * `ExtendedDecimal Ulp()`<br>
  Returns the unit in the last place.
@@ -503,13 +503,13 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
  another object; otherwise, false.
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 Determines whether this object&#x27;s mantissa and exponent are equal to
  those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Parameters:**
 
@@ -525,7 +525,7 @@ Calculates this object&#x27;s hash code.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
@@ -561,7 +561,7 @@ Creates a number with the value exponent*10^mantissa.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
+* <code>NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag)
@@ -578,7 +578,7 @@ Creates a not-a-number ExtendedDecimal object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null or is less
+* <code>NullPointerException</code> - The parameter <code>diag</code> is null or is less
  than 0.
 
 ### CreateNaN
@@ -603,11 +603,11 @@ Creates a not-a-number ExtendedDecimal object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>diag</code> is null or is less
+* <code>NullPointerException</code> - The parameter <code>diag</code> is null or is less
  than 0.
 
 ### FromString
-    public static ExtendedDecimal FromString(java.lang.String str)
+    public static ExtendedDecimal FromString(String str)
 Creates a decimal number from a string that represents a number. See
  <code>FromString(string, int, int, PrecisionContext)</code> for more
  information.
@@ -623,13 +623,13 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### FromString
-    public static ExtendedDecimal FromString(java.lang.String str, PrecisionContext ctx)
+    public static ExtendedDecimal FromString(String str, PrecisionContext ctx)
 Creates a decimal number from a string that represents a number. See
  <code>FromString(string, int, int, PrecisionContext)</code> for more
  information.
@@ -647,13 +647,13 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### FromString
-    public static ExtendedDecimal FromString(java.lang.String str, int offset, int length)
+    public static ExtendedDecimal FromString(String str, int offset, int length)
 Creates a decimal number from a string that represents a number. See
  <code>FromString(string, int, int, PrecisionContext)</code> for more
  information.
@@ -675,13 +675,13 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### FromString
-    public static ExtendedDecimal FromString(java.lang.String str, int offset, int length, PrecisionContext ctx)
+    public static ExtendedDecimal FromString(String str, int offset, int length, PrecisionContext ctx)
 <p>Creates a decimal number from a string that represents a number.</p>
  <p>The format of the string generally consists of:</p> <ul> <li>An
  optional '-' or '+' character (if '-' , the value is negative.)</li>
@@ -716,9 +716,9 @@ Creates a decimal number from a string that represents a number. See
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>java.lang.NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
 ### CompareToBinary
@@ -747,7 +747,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToBigIntegerExact
     public BigInteger ToBigIntegerExact()
@@ -760,9 +760,9 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>java.lang.ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>java.lang.ArithmeticException</code> - This object's value is not an exact integer.
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat()
@@ -907,23 +907,23 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bigfloat</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigfloat</code> is null.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this value to a string. Returns a value compatible with this
  class's FromString method.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
 * A string representation of this object.
 
 ### ToEngineeringString
-    public java.lang.String ToEngineeringString()
+    public String ToEngineeringString()
 Same as toString(), except that when an exponent is used it will be a
  multiple of 3. The format of the return value follows the format of
  the java.math.BigDecimal.toEngineeringString() method.
@@ -933,7 +933,7 @@ Same as toString(), except that when an exponent is used it will be a
 * A string object.
 
 ### ToPlainString
-    public java.lang.String ToPlainString()
+    public String ToPlainString()
 Converts this value to a string, but without using exponential notation. The
  format of the return value follows the format of the
  java.math.BigDecimal.toPlainString() method.
@@ -1372,7 +1372,7 @@ Subtracts an ExtendedDecimal object from this instance.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
 
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal otherValue)
@@ -1711,7 +1711,7 @@ Compares the mathematical values of this object and another object,
 
 **Specified by:**
 
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>java.lang.Comparable&lt;ExtendedDecimal&gt;</code>
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedDecimal&gt;</code>
 
 **Parameters:**
 
@@ -2117,7 +2117,7 @@ Multiplies by one value, and then subtracts another value.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code>
+* <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code>
  is null.
 
 ### RoundToPrecision
