@@ -171,7 +171,8 @@ Encodes a string in UTF-8 as a byte array.
  replacement character (U + FFFD). If false, stops processing when an
  unpaired surrogate code point is seen.
 
-* <code>lenientLineBreaks</code> - A Boolean object.
+* <code>lenientLineBreaks</code> - If true, replaces carriage return (CR) not followed
+ by line feed (LF) and LF not preceded by CR with CR-LF pairs.
 
 **Returns:**
 
