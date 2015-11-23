@@ -170,10 +170,27 @@ This context had the wrong settings in previous versions. Use BigDecimalJava
 
 ## Field Details
 
+### FlagClamped
+    public static final int FlagClamped
+Signals that the exponent was adjusted to fit the exponent range.
+### FlagDivideByZero
+    public static final int FlagDivideByZero
+Signals a division of a nonzero number by zero.
 ### FlagInexact
     public static final int FlagInexact
 Signals that the result was rounded to a different mathematical value, but
  as close as possible to the original.
+### FlagInvalid
+    public static final int FlagInvalid
+Signals an invalid operation.
+### FlagLostDigits
+    public static final int FlagLostDigits
+Signals that an operand was rounded to a different mathematical value before
+ an operation.
+### FlagOverflow
+    public static final int FlagOverflow
+Signals that the result is non-zero and the exponent is higher than the
+ highest exponent allowed.
 ### FlagRounded
     public static final int FlagRounded
 Signals that the result was rounded to fit the precision; either the value
@@ -187,26 +204,18 @@ Signals that the result&#x27;s exponent, before rounding, is lower than the
 Signals that the result&#x27;s exponent, before rounding, is lower than the
  lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
-### FlagOverflow
-    public static final int FlagOverflow
-Signals that the result is non-zero and the exponent is higher than the
- highest exponent allowed.
-### FlagClamped
-    public static final int FlagClamped
-Signals that the exponent was adjusted to fit the exponent range.
-### FlagInvalid
-    public static final int FlagInvalid
-Signals an invalid operation.
-### FlagDivideByZero
-    public static final int FlagDivideByZero
-Signals a division of a nonzero number by zero.
-### FlagLostDigits
-    public static final int FlagLostDigits
-Signals that an operand was rounded to a different mathematical value before
- an operation.
-### Unlimited
-    public static final PrecisionContext Unlimited
-No specific limit on precision. Rounding mode HalfUp.
+### Basic
+    public static final PrecisionContext Basic
+Basic precision context, 9 digits precision, rounding mode half-up,
+ unlimited exponent range. The default rounding mode is HalfUp.
+### BigDecimalJava
+    public static final PrecisionContext BigDecimalJava
+Precision context for Java's BigDecimal format. The default rounding mode is
+ HalfUp.
+### Binary128
+    public static final PrecisionContext Binary128
+Precision context for the IEEE-754-2008 binary128 format, 113 bits
+ precision. The default rounding mode is HalfEven.
 ### Binary16
     public static final PrecisionContext Binary16
 Precision context for the IEEE-754-2008 binary16 format, 11 bits precision.
@@ -219,10 +228,15 @@ Precision context for the IEEE-754-2008 binary32 format, 24 bits precision.
     public static final PrecisionContext Binary64
 Precision context for the IEEE-754-2008 binary64 format, 53 bits precision.
  The default rounding mode is HalfEven.
-### Binary128
-    public static final PrecisionContext Binary128
-Precision context for the IEEE-754-2008 binary128 format, 113 bits
- precision. The default rounding mode is HalfEven.
+### CliDecimal
+    public static final PrecisionContext CliDecimal
+Precision context for the Common Language Infrastructure (.NET Framework)
+ decimal format, 96 bits precision, and a valid exponent range of -28
+ to 0. The default rounding mode is HalfEven.
+### Decimal128
+    public static final PrecisionContext Decimal128
+Precision context for the IEEE-754-2008 decimal128 format. The default
+ rounding mode is HalfEven.
 ### Decimal32
     public static final PrecisionContext Decimal32
 Precision context for the IEEE-754-2008 decimal32 format. The default
@@ -231,28 +245,44 @@ Precision context for the IEEE-754-2008 decimal32 format. The default
     public static final PrecisionContext Decimal64
 Precision context for the IEEE-754-2008 decimal64 format. The default
  rounding mode is HalfEven.
-### Decimal128
-    public static final PrecisionContext Decimal128
-Precision context for the IEEE-754-2008 decimal128 format. The default
- rounding mode is HalfEven.
-### Basic
-    public static final PrecisionContext Basic
-Basic precision context, 9 digits precision, rounding mode half-up,
- unlimited exponent range. The default rounding mode is HalfUp.
-### CliDecimal
-    public static final PrecisionContext CliDecimal
-Precision context for the Common Language Infrastructure (.NET Framework)
- decimal format, 96 bits precision, and a valid exponent range of -28
- to 0. The default rounding mode is HalfEven.
-### BigDecimalJava
-    public static final PrecisionContext BigDecimalJava
-Precision context for Java's BigDecimal format. The default rounding mode is
- HalfUp.
 ### JavaBigDecimal
     @Deprecated public static final PrecisionContext JavaBigDecimal
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>This context had the wrong settings in previous versions. Use BigDecimalJava
  instead.</span>
+### Unlimited
+    public static final PrecisionContext Unlimited
+No specific limit on precision. Rounding mode HalfUp.
 ## Method Details
+
+### getAdjustExponent
+    public final boolean getAdjustExponent()
+Gets a value indicating whether the EMax and EMin properties refer to the
+ number's Exponent property adjusted to the number's precision, or
+ just the number's Exponent property. The default value is true,
+ meaning that EMax and EMin refer to the adjusted exponent. Setting
+ this value to false (using WithAdjustExponent) is useful for modeling
+ floating point representations with an integer mantissa and an
+ integer exponent, such as Java's BigDecimal.
+
+**Returns:**
+
+* True if the EMax and EMin properties refer to the number's Exponent
+ property adjusted to the number's precision, or false if they refer
+ to just the number's Exponent property.
+
+### getClampNormalExponents
+    public final boolean getClampNormalExponents()
+Gets a value indicating whether a converted number&#x27;s Exponent property
+ will not be higher than EMax + 1 - Precision. If a number&#x27;s
+ exponent is higher than that value, but not high enough to cause
+ overflow, the exponent is clamped to that value and enough zeros are
+ added to the number&#x27;s mantissa to account for the adjustment. If
+ HasExponentRange is false, this value is always false.
+
+**Returns:**
+
+* If true, a converted number's Exponent property will not be higher
+ than EMax + 1 - Precision.
 
 ### getEMax
     public final BigInteger getEMax()
@@ -272,39 +302,6 @@ Gets the highest exponent possible when a converted number is expressed in
  possible Exponent property.) If HasExponentRange is false, this value
  will be 0.
 
-### getTraps
-    public final int getTraps()
-Gets the traps that are set for each flag in the context. Whenever a flag is
- signaled, even if HasFlags is false, and the flag's trap is enabled,
- the operation will throw a TrapException. <p>For example, if Traps
- equals FlagInexact and FlagSubnormal, a TrapException will be thrown
- if an operation's return value is not the same as the exact result
- (FlagInexact) or if the return value's exponent is lower than the
- lowest allowed (FlagSubnormal).</p>
-
-**Returns:**
-
-* The traps that are set for each flag in the context.
-
-### getHasExponentRange
-    public final boolean getHasExponentRange()
-Gets a value indicating whether this context defines a minimum and maximum
- exponent. If false, converted exponents can have any exponent and
- operations can't cause overflow or underflow.
-
-**Returns:**
-
-* True if this context defines a minimum and maximum exponent;
- otherwise, false.
-
-### getHasMaxPrecision
-    public final boolean getHasMaxPrecision()
-Gets a value indicating whether this context defines a maximum precision.
-
-**Returns:**
-
-* True if this context defines a maximum precision; otherwise, false.
-
 ### getEMin
     public final BigInteger getEMin()
 Gets the lowest exponent possible when a converted number is expressed in
@@ -318,50 +315,6 @@ Gets the lowest exponent possible when a converted number is expressed in
 
 * The lowest exponent possible when a converted number is expressed in
  scientific notation with one digit before the decimal point.
-
-### getPrecision
-    public final BigInteger getPrecision()
-Gets the maximum length of a converted number in digits, ignoring the
- decimal point and exponent. For example, if precision is 3, a
- converted number&#x27;s mantissa can range from 0 to 999 (up to three
- digits long). If 0, converted numbers can have any precision.
-
-**Returns:**
-
-* The maximum length of a converted number in digits, ignoring the
- decimal point and exponent.
-
-### getClampNormalExponents
-    public final boolean getClampNormalExponents()
-Gets a value indicating whether a converted number&#x27;s Exponent property
- will not be higher than EMax + 1 - Precision. If a number&#x27;s
- exponent is higher than that value, but not high enough to cause
- overflow, the exponent is clamped to that value and enough zeros are
- added to the number&#x27;s mantissa to account for the adjustment. If
- HasExponentRange is false, this value is always false.
-
-**Returns:**
-
-* If true, a converted number's Exponent property will not be higher
- than EMax + 1 - Precision.
-
-### getRounding
-    public final Rounding getRounding()
-Gets the desired rounding mode when converting numbers that can&#x27;t be
- represented in the given precision and exponent range.
-
-**Returns:**
-
-* The desired rounding mode when converting numbers that can't be
- represented in the given precision and exponent range.
-
-### getHasFlags
-    public final boolean getHasFlags()
-Gets a value indicating whether this context has a mutable Flags field.
-
-**Returns:**
-
-* True if this context has a mutable Flags field; otherwise, false.
 
 ### getFlags
     public final int getFlags()
@@ -379,6 +332,141 @@ Gets the flags that are set from converting numbers according to this
 
 ### setFlags
     public final void setFlags(int value)
+### getHasExponentRange
+    public final boolean getHasExponentRange()
+Gets a value indicating whether this context defines a minimum and maximum
+ exponent. If false, converted exponents can have any exponent and
+ operations can't cause overflow or underflow.
+
+**Returns:**
+
+* True if this context defines a minimum and maximum exponent;
+ otherwise, false.
+
+### getHasFlags
+    public final boolean getHasFlags()
+Gets a value indicating whether this context has a mutable Flags field.
+
+**Returns:**
+
+* True if this context has a mutable Flags field; otherwise, false.
+
+### getHasMaxPrecision
+    public final boolean getHasMaxPrecision()
+Gets a value indicating whether this context defines a maximum precision.
+
+**Returns:**
+
+* True if this context defines a maximum precision; otherwise, false.
+
+### isPrecisionInBits
+    public final boolean isPrecisionInBits()
+Gets a value indicating whether this context's Precision property is in
+ bits, rather than digits. The default is false.
+
+**Returns:**
+
+* True if this context's Precision property is in bits, rather than
+ digits; otherwise, false. The default is false.
+
+### isSimplified
+    public final boolean isSimplified()
+Gets a value indicating whether to use a "simplified" arithmetic. In the
+ simplified arithmetic, infinity, not-a-number, and subnormal numbers
+ are not allowed, and negative zero is treated the same as positive
+ zero. For further details, see
+ <code>http://speleotrove.com/decimal/dax3274.html</code>
+
+**Returns:**
+
+* True if a "simplified" arithmetic will be used; otherwise, false.
+
+### getPrecision
+    public final BigInteger getPrecision()
+Gets the maximum length of a converted number in digits, ignoring the
+ decimal point and exponent. For example, if precision is 3, a
+ converted number&#x27;s mantissa can range from 0 to 999 (up to three
+ digits long). If 0, converted numbers can have any precision.
+
+**Returns:**
+
+* The maximum length of a converted number in digits, ignoring the
+ decimal point and exponent.
+
+### getRounding
+    public final Rounding getRounding()
+Gets the desired rounding mode when converting numbers that can&#x27;t be
+ represented in the given precision and exponent range.
+
+**Returns:**
+
+* The desired rounding mode when converting numbers that can't be
+ represented in the given precision and exponent range.
+
+### getTraps
+    public final int getTraps()
+Gets the traps that are set for each flag in the context. Whenever a flag is
+ signaled, even if HasFlags is false, and the flag's trap is enabled,
+ the operation will throw a TrapException. <p>For example, if Traps
+ equals FlagInexact and FlagSubnormal, a TrapException will be thrown
+ if an operation's return value is not the same as the exact result
+ (FlagInexact) or if the return value's exponent is lower than the
+ lowest allowed (FlagSubnormal).</p>
+
+**Returns:**
+
+* The traps that are set for each flag in the context.
+
+### ForPrecision
+    public static PrecisionContext ForPrecision(int precision)
+Creates a new precision context using the given maximum number of digits, an
+ unlimited exponent range, and the HalfUp rounding mode.
+
+**Parameters:**
+
+* <code>precision</code> - Maximum number of digits (precision).
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### ForPrecisionAndRounding
+    public static PrecisionContext ForPrecisionAndRounding(int precision, Rounding rounding)
+Creates a new PrecisionContext object initialized with an unlimited exponent
+ range, and the given rounding mode and maximum precision.
+
+**Parameters:**
+
+* <code>precision</code> - Maximum number of digits (precision).
+
+* <code>rounding</code> - A Rounding object.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### ForRounding
+    public static PrecisionContext ForRounding(Rounding rounding)
+Creates a new PrecisionContext object initialized with an unlimited
+ precision, an unlimited exponent range, and the given rounding mode.
+
+**Parameters:**
+
+* <code>rounding</code> - The rounding mode for the new precision context.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### Copy
+    public PrecisionContext Copy()
+Initializes a new PrecisionContext that is a copy of another
+ PrecisionContext.
+
+**Returns:**
+
+* A PrecisionContext object.
+
 ### ExponentWithinRange
     public boolean ExponentWithinRange(BigInteger exponent)
 Determines whether a number can have the given Exponent property under this
@@ -412,35 +500,59 @@ Gets a string representation of this object. Note that the format is not
 
 * A string representation of this object.
 
-### WithRounding
-    public PrecisionContext WithRounding(Rounding rounding)
-Copies this PrecisionContext with the specified rounding mode.
+### WithAdjustExponent
+    public PrecisionContext WithAdjustExponent(boolean adjustExponent)
+Copies this PrecisionContext and sets the copy's "AdjustExponent" property
+ to the given value.
 
 **Parameters:**
 
-* <code>rounding</code> - A Rounding object.
+* <code>adjustExponent</code> - A Boolean object.
 
 **Returns:**
 
 * A PrecisionContext object.
+
+### WithBigExponentRange
+    public PrecisionContext WithBigExponentRange(BigInteger exponentMin, BigInteger exponentMax)
+Copies this precision context and sets the copy&#x27;s exponent range.
+
+**Parameters:**
+
+* <code>exponentMin</code> - Desired minimum exponent (EMin).
+
+* <code>exponentMax</code> - Desired maximum exponent (EMax).
+
+**Returns:**
+
+* A PrecisionContext object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>exponentMin</code> is null.
+
+* <code>NullPointerException</code> - The parameter <code>exponentMax</code> is null.
+
+### WithBigPrecision
+    public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
+Copies this PrecisionContext and gives it a particular precision value.
+
+**Parameters:**
+
+* <code>bigintPrecision</code> - A BigInteger object.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code> is null.
 
 ### WithBlankFlags
     public PrecisionContext WithBlankFlags()
 Copies this PrecisionContext with HasFlags set to true and a Flags value of
  0.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### WithTraps
-    public PrecisionContext WithTraps(int traps)
-Copies this PrecisionContext with Traps set to the given value.
-
-**Parameters:**
-
-* <code>traps</code> - Flags representing the traps to enable. See the property
- "Traps".
 
 **Returns:**
 
@@ -473,115 +585,10 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 
 * A PrecisionContext object.
 
-### WithBigExponentRange
-    public PrecisionContext WithBigExponentRange(BigInteger exponentMin, BigInteger exponentMax)
-Copies this precision context and sets the copy&#x27;s exponent range.
-
-**Parameters:**
-
-* <code>exponentMin</code> - Desired minimum exponent (EMin).
-
-* <code>exponentMax</code> - Desired maximum exponent (EMax).
-
-**Returns:**
-
-* A PrecisionContext object.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>exponentMin</code> is null.
-
-* <code>NullPointerException</code> - The parameter <code>exponentMax</code> is null.
-
 ### WithNoFlags
     public PrecisionContext WithNoFlags()
 Copies this PrecisionContext with HasFlags set to false and a Flags value of
  0.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### isPrecisionInBits
-    public final boolean isPrecisionInBits()
-Gets a value indicating whether this context's Precision property is in
- bits, rather than digits. The default is false.
-
-**Returns:**
-
-* True if this context's Precision property is in bits, rather than
- digits; otherwise, false. The default is false.
-
-### WithPrecisionInBits
-    public PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)
-Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
- property to the given value.
-
-**Parameters:**
-
-* <code>isPrecisionBits</code> - A Boolean object.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### isSimplified
-    public final boolean isSimplified()
-Gets a value indicating whether to use a "simplified" arithmetic. In the
- simplified arithmetic, infinity, not-a-number, and subnormal numbers
- are not allowed, and negative zero is treated the same as positive
- zero. For further details, see
- <code>http://speleotrove.com/decimal/dax3274.html</code>
-
-**Returns:**
-
-* True if a "simplified" arithmetic will be used; otherwise, false.
-
-### WithSimplified
-    public PrecisionContext WithSimplified(boolean simplified)
-Copies this PrecisionContext and sets the copy's "IsSimplified" property to
- the given value.
-
-**Parameters:**
-
-* <code>simplified</code> - A Boolean object.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### getAdjustExponent
-    public final boolean getAdjustExponent()
-Gets a value indicating whether the EMax and EMin properties refer to the
- number's Exponent property adjusted to the number's precision, or
- just the number's Exponent property. The default value is true,
- meaning that EMax and EMin refer to the adjusted exponent. Setting
- this value to false (using WithAdjustExponent) is useful for modeling
- floating point representations with an integer mantissa and an
- integer exponent, such as Java's BigDecimal.
-
-**Returns:**
-
-* True if the EMax and EMin properties refer to the number's Exponent
- property adjusted to the number's precision, or false if they refer
- to just the number's Exponent property.
-
-### WithAdjustExponent
-    public PrecisionContext WithAdjustExponent(boolean adjustExponent)
-Copies this PrecisionContext and sets the copy's "AdjustExponent" property
- to the given value.
-
-**Parameters:**
-
-* <code>adjustExponent</code> - A Boolean object.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### WithUnlimitedExponents
-    public PrecisionContext WithUnlimitedExponents()
-Copies this PrecisionContext with an unlimited exponent range.
 
 **Returns:**
 
@@ -599,67 +606,60 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 * A PrecisionContext object.
 
-### WithBigPrecision
-    public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
-Copies this PrecisionContext and gives it a particular precision value.
+### WithPrecisionInBits
+    public PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)
+Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
+ property to the given value.
 
 **Parameters:**
 
-* <code>bigintPrecision</code> - A BigInteger object.
+* <code>isPrecisionBits</code> - A Boolean object.
 
 **Returns:**
 
 * A PrecisionContext object.
 
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code> is null.
-
-### Copy
-    public PrecisionContext Copy()
-Initializes a new PrecisionContext that is a copy of another
- PrecisionContext.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### ForPrecision
-    public static PrecisionContext ForPrecision(int precision)
-Creates a new precision context using the given maximum number of digits, an
- unlimited exponent range, and the HalfUp rounding mode.
+### WithRounding
+    public PrecisionContext WithRounding(Rounding rounding)
+Copies this PrecisionContext with the specified rounding mode.
 
 **Parameters:**
-
-* <code>precision</code> - Maximum number of digits (precision).
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### ForRounding
-    public static PrecisionContext ForRounding(Rounding rounding)
-Creates a new PrecisionContext object initialized with an unlimited
- precision, an unlimited exponent range, and the given rounding mode.
-
-**Parameters:**
-
-* <code>rounding</code> - The rounding mode for the new precision context.
-
-**Returns:**
-
-* A PrecisionContext object.
-
-### ForPrecisionAndRounding
-    public static PrecisionContext ForPrecisionAndRounding(int precision, Rounding rounding)
-Creates a new PrecisionContext object initialized with an unlimited exponent
- range, and the given rounding mode and maximum precision.
-
-**Parameters:**
-
-* <code>precision</code> - Maximum number of digits (precision).
 
 * <code>rounding</code> - A Rounding object.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### WithSimplified
+    public PrecisionContext WithSimplified(boolean simplified)
+Copies this PrecisionContext and sets the copy's "IsSimplified" property to
+ the given value.
+
+**Parameters:**
+
+* <code>simplified</code> - A Boolean object.
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### WithTraps
+    public PrecisionContext WithTraps(int traps)
+Copies this PrecisionContext with Traps set to the given value.
+
+**Parameters:**
+
+* <code>traps</code> - Flags representing the traps to enable. See the property
+ "Traps".
+
+**Returns:**
+
+* A PrecisionContext object.
+
+### WithUnlimitedExponents
+    public PrecisionContext WithUnlimitedExponents()
+Copies this PrecisionContext with an unlimited exponent range.
 
 **Returns:**
 
