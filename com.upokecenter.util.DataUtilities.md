@@ -4,6 +4,7 @@
 
 Contains methods useful for reading and writing strings. It is designed to
  have no dependencies other than the basic runtime class library.
+
 ## Methods
 
 * `static int CodePointAt(String str,

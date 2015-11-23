@@ -3,6 +3,7 @@
     public final class CBORDataUtilities extends Object
 
 Contains methods useful for reading and writing data, with a focus on CBOR.
+
 ## Methods
 
 * `static CBORObject ParseJSONNumber(String str)`<br>

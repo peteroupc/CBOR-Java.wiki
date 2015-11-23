@@ -47,6 +47,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  IsNegative properties, and calling the IsInfinity, IsQuietNaN, and
  IsSignalingNaN methods. The return values combined will uniquely
  identify a particular ExtendedDecimal value.</li></ul>
+
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>

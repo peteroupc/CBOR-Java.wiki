@@ -73,6 +73,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  some runtimes might lower the effective maximum nesting depth. When
  the nesting depth goes above 500, the DecodeFromBytes method throws a
  CBORException.</p>
+
 ## Fields
 
 * `static CBORObject False`<br>

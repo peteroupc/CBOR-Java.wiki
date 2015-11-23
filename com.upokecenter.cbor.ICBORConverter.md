@@ -4,6 +4,7 @@
 
 Interface implemented by classes that convert objects of arbitrary types to
  CBOR objects.
+
 ## Methods
 
 * `CBORObject ToCBORObject(T obj)`<br>

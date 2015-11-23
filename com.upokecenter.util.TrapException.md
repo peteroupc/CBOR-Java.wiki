@@ -3,6 +3,7 @@
     public class TrapException extends ArithmeticException
 
 Exception thrown for arithmetic trap errors.
+
 ## Methods
 
 * `TrapException(int flag,

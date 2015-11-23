@@ -25,6 +25,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The
  return values combined will uniquely identify a particular
  ExtendedFloat value.</li></ul>
+
 ## Fields
 
 * `static ExtendedFloat NaN`<br>

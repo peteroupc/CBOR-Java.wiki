@@ -7,6 +7,7 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
  instances of this object with the same value are interchangeable, so
  they should not be compared using the "==" operator (which only
  checks if each side of the operator is the same instance).</p>
+
 ## Fields
 
 * `static BigInteger ONE`<br>
