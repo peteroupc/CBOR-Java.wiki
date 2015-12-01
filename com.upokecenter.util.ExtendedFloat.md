@@ -143,13 +143,13 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Finds e (the base of natural logarithms) raised to the power of this
  object's value.
 * `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
- Not documented yet.
+ Converts a big integer to the same value as a binary float.
 * `static ExtendedFloat FromDouble(double dbl)`<br>
  Creates a binary float from a 64-bit floating-point number.
 * `static ExtendedFloat FromInt32(int valueSmaller)`<br>
  Creates a binary float from a 32-bit signed integer.
 * `static ExtendedFloat FromInt64(long valueSmall)`<br>
- Not documented yet.
+ Converts a 64-bit integer to the same value as a binary float.
 * `static ExtendedFloat FromSingle(float flt)`<br>
  Creates a binary float from a 32-bit floating-point number.
 * `static ExtendedFloat FromString(String str)`<br>
@@ -618,11 +618,9 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of "str"
- begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of "str"
- (but not more than "str" 's length).
+* <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
 
 * <code>ctx</code> - A PrecisionContext object specifying the precision, rounding, and
  exponent range to apply to the parsed number. Can be null.
@@ -679,11 +677,9 @@ Not documented yet.
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of "str"
- begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of "str"
- (but not more than "str" 's length).
+* <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
 
 **Returns:**
 
@@ -774,7 +770,7 @@ Creates a binary float from a 32-bit floating-point number. This method
 
 ### FromBigInteger
     public static ExtendedFloat FromBigInteger(BigInteger bigint)
-Not documented yet.
+Converts a big integer to the same value as a binary float.
 
 **Parameters:**
 
@@ -786,7 +782,7 @@ Not documented yet.
 
 ### FromInt64
     public static ExtendedFloat FromInt64(long valueSmall)
-Not documented yet.
+Converts a 64-bit integer to the same value as a binary float.
 
 **Parameters:**
 
