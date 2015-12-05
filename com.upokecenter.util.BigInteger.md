@@ -464,7 +464,10 @@ Generates a string representing the value of this object, in the given
 
 **Returns:**
 
-* A string object.
+* A string representing the value of this object. If this value is 0,
+ returns "0". If negative, the string will begin with a hyphen/minus
+ ("-"). Depending on the radix, the string will use ASCII characters
+ ranging from 0 to 9 and then from A to Z. as the digits.
 
 **Throws:**
 
@@ -483,7 +486,9 @@ Converts this object to a text string in base 10.
 
 **Returns:**
 
-* A string representation of this object.
+* A string representation of this object. If negative, the string will
+ begin with a hyphen/minus ("-"). The string will use the ASCII digits
+ from 0 to 9.
 
 ### fromString
     public static BigInteger fromString(String str)
@@ -491,8 +496,8 @@ Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string containing only digits, except that it may start with a
- minus sign.
+* <code>str</code> - A string containing only ASCII digits, except that it may start
+ with a minus sign.
 
 **Returns:**
 
@@ -513,9 +518,9 @@ Converts a string to an arbitrary-precision integer. The string portion can
 
 * <code>str</code> - A string object.
 
-* <code>radix</code> - A base from 2 to 36. The possible digits start from 0 to 9,
- then from A to Z in base 36, and the possible digits start from 0 to
- 9, then from A to F in base 16.
+* <code>radix</code> - A base from 2 to 36. The possible ASCII digits start from 0 to
+ 9, then from A to Z in base 36, and the possible ASCII digits start
+ from 0 to 9, then from A to F in base 16.
 
 **Returns:**
 
