@@ -61,8 +61,8 @@ Contains methods useful for reading and writing strings. It is designed to
                 boolean replace)`<br>
  Reads a string in UTF-8 encoding from a data stream and returns that string.
 * `static String ToLowerCaseAscii(String str)`<br>
- Returns a string with upper-case ASCII letters (A to Z) converted to
- lower-case.
+ Returns a string with the basic upper-case letters A to Z (U + 0041 to U +
+ 005A) converted to lower-case.
 * `static int WriteUtf8(String str,
          int offset,
          int length,
@@ -300,8 +300,8 @@ Gets the Unicode code point at the given index of the string.
 
 ### ToLowerCaseAscii
     public static String ToLowerCaseAscii(String str)
-Returns a string with upper-case ASCII letters (A to Z) converted to
- lower-case. Other characters remain unchanged.
+Returns a string with the basic upper-case letters A to Z (U + 0041 to U +
+ 005A) converted to lower-case. Other characters remain unchanged.
 
 **Parameters:**
 
