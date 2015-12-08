@@ -499,7 +499,7 @@ Converts a string to an arbitrary-precision integer.
 **Parameters:**
 
 * <code>str</code> - A string containing only basic digits 0 to 9 (U + 0030 to U +
- 0039), except that it may start with a minus sign ("-", U+002D).
+ 0039), except that it may start with a minus sign ("-", U + 002D).
 
 **Returns:**
 
