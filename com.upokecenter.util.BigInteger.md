@@ -152,16 +152,41 @@ Renamed to 'toBytes'.
 
 ## Field Details
 
-### ZERO
-    public static final BigInteger ZERO
-BigInteger object for the number zero.
 ### ONE
     public static final BigInteger ONE
 BigInteger object for the number one.
 ### TEN
     public static final BigInteger TEN
 BigInteger object for the number ten.
+### ZERO
+    public static final BigInteger ZERO
+BigInteger object for the number zero.
 ## Method Details
+
+### isEven
+    public final boolean isEven()
+Gets a value indicating whether this value is even.
+
+**Returns:**
+
+* True if this value is even; otherwise, false.
+
+### isZero
+    public final boolean isZero()
+Gets a value indicating whether this value is 0.
+
+**Returns:**
+
+* True if this value is 0; otherwise, false.
+
+### signum
+    public final int signum()
+Gets the sign of this object's value.
+
+**Returns:**
+
+* 0 if this value is zero; -1 if this value is negative, or 1 if this
+ value is positive.
 
 ### fromByteArray
     @Deprecated public static BigInteger fromByteArray(byte[] bytes, boolean littleEndian)
@@ -199,318 +224,6 @@ Initializes a BigInteger object from an array of bytes.
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-### testBit
-    public boolean testBit(int index)
-Returns whether a bit is set in the two's-complement representation of this
- object's value.
-
-**Parameters:**
-
-* <code>index</code> - Zero based index of the bit to test. 0 means the least
- significant bit.
-
-**Returns:**
-
-* True if a bit is set in the two's-complement representation of this
- object's value; otherwise, false.
-
-### toByteArray
-    @Deprecated public byte[] toByteArray(boolean littleEndian)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'toBytes'.</span>
-
-**Parameters:**
-
-* <code>littleEndian</code> - A Boolean object.
-
-**Returns:**
-
-* A byte array.
-
-### toBytes
-    public byte[] toBytes(boolean littleEndian)
-Returns a byte array of this object&#x27;s value. The byte array will take
- the form of the number's two' s-complement representation, using the
- fewest bytes necessary to represent its value unambiguously. If this
- value is negative, the bits that appear "before" the most significant
- bit of the number will be all ones.
-
-**Parameters:**
-
-* <code>littleEndian</code> - If true, the least significant bits will appear first.
-
-**Returns:**
-
-* A byte array. If this value is 0, returns a byte array with the
- single element 0.
-
-### shiftLeft
-    public BigInteger shiftLeft(int numberBits)
-Shifts this object&#x27;s value by a number of bits. A value of 1 doubles
- this value, a value of 2 multiplies it by 4, a value of 3 by 8, a
- value of 4 by 16, and so on.
-
-**Parameters:**
-
-* <code>numberBits</code> - The number of bits to shift. Can be negative, in which
- case this is the same as shiftRight with the absolute value of
- numberBits.
-
-**Returns:**
-
-* A BigInteger object.
-
-### shiftRight
-    public BigInteger shiftRight(int numberBits)
-Returns a big integer with the bits shifted to the right.
-
-**Parameters:**
-
-* <code>numberBits</code> - Number of bits to shift right.
-
-**Returns:**
-
-* A BigInteger object.
-
-### valueOf
-    public static BigInteger valueOf(long longerValue)
-Converts a 64-bit signed integer to a big integer.
-
-**Parameters:**
-
-* <code>longerValue</code> - A 64-bit signed integer.
-
-**Returns:**
-
-* A BigInteger object with the same value as the 64-bit number.
-
-### intValueChecked
-    public int intValueChecked()
-Converts this object's value to a 32-bit signed integer.
-
-**Returns:**
-
-* A 32-bit signed integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
- signed integer.
-
-### intValueUnchecked
-    public int intValueUnchecked()
-Converts this object's value to a 32-bit signed integer. If the value can't
- fit in a 32-bit integer, returns the lower 32 bits of this object's
- two's complement representation (in which case the return value might
- have a different sign than this object's value).
-
-**Returns:**
-
-* A 32-bit signed integer.
-
-### longValueChecked
-    public long longValueChecked()
-Converts this object's value to a 64-bit signed integer.
-
-**Returns:**
-
-* A 64-bit signed integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
- signed integer.
-
-### longValueUnchecked
-    public long longValueUnchecked()
-Converts this object's value to a 64-bit signed integer. If the value can't
- fit in a 64-bit integer, returns the lower 64 bits of this object's
- two's complement representation (in which case the return value might
- have a different sign than this object's value).
-
-**Returns:**
-
-* A 64-bit signed integer.
-
-### intValue
-    @Deprecated public int intValue()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead. Replace 'intValue' with
-'intValueChecked' in your code.</span>
-
-**Returns:**
-
-* A 32-bit signed integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
- signed integer.
-
-### canFitInInt
-    public boolean canFitInInt()
-Returns whether this object's value can fit in a 32-bit signed integer.
-
-**Returns:**
-
-* True if this object's value is MinValue or greater, and MaxValue or
- less; otherwise, false.
-
-### longValue
-    @Deprecated public long longValue()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead. Replace 'longValue' with
-'longValueChecked' in your code.</span>
-
-**Returns:**
-
-* A 64-bit signed integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
- signed integer.
-
-### PowBigIntVar
-    public BigInteger PowBigIntVar(BigInteger power)
-Raises a big integer to a power, which is given as another big integer.
-
-**Parameters:**
-
-* <code>power</code> - The exponent to raise to.
-
-**Returns:**
-
-* The result. Returns 1 if <code>power</code> is 0.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>power</code> is null.
-
-* <code>IllegalArgumentException</code> - The parameter <code>power</code> is less than 0.
-
-### pow
-    public BigInteger pow(int powerSmall)
-Raises a big integer to a power.
-
-**Parameters:**
-
-* <code>powerSmall</code> - The exponent to raise to.
-
-**Returns:**
-
-* The result. Returns 1 if <code>powerSmall</code> is 0.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>powerSmall</code> is less than 0.
-
-### negate
-    public BigInteger negate()
-Gets the value of this object with the sign reversed.
-
-**Returns:**
-
-* This object's value with the sign reversed.
-
-### abs
-    public BigInteger abs()
-Returns the absolute value of this object's value.
-
-**Returns:**
-
-* This object's value with the sign removed.
-
-### getUnsignedBitLength
-    public int getUnsignedBitLength()
-Finds the minimum number of bits needed to represent this object&#x27;s
- absolute value.
-
-**Returns:**
-
-* The number of bits in this object's value. Returns 0 if this
- object's value is 0, and returns 1 if the value is negative 1.
-
-### bitLength
-    public int bitLength()
-Finds the minimum number of bits needed to represent this object&#x27;s
- value, except for its sign. If the value is negative, finds the
- number of bits in a value equal to this object's absolute value minus
- 1.
-
-**Returns:**
-
-* The number of bits in this object's value. Returns 0 if this
- object's value is 0 or negative 1.
-
-### getDigitCount
-    public int getDigitCount()
-Finds the number of decimal digits this number has.
-
-**Returns:**
-
-* The number of decimal digits. Returns 1 if this object' s value is
- 0.
-
-### toRadixString
-    public String toRadixString(int radix)
-Generates a string representing the value of this object, in the given
- radix.
-
-**Parameters:**
-
-* <code>radix</code> - A radix from 2 through 36. For example, to generate a
- hexadecimal (base-16) string, specify 16. To generate a decimal
- (base-10) string, specify 10.
-
-**Returns:**
-
-* A string representing the value of this object. If this value is 0,
- returns "0". If negative, the string will begin with a hyphen/minus
- ("-"). Depending on the radix, the string will use the basic digits 0
- to 9 (U + 0030 to U + 0039) and then the basic letters A to Z (U +
- 0041 to U + 005A). For example, 0-9 in radix 10, and 0-9, then A-F in
- radix 16.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
- is less than 0, or either is greater than the string's length, or
- "endIndex" is less than "index" ; or radix is less than 2 or greater
- than 36.
-
-### toString
-    public String toString()
-Converts this object to a text string in base 10.
-
-**Overrides:**
-
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A string representation of this object. If negative, the string will
- begin with a minus sign ("-", U+002D). The string will use the basic
- digits 0 to 9 (U + 0030 to U + 0039).
-
-### fromString
-    public static BigInteger fromString(String str)
-Converts a string to an arbitrary-precision integer.
-
-**Parameters:**
-
-* <code>str</code> - A string containing only basic digits 0 to 9 (U + 0030 to U +
- 0039), except that it may start with a minus sign ("-", U + 002D).
-
-**Returns:**
-
-* A BigInteger object with the same value as given in the string.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
-
-* <code>NumberFormatException</code> - The parameter <code>str</code> is in an invalid format.
-
 ### fromRadixString
     public static BigInteger fromRadixString(String str, int radix)
 Converts a string to an arbitrary-precision integer. The string portion can
@@ -538,35 +251,6 @@ Converts a string to an arbitrary-precision integer. The string portion can
  greater than 36.
 
 * <code>NumberFormatException</code> - The string is empty or in an invalid format.
-
-### fromSubstring
-    public static BigInteger fromSubstring(String str, int index, int endIndex)
-Converts a portion of a string to an arbitrary-precision integer. The string
- portion can begin with a minus sign ("-", U+002D) to indicate that
- it's negative.
-
-**Parameters:**
-
-* <code>str</code> - A string object.
-
-* <code>index</code> - The index of the string that starts the string portion.
-
-* <code>endIndex</code> - The index of the string that ends the string portion. The
- length will be index + endIndex - 1.
-
-**Returns:**
-
-* A BigInteger object with the same value as given in the string
- portion.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
-
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
- length, or <code>endIndex</code> is less than <code>index</code> .
-
-* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
 ### fromRadixSubstring
     public static BigInteger fromRadixSubstring(String str, int radix, int index, int endIndex)
@@ -602,88 +286,73 @@ Converts a portion of a string to an arbitrary-precision integer in a given
 
 * <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
-### getLowestSetBit
-    @Deprecated public int getLowestSetBit()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to getLowBit.</span>
-
-**Returns:**
-
-* See getLowBit().
-
-### getLowBit
-    public int getLowBit()
-Gets the lowest set bit in this number's absolute value.
-
-**Returns:**
-
-* The lowest bit set in the number, starting at 0. Returns 0 if this
- value is 0 or odd. (NOTE: In future versions, may return -1 instead
- if this value is 0.).
-
-### gcd
-    public BigInteger gcd(BigInteger bigintSecond)
-Returns the greatest common divisor of two integers. The greatest common
- divisor (GCD) is also known as the greatest common factor (GCF).
+### fromString
+    public static BigInteger fromString(String str)
+Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>bigintSecond</code> - Another BigInteger object.
+* <code>str</code> - A string containing only basic digits 0 to 9 (U + 0030 to U +
+ 0039), except that it may start with a minus sign ("-", U + 002D).
 
 **Returns:**
 
-* A BigInteger object.
+* A BigInteger object with the same value as given in the string.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintSecond</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-### ModPow
-    public BigInteger ModPow(BigInteger pow, BigInteger mod)
-Calculates the remainder when a BigInteger raised to a certain power is
- divided by another BigInteger.
+* <code>NumberFormatException</code> - The parameter <code>str</code> is in an invalid format.
+
+### fromSubstring
+    public static BigInteger fromSubstring(String str, int index, int endIndex)
+Converts a portion of a string to an arbitrary-precision integer. The string
+ portion can begin with a minus sign ("-", U+002D) to indicate that
+ it's negative.
 
 **Parameters:**
 
-* <code>pow</code> - Another BigInteger object.
+* <code>str</code> - A string object.
 
-* <code>mod</code> - A BigInteger object. (3).
+* <code>index</code> - The index of the string that starts the string portion.
+
+* <code>endIndex</code> - The index of the string that ends the string portion. The
+ length will be index + endIndex - 1.
 
 **Returns:**
 
-* A BigInteger object.
+* A BigInteger object with the same value as given in the string
+ portion.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>pow</code> or <code>mod</code> is
- null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-### equals
-    public boolean equals(Object obj)
-Determines whether this object and another object are equal.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0, <code>endIndex</code> is less than 0, or either is greater than the string's
+ length, or <code>endIndex</code> is less than <code>index</code> .
 
-**Overrides:**
+* <code>NumberFormatException</code> - The string portion is empty or in an invalid format.
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+### valueOf
+    public static BigInteger valueOf(long longerValue)
+Converts a 64-bit signed integer to a big integer.
 
 **Parameters:**
 
-* <code>obj</code> - An arbitrary object.
+* <code>longerValue</code> - A 64-bit signed integer.
 
 **Returns:**
 
-* True if this object and another object are equal; otherwise, false.
+* A BigInteger object with the same value as the 64-bit number.
 
-### hashCode
-    public int hashCode()
-Returns the hash code for this instance.
-
-**Overrides:**
-
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+### abs
+    public BigInteger abs()
+Returns the absolute value of this object's value.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* This object's value with the sign removed.
 
 ### add
     public BigInteger add(BigInteger bigintAugend)
@@ -701,37 +370,43 @@ Adds this object and another object.
 
 * <code>NullPointerException</code> - The parameter <code>bigintAugend</code> is null.
 
-### subtract
-    public BigInteger subtract(BigInteger subtrahend)
-Subtracts a BigInteger from this BigInteger.
-
-**Parameters:**
-
-* <code>subtrahend</code> - Another BigInteger object.
-
-**Returns:**
-
-* The difference of the two objects.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>subtrahend</code> is null.
-
-### multiply
-    public BigInteger multiply(BigInteger bigintMult)
-Multiplies this instance by the value of a BigInteger object.
-
-**Parameters:**
-
-* <code>bigintMult</code> - Another BigInteger object.
+### bitLength
+    public int bitLength()
+Finds the minimum number of bits needed to represent this object&#x27;s
+ value, except for its sign. If the value is negative, finds the
+ number of bits in a value equal to this object's absolute value minus
+ 1.
 
 **Returns:**
 
-* The product of the two objects.
+* The number of bits in this object's value. Returns 0 if this
+ object's value is 0 or negative 1.
 
-**Throws:**
+### canFitInInt
+    public boolean canFitInInt()
+Returns whether this object's value can fit in a 32-bit signed integer.
 
-* <code>NullPointerException</code> - The parameter <code>bigintMult</code> is null.
+**Returns:**
+
+* True if this object's value is MinValue or greater, and MaxValue or
+ less; otherwise, false.
+
+### compareTo
+    public int compareTo(BigInteger other)
+Compares a BigInteger object with this instance.
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - A BigInteger object.
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### divide
     public BigInteger divide(BigInteger bigintDivisor)
@@ -779,6 +454,166 @@ Divides this object by another big integer and returns the quotient and
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
+### equals
+    public boolean equals(Object obj)
+Determines whether this object and another object are equal.
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if this object and another object are equal; otherwise, false.
+
+### gcd
+    public BigInteger gcd(BigInteger bigintSecond)
+Returns the greatest common divisor of two integers. The greatest common
+ divisor (GCD) is also known as the greatest common factor (GCF).
+
+**Parameters:**
+
+* <code>bigintSecond</code> - Another BigInteger object.
+
+**Returns:**
+
+* A BigInteger object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintSecond</code> is null.
+
+### getDigitCount
+    public int getDigitCount()
+Finds the number of decimal digits this number has.
+
+**Returns:**
+
+* The number of decimal digits. Returns 1 if this object' s value is
+ 0.
+
+### hashCode
+    public int hashCode()
+Returns the hash code for this instance.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### getLowBit
+    public int getLowBit()
+Gets the lowest set bit in this number's absolute value.
+
+**Returns:**
+
+* The lowest bit set in the number, starting at 0. Returns 0 if this
+ value is 0 or odd. (NOTE: In future versions, may return -1 instead
+ if this value is 0.).
+
+### getLowestSetBit
+    @Deprecated public int getLowestSetBit()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to getLowBit.</span>
+
+**Returns:**
+
+* See getLowBit().
+
+### getUnsignedBitLength
+    public int getUnsignedBitLength()
+Finds the minimum number of bits needed to represent this object&#x27;s
+ absolute value.
+
+**Returns:**
+
+* The number of bits in this object's value. Returns 0 if this
+ object's value is 0, and returns 1 if the value is negative 1.
+
+### intValue
+    @Deprecated public int intValue()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'intValueChecked' and
+'intValueUnchecked' methods instead. Replace 'intValue' with
+'intValueChecked' in your code.</span>
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
+ signed integer.
+
+### intValueChecked
+    public int intValueChecked()
+Converts this object's value to a 32-bit signed integer.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a 32-bit
+ signed integer.
+
+### intValueUnchecked
+    public int intValueUnchecked()
+Converts this object's value to a 32-bit signed integer. If the value can't
+ fit in a 32-bit integer, returns the lower 32 bits of this object's
+ two's complement representation (in which case the return value might
+ have a different sign than this object's value).
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### longValue
+    @Deprecated public long longValue()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'longValueChecked' and
+'longValueUnchecked' methods instead. Replace 'longValue' with
+'longValueChecked' in your code.</span>
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
+ signed integer.
+
+### longValueChecked
+    public long longValueChecked()
+Converts this object's value to a 64-bit signed integer.
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a 64-bit
+ signed integer.
+
+### longValueUnchecked
+    public long longValueUnchecked()
+Converts this object's value to a 64-bit signed integer. If the value can't
+ fit in a 64-bit integer, returns the lower 64 bits of this object's
+ two's complement representation (in which case the return value might
+ have a different sign than this object's value).
+
+**Returns:**
+
+* A 64-bit signed integer.
+
 ### mod
     public BigInteger mod(BigInteger divisor)
 Finds the modulus remainder that results when this instance is divided by
@@ -800,6 +635,84 @@ Finds the modulus remainder that results when this instance is divided by
 * <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
 
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
+### ModPow
+    public BigInteger ModPow(BigInteger pow, BigInteger mod)
+Calculates the remainder when a BigInteger raised to a certain power is
+ divided by another BigInteger.
+
+**Parameters:**
+
+* <code>pow</code> - Another BigInteger object.
+
+* <code>mod</code> - A BigInteger object. (3).
+
+**Returns:**
+
+* A BigInteger object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>pow</code> or <code>mod</code> is
+ null.
+
+### multiply
+    public BigInteger multiply(BigInteger bigintMult)
+Multiplies this instance by the value of a BigInteger object.
+
+**Parameters:**
+
+* <code>bigintMult</code> - Another BigInteger object.
+
+**Returns:**
+
+* The product of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintMult</code> is null.
+
+### negate
+    public BigInteger negate()
+Gets the value of this object with the sign reversed.
+
+**Returns:**
+
+* This object's value with the sign reversed.
+
+### pow
+    public BigInteger pow(int powerSmall)
+Raises a big integer to a power.
+
+**Parameters:**
+
+* <code>powerSmall</code> - The exponent to raise to.
+
+**Returns:**
+
+* The result. Returns 1 if <code>powerSmall</code> is 0.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>powerSmall</code> is less than 0.
+
+### PowBigIntVar
+    public BigInteger PowBigIntVar(BigInteger power)
+Raises a big integer to a power, which is given as another big integer.
+
+**Parameters:**
+
+* <code>power</code> - The exponent to raise to.
+
+**Returns:**
+
+* The result. Returns 1 if <code>power</code> is 0.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>power</code> is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>power</code> is less than 0.
 
 ### remainder
     public BigInteger remainder(BigInteger divisor)
@@ -823,39 +736,33 @@ Finds the remainder that results when this instance is divided by the value
 
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
-### compareTo
-    public int compareTo(BigInteger other)
-Compares a BigInteger object with this instance.
-
-**Specified by:**
-
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
+### shiftLeft
+    public BigInteger shiftLeft(int numberBits)
+Shifts this object&#x27;s value by a number of bits. A value of 1 doubles
+ this value, a value of 2 multiplies it by 4, a value of 3 by 8, a
+ value of 4 by 16, and so on.
 
 **Parameters:**
 
-* <code>other</code> - A BigInteger object.
+* <code>numberBits</code> - The number of bits to shift. Can be negative, in which
+ case this is the same as shiftRight with the absolute value of
+ numberBits.
 
 **Returns:**
 
-* Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
+* A BigInteger object.
 
-### signum
-    public final int signum()
-Gets the sign of this object's value.
+### shiftRight
+    public BigInteger shiftRight(int numberBits)
+Returns a big integer with the bits shifted to the right.
 
-**Returns:**
+**Parameters:**
 
-* 0 if this value is zero; -1 if this value is negative, or 1 if this
- value is positive.
-
-### isZero
-    public final boolean isZero()
-Gets a value indicating whether this value is 0.
+* <code>numberBits</code> - Number of bits to shift right.
 
 **Returns:**
 
-* True if this value is 0; otherwise, false.
+* A BigInteger object.
 
 ### sqrt
     public BigInteger sqrt()
@@ -877,10 +784,103 @@ Calculates the square root and the remainder.
  the first integer. Returns two zeros if this value is 0 or less, or
  one and zero if this value equals 1.
 
-### isEven
-    public final boolean isEven()
-Gets a value indicating whether this value is even.
+### subtract
+    public BigInteger subtract(BigInteger subtrahend)
+Subtracts a BigInteger from this BigInteger.
+
+**Parameters:**
+
+* <code>subtrahend</code> - Another BigInteger object.
 
 **Returns:**
 
-* True if this value is even; otherwise, false.
+* The difference of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>subtrahend</code> is null.
+
+### testBit
+    public boolean testBit(int index)
+Returns whether a bit is set in the two's-complement representation of this
+ object's value.
+
+**Parameters:**
+
+* <code>index</code> - Zero based index of the bit to test. 0 means the least
+ significant bit.
+
+**Returns:**
+
+* True if a bit is set in the two's-complement representation of this
+ object's value; otherwise, false.
+
+### toByteArray
+    @Deprecated public byte[] toByteArray(boolean littleEndian)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'toBytes'.</span>
+
+**Parameters:**
+
+* <code>littleEndian</code> - A Boolean object.
+
+**Returns:**
+
+* A byte array.
+
+### toBytes
+    public byte[] toBytes(boolean littleEndian)
+Returns a byte array of this object&#x27;s value. The byte array will take
+ the form of the number's two' s-complement representation, using the
+ fewest bytes necessary to represent its value unambiguously. If this
+ value is negative, the bits that appear "before" the most significant
+ bit of the number will be all ones.
+
+**Parameters:**
+
+* <code>littleEndian</code> - If true, the least significant bits will appear first.
+
+**Returns:**
+
+* A byte array. If this value is 0, returns a byte array with the
+ single element 0.
+
+### toRadixString
+    public String toRadixString(int radix)
+Generates a string representing the value of this object, in the given
+ radix.
+
+**Parameters:**
+
+* <code>radix</code> - A radix from 2 through 36. For example, to generate a
+ hexadecimal (base-16) string, specify 16. To generate a decimal
+ (base-10) string, specify 10.
+
+**Returns:**
+
+* A string representing the value of this object. If this value is 0,
+ returns "0". If negative, the string will begin with a hyphen/minus
+ ("-"). Depending on the radix, the string will use the basic digits 0
+ to 9 (U + 0030 to U + 0039) and then the basic letters A to Z (U +
+ 0041 to U + 005A). For example, 0-9 in radix 10, and 0-9, then A-F in
+ radix 16.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter "index" is less than 0, "endIndex"
+ is less than 0, or either is greater than the string's length, or
+ "endIndex" is less than "index" ; or radix is less than 2 or greater
+ than 36.
+
+### toString
+    public String toString()
+Converts this object to a text string in base 10.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* A string representation of this object. If negative, the string will
+ begin with a minus sign ("-", U+002D). The string will use the basic
+ digits 0 to 9 (U + 0030 to U + 0039).
