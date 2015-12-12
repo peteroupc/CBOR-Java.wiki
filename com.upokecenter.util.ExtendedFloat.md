@@ -1436,10 +1436,9 @@ Finds the distance to the closest multiple of the given divisor, based on
 
 * <code>ctx</code> - A precision context object to control the precision. The rounding
  and exponent range settings of this context are ignored (the rounding
- mode is always ((treated instanceof HalfEven) ? (HalfEven)treated :
- null)). If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null.
+ mode is always treated as HalfEven). If HasFlags of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
