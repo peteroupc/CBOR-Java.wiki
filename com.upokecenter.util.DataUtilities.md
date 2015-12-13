@@ -220,8 +220,8 @@ Gets the Unicode code point just before the given index of the string.
 
 * The Unicode code point at the previous position. Returns -1 if
  <code>index</code> is 0 or less, or is greater than the string's length.
- Returns the replacement character (U + FFFD) if the previous
- character is an unpaired surrogate code point.
+ Returns the replacement character (U + FFFD) if the previous code
+ unit is an unpaired surrogate code point.
 
 **Throws:**
 
@@ -238,7 +238,7 @@ Gets the Unicode code point just before the given index of the string.
 * <code>index</code> - Index of the current position into the string.
 
 * <code>surrogateBehavior</code> - Specifies what kind of value to return if the
- previous character is an unpaired surrogate code point: if 0, return
+ previous code unit is an unpaired surrogate code point: if 0, return
  the replacement character (U + FFFD); if 1, return the value of the
  surrogate code point; if neither 0 nor 1, return -1.
 
