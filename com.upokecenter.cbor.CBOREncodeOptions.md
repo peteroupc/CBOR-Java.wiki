@@ -16,12 +16,8 @@ Specifies options for encoding CBOR objects to bytes.
 * `CBOREncodeOptions And(CBOREncodeOptions o)`<br>
  Returns an options object whose flags are shared by this and another options
  object.
-* `boolean equals(Object other)`<br>
- Not documented yet.
 * `int getValue()`<br>
  Gets this options object's value.
-* `int hashCode()`<br>
- Not documented yet.
 * `CBOREncodeOptions Or(CBOREncodeOptions o)`<br>
  Combines the flags of this options object with another options object.
 
@@ -42,34 +38,6 @@ Gets this options object's value.
 **Returns:**
 
 * This options object's value.
-
-### equals
-    public boolean equals(Object other)
-Not documented yet.
-
-**Overrides:**
-
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary object.
-
-**Returns:**
-
-* A Boolean object.
-
-### hashCode
-    public int hashCode()
-Not documented yet.
-
-**Overrides:**
-
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A 32-bit signed integer.
 
 ### Or
     public CBOREncodeOptions Or(CBOREncodeOptions o)
