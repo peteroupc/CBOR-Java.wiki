@@ -264,7 +264,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  the left.
 * `ExtendedDecimal MovePointLeft(int places)`<br>
  Returns a number similar to this number but with the decimal point moved to
- the right.
+ the left.
 * `ExtendedDecimal MovePointLeft(int places,
              PrecisionContext ctx)`<br>
  Returns a number similar to this number but with the decimal point moved to
@@ -2331,7 +2331,7 @@ Finds the constant pi.
 ### MovePointLeft
     public ExtendedDecimal MovePointLeft(int places)
 Returns a number similar to this number but with the decimal point moved to
- the right.
+ the left.
 
 **Parameters:**
 
