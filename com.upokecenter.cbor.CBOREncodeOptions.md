@@ -2,14 +2,16 @@
 
     public final class CBOREncodeOptions extends Object
 
-Specifies options for encoding CBOR objects to bytes.
+Specifies options for encoding and decoding CBOR objects.
 
 ## Fields
 
+* `static CBOREncodeOptions NoDuplicateKeys`<br>
+ Disallow duplicate keys when reading CBOR objects from a data stream.
 * `static CBOREncodeOptions NoIndefLengthStrings`<br>
  Always encode strings with a definite-length encoding.
 * `static CBOREncodeOptions None`<br>
- No special options for encoding.
+ No special options for encoding/decoding.
 
 ## Methods
 
@@ -25,10 +27,15 @@ Specifies options for encoding CBOR objects to bytes.
 
 ### None
     public static final CBOREncodeOptions None
-No special options for encoding. Value: 0.
+No special options for encoding/decoding. Value: 0.
 ### NoIndefLengthStrings
     public static final CBOREncodeOptions NoIndefLengthStrings
-Always encode strings with a definite-length encoding. Value: 1.
+Always encode strings with a definite-length encoding. Used only when
+ encoding CBOR objects. Value: 1.
+### NoDuplicateKeys
+    public static final CBOREncodeOptions NoDuplicateKeys
+Disallow duplicate keys when reading CBOR objects from a data stream. Used
+ only when decoding CBOR objects. Value: 2.
 ## Method Details
 
 ### getValue

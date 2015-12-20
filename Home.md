@@ -12,7 +12,7 @@ Implemented by classes that validate CBOR objects belonging to a specific
 Contains methods useful for reading and writing data, with a focus on CBOR.
 
 * [com.upokecenter.cbor.CBOREncodeOptions](wiki/com.upokecenter.cbor.CBOREncodeOptions) -
-Specifies options for encoding CBOR objects to bytes.
+Specifies options for encoding and decoding CBOR objects.
 
 * [com.upokecenter.cbor.CBORObject](wiki/com.upokecenter.cbor.CBORObject) -
 Represents an object in Concise Binary Object Representation (CBOR) and

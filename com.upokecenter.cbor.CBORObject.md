@@ -165,6 +165,9 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Determines whether a value of the given key exists in this object.
 * `static CBORObject DecodeFromBytes(byte[] data)`<br>
  Generates a CBOR object from an array of CBOR-encoded bytes.
+* `static CBORObject DecodeFromBytes(byte[] data,
+               CBOREncodeOptions options)`<br>
+ Generates a CBOR object from an array of CBOR-encoded bytes.
 * `static CBORObject Divide(CBORObject first,
       CBORObject second)`<br>
  Divides a CBORObject object by the value of a CBORObject object.
@@ -308,6 +311,9 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static CBORObject NewMap()`<br>
  Creates a new empty CBOR map.
 * `static CBORObject Read(InputStream stream)`<br>
+ Reads an object in CBOR format from a data stream.
+* `static CBORObject Read(InputStream stream,
+    CBOREncodeOptions options)`<br>
  Reads an object in CBOR format from a data stream.
 * `static CBORObject ReadJSON(InputStream stream)`<br>
  Generates a CBOR object from a data stream in JavaScript Object Notation
@@ -770,6 +776,29 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 **Parameters:**
 
 * <code>data</code> - A byte array.
+
+**Returns:**
+
+* A CBOR object corresponding to the data.
+
+**Throws:**
+
+* <code>CBORException</code> - There was an error in reading or parsing the data.
+ This includes cases where not all of the byte array represents a CBOR
+ object. This exception is also thrown if the parameter <code>data</code>
+ is empty.
+
+* <code>NullPointerException</code> - The parameter <code>data</code> is null.
+
+### DecodeFromBytes
+    public static CBORObject DecodeFromBytes(byte[] data, CBOREncodeOptions options)
+Generates a CBOR object from an array of CBOR-encoded bytes.
+
+**Parameters:**
+
+* <code>data</code> - A byte array.
+
+* <code>options</code> - A CBOREncodeOptions object.
 
 **Returns:**
 
@@ -1265,6 +1294,28 @@ Reads an object in CBOR format from a data stream. This method will read
 **Parameters:**
 
 * <code>stream</code> - A readable data stream.
+
+**Returns:**
+
+* A CBOR object that was read.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>CBORException</code> - There was an error in reading or parsing the data.
+
+### Read
+    public static CBORObject Read(InputStream stream, CBOREncodeOptions options)
+Reads an object in CBOR format from a data stream. This method will read
+ from the stream until the end of the CBOR object is reached or an
+ error occurs, whichever happens first.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+* <code>options</code> - A CBOREncodeOptions object.
 
 **Returns:**
 
