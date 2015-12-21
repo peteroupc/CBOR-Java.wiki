@@ -1391,7 +1391,10 @@ Finds the difference between two CBOR number objects.
 
 ### Write
     public static void Write(String str, OutputStream stream) throws IOException
-Writes a string in CBOR format to a data stream.
+Writes a string in CBOR format to a data stream. The string will be encoded
+ using indefinite-length encoding if its length exceeds a certain
+ threshold (this behavior may change in future versions of this
+ library).
 
 **Parameters:**
 
@@ -1671,7 +1674,11 @@ Writes a CBOR object to a CBOR data stream. See the three-parameter Write
     public static void Write(Object objValue, OutputStream output, CBOREncodeOptions options) throws IOException
 Writes an arbitrary object to a CBOR data stream. Currently, the following
  objects are supported: <ul> <li>Lists of CBORObject.</li> <li>Maps of
- CBORObject.</li> <li>Null.</li> <li>Any object accepted by the
+ CBORObject.</li> <li>Null.</li> <li>Byte arrays, which will always be
+ written as definite-length byte strings.</li> <li>string objects,
+ which will be written as indefinite-length text strings if their size
+ exceeds a certain threshold (this behavior may change in future
+ versions of this library).</li> <li>Any object accepted by the
  FromObject static methods.</li></ul>
 
 **Parameters:**
