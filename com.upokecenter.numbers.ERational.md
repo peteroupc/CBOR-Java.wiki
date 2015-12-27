@@ -37,6 +37,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 * `ERational Add(ERational otherValue)`<br>
  Adds two rational numbers.
 * `int compareTo(ERational other)`<br>
+ Compares an arbitrary-precision rational number with this instance.
 * `int CompareToBinary(EFloat other)`<br>
  Compares an arbitrary-precision binary float with this instance.
 * `int CompareToDecimal(EDecimal other)`<br>
@@ -58,6 +59,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
  object.
 * `boolean equals(ERational other)`<br>
 * `boolean equals(Object obj)`<br>
+ Determines whether this object and another object are equal.
 * `static ERational FromBigInteger(EInteger bigint)`<br>
  Converts a big integer to a rational number.
 * `static ERational FromDouble(double flt)`<br>
@@ -96,6 +98,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
  an error if the value is passed to any arithmetic operation in this
  class).
 * `boolean isZero()`<br>
+ Gets a value indicating whether this object's value equals 0.
 * `ERational Multiply(ERational otherValue)`<br>
  Multiplies this instance by the value of an arbitrary-precision rational
  number.
@@ -193,10 +196,19 @@ Gets this object's denominator.
 
 ### equals
     public boolean equals(Object obj)
+Determines whether this object and another object are equal.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -488,8 +500,7 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>System.ArithmeticException</code> - This object's value is not an exact
- integer.
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
 
 ### FromInt32
     public static ERational FromInt32(int smallint)
@@ -523,14 +534,30 @@ Converts this value to a 32-bit floating-point number. The half-even
     public ERational Negate()
 ### isZero
     public final boolean isZero()
+Gets a value indicating whether this object's value equals 0.
+
+**Returns:**
+
+* True if this object's value equals 0; otherwise, false.
+
 ### signum
     public final int signum()
 ### compareTo
     public int compareTo(ERational other)
+Compares an arbitrary-precision rational number with this instance.
 
 **Specified by:**
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ERational&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### CompareToBinary
     public int CompareToBinary(EFloat other)

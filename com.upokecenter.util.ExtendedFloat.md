@@ -61,6 +61,8 @@ Represents an arbitrary-precision binary floating-point number. Consists of
    PrecisionContext ctx)`<br>
  Finds the sum of this object and another object.
 * `int compareTo(ExtendedFloat other)`<br>
+ Compares the mathematical values of this object and another object,
+ accepting NaN values.
 * `ExtendedFloat CompareToSignal(ExtendedFloat other,
                PrecisionContext ctx)`<br>
  Compares the mathematical values of this object and another object, treating
@@ -132,7 +134,11 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Divides this object by another binary float and returns a result with the
  same exponent as this object (the dividend).
 * `boolean equals(ExtendedFloat other)`<br>
+ Determines whether this object's mantissa and exponent are equal to
+ those of another object.
 * `boolean equals(Object obj)`<br>
+ Determines whether this object's mantissa and exponent are equal to
+ those of another object and that other object is a decimal fraction.
 * `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object.
@@ -189,6 +195,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Gets a value indicating whether this object is a signaling not-a-number
  value.
 * `boolean isZero()`<br>
+ Gets a value indicating whether this object's value equals 0.
 * `ExtendedFloat Log(PrecisionContext ctx)`<br>
  Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
@@ -471,12 +478,34 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 ### equals
     public boolean equals(ExtendedFloat other)
+Determines whether this object&#x27;s mantissa and exponent are equal to
+ those of another object.
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision binary float.
+
+**Returns:**
+
+* True if this object's mantissa and exponent are equal to those of
+ another object; otherwise, false.
+
 ### equals
     public boolean equals(Object obj)
+Determines whether this object&#x27;s mantissa and exponent are equal to
+ those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -692,8 +721,7 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>System.ArithmeticException</code> - This object's value is not an exact
- integer.
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
 
 ### ToSingle
     public float ToSingle()
@@ -906,6 +934,12 @@ Gets a value indicating whether this object is a signaling not-a-number
     public final int signum()
 ### isZero
     public final boolean isZero()
+Gets a value indicating whether this object&#x27;s value equals 0.
+
+**Returns:**
+
+* True if this object's value equals 0; otherwise, false.
+
 ### Abs
     public ExtendedFloat Abs()
 Gets the absolute value of this object.
@@ -940,8 +974,8 @@ Divides this object by another binary float and returns the result. When
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The result can't be exact because it
- would have a nonterminating binary expansion.
+* <code>ArithmeticException</code> - The result can't be exact because it would have
+ a nonterminating binary expansion.
 
 ### DivideToSameExponent
     public ExtendedFloat DivideToSameExponent(ExtendedFloat divisor, Rounding rounding)
@@ -964,8 +998,8 @@ Divides this object by another binary float and returns a result with the
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### DivideToIntegerNaturalScale
     public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)
@@ -1070,8 +1104,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### Divide
     public ExtendedFloat Divide(ExtendedFloat divisor, PrecisionContext ctx)
@@ -1097,8 +1131,8 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code>
- 's precision is 0, and the result would have a nonterminating binary
+* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's
+ precision is 0, and the result would have a nonterminating binary
  expansion; or, the rounding mode is Rounding.Unnecessary and the
  result is not exact.
 
@@ -1128,8 +1162,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### DivideToExponent
     public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger exponent, PrecisionContext ctx)
@@ -1164,8 +1198,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### DivideToExponent
     public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger desiredExponent, Rounding rounding)
@@ -1193,8 +1227,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### Abs
     public ExtendedFloat Abs(PrecisionContext context)
@@ -1330,8 +1364,8 @@ Divides this object by another object, and returns the integer part of the
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
- and the integer part of the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
+ the integer part of the result is not exact.
 
 ### DivideToIntegerZeroScale
     public ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor, PrecisionContext ctx)
@@ -1613,10 +1647,29 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 ### compareTo
     public int compareTo(ExtendedFloat other)
+Compares the mathematical values of this object and another object,
+ accepting NaN values. <p>This method is not consistent with the
+ Equals method because two different numbers with the same
+ mathematical value, but different exponents, will compare as
+ equal.</p> <p>In this method, negative zero and positive zero are
+ considered equal.</p> <p>If this object or the other object is a
+ quiet NaN or signaling NaN, this method will not trigger an error.
+ Instead, NaN will compare greater than any other number, including
+ infinity. Two different NaN values will be considered equal.</p>
 
 **Specified by:**
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedFloat&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision binary float.
+
+**Returns:**
+
+* Less than 0 if this object's value is less than the other value, or
+ greater than 0 if this object's value is greater than the other value
+ or if <code>other</code> is null, or 0 if both values are equal.
 
 ### CompareToWithContext
     public ExtendedFloat CompareToWithContext(ExtendedFloat other, PrecisionContext ctx)

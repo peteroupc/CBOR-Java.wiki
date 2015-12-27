@@ -83,6 +83,8 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
    EContext ctx)`<br>
  Finds the sum of this object and another object.
 * `int compareTo(EDecimal other)`<br>
+ Compares the mathematical values of this object and another object,
+ accepting NaN values.
 * `int CompareToBinary(EFloat other)`<br>
  Compares an arbitrary-precision binary float with this instance.
 * `EDecimal CompareToSignal(EDecimal other,
@@ -159,7 +161,11 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  Divides this object by another decimal number and returns a result with the
  same exponent as this object (the dividend).
 * `boolean equals(EDecimal other)`<br>
+ Determines whether this object's mantissa and exponent are equal to
+ those of another object.
 * `boolean equals(Object obj)`<br>
+ Determines whether this object's mantissa and exponent are equal to
+ those of another object and that other object is a decimal fraction.
 * `EDecimal Exp(EContext ctx)`<br>
  Finds e (the base of natural logarithms) raised to the power of this
  object's value.
@@ -218,6 +224,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  Gets a value indicating whether this object is a signaling not-a-number
  value.
 * `boolean isZero()`<br>
+ Gets a value indicating whether this object's value equals 0.
 * `EDecimal Log(EContext ctx)`<br>
  Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
@@ -491,12 +498,34 @@ Gets this object&#x27;s un-scaled value.
 
 ### equals
     public boolean equals(EDecimal other)
+Determines whether this object&#x27;s mantissa and exponent are equal to
+ those of another object.
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision decimal object.
+
+**Returns:**
+
+* True if this object's mantissa and exponent are equal to those of
+ another object; otherwise, false.
+
 ### equals
     public boolean equals(Object obj)
+Determines whether this object&#x27;s mantissa and exponent are equal to
+ those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -747,8 +776,7 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>System.ArithmeticException</code> - This object's value is not an exact
- integer.
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
 
 ### ToExtendedFloat
     public EFloat ToExtendedFloat()
@@ -1001,6 +1029,12 @@ Gets a value indicating whether this object is a signaling not-a-number
     public final int signum()
 ### isZero
     public final boolean isZero()
+Gets a value indicating whether this object&#x27;s value equals 0.
+
+**Returns:**
+
+* True if this object's value equals 0; otherwise, false.
+
 ### Abs
     public EDecimal Abs()
 Gets the absolute value of this object.
@@ -1670,10 +1704,29 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 ### compareTo
     public int compareTo(EDecimal other)
+Compares the mathematical values of this object and another object,
+ accepting NaN values. <p>This method is not consistent with the
+ Equals method because two different numbers with the same
+ mathematical value, but different exponents, will compare as
+ equal.</p> <p>In this method, negative zero and positive zero are
+ considered equal.</p> <p>If this object or the other object is a
+ quiet NaN or signaling NaN, this method will not trigger an error.
+ Instead, NaN will compare greater than any other number, including
+ infinity. Two different NaN values will be considered equal.</p>
 
 **Specified by:**
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;EDecimal&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision decimal object.
+
+**Returns:**
+
+* Less than 0 if this object's value is less than the other value, or
+ greater than 0 if this object's value is greater than the other value
+ or if <code>other</code> is null, or 0 if both values are equal.
 
 ### CompareToWithContext
     public EDecimal CompareToWithContext(EDecimal other, EContext ctx)

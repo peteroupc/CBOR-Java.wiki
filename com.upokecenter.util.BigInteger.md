@@ -29,12 +29,14 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `boolean canFitInInt()`<br>
  Returns whether this object's value can fit in a 32-bit signed integer.
 * `int compareTo(BigInteger other)`<br>
+ Compares an arbitrary-precision integer with this instance.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
  Divides this instance by the value of an arbitrary-precision integer.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
  Divides this object by another big integer and returns the quotient and
  remainder.
 * `boolean equals(Object obj)`<br>
+ Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
              boolean littleEndian)`<br>
  Deprecated.
@@ -86,7 +88,9 @@ To make the conversion intention clearer use the 'intValueChecked' and
 * `int intValueUnchecked()`<br>
  Converts this object's value to a 32-bit signed integer.
 * `boolean isEven()`<br>
+ Gets a value indicating whether this value is even.
 * `boolean isZero()`<br>
+ Gets a value indicating whether this value is 0.
 * `long longValue()`<br>
  Deprecated.
 To make the conversion intention clearer use the 'longValueChecked' and
@@ -163,8 +167,20 @@ BigInteger object for the number zero.
 
 ### isEven
     public final boolean isEven()
+Gets a value indicating whether this value is even.
+
+**Returns:**
+
+* True if this value is even; otherwise, false.
+
 ### isZero
     public final boolean isZero()
+Gets a value indicating whether this value is 0.
+
+**Returns:**
+
+* True if this value is 0; otherwise, false.
+
 ### signum
     public final int signum()
 ### fromByteArray
@@ -381,10 +397,20 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 ### compareTo
     public int compareTo(BigInteger other)
+Compares an arbitrary-precision integer with this instance.
 
 **Specified by:**
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;BigInteger&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
 
 ### divide
     public BigInteger divide(BigInteger bigintDivisor)
@@ -435,10 +461,19 @@ Divides this object by another big integer and returns the quotient and
 
 ### equals
     public boolean equals(Object obj)
+Determines whether this object and another object are equal.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if this object and another object are equal; otherwise, false.
 
 ### gcd
     public BigInteger gcd(BigInteger bigintSecond)
@@ -604,8 +639,7 @@ Finds the modulus remainder that results when this instance is divided by
 
 **Throws:**
 
-* <code>System.ArithmeticException</code> - The parameter <code>divisor</code> is
- negative.
+* <code>ArithmeticException</code> - The parameter <code>divisor</code> is negative.
 
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
