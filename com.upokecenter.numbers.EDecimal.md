@@ -410,6 +410,7 @@ Instead of this method use RoundToPrecision and pass a precision context
                  EContext ctx)`<br>
  Returns a number similar to this number but with the scale adjusted.
 * `int signum()`<br>
+ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `EDecimal SquareRoot(EContext ctx)`<br>
  Finds the square root of this object's value.
 * `EDecimal Subtract(EDecimal otherValue)`<br>
@@ -757,7 +758,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
@@ -770,7 +771,7 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
@@ -853,7 +854,7 @@ Converts a big integer to an arbitrary precision decimal.
 
 **Parameters:**
 
-* <code>bigint</code> - An arbitrary-precision integer object.
+* <code>bigint</code> - An arbitrary-precision integer.
 
 **Returns:**
 
@@ -1027,6 +1028,12 @@ Gets a value indicating whether this object is a signaling not-a-number
 
 ### signum
     public final int signum()
+Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
+
+**Returns:**
+
+* This value's sign: -1 if negative; 1 if positive; 0 if zero.
+
 ### isZero
     public final boolean isZero()
 Gets a value indicating whether this object&#x27;s value equals 0.
@@ -1064,9 +1071,9 @@ Divides this object by another decimal number and returns the result. When
 
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Returns NaN if the divisor and the dividend are 0. Returns NaN if the
- result can't be exact because it would have a nonterminating decimal
- expansion.
+ returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns NaN if the result can't be exact because it would have a
+ nonterminating decimal expansion.
 
 ### DivideToSameExponent
     public EDecimal DivideToSameExponent(EDecimal divisor, ERounding rounding)
@@ -1084,9 +1091,10 @@ Divides this object by another decimal number and returns a result with the
 
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0. Signals FlagInvalid and returns NaN if the rounding mode is
- Rounding.Unnecessary and the result is not exact.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the rounding mode is Rounding.Unnecessary and the result is
+ not exact.
 
 ### DivideToIntegerNaturalScale
     public EDecimal DivideToIntegerNaturalScale(EDecimal divisor)
@@ -1102,8 +1110,8 @@ Divides two arbitrary-precision decimal objects, and returns the integer
 
 * The integer part of the quotient of the two objects. Signals
  FlagDivideByZero and returns infinity if the divisor is 0 and the
- dividend is nonzero. Signals FlagInvalid and returns NaN if the
- divisor and the dividend are 0.
+ dividend is nonzero. Signals FlagInvalid and returns not-a-number
+ (NaN) if the divisor and the dividend are 0.
 
 ### Reduce
     public EDecimal Reduce(EContext ctx)
@@ -1186,11 +1194,12 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0. Signals FlagInvalid and returns NaN if the context defines an
- exponent range and the desired exponent is outside that range.
- Signals FlagInvalid and returns NaN if the rounding mode is
- Rounding.Unnecessary and the result is not exact.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the context defines an exponent range and the desired
+ exponent is outside that range. Signals FlagInvalid and returns
+ not-a-number (NaN) if the rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### Divide
     public EDecimal Divide(EDecimal divisor, EContext ctx)
@@ -1212,11 +1221,11 @@ Divides this arbitrary-precision decimal object by another
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's precision is
- 0, and the result would have a nonterminating decimal expansion; or,
- the rounding mode is Rounding.Unnecessary and the result is not
- exact.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's
+ precision is 0, and the result would have a nonterminating decimal
+ expansion; or, the rounding mode is Rounding.Unnecessary and the
+ result is not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, ERounding rounding)
@@ -1239,9 +1248,10 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0. Signals FlagInvalid and returns NaN if the rounding mode is
- Rounding.Unnecessary and the result is not exact.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the rounding mode is Rounding.Unnecessary and the result is
+ not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent, EContext ctx)
@@ -1270,11 +1280,12 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns NaN if the divisor and the dividend
- are 0. Signals FlagInvalid and returns NaN if the context defines an
- exponent range and the desired exponent is outside that range.
- Signals FlagInvalid and returns NaN if the rounding mode is
- Rounding.Unnecessary and the result is not exact.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the context defines an exponent range and the desired
+ exponent is outside that range. Signals FlagInvalid and returns
+ not-a-number (NaN) if the rounding mode is Rounding.Unnecessary and
+ the result is not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger desiredExponent, ERounding rounding)
@@ -1297,8 +1308,9 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Returns NaN if the divisor and the dividend are 0. Returns NaN if the
- rounding mode is Rounding.Unnecessary and the result is not exact.
+ returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns NaN if the rounding mode is Rounding.Unnecessary and the
+ result is not exact.
 
 ### Abs
     public EDecimal Abs(EContext context)
@@ -1425,12 +1437,13 @@ Divides this object by another object, and returns the integer part of the
 **Returns:**
 
 * The integer part of the quotient of the two objects. Signals
- FlagInvalid and returns NaN if the return value would overflow the
- exponent range. Signals FlagDivideByZero and returns infinity if the
- divisor is 0 and the dividend is nonzero. Signals FlagInvalid and
- returns NaN if the divisor and the dividend are 0. Signals
- FlagInvalid and returns NaN if the rounding mode is
- Rounding.Unnecessary and the result is not exact.
+ FlagInvalid and returns not-a-number (NaN) if the return value would
+ overflow the exponent range. Signals FlagDivideByZero and returns
+ infinity if the divisor is 0 and the dividend is nonzero. Signals
+ FlagInvalid and returns not-a-number (NaN) if the divisor and the
+ dividend are 0. Signals FlagInvalid and returns not-a-number (NaN) if
+ the rounding mode is Rounding.Unnecessary and the result is not
+ exact.
 
 ### DivideToIntegerZeroScale
     public EDecimal DivideToIntegerZeroScale(EDecimal divisor, EContext ctx)
@@ -1452,8 +1465,8 @@ Divides this object by another object, and returns the integer part of the
 * The integer part of the quotient of the two objects. The exponent
  will be set to 0. Signals FlagDivideByZero and returns infinity if
  the divisor is 0 and the dividend is nonzero. Signals FlagInvalid and
- returns NaN if the divisor and the dividend are 0, or if the result
- doesn't fit the given precision.
+ returns not-a-number (NaN) if the divisor and the dividend are 0, or
+ if the result doesn't fit the given precision.
 
 ### Remainder
     public EDecimal Remainder(EDecimal divisor, EContext ctx)
@@ -1502,9 +1515,9 @@ Finds the distance to the closest multiple of the given divisor, based on
 **Returns:**
 
 * The distance of the closest multiple. Signals FlagInvalid and
- returns NaN if the divisor is 0, or either the result of integer
- division (the quotient) or the remainder wouldn't fit the given
- precision.
+ returns not-a-number (NaN) if the divisor is 0, or either the result
+ of integer division (the quotient) or the remainder wouldn't fit the
+ given precision.
 
 ### NextMinus
     public EDecimal NextMinus(EContext ctx)
@@ -1522,8 +1535,8 @@ Finds the largest value that&#x27;s smaller than the given value.
 
 * Returns the largest value that's less than the given value. Returns
  negative infinity if the result is negative infinity. Signals
- FlagInvalid and returns NaN if the parameter <code>ctx</code> is null, the
- precision is 0, or <code>ctx</code> has an unlimited exponent range.
+ FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has an unlimited
+ exponent range.
 
 ### NextPlus
     public EDecimal NextPlus(EContext ctx)
@@ -1540,8 +1553,9 @@ Finds the smallest value that&#x27;s greater than the given value.
 **Returns:**
 
 * Returns the smallest value that's greater than the given
- value.Signals FlagInvalid and returns NaN if the parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has an unlimited
- exponent range.
+ value.Signals FlagInvalid and returns not-a-number (NaN) if the
+ parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has
+ an unlimited exponent range.
 
 ### NextToward
     public EDecimal NextToward(EDecimal otherValue, EContext ctx)
@@ -1804,7 +1818,7 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 
 **Parameters:**
 
-* <code>desiredExponent</code> - An arbitrary-precision integer object.
+* <code>desiredExponent</code> - An arbitrary-precision integer.
 
 * <code>ctx</code> - A precision context to control precision and rounding of the
  result. If HasFlags of the context is true, will also store the flags
@@ -1815,9 +1829,10 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns NaN if the rounded
- result can't fit the given precision, or if the context defines an
- exponent range and the given exponent is outside that range.
+ exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
+ if the rounded result can't fit the given precision, or if the
+ context defines an exponent range and the given exponent is outside
+ that range.
 
 ### Quantize
     public EDecimal Quantize(int desiredExponentSmall, ERounding rounding)
@@ -1832,7 +1847,7 @@ Returns a decimal number with the same value as this one but a new exponent.
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Returns NaN if the rounding mode is
+ exponent changed. returns not-a-number (NaN) if the rounding mode is
  Rounding.Unnecessary and the result is not exact.
 
 ### Quantize
@@ -1863,9 +1878,10 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns NaN if the rounded
- result can't fit the given precision, or if the context defines an
- exponent range and the given exponent is outside that range.
+ exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
+ if the rounded result can't fit the given precision, or if the
+ context defines an exponent range and the given exponent is outside
+ that range.
 
 ### Quantize
     public EDecimal Quantize(EDecimal otherValue, EContext ctx)
@@ -1896,10 +1912,10 @@ Returns a decimal number with the same value as this object but with the
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns NaN if the result
- can't fit the given precision without rounding, or if the precision
- context defines an exponent range and the given exponent is outside
- that range.
+ exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding, or if
+ the precision context defines an exponent range and the given
+ exponent is outside that range.
 
 ### RoundToIntegralExact
     public EDecimal RoundToIntegralExact(EContext ctx)
@@ -1918,11 +1934,12 @@ Returns a decimal number with the same value as this object but rounded to
 **Returns:**
 
 * A decimal number rounded to the closest integer representable in the
- given precision. Signals FlagInvalid and returns NaN if the result
- can't fit the given precision without rounding. Signals FlagInvalid
- and returns NaN if the precision context defines an exponent range,
- the new exponent must be changed to 0 when rounding, and 0 is outside
- of the valid range of the precision context.
+ given precision. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding. Signals
+ FlagInvalid and returns not-a-number (NaN) if the precision context
+ defines an exponent range, the new exponent must be changed to 0 when
+ rounding, and 0 is outside of the valid range of the precision
+ context.
 
 ### RoundToIntegralNoRoundedFlag
     public EDecimal RoundToIntegralNoRoundedFlag(EContext ctx)
@@ -1944,9 +1961,9 @@ Returns a decimal number with the same value as this object but rounded to
 * A decimal number rounded to the closest integer representable in the
  given precision, meaning if the result can't fit the precision,
  additional digits are discarded to make it fit. Signals FlagInvalid
- and returns NaN if the precision context defines an exponent range,
- the new exponent must be changed to 0 when rounding, and 0 is outside
- of the valid range of the precision context.
+ and returns not-a-number (NaN) if the precision context defines an
+ exponent range, the new exponent must be changed to 0 when rounding,
+ and 0 is outside of the valid range of the precision context.
 
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(EInteger exponent, EContext ctx)
@@ -1968,12 +1985,12 @@ Returns a decimal number with the same value as this object but rounded to
 **Returns:**
 
 * A decimal number rounded to the closest value representable in the
- given precision. Signals FlagInvalid and returns NaN if the result
- can't fit the given precision without rounding. Signals FlagInvalid
- and returns NaN if the precision context defines an exponent range,
- the new exponent must be changed to the given exponent when rounding,
- and the given exponent is outside of the valid range of the precision
- context.
+ given precision. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding. Signals
+ FlagInvalid and returns not-a-number (NaN) if the precision context
+ defines an exponent range, the new exponent must be changed to the
+ given exponent when rounding, and the given exponent is outside of
+ the valid range of the precision context.
 
 ### RoundToExponent
     public EDecimal RoundToExponent(EInteger exponent, EContext ctx)
@@ -2000,10 +2017,10 @@ Returns a decimal number with the same value as this object, and rounds it
 * A decimal number rounded to the closest value representable in the
  given precision, meaning if the result can't fit the precision,
  additional digits are discarded to make it fit. Signals FlagInvalid
- and returns NaN if the precision context defines an exponent range,
- the new exponent must be changed to the given exponent when rounding,
- and the given exponent is outside of the valid range of the precision
- context.
+ and returns not-a-number (NaN) if the precision context defines an
+ exponent range, the new exponent must be changed to the given
+ exponent when rounding, and the given exponent is outside of the
+ valid range of the precision context.
 
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(int exponentSmall, EContext ctx)
@@ -2025,12 +2042,12 @@ Returns a decimal number with the same value as this object but rounded to
 **Returns:**
 
 * A decimal number rounded to the closest value representable in the
- given precision. Signals FlagInvalid and returns NaN if the result
- can't fit the given precision without rounding. Signals FlagInvalid
- and returns NaN if the precision context defines an exponent range,
- the new exponent must be changed to the given exponent when rounding,
- and the given exponent is outside of the valid range of the precision
- context.
+ given precision. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding. Signals
+ FlagInvalid and returns not-a-number (NaN) if the precision context
+ defines an exponent range, the new exponent must be changed to the
+ given exponent when rounding, and the given exponent is outside of
+ the valid range of the precision context.
 
 ### RoundToExponent
     public EDecimal RoundToExponent(int exponentSmall, EContext ctx)
@@ -2057,10 +2074,10 @@ Returns a decimal number with the same value as this object, and rounds it
 * A decimal number rounded to the closest value representable in the
  given precision, meaning if the result can't fit the precision,
  additional digits are discarded to make it fit. Signals FlagInvalid
- and returns NaN if the precision context defines an exponent range,
- the new exponent must be changed to the given exponent when rounding,
- and the given exponent is outside of the valid range of the precision
- context.
+ and returns not-a-number (NaN) if the precision context defines an
+ exponent range, the new exponent must be changed to the given
+ exponent when rounding, and the given exponent is outside of the
+ valid range of the precision context.
 
 ### Multiply
     public EDecimal Multiply(EDecimal op, EContext ctx)
@@ -2192,8 +2209,8 @@ Finds the square root of this object&#x27;s value.
 * The square root. Signals the flag FlagInvalid and returns NaN if
  this object is less than 0 (the square root would be a complex
  number, but the return value is still NaN). Signals FlagInvalid and
- returns NaN if the parameter <code>ctx</code> is null or the precision is
- unlimited (the context's Precision property is 0).
+ returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
+ the precision is unlimited (the context's Precision property is 0).
 
 ### Exp
     public EDecimal Exp(EContext ctx)
@@ -2212,8 +2229,9 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 * Exponential of this object. If this object's value is 1, returns an
  approximation to " e" within the given precision. Signals FlagInvalid
- and returns NaN if the parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0).
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
 
 ### Log
     public EDecimal Log(EContext ctx)
@@ -2235,10 +2253,10 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  this object is less than 0 (the result would be a complex number with
  a real part equal to Ln of this object's absolute value and an
  imaginary part equal to pi, but the return value is still NaN.).
- Signals FlagInvalid and returns NaN if the parameter <code>ctx</code> is
- null or the precision is unlimited (the context's Precision property
- is 0). Signals no flags and returns negative infinity if this
- object's value is 0.
+ Signals FlagInvalid and returns not-a-number (NaN) if the parameter
+ <code>ctx</code> is null or the precision is unlimited (the context's
+ Precision property is 0). Signals no flags and returns negative
+ infinity if this object's value is 0.
 
 ### Log10
     public EDecimal Log10(EContext ctx)
@@ -2256,10 +2274,11 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 
 **Returns:**
 
-* Ln(this object)/Ln(10). Signals the flag FlagInvalid and returns NaN
- if this object is less than 0. Signals FlagInvalid and returns NaN if
- the parameter <code>ctx</code> is null or the precision is unlimited (the
- context's Precision property is 0).
+* Ln(this object)/Ln(10). Signals the flag FlagInvalid and returns
+ not-a-number (NaN) if this object is less than 0. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
 
 ### Pow
     public EDecimal Pow(EDecimal exponent, EContext ctx)
@@ -2279,9 +2298,8 @@ Raises this object&#x27;s value to the given exponent.
 * This^exponent. Signals the flag FlagInvalid and returns NaN if this
  object and exponent are both 0; or if this value is less than 0 and
  the exponent either has a fractional part or is infinity. Signals
- FlagInvalid and returns NaN if the parameter <code>ctx</code> is null or
- the precision is unlimited (the context's Precision property is 0),
- and the exponent has a fractional part.
+ FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null or the precision is unlimited (the context's Precision
+ property is 0), and the exponent has a fractional part.
 
 ### Pow
     public EDecimal Pow(int exponentSmall, EContext ctx)
@@ -2311,7 +2329,8 @@ Raises this object&#x27;s value to the given exponent.
 
 **Returns:**
 
-* This^exponent. Returns NaN if this object and exponent are both 0.
+* This^exponent. returns not-a-number (NaN) if this object and
+ exponent are both 0.
 
 ### PI
     public static EDecimal PI(EContext ctx)
@@ -2328,8 +2347,8 @@ Finds the constant pi.
 **Returns:**
 
 * Pi rounded to the given precision. Signals FlagInvalid and returns
- NaN if the parameter <code>ctx</code> is null or the precision is
- unlimited (the context's Precision property is 0).
+ not-a-number (NaN) if the parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0).
 
 ### MovePointLeft
     public EDecimal MovePointLeft(int places)
@@ -2369,7 +2388,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer object.
+* <code>bigPlaces</code> - An arbitrary-precision integer.
 
 **Returns:**
 
@@ -2382,7 +2401,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer object.
+* <code>bigPlaces</code> - An arbitrary-precision integer.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2431,7 +2450,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer object.
+* <code>bigPlaces</code> - An arbitrary-precision integer.
 
 **Returns:**
 
@@ -2444,7 +2463,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer object.
+* <code>bigPlaces</code> - An arbitrary-precision integer.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2491,7 +2510,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer object.
+* <code>bigPlaces</code> - An arbitrary-precision integer.
 
 **Returns:**
 
@@ -2503,7 +2522,7 @@ Returns a number similar to this number but with its scale adjusted.
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer object.
+* <code>bigPlaces</code> - An arbitrary-precision integer.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2521,7 +2540,7 @@ Finds the number of digits in this number's mantissa. Returns 1 if this
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 ### Ulp
     public EDecimal Ulp()

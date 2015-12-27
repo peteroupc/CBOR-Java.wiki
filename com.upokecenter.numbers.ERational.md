@@ -107,6 +107,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
  Finds the remainder that results when this instance is divided by the value
  of an arbitrary-precision rational number.
 * `int signum()`<br>
+ Gets the sign of this rational number.
 * `ERational Subtract(ERational otherValue)`<br>
  Subtracts an arbitrary-precision rational number from this instance.
 * `EInteger ToBigInteger()`<br>
@@ -242,9 +243,9 @@ Creates a number with the given numerator and denominator.
 
 **Parameters:**
 
-* <code>numerator</code> - An arbitrary-precision integer object.
+* <code>numerator</code> - An arbitrary-precision integer.
 
-* <code>denominator</code> - Another arbitrary-precision integer object.
+* <code>denominator</code> - Another arbitrary-precision integer.
 
 **Returns:**
 
@@ -270,7 +271,7 @@ Converts a big integer to a rational number.
 
 **Parameters:**
 
-* <code>bigint</code> - An arbitrary-precision integer object.
+* <code>bigint</code> - An arbitrary-precision integer.
 
 **Returns:**
 
@@ -542,6 +543,13 @@ Gets a value indicating whether this object's value equals 0.
 
 ### signum
     public final int signum()
+Gets the sign of this rational number.
+
+**Returns:**
+
+* Zero if this value is zero or negative zero; -1 if this value is
+ less than 0; and 1 if this value is greater than 0.
+
 ### compareTo
     public int compareTo(ERational other)
 Compares an arbitrary-precision rational number with this instance.
@@ -658,7 +666,8 @@ Adds two rational numbers.
 
 **Returns:**
 
-* The sum of the two numbers. Returns NaN if either operand is NaN.
+* The sum of the two numbers. returns not-a-number (NaN) if either
+ operand is NaN.
 
 **Throws:**
 

@@ -333,6 +333,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `void set(String key,
    CBORObject value)`<br>
 * `int signum()`<br>
+ Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `int size()`<br>
  Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
@@ -561,6 +562,17 @@ Gets the outermost tag for this CBOR data item, or -1 if the item is
 
 ### signum
     public final int signum()
+Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+
+**Returns:**
+
+* This value's sign: -1 if negative; 1 if positive; 0 if zero.
+
+**Throws:**
+
+* <code>IllegalStateException</code> - This object's type is not a number type,
+ including the special not-a-number value (NaN).
+
 ### getSimpleValue
     public final int getSimpleValue()
 Gets the simple value ID of this object, or -1 if this object is not a
@@ -701,7 +713,7 @@ Registers an object that validates CBOR objects with new tags.
 
 **Parameters:**
 
-* <code>bigintTag</code> - An arbitrary-precision integer object.
+* <code>bigintTag</code> - An arbitrary-precision integer.
 
 * <code>handler</code> - An ICBORTag object.
 

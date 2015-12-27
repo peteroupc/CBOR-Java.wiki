@@ -11,11 +11,11 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 ## Fields
 
 * `static BigInteger ONE`<br>
- BigInteger object for the number one.
+ Biginteger for the number one.
 * `static BigInteger TEN`<br>
- BigInteger object for the number ten.
+ Biginteger for the number ten.
 * `static BigInteger ZERO`<br>
- BigInteger object for the number zero.
+ Biginteger for the number zero.
 
 ## Methods
 
@@ -44,7 +44,7 @@ Renamed to 'fromBytes'.
  Renamed to 'fromBytes'.
 * `static BigInteger fromBytes(byte[] bytes,
          boolean littleEndian)`<br>
- Initializes an arbitrary-precision integer object from an array of bytes.
+ Initializes an arbitrary-precision integer from an array of bytes.
 * `static BigInteger fromRadixString(String str,
                int radix)`<br>
  Converts a string to an arbitrary-precision integer.
@@ -128,6 +128,7 @@ To make the conversion intention clearer use the 'longValueChecked' and
 * `BigInteger shiftRight(int numberBits)`<br>
  Returns a big integer with the bits shifted to the right.
 * `int signum()`<br>
+ Gets the sign of this object's value.
 * `BigInteger sqrt()`<br>
  Finds the square root of this instance's value, rounded down.
 * `BigInteger[] sqrtWithRemainder()`<br>
@@ -156,13 +157,13 @@ Renamed to 'toBytes'.
 
 ### ONE
     public static final BigInteger ONE
-BigInteger object for the number one.
+Biginteger for the number one.
 ### TEN
     public static final BigInteger TEN
-BigInteger object for the number ten.
+Biginteger for the number ten.
 ### ZERO
     public static final BigInteger ZERO
-BigInteger object for the number zero.
+Biginteger for the number zero.
 ## Method Details
 
 ### isEven
@@ -183,6 +184,13 @@ Gets a value indicating whether this value is 0.
 
 ### signum
     public final int signum()
+Gets the sign of this object's value.
+
+**Returns:**
+
+* 0 if this value is zero; -1 if this value is negative, or 1 if this
+ value is positive.
+
 ### fromByteArray
     @Deprecated public static BigInteger fromByteArray(byte[] bytes, boolean littleEndian)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'fromBytes'.</span>
@@ -195,7 +203,7 @@ Gets a value indicating whether this value is 0.
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
@@ -203,7 +211,7 @@ Gets a value indicating whether this value is 0.
 
 ### fromBytes
     public static BigInteger fromBytes(byte[] bytes, boolean littleEndian)
-Initializes an arbitrary-precision integer object from an array of bytes.
+Initializes an arbitrary-precision integer from an array of bytes.
 
 **Parameters:**
 
@@ -213,7 +221,7 @@ Initializes an arbitrary-precision integer object from an array of bytes.
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
@@ -236,8 +244,8 @@ Converts a string to an arbitrary-precision integer. The string portion can
 
 **Returns:**
 
-* An arbitrary-precision integer object with the same value as given
- in the string.
+* An arbitrary-precision integer with the same value as given in the
+ string.
 
 **Throws:**
 
@@ -270,8 +278,8 @@ Converts a portion of a string to an arbitrary-precision integer in a given
 
 **Returns:**
 
-* An arbitrary-precision integer object with the same value as given
- in the string portion.
+* An arbitrary-precision integer with the same value as given in the
+ string portion.
 
 **Throws:**
 
@@ -322,8 +330,8 @@ Converts a portion of a string to an arbitrary-precision integer. The string
 
 **Returns:**
 
-* An arbitrary-precision integer object with the same value as given
- in the string portion.
+* An arbitrary-precision integer with the same value as given in the
+ string portion.
 
 **Throws:**
 
@@ -346,8 +354,8 @@ Converts a 64-bit signed integer to a big integer.
 
 **Returns:**
 
-* An arbitrary-precision integer object with the same value as the
- 64-bit number.
+* An arbitrary-precision integer with the same value as the 64-bit
+ number.
 
 ### abs
     public BigInteger abs()
@@ -444,7 +452,7 @@ Divides this object by another big integer and returns the quotient and
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision integer object.
+* <code>divisor</code> - An arbitrary-precision integer.
 
 **Returns:**
 
@@ -759,7 +767,7 @@ Returns a big integer with the bits shifted to the left by a number of bits.
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 ### shiftRight
     public BigInteger shiftRight(int numberBits)
@@ -774,7 +782,7 @@ Returns a big integer with the bits shifted to the right. For this
 
 **Returns:**
 
-* An arbitrary-precision integer object.
+* An arbitrary-precision integer.
 
 ### sqrt
     public BigInteger sqrt()
@@ -803,7 +811,7 @@ Subtracts an arbitrary-precision integer from this arbitrary-precision
 
 **Parameters:**
 
-* <code>subtrahend</code> - Another arbitrary-precision integer object.
+* <code>subtrahend</code> - Another arbitrary-precision integer.
 
 **Returns:**
 

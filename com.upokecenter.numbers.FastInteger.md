@@ -14,6 +14,7 @@
 * `boolean isValueZero()`<br>
  Gets a value indicating whether this value is zero.
 * `int signum()`<br>
+ Gets the sign of this object's value.
 * `String toString()`<br>
  Converts this object to a text string.
 * `static EInteger WordsToBigInteger(int[] words)`<br>
@@ -57,6 +58,12 @@ Converts this object to a text string.
 
 ### signum
     public final int signum()
+Gets the sign of this object&#x27;s value.
+
+**Returns:**
+
+* 1 if positive, -1 if negative, 0 if zero.
+
 ### isValueZero
     public final boolean isValueZero()
 Gets a value indicating whether this value is zero.

@@ -462,7 +462,7 @@ Determines whether a number can have the given Exponent property under this
 
 **Parameters:**
 
-* <code>exponent</code> - An arbitrary-precision integer object indicating the desired
+* <code>exponent</code> - An arbitrary-precision integer indicating the desired
  exponent.
 
 **Returns:**

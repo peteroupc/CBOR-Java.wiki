@@ -102,6 +102,7 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `EInteger ShiftRight(int numberBits)`<br>
  Returns a big integer with the bits shifted to the right.
 * `int signum()`<br>
+ Gets the sign of this object's value.
 * `EInteger Sqrt()`<br>
  Finds the square root of this instance's value, rounded down.
 * `EInteger[] SqrtRem()`<br>
@@ -146,6 +147,13 @@ Gets a value indicating whether this value is 0.
 
 ### signum
     public final int signum()
+Gets the sign of this object's value.
+
+**Returns:**
+
+* 0 if this value is zero; -1 if this value is negative, or 1 if this
+ value is positive.
+
 ### FromBytes
     public static EInteger FromBytes(byte[] bytes, boolean littleEndian)
 Initializes an arbitrary-precision integer from an array of bytes.
