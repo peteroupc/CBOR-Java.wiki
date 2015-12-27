@@ -281,7 +281,7 @@ Returns whether an array's length is allowed under a filter.
 
 **Parameters:**
 
-* <code>bigLength</code> - An arbitrary-precision integer object.
+* <code>bigLength</code> - An arbitrary-precision integer.
 
 **Returns:**
 
