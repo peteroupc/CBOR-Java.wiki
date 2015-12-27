@@ -108,7 +108,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  (called a CBOR converter).
 * `static CBORObject Addition(CBORObject first,
         CBORObject second)`<br>
- Finds the sum of two CBOR number objects.
+ Finds the sum of two CBOR numbers.
 * `static void AddTagHandler(BigInteger bigintTag,
              ICBORTag handler)`<br>
  Registers an object that validates CBOR objects with new tags.
@@ -212,15 +212,12 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static CBORObject FromObject(int[] array)`<br>
  Generates a CBOR object from an array of 32-bit integers.
 * `static <T> CBORObject FromObject(Iterable<T> value)`<br>
- Generates a CBOR object from an enumerable set of objects.
 * `static <T> CBORObject FromObject(List<T> value)`<br>
- Generates a CBOR object from a list of objects.
 * `static CBORObject FromObject(long value)`<br>
  Generates a CBOR object from a 64-bit signed integer.
 * `static CBORObject FromObject(long[] array)`<br>
  Generates a CBOR object from an array of 64-bit integers.
 * `static <TKey,TValue>CBORObject FromObject(Map<TKey,TValue> dic)`<br>
- Generates a CBOR object from a map of objects.
 * `static CBORObject FromObject(Object obj)`<br>
  Generates a CBORObject from an arbitrary object.
 * `static CBORObject FromObject(short value)`<br>
@@ -303,7 +300,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets a value indicating whether this object's value equals 0.
 * `static CBORObject Multiply(CBORObject first,
         CBORObject second)`<br>
- Multiplies two CBOR number objects.
+ Multiplies two CBOR numbers.
 * `CBORObject Negate()`<br>
  Gets this object's value with the sign reversed.
 * `static CBORObject NewArray()`<br>
@@ -327,19 +324,15 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  from the array.
 * `void set(CBORObject key,
    CBORObject value)`<br>
- Sets the value of a CBOR object in this map, using a CBOR object as the key.
 * `void set(int index,
    CBORObject value)`<br>
- Sets the value of a CBOR object by integer index in this array.
 * `CBORObject Set(Object key,
    Object valueOb)`<br>
  Maps an object to a key in this CBOR map, or adds the value if the key
  doesn't exist.
 * `void set(String key,
    CBORObject value)`<br>
- Sets the value of a CBOR object in this map, using a string as the key.
 * `int signum()`<br>
- Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `int size()`<br>
  Gets the number of keys in this map, or the number of items in this array,
  or 0 if this item is neither an array nor a map.
@@ -554,7 +547,7 @@ Gets a collection of the keys of this CBOR object in an undefined order.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not a map.
+* <code>System.InvalidOperationException</code> - This object is not a map.
 
 ### getOutermostTag
     public final BigInteger getOutermostTag()
@@ -568,17 +561,6 @@ Gets the outermost tag for this CBOR data item, or -1 if the item is
 
 ### signum
     public final int signum()
-Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
-
-**Returns:**
-
-* This value's sign: -1 if negative; 1 if positive; 0 if zero.
-
-**Throws:**
-
-* <code>IllegalStateException</code> - This object's type is not a number
- type, including the special not-a-number value (NaN).
-
 ### getSimpleValue
     public final int getSimpleValue()
 Gets the simple value ID of this object, or -1 if this object is not a
@@ -610,7 +592,7 @@ Gets a collection of the values of this CBOR object. If this object is a
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not a map or an
+* <code>System.InvalidOperationException</code> - This object is not a map or an
  array.
 
 ### get
@@ -627,26 +609,13 @@ Gets the value of a CBOR object by integer index in this array.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not an array.
+* <code>System.InvalidOperationException</code> - This object is not an array.
 
-* <code>NullPointerException</code> - The parameter "value" is null (as opposed to
- CBORObject.Null).
+* <code>NullPointerException</code> - The parameter "value" is null (as
+ opposed to CBORObject.Null).
 
 ### set
     public void set(int index, CBORObject value)
-Sets the value of a CBOR object by integer index in this array.
-
-**Parameters:**
-
-* <code>index</code> - Zero-based index of the element.
-
-**Throws:**
-
-* <code>IllegalStateException</code> - This object is not an array.
-
-* <code>NullPointerException</code> - The parameter "value" is null (as opposed to
- CBORObject.Null).
-
 ### get
     public CBORObject get(CBORObject key)
 Gets the value of a CBOR object in this map, using a CBOR object as the key.
@@ -664,23 +633,10 @@ Gets the value of a CBOR object in this map, using a CBOR object as the key.
 * <code>NullPointerException</code> - The key is null (as opposed to
  CBORObject.Null); or the set method is called and the value is null.
 
-* <code>IllegalStateException</code> - This object is not a map.
+* <code>System.InvalidOperationException</code> - This object is not a map.
 
 ### set
     public void set(CBORObject key, CBORObject value)
-Sets the value of a CBOR object in this map, using a CBOR object as the key.
-
-**Parameters:**
-
-* <code>key</code> - Another CBOR object.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The key is null (as opposed to
- CBORObject.Null); or the set method is called and the value is null.
-
-* <code>IllegalStateException</code> - This object is not a map.
-
 ### get
     public CBORObject get(String key)
 Gets the value of a CBOR object in this map, using a string as the key.
@@ -697,22 +653,10 @@ Gets the value of a CBOR object in this map, using a string as the key.
 
 * <code>NullPointerException</code> - The key is null.
 
-* <code>IllegalStateException</code> - This object is not a map.
+* <code>System.InvalidOperationException</code> - This object is not a map.
 
 ### set
     public void set(String key, CBORObject value)
-Sets the value of a CBOR object in this map, using a string as the key.
-
-**Parameters:**
-
-* <code>key</code> - A key that points to the desired value.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The key is null.
-
-* <code>IllegalStateException</code> - This object is not a map.
-
 ### AddConverter
     public static <T> void AddConverter(Class<?> type, ICBORConverter<T> converter)
 Registers an object that converts objects of a given type to CBOR objects
@@ -735,7 +679,7 @@ Registers an object that converts objects of a given type to CBOR objects
 
 ### Addition
     public static CBORObject Addition(CBORObject first, CBORObject second)
-Finds the sum of two CBOR number objects.
+Finds the sum of two CBOR numbers.
 
 **Parameters:**
 
@@ -758,16 +702,17 @@ Registers an object that validates CBOR objects with new tags.
 
 **Parameters:**
 
-* <code>bigintTag</code> - A BigInteger object.
+* <code>bigintTag</code> - An arbitrary-precision integer object.
 
 * <code>handler</code> - An ICBORTag object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintTag</code> or <code>handler</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> or
+ <code>handler</code> is null.
 
-* <code>NullPointerException</code> - The parameter <code>bigintTag</code> is less than 0
- or greater than (2^64-1).
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> is less
+ than 0 or greater than (2^64-1).
 
 ### DecodeFromBytes
     public static CBORObject DecodeFromBytes(byte[] data)
@@ -783,10 +728,10 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 
 **Throws:**
 
-* <code>CBORException</code> - There was an error in reading or parsing the data.
- This includes cases where not all of the byte array represents a CBOR
- object. This exception is also thrown if the parameter <code>data</code>
- is empty.
+* <code>PeterO.Cbor.CBORException</code> - There was an error in reading or parsing
+ the data. This includes cases where not all of the byte array
+ represents a CBOR object. This exception is also thrown if the
+ parameter <code>data</code> is empty.
 
 * <code>NullPointerException</code> - The parameter <code>data</code> is null.
 
@@ -806,10 +751,10 @@ Generates a CBOR object from an array of CBOR-encoded bytes.
 
 **Throws:**
 
-* <code>CBORException</code> - There was an error in reading or parsing the data.
- This includes cases where not all of the byte array represents a CBOR
- object. This exception is also thrown if the parameter <code>data</code>
- is empty.
+* <code>PeterO.Cbor.CBORException</code> - There was an error in reading or parsing
+ the data. This includes cases where not all of the byte array
+ represents a CBOR object. This exception is also thrown if the
+ parameter <code>data</code> is empty.
 
 * <code>NullPointerException</code> - The parameter <code>data</code> is null.
 
@@ -846,7 +791,7 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>CBORException</code> - The string is not in JSON format.
+* <code>PeterO.Cbor.CBORException</code> - The string is not in JSON format.
 
 ### FromObject
     public static CBORObject FromObject(long value)
@@ -882,7 +827,7 @@ Generates a CBOR object from an arbitrary-precision integer.
 
 **Returns:**
 
-* A CBOR number object.
+* A CBOR number.
 
 ### FromObject
     public static CBORObject FromObject(ExtendedFloat bigValue)
@@ -895,7 +840,7 @@ Generates a CBOR object from an arbitrary-precision binary floating-point
 
 **Returns:**
 
-* A CBOR number object.
+* A CBOR number.
 
 ### FromObject
     public static CBORObject FromObject(ExtendedRational bigValue)
@@ -907,7 +852,7 @@ Generates a CBOR object from a rational number.
 
 **Returns:**
 
-* A CBOR number object.
+* A CBOR number.
 
 ### FromObject
     public static CBORObject FromObject(ExtendedDecimal otherValue)
@@ -919,7 +864,7 @@ Generates a CBOR object from a decimal number.
 
 **Returns:**
 
-* A CBOR number object.
+* A CBOR number.
 
 ### FromObject
     public static CBORObject FromObject(String strValue)
@@ -936,8 +881,8 @@ Generates a CBOR object from a string.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The string contains an unpaired surrogate code
- point.
+* <code>IllegalArgumentException</code> - The string contains an unpaired surrogate
+ code point.
 
 ### FromObject
     public static CBORObject FromObject(int value)
@@ -977,8 +922,8 @@ Generates a CBOR string object from a Unicode character.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
- point.
+* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate
+ code point.
 
 ### FromObject
     public static CBORObject FromObject(boolean value)
@@ -1084,88 +1029,37 @@ Generates a CBOR object from an array of 64-bit integers.
 
 ### FromObject
     public static <T> CBORObject FromObject(List<T> value)
-Generates a CBOR object from a list of objects.
-
-**Type Parameters:**
-
-* <code>T</code> - A type convertible to CBORObject.
-
-**Parameters:**
-
-* <code>value</code> - An array of CBOR objects. Can be null.
-
-**Returns:**
-
-* A CBOR object where each element of the given array is converted to
- a CBOR object and copied to a new array, or CBORObject.Null if the
- value is null.
-
 ### FromObject
     public static <T> CBORObject FromObject(Iterable<T> value)
-Generates a CBOR object from an enumerable set of objects.
-
-**Type Parameters:**
-
-* <code>T</code> - A type convertible to CBORObject.
-
-**Parameters:**
-
-* <code>value</code> - An object that implements the Iterable interface. In the .NET
- version, this can be the return value of an iterator or the result of
- a LINQ query.
-
-**Returns:**
-
-* A CBOR object where each element of the given enumerable object is
- converted to a CBOR object and copied to a new array, or
- CBORObject.Null if the value is null.
-
 ### FromObject
     public static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)
-Generates a CBOR object from a map of objects.
-
-**Type Parameters:**
-
-* <code>TKey</code> - A type convertible to CBORObject; the type of the keys.
-
-* <code>TValue</code> - A type convertible to CBORObject; the type of the values.
-
-**Parameters:**
-
-* <code>dic</code> - A map of CBOR objects.
-
-**Returns:**
-
-* A CBOR object where each key and value of the given map is converted
- to a CBOR object and copied to a new map, or CBORObject.Null if
- <code>dic</code> is null.
-
 ### FromObject
     public static CBORObject FromObject(Object obj)
 Generates a CBORObject from an arbitrary object. The following types are
  specially handled by this method: null , primitive types, strings,
- CBORObject , ExtendedDecimal , ExtendedFloat , ExtendedRational, the
- custom BigInteger , lists, arrays, enumerations (<code>Enum</code>
- objects), and maps. <p>In the .NET version, if the object is a type
- not specially handled by this method, returns a CBOR map with the
- values of each of its read/write properties (or all properties in the
- case of an anonymous type). Properties are converted to their
- camel-case names (meaning if a name starts with A to Z, that letter
- is lower-cased). If the property name begins with the word "Is", that
- word is deleted from the name. Also, .NET <code>Enum</code> objects will be
- converted to their integer values, and a multidimensional array is
- converted to an array of arrays.</p> <p>In the Java version, if the
- object is a type not specially handled by this method, this method
- checks the CBOR object for methods starting with the word "get" or
- "is" that take no parameters, and returns a CBOR map with one entry
- for each such method found. For each method found, the starting word
- "get" or "is" is deleted from its name, and the name is converted to
- camel case (meaning if a name starts with A to Z, that letter is
- lower-cased). Also, Java <code>Enum</code> objects will be converted to the
- result of their name method.</p> <p>If the input is a byte array, the
- byte array is copied to a new byte array. (This method can't be used
- to decode CBOR data from a byte array; for that, use the
- DecodeFromBytes method instead.).</p>
+ CBORObject , arbitrary-precision decimal , arbitrary-precision binary
+ float , arbitrary-precision rational number, the custom
+ arbitrary-precision integer , lists, arrays, enumerations (
+ <code>Enum</code> objects), and maps. <p>In the .NET version, if the object
+ is a type not specially handled by this method, returns a CBOR map
+ with the values of each of its read/write properties (or all
+ properties in the case of an anonymous type). Properties are
+ converted to their camel-case names (meaning if a name starts with A
+ to Z, that letter is lower-cased). If the property name begins with
+ the word "Is", that word is deleted from the name. Also, .NET
+ <code>Enum</code> objects will be converted to their integer values, and a
+ multidimensional array is converted to an array of arrays.</p> <p>In
+ the Java version, if the object is a type not specially handled by
+ this method, this method checks the CBOR object for methods starting
+ with the word "get" or "is" that take no parameters, and returns a
+ CBOR map with one entry for each such method found. For each method
+ found, the starting word "get" or "is" is deleted from its name, and
+ the name is converted to camel case (meaning if a name starts with A
+ to Z, that letter is lower-cased). Also, Java <code>Enum</code> objects
+ will be converted to the result of their name method.</p> <p>If the
+ input is a byte array, the byte array is copied to a new byte array.
+ (This method can't be used to decode CBOR data from a byte array; for
+ that, use the DecodeFromBytes method instead.).</p>
 
 **Parameters:**
 
@@ -1200,10 +1094,12 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>bigintTag</code> is less than 0 or
- greater than 2^64-1, or <code>valueOb</code> 's type is unsupported.
+* <code>IllegalArgumentException</code> - The parameter <code>bigintTag</code> is less
+ than 0 or greater than 2^64-1, or <code>valueOb</code> 's type is
+ unsupported.
 
-* <code>NullPointerException</code> - The parameter <code>bigintTag</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> is
+ null.
 
 ### FromObjectAndTag
     public static CBORObject FromObjectAndTag(Object valueObValue, int smallTag)
@@ -1230,8 +1126,8 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>smallTag</code> is less than 0 or
- <code>valueObValue</code> 's type is unsupported.
+* <code>IllegalArgumentException</code> - The parameter <code>smallTag</code> is less than
+ 0 or <code>valueObValue</code> 's type is unsupported.
 
 ### FromSimpleValue
     public static CBORObject FromSimpleValue(int simpleValue)
@@ -1247,12 +1143,12 @@ Creates a CBOR object from a simple value number.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>simpleValue</code> is less than 0,
- greater than 255, or from 24 through 31.
+* <code>IllegalArgumentException</code> - The parameter <code>simpleValue</code> is less
+ than 0, greater than 255, or from 24 through 31.
 
 ### Multiply
     public static CBORObject Multiply(CBORObject first, CBORObject second)
-Multiplies two CBOR number objects.
+Multiplies two CBOR numbers.
 
 **Parameters:**
 
@@ -1303,7 +1199,8 @@ Reads an object in CBOR format from a data stream. This method will read
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>CBORException</code> - There was an error in reading or parsing the data.
+* <code>PeterO.Cbor.CBORException</code> - There was an error in reading or parsing
+ the data.
 
 ### Read
     public static CBORObject Read(InputStream stream, CBOREncodeOptions options)
@@ -1325,16 +1222,17 @@ Reads an object in CBOR format from a data stream. This method will read
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>CBORException</code> - There was an error in reading or parsing the data.
+* <code>PeterO.Cbor.CBORException</code> - There was an error in reading or parsing
+ the data.
 
 ### ReadJSON
     public static CBORObject ReadJSON(InputStream stream) throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
- (JSON) format. The JSON stream may begin with a byte order mark (U +
- FEFF). Since version 2.0, the JSON stream can be in UTF-8, UTF-16, or
- UTF-32 encoding; the encoding is detected by assuming that the first
- character read must be a byte order mark or a nonzero basic character
- (U + 0001 to U + 007F). (In previous versions, only UTF-8 was
+ (JSON) format. The JSON stream may begin with a byte order mark
+ (U + FEFF). Since version 2.0, the JSON stream can be in UTF-8, UTF-16,
+ or UTF-32 encoding; the encoding is detected by assuming that the
+ first character read must be a byte order mark or a nonzero basic
+ character (U + 0001 to U + 007F). (In previous versions, only UTF-8 was
  allowed.) <p>If a JSON object has the same key, only the last given
  value will be used for each duplicated key.</p>
 
@@ -1352,8 +1250,8 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 * <code>IOException</code> - An I/O error occurred.
 
-* <code>CBORException</code> - The data stream contains invalid encoding or is not in
- JSON format.
+* <code>PeterO.Cbor.CBORException</code> - The data stream contains invalid encoding
+ or is not in JSON format.
 
 ### Remainder
     public static CBORObject Remainder(CBORObject first, CBORObject second)
@@ -1440,7 +1338,7 @@ Writes a binary floating-point number in CBOR format to a data stream as
 
 **Parameters:**
 
-* <code>bignum</code> - An ExtendedFloat object.
+* <code>bignum</code> - An arbitrary-precision binary float.
 
 * <code>stream</code> - A writable data stream.
 
@@ -1456,7 +1354,7 @@ Writes a rational number in CBOR format to a data stream.
 
 **Parameters:**
 
-* <code>rational</code> - An ExtendedRational object.
+* <code>rational</code> - An arbitrary-precision rational number.
 
 * <code>stream</code> - A writable data stream.
 
@@ -1568,8 +1466,8 @@ Writes a Unicode character as a string in CBOR format to a data stream.
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
-* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate code
- point.
+* <code>IllegalArgumentException</code> - The parameter <code>value</code> is a surrogate
+ code point.
 
 * <code>IOException</code> - An I/O error occurred.
 
@@ -1675,7 +1573,7 @@ Writes a CBOR object to a CBOR data stream. See the three-parameter Write
 Writes an arbitrary object to a CBOR data stream. Currently, the following
  objects are supported: <ul> <li>Lists of CBORObject.</li> <li>Maps of
  CBORObject.</li> <li>Null.</li> <li>Byte arrays, which will always be
- written as definite-length byte strings.</li> <li>string objects,
+ written as definite-length byte strings.</li> <li>String objects,
  which will be written as indefinite-length text strings if their size
  exceeds a certain threshold (this behavior may change in future
  versions of this library).</li> <li>Any object accepted by the
@@ -1723,7 +1621,7 @@ Gets this object's absolute value.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 ### Add
@@ -1747,19 +1645,18 @@ Adds a new key and its value to this CBOR map, or adds the value if the key
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>key</code> already exists in this
- map.
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> already exists in
+ this map.
 
-* <code>IllegalStateException</code> - This object is not a map.
+* <code>System.InvalidOperationException</code> - This object is not a map.
 
-* <code>IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has
- an unsupported type.
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has an unsupported type.
 
 ### Add
     public CBORObject Add(CBORObject obj)
 Adds a new object to the end of this array. (Used to throw
  NullPointerException on a null reference, but now converts the null
- reference to CBORObject.Null, for convenience with the object
+ reference to CBORObject.Null, for convenience with the Object
  overload of this method.).
 
 **Parameters:**
@@ -1772,7 +1669,7 @@ Adds a new object to the end of this array. (Used to throw
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not an array.
+* <code>System.InvalidOperationException</code> - This object is not an array.
 
 ### Add
     public CBORObject Add(Object obj)
@@ -1788,7 +1685,7 @@ Converts an object to a CBOR object and adds it to the end of this array.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not an array.
+* <code>System.InvalidOperationException</code> - This object is not an array.
 
 * <code>IllegalArgumentException</code> - The type of <code>obj</code> is not supported.
 
@@ -1803,11 +1700,11 @@ Converts this object to an arbitrary-precision integer. Fractional values
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
-* <code>ArithmeticException</code> - This object's value is infinity or not-a-number
- (NaN).
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 ### AsBoolean
     public boolean AsBoolean()
@@ -1828,7 +1725,7 @@ Converts this object to a byte (0 to 255). Floating point values are
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 * <code>ArithmeticException</code> - This object's value exceeds the range of a
@@ -1847,7 +1744,7 @@ Converts this object to a 64-bit floating point number.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 ### AsExtendedDecimal
@@ -1862,7 +1759,7 @@ Converts this object to a decimal number.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
 ### AsExtendedFloat
@@ -1875,11 +1772,12 @@ Converts this object to an arbitrary-precision binary floating point number.
  object's value. Note that if this object is a decimal number with a
  fractional part, the conversion may lose information depending on the
  number. If this object is a rational number with a nonterminating
- binary expansion, returns a decimal number rounded to 113 digits.
+ binary expansion, returns a binary floating-point number rounded to
+ 113 bits.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
 ### AsExtendedRational
@@ -1892,7 +1790,7 @@ Converts this object to a rational number.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type, including if this object is CBORObject.Null.
 
 ### AsInt16
@@ -1906,7 +1804,7 @@ Converts this object to a 16-bit signed integer. Floating point values are
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 * <code>ArithmeticException</code> - This object's value exceeds the range of a
@@ -1923,7 +1821,7 @@ Converts this object to a 32-bit signed integer. Floating point values are
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 * <code>ArithmeticException</code> - This object's value exceeds the range of a
@@ -1940,7 +1838,7 @@ Converts this object to a 64-bit signed integer. Floating point values are
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 * <code>ArithmeticException</code> - This object's value exceeds the range of a
@@ -1958,7 +1856,7 @@ Converts this object to a 32-bit floating point number.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 ### AsString
@@ -1971,8 +1869,8 @@ Gets the value of this object as a string object.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a string, including
- if this object is CBORObject.Null.
+* <code>System.InvalidOperationException</code> - This object's type is not a string,
+ including if this object is CBORObject.Null.
 
 ### CanFitInDouble
     public boolean CanFitInDouble()
@@ -2113,7 +2011,8 @@ Determines whether a value of the given key exists in this object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - Key is null (as opposed to CBORObject.Null).
+* <code>NullPointerException</code> - Key is null (as opposed to
+ CBORObject.Null).
 
 ### ContainsKey
     public boolean ContainsKey(String key)
@@ -2193,7 +2092,7 @@ Gets the byte array used in this object, if this object is a byte string,
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not a byte string.
+* <code>System.InvalidOperationException</code> - This object is not a byte string.
 
 ### hashCode
     public int hashCode()
@@ -2269,10 +2168,11 @@ Inserts an object at the specified position in this CBOR array.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not an array.
+* <code>System.InvalidOperationException</code> - This object is not an array.
 
-* <code>IllegalArgumentException</code> - The parameter <code>valueOb</code> has an unsupported
- type; or <code>index</code> is not a valid index into this array.
+* <code>IllegalArgumentException</code> - The parameter <code>valueOb</code> has an
+ unsupported type; or <code>index</code> is not a valid index into this
+ array.
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -2316,7 +2216,7 @@ Gets a value indicating whether this CBOR object represents positive
 
 ### Negate
     public CBORObject Negate()
-Gets this object&#x27;s value with the sign reversed.
+Gets this object's value with the sign reversed.
 
 **Returns:**
 
@@ -2324,7 +2224,7 @@ Gets this object&#x27;s value with the sign reversed.
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object's type is not a number
+* <code>System.InvalidOperationException</code> - This object's type is not a number
  type.
 
 ### Remove
@@ -2343,10 +2243,10 @@ If this object is an array, removes the first instance of the specified item
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>obj</code> is null (as opposed
- to CBORObject.Null).
+* <code>NullPointerException</code> - The parameter <code>obj</code> is null (as
+ opposed to CBORObject.Null).
 
-* <code>IllegalStateException</code> - The object is not an array or map.
+* <code>System.InvalidOperationException</code> - The object is not an array or map.
 
 ### Set
     public CBORObject Set(Object key, Object valueOb)
@@ -2369,10 +2269,9 @@ Maps an object to a key in this CBOR map, or adds the value if the key
 
 **Throws:**
 
-* <code>IllegalStateException</code> - This object is not a map.
+* <code>System.InvalidOperationException</code> - This object is not a map.
 
-* <code>IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has
- an unsupported type.
+* <code>IllegalArgumentException</code> - The parameter <code>key</code> or <code>valueOb</code> has an unsupported type.
 
 ### ToJSONString
     public String ToJSONString()
@@ -2451,7 +2350,8 @@ Converts this object to a string in JavaScript Object Notation (JSON)
 
 * <code>IOException</code> - An I/O error occurred.
 
-* <code>NullPointerException</code> - The parameter <code>outputStream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>outputStream</code> is
+ null.
 
 ### WriteTo
     public void WriteTo(OutputStream stream) throws IOException

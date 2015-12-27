@@ -12,19 +12,20 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  operation is a quiet NaN, unless noted otherwise.</p> <p>Passing a
  quiet NaN to any arithmetic operation shown here will return a quiet
  NaN, unless noted otherwise.</p> <p>Unless noted otherwise, passing a
- null ExtendedFloat argument to any method here will throw an
- exception.</p> <p>When an arithmetic operation signals the flag
- FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not throw an
- exception too, unless the operation's trap is enabled in the
+ null arbitrary-precision binary float argument to any method here
+ will throw an exception.</p> <p>When an arithmetic operation signals
+ the flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
+ throw an exception too, unless the operation's trap is enabled in the
  precision context (see PrecisionContext's Traps property).</p> <p>An
- ExtendedFloat value can be serialized in one of the following
- ways:</p> <ul> <li>By calling the toString() method. However, not all
- strings can be converted back to an ExtendedFloat without loss,
- especially if the string has a fractional part.</li> <li>By calling
- the UnsignedMantissa, Exponent, and IsNegative properties, and
- calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The
- return values combined will uniquely identify a particular
- ExtendedFloat value.</li></ul>
+ arbitrary-precision binary float value can be serialized in one of
+ the following ways:</p> <ul> <li>By calling the toString() method.
+ However, not all strings can be converted back to an
+ arbitrary-precision binary float without loss, especially if the
+ string has a fractional part.</li> <li>By calling the
+ UnsignedMantissa, Exponent, and IsNegative properties, and calling
+ the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
+ values combined will uniquely identify a particular
+ arbitrary-precision binary float value.</li></ul>
 
 ## Fields
 
@@ -40,7 +41,8 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Positive infinity, greater than any other number.
 * `static ExtendedFloat SignalingNaN`<br>
  A not-a-number value that signals an invalid operation flag when it's
- passed as an argument to any arithmetic operation in ExtendedFloat.
+ passed as an argument to any arithmetic operation in
+ arbitrary-precision binary float.
 * `static ExtendedFloat Ten`<br>
  Represents the number 10.
 * `static ExtendedFloat Zero`<br>
@@ -59,8 +61,6 @@ Represents an arbitrary-precision binary floating-point number. Consists of
    PrecisionContext ctx)`<br>
  Finds the sum of this object and another object.
 * `int compareTo(ExtendedFloat other)`<br>
- Compares the mathematical values of this object and another object,
- accepting NaN values.
 * `ExtendedFloat CompareToSignal(ExtendedFloat other,
                PrecisionContext ctx)`<br>
  Compares the mathematical values of this object and another object, treating
@@ -75,17 +75,18 @@ Represents an arbitrary-precision binary floating-point number. Consists of
       int exponentSmall)`<br>
  Creates a number with the value exponent*2^mantissa.
 * `static ExtendedFloat CreateNaN(BigInteger diag)`<br>
- Creates a not-a-number ExtendedFloat object.
+ Creates a not-a-number arbitrary-precision binary float.
 * `static ExtendedFloat CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
- Creates a not-a-number ExtendedFloat object.
+ Creates a not-a-number arbitrary-precision binary float.
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
  Divides this object by another binary float and returns the result.
 * `ExtendedFloat Divide(ExtendedFloat divisor,
       PrecisionContext ctx)`<br>
- Divides this ExtendedFloat object by another ExtendedFloat object.
+ Divides this arbitrary-precision binary float by another arbitrary-precision
+ binary float object.
 * `ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor)`<br>
  Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
@@ -96,26 +97,26 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 BigInteger exponent,
                 PrecisionContext ctx)`<br>
- Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+ Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 BigInteger desiredExponent,
                 Rounding rounding)`<br>
- Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+ Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 long desiredExponentSmall,
                 PrecisionContext ctx)`<br>
- Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+ Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 long desiredExponentSmall,
                 Rounding rounding)`<br>
- Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+ Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 * `ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)`<br>
- Divides two ExtendedFloat objects, and returns the integer part of the
- result, rounded down, with the preferred exponent set to this
+ Divides two arbitrary-precision binary floats, and returns the integer part
+ of the result, rounded down, with the preferred exponent set to this
  value's exponent minus the divisor's exponent.
 * `ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor,
                            PrecisionContext ctx)`<br>
@@ -131,11 +132,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Divides this object by another binary float and returns a result with the
  same exponent as this object (the dividend).
 * `boolean equals(ExtendedFloat other)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object.
 * `boolean equals(Object obj)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
 * `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object.
@@ -157,7 +154,6 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 * `static ExtendedFloat FromString(String str,
           int offset,
           int length)`<br>
- Not documented yet.
 * `static ExtendedFloat FromString(String str,
           int offset,
           int length,
@@ -165,7 +161,6 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Creates a binary float from a string that represents a number.
 * `static ExtendedFloat FromString(String str,
           PrecisionContext ctx)`<br>
- Not documented yet.
 * `BigInteger getExponent()`<br>
  Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
@@ -194,7 +189,6 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Gets a value indicating whether this object is a signaling not-a-number
  value.
 * `boolean isZero()`<br>
- Gets a value indicating whether this object's value equals 0.
 * `ExtendedFloat Log(PrecisionContext ctx)`<br>
  Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
@@ -286,8 +280,8 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Finds the smallest value that's greater than the given value.
 * `ExtendedFloat NextToward(ExtendedFloat otherValue,
           PrecisionContext ctx)`<br>
- Finds the next value that is closer to the other object's value than
- this object's value.
+ Finds the next value that is closer to the other object's value than this
+ object's value.
 * `static ExtendedFloat PI(PrecisionContext ctx)`<br>
  Finds the constant pi.
 * `ExtendedFloat Plus(PrecisionContext ctx)`<br>
@@ -318,9 +312,9 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Removes trailing zeros from this object's mantissa.
 * `ExtendedFloat Remainder(ExtendedFloat divisor,
          PrecisionContext ctx)`<br>
- Finds the remainder that results when dividing two ExtendedFloat objects.
+ Finds the remainder that results when dividing two arbitrary-precision
+ binary floats.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)`<br>
- Not documented yet.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
                      PrecisionContext ctx)`<br>
  Calculates the remainder of a number by the formula this - ((this / divisor)
@@ -375,15 +369,14 @@ Instead of this method use RoundToPrecision and pass a precision context
                  PrecisionContext ctx)`<br>
  Returns a number similar to this number but with the scale adjusted.
 * `int signum()`<br>
- Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
 * `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
  Finds the square root of this object's value.
 * `ExtendedFloat Subtract(ExtendedFloat otherValue)`<br>
- Subtracts an ExtendedFloat object from this instance and returns the
- result..
+ Subtracts an arbitrary-precision binary float from this instance and returns
+ the result..
 * `ExtendedFloat Subtract(ExtendedFloat otherValue,
         PrecisionContext ctx)`<br>
- Subtracts an ExtendedFloat object from this instance.
+ Subtracts an arbitrary-precision binary float from this instance.
 * `BigInteger ToBigInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `BigInteger ToBigIntegerExact()`<br>
@@ -395,9 +388,9 @@ Instead of this method use RoundToPrecision and pass a precision context
  Converts this value to an extended decimal, then returns the value of that
  decimal's ToEngineeringString method.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
- Not documented yet.
+ Converts this value to an extended decimal.
 * `String ToPlainString()`<br>
- Converts this value to a string, but without an exponent part.
+ Converts this value to a string, but without exponential notation.
 * `float ToSingle()`<br>
  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
@@ -425,7 +418,8 @@ A not-a-number value.
 ### SignalingNaN
     public static final ExtendedFloat SignalingNaN
 A not-a-number value that signals an invalid operation flag when it&#x27;s
- passed as an argument to any arithmetic operation in ExtendedFloat.
+ passed as an argument to any arithmetic operation in
+ arbitrary-precision binary float.
 ### PositiveInfinity
     public static final ExtendedFloat PositiveInfinity
 Positive infinity, greater than any other number.
@@ -468,7 +462,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An arbitrary-precision binary float.
 
 **Returns:**
 
@@ -477,34 +471,12 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 ### equals
     public boolean equals(ExtendedFloat other)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object.
-
-**Parameters:**
-
-* <code>other</code> - An ExtendedFloat object.
-
-**Returns:**
-
-* True if this object's mantissa and exponent are equal to those of
- another object; otherwise, false.
-
 ### equals
     public boolean equals(Object obj)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
-
-**Returns:**
-
-* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -520,7 +492,7 @@ Calculates this object&#x27;s hash code.
 
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag)
-Creates a not-a-number ExtendedFloat object.
+Creates a not-a-number arbitrary-precision binary float.
 
 **Parameters:**
 
@@ -529,7 +501,7 @@ Creates a not-a-number ExtendedFloat object.
 
 **Returns:**
 
-* A quiet not-a-number object.
+* A quiet not-a-number.
 
 **Throws:**
 
@@ -539,7 +511,7 @@ Creates a not-a-number ExtendedFloat object.
 
 ### CreateNaN
     public static ExtendedFloat CreateNaN(BigInteger diag, boolean signaling, boolean negative, PrecisionContext ctx)
-Creates a not-a-number ExtendedFloat object.
+Creates a not-a-number arbitrary-precision binary float.
 
 **Parameters:**
 
@@ -555,7 +527,7 @@ Creates a not-a-number ExtendedFloat object.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 **Throws:**
 
@@ -575,7 +547,7 @@ Creates a number with the value exponent*2^mantissa.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### Create
     public static ExtendedFloat Create(BigInteger mantissa, BigInteger exponent)
@@ -589,11 +561,12 @@ Creates a number with the value exponent*2^mantissa.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>mantissa</code> or <code>exponent</code> is null.
+* <code>NullPointerException</code> - The parameter <code>mantissa</code> or
+ <code>exponent</code> is null.
 
 ### FromString
     public static ExtendedFloat FromString(String str, int offset, int length, PrecisionContext ctx)
@@ -608,16 +581,17 @@ Creates a binary float from a string that represents a number. Note that if
  the first digit and before the last digit.</li> <li>Optionally, "E+"
  (positive exponent) or "E-" (negative exponent) plus one or more
  digits specifying the exponent.</li></ul> <p>The string can also be
- "-INF", "-Infinity" , "Infinity", "INF", quiet NaN ("qNaN") followed
+ "-INF", "-Infinity" , "Infinity", "INF", quiet NaN ("NaN") followed
  by any number of digits, or signaling NaN ("sNaN") followed by any
  number of digits, all in any combination of upper and lower case.</p>
- <p>The format generally follows the definition in
- java.math.BigDecimal(), except that the digits must be the basic
- digits 0 to 9 (U + 0030 to U + 0039).</p>
+ <p>All characters mentioned above are the corresponding characters in
+ the Basic Latin range. In particular, the digits must be the basic
+ digits 0 to 9 (U + 0030 to U + 0039). The string is not allowed to
+ contain white space characters, including spaces.</p>
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A String object.
 
 * <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
@@ -628,14 +602,14 @@ Creates a binary float from a string that represents a number. Note that if
 
 **Returns:**
 
-* The parsed number, converted to ExtendedFloat.
+* The parsed number, converted to arbitrary-precision binary float.
 
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
+ less than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### FromString
@@ -645,26 +619,25 @@ Creates a binary float from a string that represents a number. See the
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - Not documented yet.
 
 **Returns:**
 
-* The parsed number, converted to ExtendedFloat.
+* The parsed number, converted to arbitrary-precision binary float.
 
 ### FromString
     public static ExtendedFloat FromString(String str, PrecisionContext ctx)
-Not documented yet.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A String object.
 
 * <code>ctx</code> - A PrecisionContext object specifying the precision, rounding, and
  exponent range to apply to the parsed number. Can be null.
 
 **Returns:**
 
-* The parsed number, converted to ExtendedFloat.
+* The parsed number, converted to arbitrary-precision binary float.
 
 **Throws:**
 
@@ -672,11 +645,10 @@ Not documented yet.
 
 ### FromString
     public static ExtendedFloat FromString(String str, int offset, int length)
-Not documented yet.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A String object.
 
 * <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
@@ -684,14 +656,14 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
+ less than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToBigInteger
@@ -701,7 +673,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Returns:**
 
-* A BigInteger object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
@@ -714,13 +686,14 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Returns:**
 
-* A BigInteger object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
+* <code>System.ArithmeticException</code> - This object's value is not an exact
+ integer.
 
 ### ToSingle
     public float ToSingle()
@@ -775,11 +748,11 @@ Converts a big integer to the same value as a binary float.
 
 **Parameters:**
 
-* <code>bigint</code> - A BigInteger object.
+* <code>bigint</code> - An arbitrary-precision integer object.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### FromInt64
     public static ExtendedFloat FromInt64(long valueSmall)
@@ -791,7 +764,7 @@ Converts a 64-bit integer to the same value as a binary float.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### FromInt32
     public static ExtendedFloat FromInt32(int valueSmaller)
@@ -803,7 +776,7 @@ Creates a binary float from a 32-bit signed integer.
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision binary float.
 
 ### FromDouble
     public static ExtendedFloat FromDouble(double dbl)
@@ -822,11 +795,11 @@ Creates a binary float from a 64-bit floating-point number. This method
 
 ### ToExtendedDecimal
     public ExtendedDecimal ToExtendedDecimal()
-Not documented yet.
+Converts this value to an extended decimal.
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An extended decimal with the same value as this extended float.
 
 ### toString
     public String toString()
@@ -852,9 +825,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 ### ToPlainString
     public String ToPlainString()
-Converts this value to a string, but without an exponent part. The format of
- the return value follows the format of the
- java.math.BigDecimal.toPlainString() method.
+Converts this value to a string, but without exponential notation.
 
 **Returns:**
 
@@ -933,27 +904,15 @@ Gets a value indicating whether this object is a signaling not-a-number
 
 ### signum
     public final int signum()
-Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
-
-**Returns:**
-
-* This value's sign: -1 if negative; 1 if positive; 0 if zero.
-
 ### isZero
     public final boolean isZero()
-Gets a value indicating whether this object&#x27;s value equals 0.
-
-**Returns:**
-
-* True if this object's value equals 0; otherwise, false.
-
 ### Abs
     public ExtendedFloat Abs()
 Gets the absolute value of this object.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### Negate
     public ExtendedFloat Negate()
@@ -961,7 +920,7 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### Divide
     public ExtendedFloat Divide(ExtendedFloat divisor)
@@ -981,8 +940,8 @@ Divides this object by another binary float and returns the result. When
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The result can't be exact because it would have
- a nonterminating binary expansion.
+* <code>System.ArithmeticException</code> - The result can't be exact because it
+ would have a nonterminating binary expansion.
 
 ### DivideToSameExponent
     public ExtendedFloat DivideToSameExponent(ExtendedFloat divisor, Rounding rounding)
@@ -1005,13 +964,13 @@ Divides this object by another binary float and returns a result with the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### DivideToIntegerNaturalScale
     public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)
-Divides two ExtendedFloat objects, and returns the integer part of the
- result, rounded down, with the preferred exponent set to this
+Divides two arbitrary-precision binary floats, and returns the integer part
+ of the result, rounded down, with the preferred exponent set to this
  value&#x27;s exponent minus the divisor&#x27;s exponent.
 
 **Parameters:**
@@ -1047,15 +1006,14 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.000
 
 ### RemainderNaturalScale
     public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)
-Not documented yet.
 
 **Parameters:**
 
-* <code>divisor</code> - Another ExtendedFloat object.
+* <code>divisor</code> - Another arbitrary-precision binary float.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### RemainderNaturalScale
     public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
@@ -1065,7 +1023,7 @@ Calculates the remainder of a number by the formula this - ((this / divisor)
 
 **Parameters:**
 
-* <code>divisor</code> - Another ExtendedFloat object.
+* <code>divisor</code> - Another arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. This context
@@ -1076,16 +1034,16 @@ Calculates the remainder of a number by the formula this - ((this / divisor)
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### DivideToExponent
     public ExtendedFloat DivideToExponent(ExtendedFloat divisor, long desiredExponentSmall, PrecisionContext ctx)
-Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedFloat object.
+* <code>divisor</code> - An arbitrary-precision binary float.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
  the cutoff point to the right of the usual decimal point. A positive
@@ -1112,14 +1070,14 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### Divide
     public ExtendedFloat Divide(ExtendedFloat divisor, PrecisionContext ctx)
-Divides this ExtendedFloat object by another ExtendedFloat object. The
- preferred exponent for the result is this object&#x27;s exponent
- minus the divisor&#x27;s exponent.
+Divides this arbitrary-precision binary float by another arbitrary-precision
+ binary float object. The preferred exponent for the result is this
+ object's exponent minus the divisor's exponent.
 
 **Parameters:**
 
@@ -1139,19 +1097,19 @@ Divides this ExtendedFloat object by another ExtendedFloat object. The
 
 **Throws:**
 
-* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's
- precision is 0, and the result would have a nonterminating binary
+* <code>System.ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code>
+ 's precision is 0, and the result would have a nonterminating binary
  expansion; or, the rounding mode is Rounding.Unnecessary and the
  result is not exact.
 
 ### DivideToExponent
     public ExtendedFloat DivideToExponent(ExtendedFloat divisor, long desiredExponentSmall, Rounding rounding)
-Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedFloat object.
+* <code>divisor</code> - An arbitrary-precision binary float.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
  the cutoff point to the right of the usual decimal point. A positive
@@ -1170,17 +1128,17 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### DivideToExponent
     public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger exponent, PrecisionContext ctx)
-Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedFloat object.
+* <code>divisor</code> - An arbitrary-precision binary float.
 
 * <code>exponent</code> - The desired exponent. A negative number places the cutoff
  point to the right of the usual decimal point. A positive number
@@ -1206,17 +1164,17 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### DivideToExponent
     public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger desiredExponent, Rounding rounding)
-Divides two ExtendedFloat objects, and gives a particular exponent to the
- result.
+Divides two arbitrary-precision binary floats, and gives a particular
+ exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedFloat object.
+* <code>divisor</code> - An arbitrary-precision binary float.
 
 * <code>desiredExponent</code> - The desired exponent. A negative number places the
  cutoff point to the right of the usual decimal point. A positive
@@ -1235,8 +1193,8 @@ Divides two ExtendedFloat objects, and gives a particular exponent to the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the result is not exact.
 
 ### Abs
     public ExtendedFloat Abs(PrecisionContext context)
@@ -1268,7 +1226,7 @@ Returns a binary float with the same value as this object but with the sign
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### Add
     public ExtendedFloat Add(ExtendedFloat otherValue)
@@ -1276,7 +1234,7 @@ Adds this object and another binary float and returns the result.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An arbitrary-precision binary float.
 
 **Returns:**
 
@@ -1284,12 +1242,12 @@ Adds this object and another binary float and returns the result.
 
 ### Subtract
     public ExtendedFloat Subtract(ExtendedFloat otherValue)
-Subtracts an ExtendedFloat object from this instance and returns the
- result..
+Subtracts an arbitrary-precision binary float from this instance and returns
+ the result..
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An arbitrary-precision binary float.
 
 **Returns:**
 
@@ -1297,11 +1255,11 @@ Subtracts an ExtendedFloat object from this instance and returns the
 
 ### Subtract
     public ExtendedFloat Subtract(ExtendedFloat otherValue, PrecisionContext ctx)
-Subtracts an ExtendedFloat object from this instance.
+Subtracts an arbitrary-precision binary float from this instance.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1314,7 +1272,8 @@ Subtracts an ExtendedFloat object from this instance.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Multiply
     public ExtendedFloat Multiply(ExtendedFloat otherValue)
@@ -1346,8 +1305,8 @@ Multiplies by one binary float, and then adds another binary float.
 ### DivideToIntegerNaturalScale
     public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
 Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value&#x27;s exponent
- minus the divisor&#x27;s exponent.
+ result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
 
 **Parameters:**
 
@@ -1371,8 +1330,8 @@ Divides this object by another object, and returns the integer part of the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the integer part of the result is not exact.
+* <code>System.ArithmeticException</code> - The rounding mode is Rounding.Unnecessary
+ and the integer part of the result is not exact.
 
 ### DivideToIntegerZeroScale
     public ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor, PrecisionContext ctx)
@@ -1399,11 +1358,12 @@ Divides this object by another object, and returns the integer part of the
 
 ### Remainder
     public ExtendedFloat Remainder(ExtendedFloat divisor, PrecisionContext ctx)
-Finds the remainder that results when dividing two ExtendedFloat objects.
+Finds the remainder that results when dividing two arbitrary-precision
+ binary floats.
 
 **Parameters:**
 
-* <code>divisor</code> - An ExtendedFloat object.
+* <code>divisor</code> - An arbitrary-precision binary float.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -1449,7 +1409,7 @@ Finds the distance to the closest multiple of the given divisor, based on
 
 ### NextMinus
     public ExtendedFloat NextMinus(PrecisionContext ctx)
-Finds the largest value that&#x27;s smaller than the given value.
+Finds the largest value that's smaller than the given value.
 
 **Parameters:**
 
@@ -1466,12 +1426,12 @@ Finds the largest value that&#x27;s smaller than the given value.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
- is 0, or <code>ctx</code> has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the
+ precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextPlus
     public ExtendedFloat NextPlus(PrecisionContext ctx)
-Finds the smallest value that&#x27;s greater than the given value.
+Finds the smallest value that's greater than the given value.
 
 **Parameters:**
 
@@ -1487,17 +1447,17 @@ Finds the smallest value that&#x27;s greater than the given value.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
- is 0, or <code>ctx</code> has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the
+ precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextToward
     public ExtendedFloat NextToward(ExtendedFloat otherValue, PrecisionContext ctx)
-Finds the next value that is closer to the other object&#x27;s value than
- this object&#x27;s value.
+Finds the next value that is closer to the other object's value than this
+ object's value.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedFloat object.
+* <code>otherValue</code> - An arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context object to control the precision and exponent
  range of the result. The rounding mode from this context is ignored.
@@ -1512,8 +1472,8 @@ Finds the next value that is closer to the other object&#x27;s value than
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the precision
- is 0, or <code>ctx</code> has an unlimited exponent range.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the
+ precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### Max
     public static ExtendedFloat Max(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
@@ -1521,9 +1481,9 @@ Gets the greater value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedFloat object.
+* <code>first</code> - An arbitrary-precision binary float.
 
-* <code>second</code> - Another ExtendedFloat object.
+* <code>second</code> - Another arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1540,9 +1500,9 @@ Gets the lesser value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedFloat object.
+* <code>first</code> - An arbitrary-precision binary float.
 
-* <code>second</code> - Another ExtendedFloat object.
+* <code>second</code> - Another arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1560,9 +1520,9 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another ExtendedFloat object.
+* <code>first</code> - Another arbitrary-precision binary float.
 
-* <code>second</code> - An ExtendedFloat object. (3).
+* <code>second</code> - An arbitrary-precision binary float. (3).
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1571,7 +1531,7 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MinMagnitude
     public static ExtendedFloat MinMagnitude(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
@@ -1580,9 +1540,9 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another ExtendedFloat object.
+* <code>first</code> - Another arbitrary-precision binary float.
 
-* <code>second</code> - An ExtendedFloat object. (3).
+* <code>second</code> - An arbitrary-precision binary float. (3).
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1591,7 +1551,7 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### Max
     public static ExtendedFloat Max(ExtendedFloat first, ExtendedFloat second)
@@ -1599,9 +1559,9 @@ Gets the greater value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedFloat object.
+* <code>first</code> - An arbitrary-precision binary float.
 
-* <code>second</code> - Another ExtendedFloat object.
+* <code>second</code> - Another arbitrary-precision binary float.
 
 **Returns:**
 
@@ -1613,9 +1573,9 @@ Gets the lesser value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An ExtendedFloat object.
+* <code>first</code> - An arbitrary-precision binary float.
 
-* <code>second</code> - Another ExtendedFloat object.
+* <code>second</code> - Another arbitrary-precision binary float.
 
 **Returns:**
 
@@ -1628,13 +1588,13 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another ExtendedFloat object.
+* <code>first</code> - Another arbitrary-precision binary float.
 
-* <code>second</code> - An ExtendedFloat object. (3).
+* <code>second</code> - An arbitrary-precision binary float. (3).
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MinMagnitude
     public static ExtendedFloat MinMagnitude(ExtendedFloat first, ExtendedFloat second)
@@ -1643,39 +1603,20 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another ExtendedFloat object.
+* <code>first</code> - Another arbitrary-precision binary float.
 
-* <code>second</code> - An ExtendedFloat object. (3).
+* <code>second</code> - An arbitrary-precision binary float. (3).
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### compareTo
     public int compareTo(ExtendedFloat other)
-Compares the mathematical values of this object and another object,
- accepting NaN values. <p>This method is not consistent with the
- Equals method because two different numbers with the same
- mathematical value, but different exponents, will compare as
- equal.</p> <p>In this method, negative zero and positive zero are
- considered equal.</p> <p>If this object or the other object is a
- quiet NaN or signaling NaN, this method will not trigger an error.
- Instead, NaN will compare greater than any other number, including
- infinity. Two different NaN values will be considered equal.</p>
 
 **Specified by:**
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedFloat&gt;</code>
-
-**Parameters:**
-
-* <code>other</code> - An ExtendedFloat object.
-
-**Returns:**
-
-* Less than 0 if this object's value is less than the other value, or
- greater than 0 if this object's value is greater than the other value
- or if <code>other</code> is null, or 0 if both values are equal.
 
 ### CompareToWithContext
     public ExtendedFloat CompareToWithContext(ExtendedFloat other, PrecisionContext ctx)
@@ -1687,7 +1628,7 @@ Compares the mathematical values of this object and another object. <p>In
 
 **Parameters:**
 
-* <code>other</code> - An ExtendedFloat object.
+* <code>other</code> - An arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent range
  are ignored. If HasFlags of the context is true, will store the flags
@@ -1710,7 +1651,7 @@ Compares the mathematical values of this object and another object, treating
 
 **Parameters:**
 
-* <code>other</code> - An ExtendedFloat object.
+* <code>other</code> - An arbitrary-precision binary float.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent range
  are ignored. If HasFlags of the context is true, will store the flags
@@ -1747,7 +1688,7 @@ Returns a binary float with the same value but a new exponent.
 
 **Parameters:**
 
-* <code>desiredExponent</code> - A BigInteger object.
+* <code>desiredExponent</code> - An arbitrary-precision integer object.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -2028,8 +1969,7 @@ Multiplies by one value, and then subtracts another value.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code> is null.
 
 ### RoundToPrecision
     public ExtendedFloat RoundToPrecision(PrecisionContext ctx)
@@ -2083,7 +2023,7 @@ Rounds this object&#x27;s value to a given precision, using the given
 
 ### SquareRoot
     public ExtendedFloat SquareRoot(PrecisionContext ctx)
-Finds the square root of this object&#x27;s value.
+Finds the square root of this object's value.
 
 **Parameters:**
 
@@ -2102,13 +2042,13 @@ Finds the square root of this object&#x27;s value.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0).
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0).
 
 ### Exp
     public ExtendedFloat Exp(PrecisionContext ctx)
 Finds e (the base of natural logarithms) raised to the power of this
- object&#x27;s value.
+ object's value.
 
 **Parameters:**
 
@@ -2125,14 +2065,14 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0).
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0).
 
 ### Log
     public ExtendedFloat Log(PrecisionContext ctx)
 Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
- equal this object&#x27;s value.
+ equal this object's value.
 
 **Parameters:**
 
@@ -2151,8 +2091,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0).
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0).
 
 ### Log10
     public ExtendedFloat Log10(PrecisionContext ctx)
@@ -2177,11 +2117,11 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 
 ### Pow
     public ExtendedFloat Pow(ExtendedFloat exponent, PrecisionContext ctx)
-Raises this object&#x27;s value to the given exponent.
+Raises this object's value to the given exponent.
 
 **Parameters:**
 
-* <code>exponent</code> - An ExtendedFloat object.
+* <code>exponent</code> - An arbitrary-precision binary float.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -2193,9 +2133,9 @@ Raises this object&#x27;s value to the given exponent.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0), and the
- exponent has a fractional part.
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0), and
+ the exponent has a fractional part.
 
 ### Pow
     public ExtendedFloat Pow(int exponentSmall, PrecisionContext ctx)
@@ -2245,8 +2185,8 @@ Finds the constant pi.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the precision
- is unlimited (the context's Precision property is 0).
+* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0).
 
 ### MovePointLeft
     public ExtendedFloat MovePointLeft(int places)
@@ -2259,7 +2199,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointLeft
     public ExtendedFloat MovePointLeft(int places, PrecisionContext ctx)
@@ -2277,7 +2217,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointLeft
     public ExtendedFloat MovePointLeft(BigInteger bigPlaces)
@@ -2286,11 +2226,11 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - A BigInteger object.
+* <code>bigPlaces</code> - An arbitrary-precision integer object.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointLeft
     public ExtendedFloat MovePointLeft(BigInteger bigPlaces, PrecisionContext ctx)
@@ -2299,7 +2239,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - A BigInteger object.
+* <code>bigPlaces</code> - An arbitrary-precision integer object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2308,7 +2248,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointRight
     public ExtendedFloat MovePointRight(int places)
@@ -2321,7 +2261,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointRight
     public ExtendedFloat MovePointRight(int places, PrecisionContext ctx)
@@ -2339,7 +2279,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointRight
     public ExtendedFloat MovePointRight(BigInteger bigPlaces)
@@ -2348,11 +2288,11 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - A BigInteger object.
+* <code>bigPlaces</code> - An arbitrary-precision integer object.
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### MovePointRight
     public ExtendedFloat MovePointRight(BigInteger bigPlaces, PrecisionContext ctx)
@@ -2361,7 +2301,7 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - A BigInteger object.
+* <code>bigPlaces</code> - An arbitrary-precision integer object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2383,7 +2323,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision binary float.
 
 ### ScaleByPowerOfTwo
     public ExtendedFloat ScaleByPowerOfTwo(int places, PrecisionContext ctx)
@@ -2400,7 +2340,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision binary float.
 
 ### ScaleByPowerOfTwo
     public ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces)
@@ -2408,11 +2348,11 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Parameters:**
 
-* <code>bigPlaces</code> - A BigInteger object.
+* <code>bigPlaces</code> - An arbitrary-precision integer object.
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision binary float.
 
 ### ScaleByPowerOfTwo
     public ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces, PrecisionContext ctx)
@@ -2420,7 +2360,7 @@ Returns a number similar to this number but with its scale adjusted.
 
 **Parameters:**
 
-* <code>bigPlaces</code> - A BigInteger object.
+* <code>bigPlaces</code> - An arbitrary-precision integer object.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2438,7 +2378,7 @@ Finds the number of digits in this number's mantissa. Returns 1 if this
 
 **Returns:**
 
-* A BigInteger object.
+* An arbitrary-precision integer.
 
 ### Ulp
     public ExtendedFloat Ulp()
@@ -2448,7 +2388,7 @@ Returns the unit in the last place. The mantissa will be 1 and the exponent
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### DivideAndRemainderNaturalScale
     public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor)

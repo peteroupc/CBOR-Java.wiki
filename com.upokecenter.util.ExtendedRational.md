@@ -29,20 +29,19 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 
 * `ExtendedRational(BigInteger numerator,
                 BigInteger denominator)`<br>
- Initializes a new instance of the ExtendedRational class.
+ Initializes a new instance of the arbitrary-precision rational number class.
 
 ## Methods
 
 * `ExtendedRational Abs()`<br>
- Not documented yet.
+ Finds the absolute value of this rational number.
 * `ExtendedRational Add(ExtendedRational otherValue)`<br>
  Adds two rational numbers.
 * `int compareTo(ExtendedRational other)`<br>
- Compares an ExtendedRational object with this instance.
 * `int CompareToBinary(ExtendedFloat other)`<br>
- Compares an ExtendedFloat object with this instance.
+ Compares an arbitrary-precision binary float with this instance.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
- Compares an ExtendedDecimal object with this instance.
+ Compares an arbitrary-precision decimal object with this instance.
 * `static ExtendedRational Create(BigInteger numerator,
       BigInteger denominator)`<br>
  Creates a number with the given numerator and denominator.
@@ -50,25 +49,22 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
       int denominatorSmall)`<br>
  Creates a number with the given numerator and denominator.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
- Creates a not-a-number ExtendedRational object.
+ Creates a not-a-number arbitrary-precision rational number.
 * `static ExtendedRational CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative)`<br>
- Creates a not-a-number ExtendedRational object.
+ Creates a not-a-number arbitrary-precision rational number.
 * `ExtendedRational Divide(ExtendedRational otherValue)`<br>
- Divides this instance by the value of an ExtendedRational object.
+ Divides this instance by the value of an arbitrary-precision rational number
+ object.
 * `boolean equals(ExtendedRational other)`<br>
- Not documented yet.
 * `boolean equals(Object obj)`<br>
- Determines whether this object and another object are equal.
 * `static ExtendedRational FromBigInteger(BigInteger bigint)`<br>
  Converts a big integer to a rational number.
 * `static ExtendedRational FromDouble(double flt)`<br>
  Converts a 64-bit floating-point number to a rational number.
 * `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
- Not documented yet.
 * `static ExtendedRational FromExtendedFloat(ExtendedFloat ef)`<br>
- Not documented yet.
 * `static ExtendedRational FromInt32(int smallint)`<br>
  Not documented yet.
 * `static ExtendedRational FromInt64(long longInt)`<br>
@@ -103,18 +99,17 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
  an error if the value is passed to any arithmetic operation in this
  class).
 * `boolean isZero()`<br>
- Gets a value indicating whether this object's value equals 0.
 * `ExtendedRational Multiply(ExtendedRational otherValue)`<br>
- Multiplies this instance by the value of an ExtendedRational object.
+ Multiplies this instance by the value of an arbitrary-precision rational
+ number.
 * `ExtendedRational Negate()`<br>
  Not documented yet.
 * `ExtendedRational Remainder(ExtendedRational otherValue)`<br>
  Finds the remainder that results when this instance is divided by the value
- of a ExtendedRational object.
+ of an arbitrary-precision rational number.
 * `int signum()`<br>
- Gets the sign of this rational number.
 * `ExtendedRational Subtract(ExtendedRational otherValue)`<br>
- Subtracts an ExtendedRational object from this instance.
+ Subtracts an arbitrary-precision rational number from this instance.
 * `BigInteger ToBigInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `BigInteger ToBigIntegerExact()`<br>
@@ -202,19 +197,10 @@ Gets this object's denominator.
 
 ### equals
     public boolean equals(Object obj)
-Determines whether this object and another object are equal.
 
 **Overrides:**
 
 * <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
-
-**Returns:**
-
-* True if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -240,7 +226,7 @@ Creates a number with the given numerator and denominator.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 ### Create
     public static ExtendedRational Create(BigInteger numerator, BigInteger denominator)
@@ -248,13 +234,13 @@ Creates a number with the given numerator and denominator.
 
 **Parameters:**
 
-* <code>numerator</code> - A BigInteger object.
+* <code>numerator</code> - An arbitrary-precision integer object.
 
-* <code>denominator</code> - Another BigInteger object.
+* <code>denominator</code> - Another arbitrary-precision integer object.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 ### toString
     public String toString()
@@ -276,7 +262,7 @@ Converts a big integer to a rational number.
 
 **Parameters:**
 
-* <code>bigint</code> - A BigInteger object.
+* <code>bigint</code> - An arbitrary-precision integer object.
 
 **Returns:**
 
@@ -324,7 +310,7 @@ Converts a 64-bit floating-point number to a rational number. This method
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag)
-Creates a not-a-number ExtendedRational object.
+Creates a not-a-number arbitrary-precision rational number.
 
 **Parameters:**
 
@@ -333,7 +319,7 @@ Creates a not-a-number ExtendedRational object.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 **Throws:**
 
@@ -343,7 +329,7 @@ Creates a not-a-number ExtendedRational object.
 
 ### CreateNaN
     public static ExtendedRational CreateNaN(BigInteger diag, boolean signaling, boolean negative)
-Creates a not-a-number ExtendedRational object.
+Creates a not-a-number arbitrary-precision rational number.
 
 **Parameters:**
 
@@ -357,7 +343,7 @@ Creates a not-a-number ExtendedRational object.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 **Throws:**
 
@@ -367,15 +353,14 @@ Creates a not-a-number ExtendedRational object.
 
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
-Not documented yet.
 
 **Parameters:**
 
-* <code>ef</code> - An ExtendedFloat object.
+* <code>ef</code> - An arbitrary-precision binary float.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 **Throws:**
 
@@ -383,15 +368,14 @@ Not documented yet.
 
 ### FromExtendedDecimal
     public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
-Not documented yet.
 
 **Parameters:**
 
-* <code>ef</code> - An ExtendedDecimal object.
+* <code>ef</code> - An arbitrary-precision decimal object.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 **Throws:**
 
@@ -408,7 +392,7 @@ Converts this rational number to a decimal number and rounds the result to
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision decimal.
 
 ### ToExtendedDecimalExactIfPossible
     public ExtendedDecimal ToExtendedDecimalExactIfPossible(PrecisionContext ctx)
@@ -428,7 +412,7 @@ Converts this rational number to a decimal number, but if the result would
 
 **Returns:**
 
-* An ExtendedDecimal object.
+* An arbitrary-precision decimal.
 
 ### ToExtendedFloat
     public ExtendedFloat ToExtendedFloat()
@@ -451,7 +435,7 @@ Converts this rational number to a binary number and rounds the result to
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### ToExtendedFloatExactIfPossible
     public ExtendedFloat ToExtendedFloatExactIfPossible(PrecisionContext ctx)
@@ -471,7 +455,7 @@ Converts this rational number to a binary number, but if the result would
 
 **Returns:**
 
-* An ExtendedFloat object.
+* An arbitrary-precision binary float.
 
 ### isFinite
     public final boolean isFinite()
@@ -489,7 +473,7 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Returns:**
 
-* A BigInteger object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
@@ -502,13 +486,14 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Returns:**
 
-* A BigInteger object.
+* An arbitrary-precision integer.
 
 **Throws:**
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
+* <code>System.ArithmeticException</code> - This object's value is not an exact
+ integer.
 
 ### FromInt32
     public static ExtendedRational FromInt32(int smallint)
@@ -520,7 +505,7 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 ### FromInt64
     public static ExtendedRational FromInt64(long longInt)
@@ -532,7 +517,7 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 ### ToDouble
     public double ToDouble()
@@ -558,11 +543,11 @@ Converts this value to a 32-bit floating-point number. The half-even
 
 ### Abs
     public ExtendedRational Abs()
-Not documented yet.
+Finds the absolute value of this rational number.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 ### Negate
     public ExtendedRational Negate()
@@ -570,49 +555,26 @@ Not documented yet.
 
 **Returns:**
 
-* An ExtendedRational object.
+* An arbitrary-precision rational number.
 
 ### isZero
     public final boolean isZero()
-Gets a value indicating whether this object's value equals 0.
-
-**Returns:**
-
-* True if this object's value equals 0; otherwise, false.
-
 ### signum
     public final int signum()
-Gets the sign of this rational number.
-
-**Returns:**
-
-* Zero if this value is zero or negative zero; -1 if this value is
- less than 0; and 1 if this value is greater than 0.
-
 ### compareTo
     public int compareTo(ExtendedRational other)
-Compares an ExtendedRational object with this instance.
 
 **Specified by:**
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
 
-**Parameters:**
-
-* <code>other</code> - An ExtendedRational object.
-
-**Returns:**
-
-* Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
-
 ### CompareToBinary
     public int CompareToBinary(ExtendedFloat other)
-Compares an ExtendedFloat object with this instance.
+Compares an arbitrary-precision binary float with this instance.
 
 **Parameters:**
 
-* <code>other</code> - An ExtendedFloat object.
+* <code>other</code> - An arbitrary-precision binary float.
 
 **Returns:**
 
@@ -621,11 +583,11 @@ Compares an ExtendedFloat object with this instance.
 
 ### CompareToDecimal
     public int CompareToDecimal(ExtendedDecimal other)
-Compares an ExtendedDecimal object with this instance.
+Compares an arbitrary-precision decimal object with this instance.
 
 **Parameters:**
 
-* <code>other</code> - An ExtendedDecimal object.
+* <code>other</code> - An arbitrary-precision decimal object.
 
 **Returns:**
 
@@ -634,16 +596,6 @@ Compares an ExtendedDecimal object with this instance.
 
 ### equals
     public boolean equals(ExtendedRational other)
-Not documented yet.
-
-**Parameters:**
-
-* <code>other</code> - An ExtendedRational object.
-
-**Returns:**
-
-* A Boolean object.
-
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
 Returns whether this object is negative infinity.
@@ -711,7 +663,7 @@ Adds two rational numbers.
 
 **Parameters:**
 
-* <code>otherValue</code> - Another ExtendedRational object.
+* <code>otherValue</code> - Another arbitrary-precision rational number.
 
 **Returns:**
 
@@ -719,15 +671,16 @@ Adds two rational numbers.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Subtract
     public ExtendedRational Subtract(ExtendedRational otherValue)
-Subtracts an ExtendedRational object from this instance.
+Subtracts an arbitrary-precision rational number from this instance.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedRational object.
+* <code>otherValue</code> - An arbitrary-precision rational number.
 
 **Returns:**
 
@@ -735,15 +688,17 @@ Subtracts an ExtendedRational object from this instance.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Multiply
     public ExtendedRational Multiply(ExtendedRational otherValue)
-Multiplies this instance by the value of an ExtendedRational object.
+Multiplies this instance by the value of an arbitrary-precision rational
+ number.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedRational object.
+* <code>otherValue</code> - An arbitrary-precision rational number.
 
 **Returns:**
 
@@ -751,15 +706,17 @@ Multiplies this instance by the value of an ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Divide
     public ExtendedRational Divide(ExtendedRational otherValue)
-Divides this instance by the value of an ExtendedRational object.
+Divides this instance by the value of an arbitrary-precision rational number
+ object.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedRational object.
+* <code>otherValue</code> - An arbitrary-precision rational number.
 
 **Returns:**
 
@@ -767,16 +724,17 @@ Divides this instance by the value of an ExtendedRational object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Remainder
     public ExtendedRational Remainder(ExtendedRational otherValue)
 Finds the remainder that results when this instance is divided by the value
- of a ExtendedRational object.
+ of an arbitrary-precision rational number.
 
 **Parameters:**
 
-* <code>otherValue</code> - An ExtendedRational object.
+* <code>otherValue</code> - An arbitrary-precision rational number.
 
 **Returns:**
 
@@ -784,4 +742,5 @@ Finds the remainder that results when this instance is divided by the value
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is null.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.

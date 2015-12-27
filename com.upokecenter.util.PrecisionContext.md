@@ -3,9 +3,7 @@
     public class PrecisionContext extends Object
 
 Contains parameters for controlling the precision, rounding, and exponent
- range of arbitrary-precision numbers. NOTE: This class is not
- designed for inheritance, and inheriting from this class is not
- recommended since it may break in future versions.
+ range of arbitrary-precision numbers.
 
 ## Fields
 
@@ -322,8 +320,8 @@ Gets the flags that are set from converting numbers according to this
  precision context. If HasFlags is false, this value will be 0. This
  value is a combination of bit fields. To retrieve a particular flag,
  use the AND operation on the return value of this method. For
- example: <code>(this.getFlags() &amp; PrecisionContext.FlagInexact) !=
- 0</code> returns TRUE if the Inexact flag is set.
+ example: <code>(this.getFlags() &amp; PrecisionContext.FlagInexact) != 0</code>
+ returns TRUE if the Inexact flag is set.
 
 **Returns:**
 
@@ -428,7 +426,7 @@ Creates a new precision context using the given maximum number of digits, an
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### ForPrecisionAndRounding
     public static PrecisionContext ForPrecisionAndRounding(int precision, Rounding rounding)
@@ -439,11 +437,11 @@ Creates a new PrecisionContext object initialized with an unlimited exponent
 
 * <code>precision</code> - Maximum number of digits (precision).
 
-* <code>rounding</code> - A Rounding object.
+* <code>rounding</code> - An ERounding object.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### ForRounding
     public static PrecisionContext ForRounding(Rounding rounding)
@@ -456,7 +454,7 @@ Creates a new PrecisionContext object initialized with an unlimited
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### Copy
     public PrecisionContext Copy()
@@ -465,7 +463,7 @@ Initializes a new PrecisionContext that is a copy of another
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### ExponentWithinRange
     public boolean ExponentWithinRange(BigInteger exponent)
@@ -474,7 +472,8 @@ Determines whether a number can have the given Exponent property under this
 
 **Parameters:**
 
-* <code>exponent</code> - A BigInteger object indicating the desired exponent.
+* <code>exponent</code> - An arbitrary-precision integer object indicating the desired
+ exponent.
 
 **Returns:**
 
@@ -507,15 +506,15 @@ Copies this PrecisionContext and sets the copy's "AdjustExponent" property
 
 **Parameters:**
 
-* <code>adjustExponent</code> - A Boolean object.
+* <code>adjustExponent</code> - Not documented yet.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithBigExponentRange
     public PrecisionContext WithBigExponentRange(BigInteger exponentMin, BigInteger exponentMax)
-Copies this precision context and sets the copy&#x27;s exponent range.
+Copies this precision context and sets the copy's exponent range.
 
 **Parameters:**
 
@@ -525,13 +524,15 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>exponentMin</code> is null.
+* <code>NullPointerException</code> - The parameter <code>exponentMin</code> is
+ null.
 
-* <code>NullPointerException</code> - The parameter <code>exponentMax</code> is null.
+* <code>NullPointerException</code> - The parameter <code>exponentMax</code> is
+ null.
 
 ### WithBigPrecision
     public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
@@ -539,15 +540,16 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 **Parameters:**
 
-* <code>bigintPrecision</code> - A BigInteger object.
+* <code>bigintPrecision</code> - Not documented yet.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigintPrecision</code>
+ is null.
 
 ### WithBlankFlags
     public PrecisionContext WithBlankFlags()
@@ -556,7 +558,7 @@ Copies this PrecisionContext with HasFlags set to true and a Flags value of
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithExponentClamp
     public PrecisionContext WithExponentClamp(boolean clamp)
@@ -565,11 +567,11 @@ Copies this precision context and sets the copy&#x27;s
 
 **Parameters:**
 
-* <code>clamp</code> - A Boolean object.
+* <code>clamp</code> - Not documented yet.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithExponentRange
     public PrecisionContext WithExponentRange(int exponentMinSmall, int exponentMaxSmall)
@@ -583,7 +585,7 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithNoFlags
     public PrecisionContext WithNoFlags()
@@ -592,7 +594,7 @@ Copies this PrecisionContext with HasFlags set to false and a Flags value of
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithPrecision
     public PrecisionContext WithPrecision(int precision)
@@ -604,7 +606,7 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithPrecisionInBits
     public PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)
@@ -613,11 +615,11 @@ Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
 
 **Parameters:**
 
-* <code>isPrecisionBits</code> - A Boolean object.
+* <code>isPrecisionBits</code> - Not documented yet.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithRounding
     public PrecisionContext WithRounding(Rounding rounding)
@@ -625,11 +627,11 @@ Copies this PrecisionContext with the specified rounding mode.
 
 **Parameters:**
 
-* <code>rounding</code> - A Rounding object.
+* <code>rounding</code> - Not documented yet.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithSimplified
     public PrecisionContext WithSimplified(boolean simplified)
@@ -638,11 +640,11 @@ Copies this PrecisionContext and sets the copy's "IsSimplified" property to
 
 **Parameters:**
 
-* <code>simplified</code> - A Boolean object.
+* <code>simplified</code> - Not documented yet.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithTraps
     public PrecisionContext WithTraps(int traps)
@@ -655,7 +657,7 @@ Copies this PrecisionContext with Traps set to the given value.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.
 
 ### WithUnlimitedExponents
     public PrecisionContext WithUnlimitedExponents()
@@ -663,4 +665,4 @@ Copies this PrecisionContext with an unlimited exponent range.
 
 **Returns:**
 
-* A PrecisionContext object.
+* An EContext object.

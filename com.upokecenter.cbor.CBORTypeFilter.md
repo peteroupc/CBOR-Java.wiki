@@ -159,7 +159,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>tags</code> - A BigInteger[] object.
+* <code>tags</code> - An arbitrary-precision integer[] object.
 
 **Returns:**
 
@@ -192,8 +192,8 @@ Copies this filter and includes CBOR arrays with an exact length to the new
 
 * <code>NullPointerException</code> - The parameter elements is null.
 
-* <code>IllegalArgumentException</code> - The parameter elements has fewer elements than
- specified in arrayLength.
+* <code>IllegalArgumentException</code> - The parameter elements has fewer elements
+ than specified in arrayLength.
 
 ### WithArrayMinLength
     public CBORTypeFilter WithArrayMinLength(int arrayLength, CBORTypeFilter... elements)
@@ -218,8 +218,8 @@ Copies this filter and includes CBOR arrays with at least a given length to
 
 * <code>NullPointerException</code> - The parameter elements is null.
 
-* <code>IllegalArgumentException</code> - The parameter elements has fewer elements than
- specified in arrayLength.
+* <code>IllegalArgumentException</code> - The parameter elements has fewer elements
+ than specified in arrayLength.
 
 ### WithArrayAnyLength
     public CBORTypeFilter WithArrayAnyLength()
@@ -281,7 +281,7 @@ Returns whether an array's length is allowed under a filter.
 
 **Parameters:**
 
-* <code>bigLength</code> - A BigInteger object.
+* <code>bigLength</code> - An arbitrary-precision integer object.
 
 **Returns:**
 
@@ -290,7 +290,8 @@ Returns whether an array's length is allowed under a filter.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bigLength</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bigLength</code> is
+ null.
 
 ### TagAllowed
     public boolean TagAllowed(int tag)

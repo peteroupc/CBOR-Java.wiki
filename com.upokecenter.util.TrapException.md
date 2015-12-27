@@ -35,7 +35,7 @@ Initializes a new instance of the TrapException class.
 
 * <code>flag</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 * <code>result</code> - An arbitrary object.
 
@@ -47,7 +47,7 @@ Initializes a new instance of the TrapException class.
 
 * <code>flag</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 * <code>result</code> - An arbitrary object.
 
