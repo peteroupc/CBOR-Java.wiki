@@ -11,11 +11,11 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 ## Fields
 
 * `static BigInteger ONE`<br>
- Biginteger for the number one.
+ BigInteger for the number one.
 * `static BigInteger TEN`<br>
- Biginteger for the number ten.
+ BigInteger for the number ten.
 * `static BigInteger ZERO`<br>
- Biginteger for the number zero.
+ BigInteger for the number zero.
 
 ## Methods
 
@@ -157,13 +157,13 @@ Renamed to 'toBytes'.
 
 ### ONE
     public static final BigInteger ONE
-Biginteger for the number one.
+BigInteger for the number one.
 ### TEN
     public static final BigInteger TEN
-Biginteger for the number ten.
+BigInteger for the number ten.
 ### ZERO
     public static final BigInteger ZERO
-Biginteger for the number zero.
+BigInteger for the number zero.
 ## Method Details
 
 ### isEven
@@ -229,13 +229,14 @@ Initializes an arbitrary-precision integer from an array of bytes.
 
 ### fromRadixString
     public static BigInteger fromRadixString(String str, int radix)
-Converts a string to an arbitrary-precision integer. The string portion can
- begin with a minus sign ("-" , U+002D) to indicate that it's
- negative.
+Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A text string. The string must contain only characters allowed by
+ the given radix, except that it may start with a minus sign ("-",
+ U + 002D) to indicate a negative number. The string is not allowed to
+ contain white space characters, including spaces.
 
 * <code>radix</code> - A base from 2 to 36. Depending on the radix, the string can use
  the basic digits 0 to 9 (U + 0030 to U + 0039) and then the basic letters
@@ -259,12 +260,15 @@ Converts a string to an arbitrary-precision integer. The string portion can
 ### fromRadixSubstring
     public static BigInteger fromRadixSubstring(String str, int radix, int index, int endIndex)
 Converts a portion of a string to an arbitrary-precision integer in a given
- radix. The string portion can begin with a minus sign ("-" , U+002D)
- to indicate that it's negative.
+ radix.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A text string. The desired portion of the string must contain
+ only characters allowed by the given radix, except that it may start
+ with a minus sign ("-", U+002D) to indicate a negative number. The
+ desired portion is not allowed to contain white space characters,
+ including spaces.
 
 * <code>radix</code> - A base from 2 to 36. Depending on the radix, the string can use
  the basic digits 0 to 9 (U + 0030 to U + 0039) and then the basic letters
@@ -298,8 +302,10 @@ Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string containing only basic digits 0 to 9 (U + 0030 to
- U+0039), except that it may start with a minus sign ("-", U+002D).
+* <code>str</code> - A text string. The string must contain only basic digits 0 to 9
+ (U+0030 to U+0039), except that it may start with a minus sign ("-",
+ U + 002D) to indicate a negative number. The string is not allowed to
+ contain white space characters, including spaces.
 
 **Returns:**
 
@@ -315,13 +321,15 @@ Converts a string to an arbitrary-precision integer.
 
 ### fromSubstring
     public static BigInteger fromSubstring(String str, int index, int endIndex)
-Converts a portion of a string to an arbitrary-precision integer. The string
- portion can begin with a minus sign ("-", U+002D) to indicate that
- it's negative.
+Converts a portion of a string to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A text string. The desired portion of the string must contain
+ only basic digits 0 to 9 (U + 0030 to U + 0039), except that it may start
+ with a minus sign ("-", U+002D) to indicate a negative number. The
+ desired portion is not allowed to contain white space characters,
+ including spaces.
 
 * <code>index</code> - The index of the string that starts the string portion.
 

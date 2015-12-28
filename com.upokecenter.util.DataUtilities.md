@@ -4,6 +4,18 @@
 
 Contains methods useful for reading and writing strings. It is designed to
  have no dependencies other than the basic runtime class library.
+ <p>In C# and Java, text strings are represented as sequences of
+ 16-bit values called <code>char</code>s. These sequences are well-formed
+ under the UTF-16 encoding form of Unicode, except if they contain
+ unpaired surrogate code points. (A surrogate code point is used to
+ encode supplementary characters, those with code points U + 10000 or
+ higher, in UTF-16. A surrogate pair is a high surrogate [U + D800 to
+ U + DBFF] followed by a low surrogate [U + DC00 to U + DFFF]. An unpaired
+ surrogate code point is a surrogate not appearing in a surrogate
+ pair.) Many of the methods in the class allow setting the behavior to
+ follow when unpaired surrogate code points are found in text strings,
+ such as throwing an error or treating the unpaired surrogate as a
+ replacement character (U + FFFD).</p>
 
 ## Methods
 
@@ -213,7 +225,7 @@ Gets the Unicode code point just before the given index of the string.
 
 **Parameters:**
 
-* <code>str</code> - A string.
+* <code>str</code> - A text string.
 
 * <code>index</code> - Index of the current position into the string.
 
@@ -234,7 +246,7 @@ Gets the Unicode code point just before the given index of the string.
 
 **Parameters:**
 
-* <code>str</code> - A string.
+* <code>str</code> - A text string.
 
 * <code>index</code> - Index of the current position into the string.
 
@@ -260,7 +272,7 @@ Gets the Unicode code point at the given index of the string.
 
 **Parameters:**
 
-* <code>str</code> - A string.
+* <code>str</code> - A text string.
 
 * <code>index</code> - Index of the current position into the string.
 
@@ -280,7 +292,7 @@ Gets the Unicode code point at the given index of the string.
 
 **Parameters:**
 
-* <code>str</code> - A string.
+* <code>str</code> - A text string.
 
 * <code>index</code> - Index of the current position into the string.
 
@@ -306,7 +318,7 @@ Returns a string with the basic upper-case letters A to Z (U + 0041 to U + 005A)
 
 **Parameters:**
 
-* <code>str</code> - A string.
+* <code>str</code> - A text string.
 
 **Returns:**
 

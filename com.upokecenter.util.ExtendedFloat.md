@@ -1028,9 +1028,8 @@ Divides two arbitrary-precision binary floats, and returns the integer part
 ### Reduce
     public ExtendedFloat Reduce(PrecisionContext ctx)
 Removes trailing zeros from this object&#x27;s mantissa. For example, 1.000
- becomes 1. <p>If this object's value is 0, changes the exponent to 0.
- (This is unlike the behavior in Java's BigDecimal method
- "stripTrailingZeros" in Java 7 and earlier.)</p>
+ becomes 1. <p>If this object's value is 0, changes the exponent to
+ 0.</p>
 
 **Parameters:**
 

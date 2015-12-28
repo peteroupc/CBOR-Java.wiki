@@ -33,7 +33,9 @@ Initializes a new instance of the TrapException class.
 
 **Parameters:**
 
-* <code>flag</code> - A 32-bit signed integer.
+* <code>flag</code> - A flag that specifies the kind of error
+ (PrecisionContext.FlagXXX). This will only be one flag, such as
+ FlagInexact or FlagSubnormal.
 
 * <code>ctx</code> - An EContext object.
 
@@ -45,7 +47,9 @@ Initializes a new instance of the TrapException class.
 
 **Parameters:**
 
-* <code>flag</code> - A 32-bit signed integer.
+* <code>flag</code> - A flag that specifies the kind of error
+ (PrecisionContext.FlagXXX). This will only be one flag, such as
+ FlagInexact or FlagSubnormal.
 
 * <code>ctx</code> - An EContext object.
 
