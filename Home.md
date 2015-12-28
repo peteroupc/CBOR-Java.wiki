@@ -72,6 +72,8 @@ Specifies the mode to use when "shortening" numbers that otherwise
 * [com.upokecenter.numbers.ETrapException](wiki/com.upokecenter.numbers.ETrapException) -
 Exception thrown for arithmetic trap errors.
 
+* [com.upokecenter.text.CharacterReader](wiki/com.upokecenter.text.CharacterReader) - &nbsp;
+
 * [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) -
 An arbitrary-precision integer.
 

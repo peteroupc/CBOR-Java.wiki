@@ -212,12 +212,15 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static CBORObject FromObject(int[] array)`<br>
  Generates a CBOR object from an array of 32-bit integers.
 * `static <T> CBORObject FromObject(Iterable<T> value)`<br>
+ Generates a CBOR object from an enumerable set of objects.
 * `static <T> CBORObject FromObject(List<T> value)`<br>
+ Generates a CBOR object from a list of objects.
 * `static CBORObject FromObject(long value)`<br>
  Generates a CBOR object from a 64-bit signed integer.
 * `static CBORObject FromObject(long[] array)`<br>
  Generates a CBOR object from an array of 64-bit integers.
 * `static <TKey,TValue>CBORObject FromObject(Map<TKey,TValue> dic)`<br>
+ Generates a CBOR object from a map of objects.
 * `static CBORObject FromObject(Object obj)`<br>
  Generates a CBORObject from an arbitrary object.
 * `static CBORObject FromObject(short value)`<br>
@@ -788,7 +791,7 @@ Divides a CBORObject object by the value of a CBORObject object.
 Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format. <p>If a JSON object has the same key, only the last given
  value will be used for each duplicated key. The JSON string may not
- begin with a byte order mark (U + FEFF).</p>
+ begin with a byte-order mark (U + FEFF).</p>
 
 **Parameters:**
 
@@ -1040,10 +1043,62 @@ Generates a CBOR object from an array of 64-bit integers.
 
 ### FromObject
     public static <T> CBORObject FromObject(List<T> value)
+Generates a CBOR object from a list of objects.
+
+**Type Parameters:**
+
+* <code>T</code> - A type convertible to CBORObject.
+
+**Parameters:**
+
+* <code>value</code> - An array of CBOR objects. Can be null.
+
+**Returns:**
+
+* A CBOR object where each element of the given array is converted to
+ a CBOR object and copied to a new array, or CBORObject.Null if the
+ value is null.
+
 ### FromObject
     public static <T> CBORObject FromObject(Iterable<T> value)
+Generates a CBOR object from an enumerable set of objects.
+
+**Type Parameters:**
+
+* <code>T</code> - A type convertible to CBORObject.
+
+**Parameters:**
+
+* <code>value</code> - An object that implements the IEnumerable interface. In the
+ .NET version, this can be the return value of an iterator or the
+ result of a LINQ query.
+
+**Returns:**
+
+* A CBOR object where each element of the given enumerable object is
+ converted to a CBOR object and copied to a new array, or
+ CBORObject.Null if the value is null.
+
 ### FromObject
     public static <TKey,TValue> CBORObject FromObject(Map<TKey,TValue> dic)
+Generates a CBOR object from a map of objects.
+
+**Type Parameters:**
+
+* <code>TKey</code> - A type convertible to CBORObject; the type of the keys.
+
+* <code>TValue</code> - A type convertible to CBORObject; the type of the values.
+
+**Parameters:**
+
+* <code>dic</code> - A map of CBOR objects.
+
+**Returns:**
+
+* A CBOR object where each key and value of the given map is converted
+ to a CBOR object and copied to a new map, or CBORObject.Null if
+ <code>dic</code> is null.
+
 ### FromObject
     public static CBORObject FromObject(Object obj)
 Generates a CBORObject from an arbitrary object. The following types are
@@ -1239,10 +1294,10 @@ Reads an object in CBOR format from a data stream. This method will read
 ### ReadJSON
     public static CBORObject ReadJSON(InputStream stream) throws IOException
 Generates a CBOR object from a data stream in JavaScript Object Notation
- (JSON) format. The JSON stream may begin with a byte order mark
+ (JSON) format. The JSON stream may begin with a byte-order mark
  (U + FEFF). Since version 2.0, the JSON stream can be in UTF-8, UTF-16,
  or UTF-32 encoding; the encoding is detected by assuming that the
- first character read must be a byte order mark or a nonzero basic
+ first character read must be a byte-order mark or a nonzero basic
  character (U + 0001 to U + 007F). (In previous versions, only UTF-8 was
  allowed.) <p>If a JSON object has the same key, only the last given
  value will be used for each duplicated key.</p>
@@ -1651,7 +1706,7 @@ Adds a new key and its value to this CBOR map, or adds the value if the key
 
 **Returns:**
 
-* This object.
+* This instance.
 
 **Throws:**
 
@@ -1675,7 +1730,7 @@ Adds a new object to the end of this array. (Used to throw
 
 **Returns:**
 
-* This object.
+* This instance.
 
 **Throws:**
 
@@ -1691,7 +1746,7 @@ Converts an object to a CBOR object and adds it to the end of this array.
 
 **Returns:**
 
-* This object.
+* This instance.
 
 **Throws:**
 
@@ -2168,7 +2223,7 @@ Inserts an object at the specified position in this CBOR array.
 
 **Returns:**
 
-* This object.
+* This instance.
 
 **Throws:**
 
@@ -2268,7 +2323,7 @@ Maps an object to a key in this CBOR map, or adds the value if the key
 
 **Returns:**
 
-* This object.
+* This instance.
 
 **Throws:**
 
