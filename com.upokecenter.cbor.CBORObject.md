@@ -183,7 +183,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format.
 * `static CBORObject FromJSONString(String str,
-              PeterO.Cbor.CBOREncodeOptions options)`<br>
+              CBOREncodeOptions options)`<br>
  Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
@@ -817,7 +817,7 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
 * <code>CBORException</code> - The string is not in JSON format.
 
 ### FromJSONString
-    public static CBORObject FromJSONString(String str, PeterO.Cbor.CBOREncodeOptions options)
+    public static CBORObject FromJSONString(String str, CBOREncodeOptions options)
 Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format. <p>By default, if a JSON object has the same key, only the
  last given value will be used for each duplicated key. </p>
