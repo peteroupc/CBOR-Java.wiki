@@ -182,6 +182,10 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static CBORObject FromJSONString(String str)`<br>
  Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format.
+* `static CBORObject FromJSONString(String str,
+              PeterO.Cbor.CBOREncodeOptions options)`<br>
+ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
+ format.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
  Generates a CBOR object from an arbitrary-precision integer.
 * `static CBORObject FromObject(boolean value)`<br>
@@ -316,6 +320,10 @@ Represents an object in Concise Binary Object Representation (CBOR) and
     CBOREncodeOptions options)`<br>
  Reads an object in CBOR format from a data stream.
 * `static CBORObject ReadJSON(InputStream stream)`<br>
+ Generates a CBOR object from a data stream in JavaScript Object Notation
+ (JSON) format.
+* `static CBORObject ReadJSON(InputStream stream,
+        CBOREncodeOptions options)`<br>
  Generates a CBOR object from a data stream in JavaScript Object Notation
  (JSON) format.
 * `static CBORObject Remainder(CBORObject first,
@@ -790,12 +798,35 @@ Divides a CBORObject object by the value of a CBORObject object.
     public static CBORObject FromJSONString(String str)
 Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format. <p>If a JSON object has the same key, only the last given
- value will be used for each duplicated key. The JSON string may not
- begin with a byte-order mark (U + FEFF).</p>
+ value will be used for each duplicated key.</p>
 
 **Parameters:**
 
-* <code>str</code> - A string in JSON format.
+* <code>str</code> - A string in JSON format. The entire string must contain a single
+ JSON object and not multiple objects. The string may not begin with a
+ byte-order mark (U + FEFF).
+
+**Returns:**
+
+* A CBORObject object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>CBORException</code> - The string is not in JSON format.
+
+### FromJSONString
+    public static CBORObject FromJSONString(String str, PeterO.Cbor.CBOREncodeOptions options)
+Generates a CBOR object from a string in JavaScript Object Notation (JSON)
+ format. <p>By default, if a JSON object has the same key, only the
+ last given value will be used for each duplicated key. </p>
+
+**Parameters:**
+
+* <code>str</code> - A string in JSON format. The entire string must contain a single
+ JSON object and not multiple objects. The string may not begin with a
+ byte-order mark (U + FEFF).
 
 **Returns:**
 
@@ -1304,7 +1335,39 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 
 **Parameters:**
 
-* <code>stream</code> - A readable data stream.
+* <code>stream</code> - A readable data stream. The sequence of bytes read from the
+ data stream must contain a single JSON object and not multiple
+ objects.
+
+**Returns:**
+
+* A CBORObject object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+* <code>CBORException</code> - The data stream contains invalid
+ encoding or is not in JSON format.
+
+### ReadJSON
+    public static CBORObject ReadJSON(InputStream stream, CBOREncodeOptions options) throws IOException
+Generates a CBOR object from a data stream in JavaScript Object Notation
+ (JSON) format. The JSON stream may begin with a byte-order mark
+ (U + FEFF). Since version 2.0, the JSON stream can be in UTF-8, UTF-16,
+ or UTF-32 encoding; the encoding is detected by assuming that the
+ first character read must be a byte-order mark or a nonzero basic
+ character (U + 0001 to U + 007F). (In previous versions, only UTF-8 was
+ allowed.) <p>By default, if a JSON object has the same key, only the
+ last given value will be used for each duplicated key.</p>
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream. The sequence of bytes read from the
+ data stream must contain a single JSON object and not multiple
+ objects.
 
 **Returns:**
 
