@@ -27,8 +27,9 @@ Parses a number whose format follows the JSON specification. See
 
 **Returns:**
 
-* A CBOR object that represents the parsed number. Returns null if the
- parsing fails.
+* A CBOR object that represents the parsed number. Returns positive
+ zero if the number is a zero that starts with a minus sign (such as
+ "-0" or "-0.0"). Returns null if the parsing fails.
 
 ### ParseJSONNumber
     public static CBORObject ParseJSONNumber(String str, boolean integersOnly, boolean positiveOnly)
@@ -51,5 +52,6 @@ Parses a number whose format follows the JSON specification (RFC 7159).
 
 **Returns:**
 
-* A CBOR object that represents the parsed number. Returns null if the
- parsing fails.
+* A CBOR object that represents the parsed number. Returns positive
+ zero if the number is a zero that starts with a minus sign (such as
+ "-0" or "-0.0"). Returns null if the parsing fails.

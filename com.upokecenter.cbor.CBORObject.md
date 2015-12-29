@@ -65,13 +65,15 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  call its Type property (or "getType()" in Java). The return value can
  be Number, Boolean, SimpleValue, or TextString for immutable CBOR
  objects, and Array, Map, or ByteString for mutable CBOR objects.</p>
- <p><b>Nesting Depth:</b></p> <p>The DecodeFromBytes method can only
- read objects with a limited maximum depth of arrays and maps nested
- within other arrays and maps. The code sets this maximum depth to 500
- (allowing more than enough nesting for most purposes), but it's
- possible that stack overflows in some runtimes might lower the
+ <p><b>Nesting Depth:</b></p> <p>The DecodeFromBytes and Read methods
+ can only read objects with a limited maximum depth of arrays and maps
+ nested within other arrays and maps. The code sets this maximum depth
+ to 500 (allowing more than enough nesting for most purposes), but
+ it's possible that stack overflows in some runtimes might lower the
  effective maximum nesting depth. When the nesting depth goes above
- 500, the DecodeFromBytes method throws a CBORException.</p>
+ 500, the DecodeFromBytes and Read methods throw a CBORException.</p>
+ <p>The ReadJSON and FromJSONString methods currently have nesting
+ depths of 1000.</p>
 
 ## Fields
 
@@ -1255,7 +1257,7 @@ Multiplies two CBOR numbers.
 
 **Returns:**
 
-* The product of the two objects.
+* The product of the two numbers.
 
 **Throws:**
 
