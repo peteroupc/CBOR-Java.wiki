@@ -29,7 +29,8 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 
 * `ExtendedRational(BigInteger numerator,
                 BigInteger denominator)`<br>
- Initializes a new instance of the arbitrary-precision rational number class.
+ Initializes a new instance of the -precision rational
+ number class.
 
 ## Methods
 
@@ -42,13 +43,13 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 * `int CompareToBinary(ExtendedFloat other)`<br>
  Compares an arbitrary-precision binary float with this instance.
 * `int CompareToDecimal(ExtendedDecimal other)`<br>
- Compares an arbitrary-precision decimal object with this instance.
+ Compares an arbitrary-precision decimal number with this instance.
 * `static ExtendedRational Create(BigInteger numerator,
       BigInteger denominator)`<br>
- Creates a number with the given numerator and denominator.
+ Creates a rational number with the given numerator and denominator.
 * `static ExtendedRational Create(int numeratorSmall,
       int denominatorSmall)`<br>
- Creates a number with the given numerator and denominator.
+ Creates a rational number with the given numerator and denominator.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
  Creates a not-a-number arbitrary-precision rational number.
 * `static ExtendedRational CreateNaN(BigInteger diag,
@@ -67,7 +68,9 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 * `static ExtendedRational FromDouble(double flt)`<br>
  Converts a 64-bit floating-point number to a rational number.
 * `static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)`<br>
+ Converts an arbitrary-precision decimal number to a rational number.
 * `static ExtendedRational FromExtendedFloat(ExtendedFloat ef)`<br>
+ Not documented yet.
 * `static ExtendedRational FromInt32(int smallint)`<br>
  Not documented yet.
 * `static ExtendedRational FromInt64(long longInt)`<br>
@@ -107,7 +110,8 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
  Multiplies this instance by the value of an arbitrary-precision rational
  number.
 * `ExtendedRational Negate()`<br>
- Not documented yet.
+ Finds a rational number with the same value as this object but with the sign
+ reversed.
 * `ExtendedRational Remainder(ExtendedRational otherValue)`<br>
  Finds the remainder that results when this instance is divided by the value
  of an arbitrary-precision rational number.
@@ -230,7 +234,7 @@ Returns the hash code for this instance.
 
 ### Create
     public static ExtendedRational Create(int numeratorSmall, int denominatorSmall)
-Creates a number with the given numerator and denominator.
+Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
@@ -244,7 +248,7 @@ Creates a number with the given numerator and denominator.
 
 ### Create
     public static ExtendedRational Create(BigInteger numerator, BigInteger denominator)
-Creates a number with the given numerator and denominator.
+Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
@@ -255,6 +259,11 @@ Creates a number with the given numerator and denominator.
 **Returns:**
 
 * An arbitrary-precision rational number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>numerator</code> or
+ <code>denominator</code> is null.
 
 ### toString
     public String toString()
@@ -367,6 +376,7 @@ Creates a not-a-number arbitrary-precision rational number.
 
 ### FromExtendedFloat
     public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
+Not documented yet.
 
 **Parameters:**
 
@@ -382,10 +392,11 @@ Creates a not-a-number arbitrary-precision rational number.
 
 ### FromExtendedDecimal
     public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
+Converts an arbitrary-precision decimal number to a rational number.
 
 **Parameters:**
 
-* <code>ef</code> - An arbitrary-precision decimal object.
+* <code>ef</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -564,11 +575,12 @@ Finds the absolute value of this rational number.
 
 ### Negate
     public ExtendedRational Negate()
-Not documented yet.
+Finds a rational number with the same value as this object but with the sign
+ reversed.
 
 **Returns:**
 
-* An arbitrary-precision rational number.
+* The negated form of this rational number.
 
 ### isZero
     public final boolean isZero()
@@ -604,6 +616,10 @@ Compares an arbitrary-precision rational number with this instance.
 * Zero if the values are equal; a negative number if this instance is
  less, or a positive number if this instance is greater.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
 ### CompareToBinary
     public int CompareToBinary(ExtendedFloat other)
 Compares an arbitrary-precision binary float with this instance.
@@ -617,18 +633,26 @@ Compares an arbitrary-precision binary float with this instance.
 * Zero if the values are equal; a negative number if this instance is
  less, or a positive number if this instance is greater.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
 ### CompareToDecimal
     public int CompareToDecimal(ExtendedDecimal other)
-Compares an arbitrary-precision decimal object with this instance.
+Compares an arbitrary-precision decimal number with this instance.
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
 * Zero if the values are equal; a negative number if this instance is
  less, or a positive number if this instance is greater.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### equals
     public boolean equals(ExtendedRational other)
@@ -717,7 +741,7 @@ Adds two rational numbers.
 
 **Returns:**
 
-* The sum of the two numbers. returns not-a-number (NaN) if either
+* The sum of the two numbers. Returns not-a-number (NaN) if either
  operand is NaN.
 
 **Throws:**
@@ -753,7 +777,7 @@ Multiplies this instance by the value of an arbitrary-precision rational
 
 **Returns:**
 
-* The product of the two objects.
+* The product of the two numbers.
 
 **Throws:**
 

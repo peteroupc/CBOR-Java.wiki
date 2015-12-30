@@ -101,12 +101,12 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
       int exponentSmall)`<br>
  Creates a number with the value exponent*10^mantissa.
 * `static EDecimal CreateNaN(EInteger diag)`<br>
- Creates a not-a-number arbitrary-precision decimal object.
+ Creates a not-a-number arbitrary-precision decimal number.
 * `static EDecimal CreateNaN(EInteger diag,
          boolean signaling,
          boolean negative,
          EContext ctx)`<br>
- Creates a not-a-number arbitrary-precision decimal object.
+ Creates a not-a-number arbitrary-precision decimal number.
 * `static EDecimal CreateWithFlags(EInteger mantissa,
                EInteger exponent,
                int flags)`<br>
@@ -114,8 +114,8 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  Divides this object by another decimal number and returns the result.
 * `EDecimal Divide(EDecimal divisor,
       EContext ctx)`<br>
- Divides this arbitrary-precision decimal object by another
- arbitrary-precision decimal object.
+ Divides this arbitrary-precision decimal number by another
+ arbitrary-precision decimal number.
 * `EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)`<br>
  Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
@@ -126,25 +126,25 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent,
                 EContext ctx)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger desiredExponent,
                 ERounding rounding)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 long desiredExponentSmall,
                 EContext ctx)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 long desiredExponentSmall,
                 ERounding rounding)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `EDecimal DivideToIntegerNaturalScale(EDecimal divisor)`<br>
- Divides two arbitrary-precision decimal objects, and returns the integer
+ Divides two arbitrary-precision decimal numbers, and returns the integer
  part of the result, rounded down, with the preferred exponent set to
  this value's exponent minus the divisor's exponent.
 * `EDecimal DivideToIntegerNaturalScale(EDecimal divisor,
@@ -352,7 +352,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `EDecimal Remainder(EDecimal divisor,
          EContext ctx)`<br>
  Finds the remainder that results when dividing two arbitrary-precision
- decimal objects.
+ decimal numbers.
 * `EDecimal RemainderNaturalScale(EDecimal divisor)`<br>
  Calculates the remainder of a number by the formula "this" - (("this" /
  "divisor") * "divisor").
@@ -414,11 +414,11 @@ Instead of this method use RoundToPrecision and pass a precision context
 * `EDecimal SquareRoot(EContext ctx)`<br>
  Finds the square root of this object's value.
 * `EDecimal Subtract(EDecimal otherValue)`<br>
- Subtracts an arbitrary-precision decimal object from this instance and
+ Subtracts an arbitrary-precision decimal number from this instance and
  returns the result.
 * `EDecimal Subtract(EDecimal otherValue,
         EContext ctx)`<br>
- Subtracts an arbitrary-precision decimal object from this instance.
+ Subtracts an arbitrary-precision decimal number from this instance.
 * `EInteger ToBigInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `EInteger ToBigIntegerExact()`<br>
@@ -504,7 +504,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -552,7 +552,7 @@ Creates a number with the value exponent*10^mantissa.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Create
     public static EDecimal Create(EInteger mantissa, EInteger exponent)
@@ -566,7 +566,7 @@ Creates a number with the value exponent*10^mantissa.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 **Throws:**
 
@@ -577,7 +577,7 @@ Creates a number with the value exponent*10^mantissa.
     public static EDecimal CreateWithFlags(EInteger mantissa, EInteger exponent, int flags)
 ### CreateNaN
     public static EDecimal CreateNaN(EInteger diag)
-Creates a not-a-number arbitrary-precision decimal object.
+Creates a not-a-number arbitrary-precision decimal number.
 
 **Parameters:**
 
@@ -595,7 +595,7 @@ Creates a not-a-number arbitrary-precision decimal object.
 
 ### CreateNaN
     public static EDecimal CreateNaN(EInteger diag, boolean signaling, boolean negative, EContext ctx)
-Creates a not-a-number arbitrary-precision decimal object.
+Creates a not-a-number arbitrary-precision decimal number.
 
 **Parameters:**
 
@@ -611,7 +611,7 @@ Creates a not-a-number arbitrary-precision decimal object.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 **Throws:**
 
@@ -674,11 +674,9 @@ Creates a decimal number from a string that represents a number. See
 
 * <code>str</code> - A string that represents a number.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of "str"
- begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of "str"
- (but not more than "str" 's length).
+* <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
 
 **Returns:**
 
@@ -699,8 +697,8 @@ Creates a decimal number from a string that represents a number. See
  optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
  , the value is negative.)</li> <li>One or more digits, with a single
  optional decimal point after the first digit and before the last
- digit.</li> <li>Optionally, "E+" (positive exponent) or "E-"
- (negative exponent) plus one or more digits specifying the
+ digit.</li> <li>Optionally, "E+"/"e+" (positive exponent) or
+ "E-"/"e-" (negative exponent) plus one or more digits specifying the
  exponent.</li></ul> <p>The string can also be "-INF", "-Infinity",
  "Infinity", "INF" , quiet NaN ("NaN" /"-NaN") followed by any number
  of digits, or signaling NaN ("sNaN" /"-sNaN") followed by any number
@@ -712,7 +710,7 @@ Creates a decimal number from a string that represents a number. See
 
 **Parameters:**
 
-* <code>str</code> - A string object, a portion of which represents a number.
+* <code>str</code> - A text string, a portion of which represents a number.
 
 * <code>offset</code> - A zero-based index that identifies the start of the number.
 
@@ -858,7 +856,7 @@ Converts a big integer to an arbitrary precision decimal.
 
 **Returns:**
 
-* An arbitrary-precision decimal object with the exponent set to 0.
+* An arbitrary-precision decimal number with the exponent set to 0.
 
 ### FromInt64
     public static EDecimal FromInt64(long valueSmall)
@@ -870,7 +868,7 @@ Creates a decimal number from a 64-bit signed integer.
 
 **Returns:**
 
-* An arbitrary-precision decimal object with the exponent set to 0.
+* An arbitrary-precision decimal number with the exponent set to 0.
 
 ### FromInt32
     public static EDecimal FromInt32(int valueSmaller)
@@ -882,7 +880,7 @@ Creates a decimal number from a 32-bit signed integer.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### FromDouble
     public static EDecimal FromDouble(double dbl)
@@ -919,7 +917,7 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 **Throws:**
 
@@ -945,7 +943,7 @@ Same as toString(), except that when an exponent is used it will be a
 
 **Returns:**
 
-* A string object.
+* A text string.
 
 ### ToPlainString
     public String ToPlainString()
@@ -953,7 +951,7 @@ Converts this value to a string, but without using exponential notation.
 
 **Returns:**
 
-* A string object.
+* A text string.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -1048,7 +1046,7 @@ Gets the absolute value of this object.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Negate
     public EDecimal Negate()
@@ -1056,7 +1054,7 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Divide
     public EDecimal Divide(EDecimal divisor)
@@ -1071,7 +1069,7 @@ Divides this object by another decimal number and returns the result. When
 
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns not-a-number (NaN) if the divisor and the dividend are 0.
  Returns NaN if the result can't be exact because it would have a
  nonterminating decimal expansion.
 
@@ -1098,7 +1096,7 @@ Divides this object by another decimal number and returns a result with the
 
 ### DivideToIntegerNaturalScale
     public EDecimal DivideToIntegerNaturalScale(EDecimal divisor)
-Divides two arbitrary-precision decimal objects, and returns the integer
+Divides two arbitrary-precision decimal numbers, and returns the integer
  part of the result, rounded down, with the preferred exponent set to
  this value&#x27;s exponent minus the divisor&#x27;s exponent.
 
@@ -1143,7 +1141,7 @@ Calculates the remainder of a number by the formula "this" - (("this" /
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### RemainderNaturalScale
     public EDecimal RemainderNaturalScale(EDecimal divisor, EContext ctx)
@@ -1164,16 +1162,16 @@ Calculates the remainder of a number by the formula "this" - (("this" /
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, EContext ctx)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
  the cutoff point to the right of the usual decimal point. A positive
@@ -1203,8 +1201,8 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 ### Divide
     public EDecimal Divide(EDecimal divisor, EContext ctx)
-Divides this arbitrary-precision decimal object by another
- arbitrary-precision decimal object. The preferred exponent for the
+Divides this arbitrary-precision decimal number by another
+ arbitrary-precision decimal number. The preferred exponent for the
  result is this object&#x27;s exponent minus the divisor&#x27;s
  exponent.
 
@@ -1229,12 +1227,12 @@ Divides this arbitrary-precision decimal object by another
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, ERounding rounding)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
  the cutoff point to the right of the usual decimal point. A positive
@@ -1255,12 +1253,12 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent, EContext ctx)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>exponent</code> - The desired exponent. A negative number places the cutoff
  point to the right of the usual decimal point. A positive number
@@ -1289,12 +1287,12 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger desiredExponent, ERounding rounding)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>desiredExponent</code> - The desired exponent. A negative number places the
  cutoff point to the right of the usual decimal point. A positive
@@ -1308,7 +1306,7 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns not-a-number (NaN) if the divisor and the dividend are 0.
  Returns NaN if the rounding mode is Rounding.Unnecessary and the
  result is not exact.
 
@@ -1342,7 +1340,7 @@ Returns a decimal number with the same value as this object but with the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Add
     public EDecimal Add(EDecimal otherValue)
@@ -1350,7 +1348,7 @@ Adds this object and another decimal number and returns the result.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -1358,12 +1356,12 @@ Adds this object and another decimal number and returns the result.
 
 ### Subtract
     public EDecimal Subtract(EDecimal otherValue)
-Subtracts an arbitrary-precision decimal object from this instance and
+Subtracts an arbitrary-precision decimal number from this instance and
  returns the result.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -1371,11 +1369,11 @@ Subtracts an arbitrary-precision decimal object from this instance and
 
 ### Subtract
     public EDecimal Subtract(EDecimal otherValue, EContext ctx)
-Subtracts an arbitrary-precision decimal object from this instance.
+Subtracts an arbitrary-precision decimal number from this instance.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1471,13 +1469,13 @@ Divides this object by another object, and returns the integer part of the
 ### Remainder
     public EDecimal Remainder(EDecimal divisor, EContext ctx)
 Finds the remainder that results when dividing two arbitrary-precision
- decimal objects.
+ decimal numbers.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
-* <code>ctx</code> - Not documented yet.
+* <code>ctx</code> - The parameter <code>ctx</code> is not documented yet.
 
 **Returns:**
 
@@ -1565,7 +1563,7 @@ Finds the next value that is closer to the other object&#x27;s value than
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context object to control the precision and exponent
  range of the result. The rounding mode from this context is ignored.
@@ -1636,7 +1634,7 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MinMagnitude
     public static EDecimal MinMagnitude(EDecimal first, EDecimal second, EContext ctx)
@@ -1656,7 +1654,7 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Max
     public static EDecimal Max(EDecimal first, EDecimal second)
@@ -1664,9 +1662,9 @@ Gets the greater value between two decimal numbers.
 
 **Parameters:**
 
-* <code>first</code> - An arbitrary-precision decimal object.
+* <code>first</code> - An arbitrary-precision decimal number.
 
-* <code>second</code> - Another arbitrary-precision decimal object.
+* <code>second</code> - Another arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -1699,7 +1697,7 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MinMagnitude
     public static EDecimal MinMagnitude(EDecimal first, EDecimal second)
@@ -1714,7 +1712,7 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### compareTo
     public int compareTo(EDecimal other)
@@ -1734,7 +1732,7 @@ Compares the mathematical values of this object and another object,
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -1752,7 +1750,7 @@ Compares the mathematical values of this object and another object. <p>In
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent range
  are ignored. If HasFlags of the context is true, will store the flags
@@ -1775,7 +1773,7 @@ Compares the mathematical values of this object and another object, treating
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent range
  are ignored. If HasFlags of the context is true, will store the flags
@@ -1842,12 +1840,12 @@ Returns a decimal number with the same value as this one but a new exponent.
 
 * <code>desiredExponentSmall</code> - A 32-bit signed integer.
 
-* <code>rounding</code> - Not documented yet.
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
 
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. returns not-a-number (NaN) if the rounding mode is
+ exponent changed. Returns not-a-number (NaN) if the rounding mode is
  Rounding.Unnecessary and the result is not exact.
 
 ### Quantize
@@ -2286,7 +2284,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponent</code> - An arbitrary-precision decimal object.
+* <code>exponent</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2329,7 +2327,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Returns:**
 
-* This^exponent. returns not-a-number (NaN) if this object and
+* This^exponent. Returns not-a-number (NaN) if this object and
  exponent are both 0.
 
 ### PI
@@ -2361,7 +2359,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointLeft
     public EDecimal MovePointLeft(int places, EContext ctx)
@@ -2379,7 +2377,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointLeft
     public EDecimal MovePointLeft(EInteger bigPlaces)
@@ -2392,7 +2390,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointLeft
     public EDecimal MovePointLeft(EInteger bigPlaces, EContext ctx)
@@ -2410,7 +2408,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointRight
     public EDecimal MovePointRight(int places)
@@ -2423,7 +2421,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointRight
     public EDecimal MovePointRight(int places, EContext ctx)
@@ -2441,7 +2439,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointRight
     public EDecimal MovePointRight(EInteger bigPlaces)
@@ -2454,7 +2452,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointRight
     public EDecimal MovePointRight(EInteger bigPlaces, EContext ctx)
@@ -2485,7 +2483,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### ScaleByPowerOfTen
     public EDecimal ScaleByPowerOfTen(int places, EContext ctx)
@@ -2502,7 +2500,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### ScaleByPowerOfTen
     public EDecimal ScaleByPowerOfTen(EInteger bigPlaces)
@@ -2514,7 +2512,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### ScaleByPowerOfTen
     public EDecimal ScaleByPowerOfTen(EInteger bigPlaces, EContext ctx)
@@ -2550,7 +2548,7 @@ Returns the unit in the last place. The mantissa will be 1 and the exponent
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### DivideAndRemainderNaturalScale
     public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)

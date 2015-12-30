@@ -137,7 +137,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `float AsSingle()`<br>
  Converts this object to a 32-bit floating point number.
 * `String AsString()`<br>
- Gets the value of this object as a string object.
+ Gets the value of this object as a text string.
 * `boolean CanFitInDouble()`<br>
  Returns whether this object's value can be converted to a 64-bit floating
  point number without loss of its numerical value.
@@ -822,13 +822,15 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
     public static CBORObject FromJSONString(String str, CBOREncodeOptions options)
 Generates a CBOR object from a string in JavaScript Object Notation (JSON)
  format. <p>By default, if a JSON object has the same key, only the
- last given value will be used for each duplicated key. </p>
+ last given value will be used for each duplicated key.</p>
 
 **Parameters:**
 
 * <code>str</code> - A string in JSON format. The entire string must contain a single
  JSON object and not multiple objects. The string may not begin with a
  byte-order mark (U + FEFF).
+
+* <code>options</code> - A CBOREncodeOptions object.
 
 **Returns:**
 
@@ -1138,10 +1140,10 @@ Generates a CBORObject from an arbitrary object. The following types are
  specially handled by this method: null , primitive types, strings,
  CBORObject , arbitrary-precision decimal , arbitrary-precision binary
  float , arbitrary-precision rational number, the custom
- arbitrary-precision integer , lists, arrays, enumerations (
- <code>Enum</code> objects), and maps. <p>In the .NET version, if the object
- is a type not specially handled by this method, returns a CBOR map
- with the values of each of its read/write properties (or all
+ arbitrary-precision integer , lists, arrays, enumerations
+ (<code>Enum</code> objects), and maps. <p>In the .NET version, if the
+ object is a type not specially handled by this method, returns a CBOR
+ map with the values of each of its read/write properties (or all
  properties in the case of an anonymous type). Properties are
  converted to their camel-case names (meaning if a name starts with A
  to Z, that letter is lower-cased). If the property name begins with
@@ -1370,6 +1372,8 @@ Generates a CBOR object from a data stream in JavaScript Object Notation
 * <code>stream</code> - A readable data stream. The sequence of bytes read from the
  data stream must contain a single JSON object and not multiple
  objects.
+
+* <code>options</code> - A CBOREncodeOptions object.
 
 **Returns:**
 
@@ -1985,7 +1989,7 @@ Converts this object to a 32-bit floating point number.
 
 ### AsString
     public String AsString()
-Gets the value of this object as a string object.
+Gets the value of this object as a text string.
 
 **Returns:**
 
@@ -2174,6 +2178,10 @@ Gets the binary representation of this data item.
 **Returns:**
 
 * A byte array in CBOR format.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>options</code> is null.
 
 ### equals
     public boolean equals(Object obj)
@@ -2421,7 +2429,7 @@ Converts this object to a string in JavaScript Object Notation (JSON)
 
 **Returns:**
 
-* A string object containing the converted object.
+* A text string containing the converted object.
 
 ### toString
     public String toString()

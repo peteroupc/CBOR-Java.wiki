@@ -291,7 +291,7 @@ Converts a portion of a string to an arbitrary-precision integer in a given
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0,
  <code>endIndex</code> is less than 0, or either is greater than the
- string's length, or <code>endIndex</code> is less than <code>index</code> .
+ string's length, or <code>endIndex</code> is less than <code>index</code>.
 
 * <code>NumberFormatException</code> - The string portion is empty or in an invalid
  format.
@@ -347,7 +347,7 @@ Converts a portion of a string to an arbitrary-precision integer.
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is less than 0,
  <code>endIndex</code> is less than 0, or either is greater than the
- string's length, or <code>endIndex</code> is less than <code>index</code> .
+ string's length, or <code>endIndex</code> is less than <code>index</code>.
 
 * <code>NumberFormatException</code> - The string portion is empty or in an invalid
  format.
@@ -421,7 +421,7 @@ Compares an arbitrary-precision integer with this instance.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
 
 **Returns:**
 
@@ -689,7 +689,7 @@ Multiplies this instance by the value of an arbitrary-precision integer
 
 **Returns:**
 
-* The product of the two objects.
+* The product of the two numbers.
 
 **Throws:**
 

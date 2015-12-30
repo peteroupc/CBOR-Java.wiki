@@ -72,7 +72,7 @@ This context had the wrong settings in previous versions. Use BigDecimalJava
                 int exponentMinSmall,
                 int exponentMaxSmall,
                 boolean clampNormalExponents)`<br>
- Initializes a new instance of the PrecisionContext class.
+ Initializes a new instance of the  class.
 
 ## Methods
 
@@ -506,7 +506,8 @@ Copies this PrecisionContext and sets the copy's "AdjustExponent" property
 
 **Parameters:**
 
-* <code>adjustExponent</code> - Not documented yet.
+* <code>adjustExponent</code> - The parameter <code>adjustExponent</code> is not documented
+ yet.
 
 **Returns:**
 
@@ -540,7 +541,8 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 **Parameters:**
 
-* <code>bigintPrecision</code> - Not documented yet.
+* <code>bigintPrecision</code> - The parameter <code>bigintPrecision</code> is not
+ documented yet.
 
 **Returns:**
 
@@ -567,7 +569,7 @@ Copies this precision context and sets the copy&#x27;s
 
 **Parameters:**
 
-* <code>clamp</code> - Not documented yet.
+* <code>clamp</code> - The parameter <code>clamp</code> is not documented yet.
 
 **Returns:**
 
@@ -615,7 +617,8 @@ Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
 
 **Parameters:**
 
-* <code>isPrecisionBits</code> - Not documented yet.
+* <code>isPrecisionBits</code> - The parameter <code>isPrecisionBits</code> is not
+ documented yet.
 
 **Returns:**
 
@@ -627,7 +630,7 @@ Copies this PrecisionContext with the specified rounding mode.
 
 **Parameters:**
 
-* <code>rounding</code> - Not documented yet.
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
 
 **Returns:**
 
@@ -640,7 +643,7 @@ Copies this PrecisionContext and sets the copy's "IsSimplified" property to
 
 **Parameters:**
 
-* <code>simplified</code> - Not documented yet.
+* <code>simplified</code> - The parameter <code>simplified</code> is not documented yet.
 
 **Returns:**
 

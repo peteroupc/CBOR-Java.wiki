@@ -101,18 +101,18 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
       int exponentSmall)`<br>
  Creates a number with the value exponent*10^mantissa.
 * `static ExtendedDecimal CreateNaN(BigInteger diag)`<br>
- Creates a not-a-number arbitrary-precision decimal object.
+ Creates a not-a-number arbitrary-precision decimal number.
 * `static ExtendedDecimal CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
- Creates a not-a-number arbitrary-precision decimal object.
+ Creates a not-a-number arbitrary-precision decimal number.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor)`<br>
  Divides this object by another decimal number and returns the result.
 * `ExtendedDecimal Divide(ExtendedDecimal divisor,
       PrecisionContext ctx)`<br>
- Divides this arbitrary-precision decimal object by another
- arbitrary-precision decimal object.
+ Divides this arbitrary-precision decimal number by another
+ arbitrary-precision decimal number.
 * `ExtendedDecimal[] DivideAndRemainderNaturalScale(ExtendedDecimal divisor)`<br>
  Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
@@ -123,25 +123,25 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
                 BigInteger exponent,
                 PrecisionContext ctx)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
                 BigInteger desiredExponent,
                 Rounding rounding)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
                 long desiredExponentSmall,
                 PrecisionContext ctx)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `ExtendedDecimal DivideToExponent(ExtendedDecimal divisor,
                 long desiredExponentSmall,
                 Rounding rounding)`<br>
- Divides two arbitrary-precision decimal objects, and gives a particular
+ Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor)`<br>
- Divides two arbitrary-precision decimal objects, and returns the integer
+ Divides two arbitrary-precision decimal numbers, and returns the integer
  part of the result, rounded down, with the preferred exponent set to
  this value's exponent minus the divisor's exponent.
 * `ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor,
@@ -313,8 +313,8 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  Finds the smallest value that's greater than the given value.
 * `ExtendedDecimal NextToward(ExtendedDecimal otherValue,
           PrecisionContext ctx)`<br>
- Finds the next value that is closer to the other object's value than
- this object's value.
+ Finds the next value that is closer to the other object's value than this
+ object's value.
 * `static ExtendedDecimal PI(PrecisionContext ctx)`<br>
  Finds the constant pi.
 * `ExtendedDecimal Plus(PrecisionContext ctx)`<br>
@@ -349,7 +349,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `ExtendedDecimal Remainder(ExtendedDecimal divisor,
          PrecisionContext ctx)`<br>
  Finds the remainder that results when dividing two arbitrary-precision
- decimal objects.
+ decimal numbers.
 * `ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor)`<br>
  Calculates the remainder of a number by the formula "this" - (("this" /
  "divisor") * "divisor").
@@ -360,8 +360,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `ExtendedDecimal RemainderNear(ExtendedDecimal divisor,
              PrecisionContext ctx)`<br>
  Finds the distance to the closest multiple of the given divisor, based on
- the result of dividing this object's value by another
- object's value.
+ the result of dividing this object's value by another object's value.
 * `ExtendedDecimal RoundToBinaryPrecision(PrecisionContext ctx)`<br>
  Deprecated.
 Instead of this method use RoundToPrecision and pass a precision context
@@ -411,11 +410,11 @@ Instead of this method use RoundToPrecision and pass a precision context
 * `ExtendedDecimal SquareRoot(PrecisionContext ctx)`<br>
  Finds the square root of this object's value.
 * `ExtendedDecimal Subtract(ExtendedDecimal otherValue)`<br>
- Subtracts an arbitrary-precision decimal object from this instance and
+ Subtracts an arbitrary-precision decimal number from this instance and
  returns the result.
 * `ExtendedDecimal Subtract(ExtendedDecimal otherValue,
         PrecisionContext ctx)`<br>
- Subtracts an arbitrary-precision decimal object from this instance.
+ Subtracts an arbitrary-precision decimal number from this instance.
 * `BigInteger ToBigInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `BigInteger ToBigIntegerExact()`<br>
@@ -501,7 +500,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -549,7 +548,7 @@ Creates a number with the value exponent*10^mantissa.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Create
     public static ExtendedDecimal Create(BigInteger mantissa, BigInteger exponent)
@@ -563,7 +562,7 @@ Creates a number with the value exponent*10^mantissa.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 **Throws:**
 
@@ -572,7 +571,7 @@ Creates a number with the value exponent*10^mantissa.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag)
-Creates a not-a-number arbitrary-precision decimal object.
+Creates a not-a-number arbitrary-precision decimal number.
 
 **Parameters:**
 
@@ -590,7 +589,7 @@ Creates a not-a-number arbitrary-precision decimal object.
 
 ### CreateNaN
     public static ExtendedDecimal CreateNaN(BigInteger diag, boolean signaling, boolean negative, PrecisionContext ctx)
-Creates a not-a-number arbitrary-precision decimal object.
+Creates a not-a-number arbitrary-precision decimal number.
 
 **Parameters:**
 
@@ -606,7 +605,7 @@ Creates a not-a-number arbitrary-precision decimal object.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 **Throws:**
 
@@ -669,11 +668,9 @@ Creates a decimal number from a string that represents a number. See
 
 * <code>str</code> - A string that represents a number.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of "str"
- begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of "str"
- (but not more than "str" 's length).
+* <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
 
 **Returns:**
 
@@ -694,8 +691,8 @@ Creates a decimal number from a string that represents a number. See
  optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
  , the value is negative.)</li> <li>One or more digits, with a single
  optional decimal point after the first digit and before the last
- digit.</li> <li>Optionally, "E+" (positive exponent) or "E-"
- (negative exponent) plus one or more digits specifying the
+ digit.</li> <li>Optionally, "E+"/"e+" (positive exponent) or
+ "E-"/"e-" (negative exponent) plus one or more digits specifying the
  exponent.</li></ul> <p>The string can also be "-INF", "-Infinity",
  "Infinity", "INF" , quiet NaN ("NaN" /"-NaN") followed by any number
  of digits, or signaling NaN ("sNaN" /"-sNaN") followed by any number
@@ -707,7 +704,7 @@ Creates a decimal number from a string that represents a number. See
 
 **Parameters:**
 
-* <code>str</code> - A string object, a portion of which represents a number.
+* <code>str</code> - A text string, a portion of which represents a number.
 
 * <code>offset</code> - A zero-based index that identifies the start of the number.
 
@@ -853,7 +850,11 @@ Converts a big integer to an arbitrary precision decimal.
 
 **Returns:**
 
-* An arbitrary-precision decimal object with the exponent set to 0.
+* An arbitrary-precision decimal number with the exponent set to 0.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigint</code> is null.
 
 ### FromInt64
     public static ExtendedDecimal FromInt64(long valueSmall)
@@ -865,7 +866,7 @@ Creates a decimal number from a 64-bit signed integer.
 
 **Returns:**
 
-* An arbitrary-precision decimal object with the exponent set to 0.
+* An arbitrary-precision decimal number with the exponent set to 0.
 
 ### FromInt32
     public static ExtendedDecimal FromInt32(int valueSmaller)
@@ -877,7 +878,7 @@ Creates a decimal number from a 32-bit signed integer.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### FromDouble
     public static ExtendedDecimal FromDouble(double dbl)
@@ -914,7 +915,7 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 **Throws:**
 
@@ -940,7 +941,7 @@ Same as toString(), except that when an exponent is used it will be a
 
 **Returns:**
 
-* A string object.
+* A text string.
 
 ### ToPlainString
     public String ToPlainString()
@@ -948,7 +949,7 @@ Converts this value to a string, but without using exponential notation.
 
 **Returns:**
 
-* A string object.
+* A text string.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -1043,7 +1044,7 @@ Gets the absolute value of this object.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Negate
     public ExtendedDecimal Negate()
@@ -1051,7 +1052,7 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor)
@@ -1066,9 +1067,13 @@ Divides this object by another decimal number and returns the result. When
 
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns not-a-number (NaN) if the divisor and the dividend are 0.
  Returns NaN if the result can't be exact because it would have a
  nonterminating decimal expansion.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToSameExponent
     public ExtendedDecimal DivideToSameExponent(ExtendedDecimal divisor, Rounding rounding)
@@ -1091,11 +1096,15 @@ Divides this object by another decimal number and returns a result with the
  (NaN) if the rounding mode is Rounding.Unnecessary and the result is
  not exact.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
 ### DivideToIntegerNaturalScale
     public ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor)
-Divides two arbitrary-precision decimal objects, and returns the integer
+Divides two arbitrary-precision decimal numbers, and returns the integer
  part of the result, rounded down, with the preferred exponent set to
- this value&#x27;s exponent minus the divisor&#x27;s exponent.
+ this value's exponent minus the divisor's exponent.
 
 **Parameters:**
 
@@ -1107,6 +1116,10 @@ Divides two arbitrary-precision decimal objects, and returns the integer
  FlagDivideByZero and returns infinity if the divisor is 0 and the
  dividend is nonzero. Signals FlagInvalid and returns not-a-number
  (NaN) if the divisor and the dividend are 0.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### Reduce
     public ExtendedDecimal Reduce(PrecisionContext ctx)
@@ -1138,7 +1151,11 @@ Calculates the remainder of a number by the formula "this" - (("this" /
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### RemainderNaturalScale
     public ExtendedDecimal RemainderNaturalScale(ExtendedDecimal divisor, PrecisionContext ctx)
@@ -1159,16 +1176,20 @@ Calculates the remainder of a number by the formula "this" - (("this" /
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor, long desiredExponentSmall, PrecisionContext ctx)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
  the cutoff point to the right of the usual decimal point. A positive
@@ -1196,12 +1217,15 @@ Divides two arbitrary-precision decimal objects, and gives a particular
  not-a-number (NaN) if the rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor, PrecisionContext ctx)
-Divides this arbitrary-precision decimal object by another
- arbitrary-precision decimal object. The preferred exponent for the
- result is this object&#x27;s exponent minus the divisor&#x27;s
- exponent.
+Divides this arbitrary-precision decimal number by another
+ arbitrary-precision decimal number. The preferred exponent for the
+ result is this object's exponent minus the divisor's exponent.
 
 **Parameters:**
 
@@ -1222,14 +1246,18 @@ Divides this arbitrary-precision decimal object by another
  expansion; or, the rounding mode is Rounding.Unnecessary and the
  result is not exact.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor, long desiredExponentSmall, Rounding rounding)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
  the cutoff point to the right of the usual decimal point. A positive
@@ -1248,14 +1276,18 @@ Divides two arbitrary-precision decimal objects, and gives a particular
  (NaN) if the rounding mode is Rounding.Unnecessary and the result is
  not exact.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor, BigInteger exponent, PrecisionContext ctx)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>exponent</code> - The desired exponent. A negative number places the cutoff
  point to the right of the usual decimal point. A positive number
@@ -1282,14 +1314,18 @@ Divides two arbitrary-precision decimal objects, and gives a particular
  not-a-number (NaN) if the rounding mode is Rounding.Unnecessary and
  the result is not exact.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> or <code>exponent</code> is null.
+
 ### DivideToExponent
     public ExtendedDecimal DivideToExponent(ExtendedDecimal divisor, BigInteger desiredExponent, Rounding rounding)
-Divides two arbitrary-precision decimal objects, and gives a particular
+Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
 * <code>desiredExponent</code> - The desired exponent. A negative number places the
  cutoff point to the right of the usual decimal point. A positive
@@ -1303,9 +1339,13 @@ Divides two arbitrary-precision decimal objects, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns not-a-number (NaN) if the divisor and the dividend are 0.
  Returns NaN if the rounding mode is Rounding.Unnecessary and the
  result is not exact.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> or <code>desiredExponent</code> is null.
 
 ### Abs
     public ExtendedDecimal Abs(PrecisionContext context)
@@ -1337,7 +1377,11 @@ Returns a decimal number with the same value as this object but with the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>context</code> is null.
 
 ### Add
     public ExtendedDecimal Add(ExtendedDecimal otherValue)
@@ -1345,32 +1389,42 @@ Adds this object and another decimal number and returns the result.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
 * The sum of the two objects.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
 ### Subtract
     public ExtendedDecimal Subtract(ExtendedDecimal otherValue)
-Subtracts an arbitrary-precision decimal object from this instance and
+Subtracts an arbitrary-precision decimal number from this instance and
  returns the result.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
 * The difference of the two objects.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
 ### Subtract
     public ExtendedDecimal Subtract(ExtendedDecimal otherValue, PrecisionContext ctx)
-Subtracts an arbitrary-precision decimal object from this instance.
+Subtracts an arbitrary-precision decimal number from this instance.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1399,6 +1453,11 @@ Multiplies two decimal numbers. The resulting exponent will be the sum of
 
 * The product of the two decimal numbers.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
 ### MultiplyAndAdd
     public ExtendedDecimal MultiplyAndAdd(ExtendedDecimal multiplicand, ExtendedDecimal augend)
 Multiplies by one decimal number, and then adds another decimal number.
@@ -1413,11 +1472,16 @@ Multiplies by one decimal number, and then adds another decimal number.
 
 * The result this * <code>multiplicand</code> + <code>augend</code>.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>multiplicand</code> or
+ <code>augend</code> is null.
+
 ### DivideToIntegerNaturalScale
     public ExtendedDecimal DivideToIntegerNaturalScale(ExtendedDecimal divisor, PrecisionContext ctx)
 Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value&#x27;s exponent
- minus the divisor&#x27;s exponent.
+ result, with the preferred exponent set to this value's exponent
+ minus the divisor's exponent.
 
 **Parameters:**
 
@@ -1439,6 +1503,10 @@ Divides this object by another object, and returns the integer part of the
  dividend are 0. Signals FlagInvalid and returns not-a-number (NaN) if
  the rounding mode is Rounding.Unnecessary and the result is not
  exact.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToIntegerZeroScale
     public ExtendedDecimal DivideToIntegerZeroScale(ExtendedDecimal divisor, PrecisionContext ctx)
@@ -1463,39 +1531,46 @@ Divides this object by another object, and returns the integer part of the
  returns not-a-number (NaN) if the divisor and the dividend are 0, or
  if the result doesn't fit the given precision.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
 ### Remainder
     public ExtendedDecimal Remainder(ExtendedDecimal divisor, PrecisionContext ctx)
 Finds the remainder that results when dividing two arbitrary-precision
- decimal objects.
+ decimal numbers.
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal object.
+* <code>divisor</code> - An arbitrary-precision decimal number.
 
-* <code>ctx</code> - Not documented yet.
+* <code>ctx</code> - The parameter <code>ctx</code> is not documented yet.
 
 **Returns:**
 
 * The remainder of the two objects.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
+
 ### RemainderNear
     public ExtendedDecimal RemainderNear(ExtendedDecimal divisor, PrecisionContext ctx)
 Finds the distance to the closest multiple of the given divisor, based on
- the result of dividing this object&#x27;s value by another
- object&#x27;s value. <ul> <li>If this and the other object divide
- evenly, the result is 0.</li> <li>If the remainder's absolute value
- is less than half of the divisor's absolute value, the result has the
- same sign as this object and will be the distance to the closest
- multiple.</li> <li>If the remainder's absolute value is more than
- half of the divisor' s absolute value, the result has the opposite
- sign of this object and will be the distance to the closest
- multiple.</li> <li>If the remainder's absolute value is exactly half
- of the divisor's absolute value, the result has the opposite sign of
- this object if the quotient, rounded down, is odd, and has the same
- sign as this object if the quotient, rounded down, is even, and the
- result's absolute value is half of the divisor's absolute
- value.</li></ul> This function is also known as the "IEEE Remainder"
- function.
+ the result of dividing this object's value by another object's value.
+ <ul> <li>If this and the other object divide evenly, the result is
+ 0.</li> <li>If the remainder's absolute value is less than half of
+ the divisor's absolute value, the result has the same sign as this
+ object and will be the distance to the closest multiple.</li> <li>If
+ the remainder's absolute value is more than half of the divisor' s
+ absolute value, the result has the opposite sign of this object and
+ will be the distance to the closest multiple.</li> <li>If the
+ remainder's absolute value is exactly half of the divisor's absolute
+ value, the result has the opposite sign of this object if the
+ quotient, rounded down, is odd, and has the same sign as this object
+ if the quotient, rounded down, is even, and the result's absolute
+ value is half of the divisor's absolute value.</li></ul> This
+ function is also known as the "IEEE Remainder" function.
 
 **Parameters:**
 
@@ -1513,6 +1588,10 @@ Finds the distance to the closest multiple of the given divisor, based on
  returns not-a-number (NaN) if the divisor is 0, or either the result
  of integer division (the quotient) or the remainder wouldn't fit the
  given precision.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### NextMinus
     public ExtendedDecimal NextMinus(PrecisionContext ctx)
@@ -1554,13 +1633,13 @@ Finds the smallest value that&#x27;s greater than the given value.
 
 ### NextToward
     public ExtendedDecimal NextToward(ExtendedDecimal otherValue, PrecisionContext ctx)
-Finds the next value that is closer to the other object&#x27;s value than
- this object&#x27;s value. Returns a copy of this value with the same
- sign as the other value if both values are equal.
+Finds the next value that is closer to the other object's value than this
+ object's value. Returns a copy of this value with the same sign as
+ the other value if both values are equal.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal object.
+* <code>otherValue</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context object to control the precision and exponent
  range of the result. The rounding mode from this context is ignored.
@@ -1574,6 +1653,11 @@ Finds the next value that is closer to the other object&#x27;s value than
  than this object's value. Signals FlagInvalid and returns NaN if the
  parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has
  an unlimited exponent range.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Max
     public static ExtendedDecimal Max(ExtendedDecimal first, ExtendedDecimal second, PrecisionContext ctx)
@@ -1594,6 +1678,10 @@ Gets the greater value between two decimal numbers.
 
 * The larger value of the two objects.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
+
 ### Min
     public static ExtendedDecimal Min(ExtendedDecimal first, ExtendedDecimal second, PrecisionContext ctx)
 Gets the lesser value between two decimal numbers.
@@ -1613,6 +1701,10 @@ Gets the lesser value between two decimal numbers.
 
 * The smaller value of the two objects.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
+
 ### MaxMagnitude
     public static ExtendedDecimal MaxMagnitude(ExtendedDecimal first, ExtendedDecimal second, PrecisionContext ctx)
 Gets the greater value between two values, ignoring their signs. If the
@@ -1631,7 +1723,11 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### MinMagnitude
     public static ExtendedDecimal MinMagnitude(ExtendedDecimal first, ExtendedDecimal second, PrecisionContext ctx)
@@ -1651,7 +1747,11 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### Max
     public static ExtendedDecimal Max(ExtendedDecimal first, ExtendedDecimal second)
@@ -1659,13 +1759,17 @@ Gets the greater value between two decimal numbers.
 
 **Parameters:**
 
-* <code>first</code> - An arbitrary-precision decimal object.
+* <code>first</code> - An arbitrary-precision decimal number.
 
-* <code>second</code> - Another arbitrary-precision decimal object.
+* <code>second</code> - Another arbitrary-precision decimal number.
 
 **Returns:**
 
 * The larger value of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### Min
     public static ExtendedDecimal Min(ExtendedDecimal first, ExtendedDecimal second)
@@ -1681,6 +1785,10 @@ Gets the lesser value between two decimal numbers.
 
 * The smaller value of the two objects.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
+
 ### MaxMagnitude
     public static ExtendedDecimal MaxMagnitude(ExtendedDecimal first, ExtendedDecimal second)
 Gets the greater value between two values, ignoring their signs. If the
@@ -1694,7 +1802,11 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### MinMagnitude
     public static ExtendedDecimal MinMagnitude(ExtendedDecimal first, ExtendedDecimal second)
@@ -1709,7 +1821,11 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### compareTo
     public int compareTo(ExtendedDecimal other)
@@ -1729,13 +1845,17 @@ Compares the mathematical values of this object and another object,
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
 * Less than 0 if this object's value is less than the other value, or
  greater than 0 if this object's value is greater than the other value
  or if <code>other</code> is null, or 0 if both values are equal.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### CompareToWithContext
     public ExtendedDecimal CompareToWithContext(ExtendedDecimal other, PrecisionContext ctx)
@@ -1747,7 +1867,7 @@ Compares the mathematical values of this object and another object. <p>In
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent range
  are ignored. If HasFlags of the context is true, will store the flags
@@ -1759,6 +1879,10 @@ Compares the mathematical values of this object and another object. <p>In
 * Quiet NaN if this object or the other object is NaN, or 0 if both
  objects have the same value, or -1 if this object is less than the
  other value, or 1 if this object is greater.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### CompareToSignal
     public ExtendedDecimal CompareToSignal(ExtendedDecimal other, PrecisionContext ctx)
@@ -1770,7 +1894,7 @@ Compares the mathematical values of this object and another object, treating
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context. The precision, rounding, and exponent range
  are ignored. If HasFlags of the context is true, will store the flags
@@ -1783,10 +1907,14 @@ Compares the mathematical values of this object and another object, treating
  objects have the same value, or -1 if this object is less than the
  other value, or 1 if this object is greater.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
 ### Add
     public ExtendedDecimal Add(ExtendedDecimal otherValue, PrecisionContext ctx)
-Finds the sum of this object and another object. The result&#x27;s exponent
- is set to the lower of the exponents of the two operands.
+Finds the sum of this object and another object. The result's exponent is
+ set to the lower of the exponents of the two operands.
 
 **Parameters:**
 
@@ -1800,6 +1928,11 @@ Finds the sum of this object and another object. The result&#x27;s exponent
 **Returns:**
 
 * The sum of thisValue and the other object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### Quantize
     public ExtendedDecimal Quantize(BigInteger desiredExponent, PrecisionContext ctx)
@@ -1829,6 +1962,11 @@ Returns a decimal number with the same value but a new exponent. <p>Note
  context defines an exponent range and the given exponent is outside
  that range.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>desiredExponent</code>
+ is null.
+
 ### Quantize
     public ExtendedDecimal Quantize(int desiredExponentSmall, Rounding rounding)
 Returns a decimal number with the same value as this one but a new exponent.
@@ -1837,12 +1975,12 @@ Returns a decimal number with the same value as this one but a new exponent.
 
 * <code>desiredExponentSmall</code> - A 32-bit signed integer.
 
-* <code>rounding</code> - Not documented yet.
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
 
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. returns not-a-number (NaN) if the rounding mode is
+ exponent changed. Returns not-a-number (NaN) if the rounding mode is
  Rounding.Unnecessary and the result is not exact.
 
 ### Quantize
@@ -1911,6 +2049,11 @@ Returns a decimal number with the same value as this object but with the
  if the result can't fit the given precision without rounding, or if
  the precision context defines an exponent range and the given
  exponent is outside that range.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### RoundToIntegralExact
     public ExtendedDecimal RoundToIntegralExact(PrecisionContext ctx)
@@ -1987,6 +2130,10 @@ Returns a decimal number with the same value as this object but rounded to
  given exponent when rounding, and the given exponent is outside of
  the valid range of the precision context.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
+
 ### RoundToExponent
     public ExtendedDecimal RoundToExponent(BigInteger exponent, PrecisionContext ctx)
 Returns a decimal number with the same value as this object, and rounds it
@@ -2016,6 +2163,10 @@ Returns a decimal number with the same value as this object, and rounds it
  exponent range, the new exponent must be changed to the given
  exponent when rounding, and the given exponent is outside of the
  valid range of the precision context.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
 
 ### RoundToExponentExact
     public ExtendedDecimal RoundToExponentExact(int exponentSmall, PrecisionContext ctx)
@@ -2077,9 +2228,9 @@ Returns a decimal number with the same value as this object, and rounds it
 ### Multiply
     public ExtendedDecimal Multiply(ExtendedDecimal op, PrecisionContext ctx)
 Multiplies two decimal numbers. The resulting scale will be the sum of the
- scales of the two decimal numbers. The result&#x27;s sign is positive
- if both operands have the same sign, and negative if they have
- different signs.
+ scales of the two decimal numbers. The result's sign is positive if
+ both operands have the same sign, and negative if they have different
+ signs.
 
 **Parameters:**
 
@@ -2093,6 +2244,10 @@ Multiplies two decimal numbers. The resulting scale will be the sum of the
 **Returns:**
 
 * The product of the two decimal numbers.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>op</code> is null.
 
 ### MultiplyAndAdd
     public ExtendedDecimal MultiplyAndAdd(ExtendedDecimal op, ExtendedDecimal augend, PrecisionContext ctx)
@@ -2112,6 +2267,10 @@ Multiplies by one value, and then adds another value.
 **Returns:**
 
 * The result thisValue * multiplicand + augend.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>op</code> or <code>augend</code> is null.
 
 ### MultiplyAndSubtract
     public ExtendedDecimal MultiplyAndSubtract(ExtendedDecimal op, ExtendedDecimal subtrahend, PrecisionContext ctx)
@@ -2277,11 +2436,11 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 
 ### Pow
     public ExtendedDecimal Pow(ExtendedDecimal exponent, PrecisionContext ctx)
-Raises this object&#x27;s value to the given exponent.
+Raises this object's value to the given exponent.
 
 **Parameters:**
 
-* <code>exponent</code> - An arbitrary-precision decimal object.
+* <code>exponent</code> - An arbitrary-precision decimal number.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -2295,6 +2454,10 @@ Raises this object&#x27;s value to the given exponent.
  the exponent either has a fractional part or is infinity. Signals
  FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null or the precision is unlimited (the context's Precision
  property is 0), and the exponent has a fractional part.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
 
 ### Pow
     public ExtendedDecimal Pow(int exponentSmall, PrecisionContext ctx)
@@ -2324,7 +2487,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Returns:**
 
-* This^exponent. returns not-a-number (NaN) if this object and
+* This^exponent. Returns not-a-number (NaN) if this object and
  exponent are both 0.
 
 ### PI
@@ -2356,7 +2519,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointLeft
     public ExtendedDecimal MovePointLeft(int places, PrecisionContext ctx)
@@ -2374,7 +2537,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointLeft
     public ExtendedDecimal MovePointLeft(BigInteger bigPlaces)
@@ -2387,7 +2550,12 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigPlaces</code> is
+ null.
 
 ### MovePointLeft
     public ExtendedDecimal MovePointLeft(BigInteger bigPlaces, PrecisionContext ctx)
@@ -2405,7 +2573,12 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigPlaces</code> is
+ null.
 
 ### MovePointRight
     public ExtendedDecimal MovePointRight(int places)
@@ -2418,7 +2591,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointRight
     public ExtendedDecimal MovePointRight(int places, PrecisionContext ctx)
@@ -2436,7 +2609,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### MovePointRight
     public ExtendedDecimal MovePointRight(BigInteger bigPlaces)
@@ -2449,7 +2622,12 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigPlaces</code> is
+ null.
 
 ### MovePointRight
     public ExtendedDecimal MovePointRight(BigInteger bigPlaces, PrecisionContext ctx)
@@ -2470,6 +2648,11 @@ Returns a number similar to this number but with the decimal point moved to
 * A number whose scale is increased by <code>bigPlaces</code>, but not to
  more than 0.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigPlaces</code> is
+ null.
+
 ### ScaleByPowerOfTen
     public ExtendedDecimal ScaleByPowerOfTen(int places)
 Returns a number similar to this number but with the scale adjusted.
@@ -2480,7 +2663,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### ScaleByPowerOfTen
     public ExtendedDecimal ScaleByPowerOfTen(int places, PrecisionContext ctx)
@@ -2497,7 +2680,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### ScaleByPowerOfTen
     public ExtendedDecimal ScaleByPowerOfTen(BigInteger bigPlaces)
@@ -2509,7 +2692,12 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigPlaces</code> is
+ null.
 
 ### ScaleByPowerOfTen
     public ExtendedDecimal ScaleByPowerOfTen(BigInteger bigPlaces, PrecisionContext ctx)
@@ -2528,6 +2716,11 @@ Returns a number similar to this number but with its scale adjusted.
 
 * A number whose scale is increased by <code>bigPlaces</code>.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigPlaces</code> is
+ null.
+
 ### Precision
     public BigInteger Precision()
 Finds the number of digits in this number's mantissa. Returns 1 if this
@@ -2545,7 +2738,7 @@ Returns the unit in the last place. The mantissa will be 1 and the exponent
 
 **Returns:**
 
-* An arbitrary-precision decimal object.
+* An arbitrary-precision decimal number.
 
 ### DivideAndRemainderNaturalScale
     public ExtendedDecimal[] DivideAndRemainderNaturalScale(ExtendedDecimal divisor)

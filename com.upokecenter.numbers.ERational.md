@@ -29,7 +29,8 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 
 * `ERational(EInteger numerator,
          EInteger denominator)`<br>
- Initializes a new instance of the arbitrary-precision rational number class.
+ Initializes a new instance of the -precision rational
+ number class.
 
 ## Methods
 
@@ -41,13 +42,13 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 * `int CompareToBinary(EFloat other)`<br>
  Compares an arbitrary-precision binary float with this instance.
 * `int CompareToDecimal(EDecimal other)`<br>
- Compares an arbitrary-precision decimal object with this instance.
+ Compares an arbitrary-precision decimal number with this instance.
 * `static ERational Create(EInteger numerator,
       EInteger denominator)`<br>
- Creates a number with the given numerator and denominator.
+ Creates a rational number with the given numerator and denominator.
 * `static ERational Create(int numeratorSmall,
       int denominatorSmall)`<br>
- Creates a number with the given numerator and denominator.
+ Creates a rational number with the given numerator and denominator.
 * `static ERational CreateNaN(EInteger diag)`<br>
  Creates a not-a-number arbitrary-precision rational number.
 * `static ERational CreateNaN(EInteger diag,
@@ -65,7 +66,9 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 * `static ERational FromDouble(double flt)`<br>
  Converts a 64-bit floating-point number to a rational number.
 * `static ERational FromExtendedDecimal(EDecimal ef)`<br>
+ Converts an arbitrary-precision decimal number to a rational number.
 * `static ERational FromExtendedFloat(EFloat ef)`<br>
+ Not documented yet.
 * `static ERational FromInt32(int smallint)`<br>
 * `static ERational FromInt64(long longInt)`<br>
 * `static ERational FromSingle(float flt)`<br>
@@ -225,7 +228,7 @@ Returns the hash code for this instance.
 
 ### Create
     public static ERational Create(int numeratorSmall, int denominatorSmall)
-Creates a number with the given numerator and denominator.
+Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
@@ -239,7 +242,7 @@ Creates a number with the given numerator and denominator.
 
 ### Create
     public static ERational Create(EInteger numerator, EInteger denominator)
-Creates a number with the given numerator and denominator.
+Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
@@ -362,6 +365,7 @@ Creates a not-a-number arbitrary-precision rational number.
 
 ### FromExtendedFloat
     public static ERational FromExtendedFloat(EFloat ef)
+Not documented yet.
 
 **Parameters:**
 
@@ -377,10 +381,11 @@ Creates a not-a-number arbitrary-precision rational number.
 
 ### FromExtendedDecimal
     public static ERational FromExtendedDecimal(EDecimal ef)
+Converts an arbitrary-precision decimal number to a rational number.
 
 **Parameters:**
 
-* <code>ef</code> - An arbitrary-precision decimal object.
+* <code>ef</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -582,11 +587,11 @@ Compares an arbitrary-precision binary float with this instance.
 
 ### CompareToDecimal
     public int CompareToDecimal(EDecimal other)
-Compares an arbitrary-precision decimal object with this instance.
+Compares an arbitrary-precision decimal number with this instance.
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision decimal object.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
@@ -666,7 +671,7 @@ Adds two rational numbers.
 
 **Returns:**
 
-* The sum of the two numbers. returns not-a-number (NaN) if either
+* The sum of the two numbers. Returns not-a-number (NaN) if either
  operand is NaN.
 
 **Throws:**
@@ -702,7 +707,7 @@ Multiplies this instance by the value of an arbitrary-precision rational
 
 **Returns:**
 
-* The product of the two objects.
+* The product of the two numbers.
 
 **Throws:**
 

@@ -162,9 +162,11 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Creates a binary float from a string that represents a number.
 * `static EFloat FromString(String str,
           EContext ctx)`<br>
+ Not documented yet.
 * `static EFloat FromString(String str,
           int offset,
           int length)`<br>
+ Not documented yet.
 * `static EFloat FromString(String str,
           int offset,
           int length,
@@ -325,6 +327,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Finds the remainder that results when dividing two arbitrary-precision
  binary floats.
 * `EFloat RemainderNaturalScale(EFloat divisor)`<br>
+ Not documented yet.
 * `EFloat RemainderNaturalScale(EFloat divisor,
                      EContext ctx)`<br>
  Calculates the remainder of a number by the formula this - ((this / divisor)
@@ -612,20 +615,21 @@ Creates a binary float from a string that represents a number. Note that if
  consists of:</p> <ul> <li>An optional plus sign ("+" , U+002B) or
  minus sign ("-", U+002D) (if '-' , the value is negative.)</li>
  <li>One or more digits, with a single optional decimal point after
- the first digit and before the last digit.</li> <li>Optionally, "E+"
- (positive exponent) or "E-" (negative exponent) plus one or more
- digits specifying the exponent.</li></ul> <p>The string can also be
- "-INF", "-Infinity" , "Infinity", "INF", quiet NaN ("NaN") followed
- by any number of digits, or signaling NaN ("sNaN") followed by any
- number of digits, all in any combination of upper and lower case.</p>
- <p>All characters mentioned above are the corresponding characters in
- the Basic Latin range. In particular, the digits must be the basic
- digits 0 to 9 (U + 0030 to U + 0039). The string is not allowed to
- contain white space characters, including spaces.</p>
+ the first digit and before the last digit.</li> <li>Optionally,
+ "E+"/"e+" (positive exponent) or "E-"/"e-" (negative exponent) plus
+ one or more digits specifying the exponent.</li></ul> <p>The string
+ can also be "-INF", "-Infinity", "Infinity", "INF", quiet NaN
+ ("NaN") followed by any number of digits, or signaling NaN ("sNaN")
+ followed by any number of digits, all in any combination of upper and
+ lower case.</p> <p>All characters mentioned above are the
+ corresponding characters in the Basic Latin range. In particular, the
+ digits must be the basic digits 0 to 9 (U + 0030 to U + 0039). The string
+ is not allowed to contain white space characters, including
+ spaces.</p>
 
 **Parameters:**
 
-* <code>str</code> - A String object.
+* <code>str</code> - A text string.
 
 * <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
@@ -643,7 +647,7 @@ Creates a binary float from a string that represents a number. Note that if
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 * <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
- less than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+ less than 0 or greater than <code>str</code> 's length, or <code>str</code> ' s
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### FromString
@@ -653,7 +657,7 @@ Creates a binary float from a string that represents a number. See the
 
 **Parameters:**
 
-* <code>str</code> - Not documented yet.
+* <code>str</code> - The parameter <code>str</code> is not documented yet.
 
 **Returns:**
 
@@ -661,10 +665,11 @@ Creates a binary float from a string that represents a number. See the
 
 ### FromString
     public static EFloat FromString(String str, EContext ctx)
+Not documented yet.
 
 **Parameters:**
 
-* <code>str</code> - A String object.
+* <code>str</code> - A text string.
 
 * <code>ctx</code> - A PrecisionContext object specifying the precision, rounding, and
  exponent range to apply to the parsed number. Can be null.
@@ -679,10 +684,11 @@ Creates a binary float from a string that represents a number. See the
 
 ### FromString
     public static EFloat FromString(String str, int offset, int length)
+Not documented yet.
 
 **Parameters:**
 
-* <code>str</code> - A String object.
+* <code>str</code> - A text string.
 
 * <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
@@ -697,7 +703,7 @@ Creates a binary float from a string that represents a number. See the
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 * <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
- less than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+ less than 0 or greater than <code>str</code> 's length, or <code>str</code> ' s
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToBigInteger
@@ -848,7 +854,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 **Returns:**
 
-* A string object.
+* A text string.
 
 ### ToPlainString
     public String ToPlainString()
@@ -856,7 +862,7 @@ Converts this value to a string, but without exponential notation.
 
 **Returns:**
 
-* A string object.
+* A text string.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -1044,6 +1050,7 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.000
 
 ### RemainderNaturalScale
     public EFloat RemainderNaturalScale(EFloat divisor)
+Not documented yet.
 
 **Parameters:**
 
@@ -2227,7 +2234,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Returns:**
 
-* This^exponent. returns not-a-number (NaN) if this object and
+* This^exponent. Returns not-a-number (NaN) if this object and
  exponent are both 0.
 
 ### PI

@@ -9,7 +9,7 @@ Exception thrown for arithmetic trap errors.
 * `TrapException(int flag,
              PrecisionContext ctx,
              Object result)`<br>
- Initializes a new instance of the TrapException class.
+ Initializes a new instance of the  class.
 * `PrecisionContext getContext()`<br>
  Gets the precision context used during the operation that triggered the
  trap.
@@ -23,13 +23,13 @@ Exception thrown for arithmetic trap errors.
 * `TrapException(int flag,
              PrecisionContext ctx,
              Object result)`<br>
- Initializes a new instance of the TrapException class.
+ Initializes a new instance of the  class.
 
 ## Method Details
 
 ### TrapException
     public TrapException(int flag, PrecisionContext ctx, Object result)
-Initializes a new instance of the TrapException class.
+Initializes a new instance of the <see cref='TrapException'/> class.
 
 **Parameters:**
 
@@ -43,7 +43,7 @@ Initializes a new instance of the TrapException class.
 
 ### TrapException
     public TrapException(int flag, PrecisionContext ctx, Object result)
-Initializes a new instance of the TrapException class.
+Initializes a new instance of the <see cref='TrapException'/> class.
 
 **Parameters:**
 
