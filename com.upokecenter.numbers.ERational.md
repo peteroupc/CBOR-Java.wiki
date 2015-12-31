@@ -29,8 +29,7 @@ Arbitrary-precision rational number. This class cannot be inherited; this is
 
 * `ERational(EInteger numerator,
          EInteger denominator)`<br>
- Initializes a new instance of the -precision rational
- number class.
+ Initializes a new instance of the ERational class.
 
 ## Methods
 

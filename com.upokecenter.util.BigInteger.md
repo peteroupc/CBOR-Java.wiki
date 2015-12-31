@@ -78,11 +78,9 @@ Renamed to getLowBit.
 * `int intValue()`<br>
  Deprecated.
 To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead. Replace 'intValue' with
-'intValueChecked' in your code.
+'intValueUnchecked' methods instead.
  To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead. Replace 'intValue' with
-'intValueChecked' in your code.
+'intValueUnchecked' methods instead.
 * `int intValueChecked()`<br>
  Converts this object's value to a 32-bit signed integer.
 * `int intValueUnchecked()`<br>
@@ -94,11 +92,9 @@ To make the conversion intention clearer use the 'intValueChecked' and
 * `long longValue()`<br>
  Deprecated.
 To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead. Replace 'longValue' with
-'longValueChecked' in your code.
+'longValueUnchecked' methods instead.
  To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead. Replace 'longValue' with
-'longValueChecked' in your code.
+'longValueUnchecked' methods instead.
 * `long longValueChecked()`<br>
  Converts this object's value to a 64-bit signed integer, throwing an
  exception if it can't fit.
@@ -561,8 +557,7 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 ### intValue
     @Deprecated public int intValue()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead. Replace 'intValue' with
-'intValueChecked' in your code.</span>
+'intValueUnchecked' methods instead.</span>
 
 **Returns:**
 
@@ -600,8 +595,7 @@ Converts this object's value to a 32-bit signed integer. If the value can't
 ### longValue
     @Deprecated public long longValue()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead. Replace 'longValue' with
-'longValueChecked' in your code.</span>
+'longValueUnchecked' methods instead.</span>
 
 **Returns:**
 
