@@ -29,29 +29,27 @@ Exception thrown for arithmetic trap errors.
 
 ### ETrapException
     public ETrapException(int flag, EContext ctx, Object result)
-Initializes a new instance of the <see cref='TrapException'/> class.
+Initializes a new instance of the <see cref='T:PeterO.Numbers.ETrapException'/> class.
 
 **Parameters:**
 
-* <code>flag</code> - A flag that specifies the kind of error
- (PrecisionContext.FlagXXX). This will only be one flag, such as
- FlagInexact or FlagSubnormal.
+* <code>flag</code> - A flag that specifies the kind of error (EContext.FlagXXX). This
+ will only be one flag, such as FlagInexact or FlagSubnormal.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
 * <code>result</code> - An arbitrary object.
 
 ### ETrapException
     public ETrapException(int flag, EContext ctx, Object result)
-Initializes a new instance of the <see cref='TrapException'/> class.
+Initializes a new instance of the <see cref='T:PeterO.Numbers.ETrapException'/> class.
 
 **Parameters:**
 
-* <code>flag</code> - A flag that specifies the kind of error
- (PrecisionContext.FlagXXX). This will only be one flag, such as
- FlagInexact or FlagSubnormal.
+* <code>flag</code> - A flag that specifies the kind of error (EContext.FlagXXX). This
+ will only be one flag, such as FlagInexact or FlagSubnormal.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
 * <code>result</code> - An arbitrary object.
 

@@ -601,7 +601,7 @@ Creates a not-a-number arbitrary-precision decimal number.
 
 * <code>negative</code> - Whether the return value is negative.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
 **Returns:**
 
@@ -2118,7 +2118,7 @@ Returns a decimal number with the same value as this object but rounded to
  (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
  value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
 **Returns:**
 
@@ -2183,7 +2183,7 @@ Returns a decimal number with the same value as this object but rounded to
  (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
  value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
 **Returns:**
 

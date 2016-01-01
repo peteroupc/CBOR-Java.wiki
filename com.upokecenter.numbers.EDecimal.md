@@ -1054,7 +1054,8 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* An arbitrary-precision decimal number. If this value is positive
+ zero, returns positive zero.
 
 ### Divide
     public EDecimal Divide(EDecimal divisor)
@@ -1340,7 +1341,8 @@ Returns a decimal number with the same value as this object but with the
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* An arbitrary-precision decimal number. If this value is positive
+ zero, returns positive zero.
 
 ### Add
     public EDecimal Add(EDecimal otherValue)

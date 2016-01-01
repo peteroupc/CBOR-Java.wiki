@@ -1140,10 +1140,10 @@ Generates a CBORObject from an arbitrary object. The following types are
  specially handled by this method: null , primitive types, strings,
  CBORObject , arbitrary-precision decimal , arbitrary-precision binary
  float , arbitrary-precision rational number, the custom
- arbitrary-precision integer , lists, arrays, enumerations
- (<code>Enum</code> objects), and maps. <p>In the .NET version, if the
- object is a type not specially handled by this method, returns a CBOR
- map with the values of each of its read/write properties (or all
+ arbitrary-precision integer , lists, arrays, enumerations (
+ <code>Enum</code> objects), and maps. <p>In the .NET version, if the object
+ is a type not specially handled by this method, returns a CBOR map
+ with the values of each of its read/write properties (or all
  properties in the case of an anonymous type). Properties are
  converted to their camel-case names (meaning if a name starts with A
  to Z, that letter is lower-cased). If the property name begins with

@@ -66,7 +66,8 @@ Contains parameters for controlling the precision, rounding, and exponent
         int exponentMinSmall,
         int exponentMaxSmall,
         boolean clampNormalExponents)`<br>
- Initializes a new instance of the  class.
+ Initializes a new instance of the
+ class.
 
 ## Methods
 
@@ -416,7 +417,7 @@ Creates a new precision context using the given maximum number of digits, an
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### ForPrecisionAndRounding
     public static EContext ForPrecisionAndRounding(int precision, ERounding rounding)
@@ -431,7 +432,7 @@ Creates a new PrecisionContext object initialized with an unlimited exponent
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### ForRounding
     public static EContext ForRounding(ERounding rounding)
@@ -444,7 +445,7 @@ Creates a new PrecisionContext object initialized with an unlimited
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### Copy
     public EContext Copy()
@@ -453,7 +454,7 @@ Initializes a new PrecisionContext that is a copy of another
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### ExponentWithinRange
     public boolean ExponentWithinRange(EInteger exponent)
@@ -501,7 +502,7 @@ Copies this PrecisionContext and sets the copy's "AdjustExponent" property
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithBigExponentRange
     public EContext WithBigExponentRange(EInteger exponentMin, EInteger exponentMax)
@@ -515,7 +516,7 @@ Copies this precision context and sets the copy's exponent range.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 **Throws:**
 
@@ -536,7 +537,7 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 **Throws:**
 
@@ -550,7 +551,7 @@ Copies this PrecisionContext with HasFlags set to true and a Flags value of
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithExponentClamp
     public EContext WithExponentClamp(boolean clamp)
@@ -563,7 +564,7 @@ Copies this precision context and sets the copy&#x27;s
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithExponentRange
     public EContext WithExponentRange(int exponentMinSmall, int exponentMaxSmall)
@@ -577,7 +578,7 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithNoFlags
     public EContext WithNoFlags()
@@ -586,7 +587,7 @@ Copies this PrecisionContext with HasFlags set to false and a Flags value of
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithPrecision
     public EContext WithPrecision(int precision)
@@ -598,7 +599,7 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithPrecisionInBits
     public EContext WithPrecisionInBits(boolean isPrecisionBits)
@@ -612,7 +613,7 @@ Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithRounding
     public EContext WithRounding(ERounding rounding)
@@ -624,7 +625,7 @@ Copies this PrecisionContext with the specified rounding mode.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithSimplified
     public EContext WithSimplified(boolean simplified)
@@ -637,7 +638,7 @@ Copies this PrecisionContext and sets the copy's "IsSimplified" property to
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithTraps
     public EContext WithTraps(int traps)
@@ -650,7 +651,7 @@ Copies this PrecisionContext with Traps set to the given value.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.
 
 ### WithUnlimitedExponents
     public EContext WithUnlimitedExponents()
@@ -658,4 +659,4 @@ Copies this PrecisionContext with an unlimited exponent range.
 
 **Returns:**
 
-* An EContext object.
+* A context object for arbitrary-precision arithmetic settings.

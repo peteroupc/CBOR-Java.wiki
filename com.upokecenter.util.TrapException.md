@@ -9,7 +9,8 @@ Exception thrown for arithmetic trap errors.
 * `TrapException(int flag,
              PrecisionContext ctx,
              Object result)`<br>
- Initializes a new instance of the  class.
+ Initializes a new instance of the
+ class.
 * `PrecisionContext getContext()`<br>
  Gets the precision context used during the operation that triggered the
  trap.
@@ -23,13 +24,15 @@ Exception thrown for arithmetic trap errors.
 * `TrapException(int flag,
              PrecisionContext ctx,
              Object result)`<br>
- Initializes a new instance of the  class.
+ Initializes a new instance of the
+ class.
 
 ## Method Details
 
 ### TrapException
     public TrapException(int flag, PrecisionContext ctx, Object result)
-Initializes a new instance of the <see cref='TrapException'/> class.
+Initializes a new instance of the <see cref='T:PeterO.TrapException'/>
+ class.
 
 **Parameters:**
 
@@ -37,13 +40,15 @@ Initializes a new instance of the <see cref='TrapException'/> class.
  (PrecisionContext.FlagXXX). This will only be one flag, such as
  FlagInexact or FlagSubnormal.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
-* <code>result</code> - An arbitrary object.
+* <code>result</code> - The desired result of the operation that caused the trap, such
+ as an <code>ExtendedDecimal</code> or <code>ExtendedFloat</code>.
 
 ### TrapException
     public TrapException(int flag, PrecisionContext ctx, Object result)
-Initializes a new instance of the <see cref='TrapException'/> class.
+Initializes a new instance of the <see cref='T:PeterO.TrapException'/>
+ class.
 
 **Parameters:**
 
@@ -51,9 +56,10 @@ Initializes a new instance of the <see cref='TrapException'/> class.
  (PrecisionContext.FlagXXX). This will only be one flag, such as
  FlagInexact or FlagSubnormal.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
 
-* <code>result</code> - An arbitrary object.
+* <code>result</code> - The desired result of the operation that caused the trap, such
+ as an <code>ExtendedDecimal</code> or <code>ExtendedFloat</code>.
 
 ### getContext
     public final PrecisionContext getContext()
