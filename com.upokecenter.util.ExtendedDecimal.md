@@ -699,8 +699,8 @@ Creates a decimal number from a string that represents a number. See
  of digits, all in any combination of upper and lower case.</p> <p>All
  characters mentioned above are the corresponding characters in the
  Basic Latin range. In particular, the digits must be the basic digits
- 0 to 9 (U + 0030 to U + 0039). The string is not allowed to contain white
- space characters, including spaces.</p>
+ 0 to 9 (U + 0030 to U + 0039). The string portion is not allowed to
+ contain white space characters, including spaces.</p>
 
 **Parameters:**
 
@@ -1052,7 +1052,8 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* An arbitrary-precision decimal number. If this value is positive
+ zero, returns positive zero.
 
 ### Divide
     public ExtendedDecimal Divide(ExtendedDecimal divisor)
@@ -1377,7 +1378,8 @@ Returns a decimal number with the same value as this object but with the
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* An arbitrary-precision decimal number. If this value is positive
+ zero, returns positive zero.
 
 **Throws:**
 

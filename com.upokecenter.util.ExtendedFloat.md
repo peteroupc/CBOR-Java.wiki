@@ -978,7 +978,8 @@ Gets an object with the same value as this one, but with the sign reversed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float. If this value is positive zero,
+ returns positive zero.
 
 ### Divide
     public ExtendedFloat Divide(ExtendedFloat divisor)
@@ -1312,7 +1313,8 @@ Returns a binary float with the same value as this object but with the sign
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float. If this value is positive zero,
+ returns positive zero.
 
 **Throws:**
 
