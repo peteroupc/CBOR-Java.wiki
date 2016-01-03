@@ -27,7 +27,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  by zero, or when a very high number can't be represented in a given
  exponent range. <b>Not-a-number</b> is generally used to signal
  errors.</p> <p>This class implements the General Decimal Arithmetic
- Specification version 1.70:
+ Specification version 1.70 (except part of chapter 6):
  <code>http://speleotrove.com/decimal/decarith.html</code></p> <p>Passing a
  signaling NaN to any arithmetic operation shown here will signal the
  flag FlagInvalid and return a quiet NaN, even if another operand to
@@ -47,7 +47,19 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  UnsignedMantissa, Exponent, and IsNegative properties, and calling
  the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
  values combined will uniquely identify a particular
- arbitrary-precision decimal value.</li></ul>
+ arbitrary-precision decimal value.</li></ul> <p>If an operation
+ requires creating an intermediate value that might be too big to fit
+ in memory (or might require more than 2 gigabytes of memory to store
+ -- due to the current use of a 32-bit integer internally as a
+ length), the operation may signal an invalid-operation flag and
+ return not-a-number (NaN). In certain rare cases, the compareTo
+ method may throw OutOfMemoryError (called OutOfMemoryError in
+ Java) in the same circumstances.</p> <p><b>Thread
+ safety:</b>Instances of this class are immutable, so they are
+ inherently safe for use by multiple threads. Multiple instances of
+ this object with the same properties are interchangeable, so they
+ should not be compared using the "==" operator (which only checks if
+ each side of the operator is the same instance).</p>
 
 ## Fields
 
@@ -165,14 +177,15 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
  those of another object.
 * `boolean equals(Object obj)`<br>
  Determines whether this object's mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
 * `EDecimal Exp(EContext ctx)`<br>
  Finds e (the base of natural logarithms) raised to the power of this
  object's value.
 * `static EDecimal FromBigInteger(EInteger bigint)`<br>
  Converts a big integer to an arbitrary precision decimal.
 * `static EDecimal FromDouble(double dbl)`<br>
- Creates a decimal number from a 64-bit floating-point number.
+ Creates a decimal number from a 64-bit binary floating-point number.
 * `static EDecimal FromExtendedFloat(EFloat bigfloat)`<br>
  Creates a decimal number from an arbitrary-precision binary floating-point
  number.
@@ -181,7 +194,7 @@ Represents an arbitrary-precision decimal floating-point number. Consists of
 * `static EDecimal FromInt64(long valueSmall)`<br>
  Creates a decimal number from a 64-bit signed integer.
 * `static EDecimal FromSingle(float flt)`<br>
- Creates a decimal number from a 32-bit floating-point number.
+ Creates a decimal number from a 32-bit binary floating-point number.
 * `static EDecimal FromString(String str)`<br>
  Creates a decimal number from a string that represents a number.
 * `static EDecimal FromString(String str,
@@ -373,12 +386,12 @@ Instead of this method use RoundToPrecision and pass a precision context
  with the IsPrecisionInBits property set.
 * `EDecimal RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
- Returns a decimal number with the same value as this object, and rounds it
- to a new exponent if necessary.
+ Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `EDecimal RoundToExponent(int exponentSmall,
                EContext ctx)`<br>
- Returns a decimal number with the same value as this object, and rounds it
- to a new exponent if necessary.
+ Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `EDecimal RoundToExponentExact(EInteger exponent,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
@@ -514,7 +527,8 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 ### equals
     public boolean equals(Object obj)
 Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
 
 **Overrides:**
 
@@ -824,12 +838,12 @@ Converts this value to a 64-bit floating-point number. The half-even
 
 ### FromSingle
     public static EDecimal FromSingle(float flt)
-Creates a decimal number from a 32-bit floating-point number. This method
- computes the exact value of the floating point number, not an
+Creates a decimal number from a 32-bit binary floating-point number. This
+ method computes the exact value of the floating point number, not an
  approximation, as is often the case by converting the floating point
  number to a string first. Remember, though, that the exact value of a
- 32-bit floating-point number is not always the value you get when you
- pass a literal decimal number (for example, calling
+ 32-bit binary floating-point number is not always the value that
+ results when passing a literal decimal number (for example, calling
  <code>ExtendedDecimal.FromSingle(0.1f)</code>), since not all decimal
  numbers can be converted to exact binary numbers (in the example
  given, the resulting arbitrary-precision decimal will be the the
@@ -884,12 +898,12 @@ Creates a decimal number from a 32-bit signed integer.
 
 ### FromDouble
     public static EDecimal FromDouble(double dbl)
-Creates a decimal number from a 64-bit floating-point number. This method
- computes the exact value of the floating point number, not an
+Creates a decimal number from a 64-bit binary floating-point number. This
+ method computes the exact value of the floating point number, not an
  approximation, as is often the case by converting the floating point
  number to a string first. Remember, though, that the exact value of a
- 64-bit floating-point number is not always the value you get when you
- pass a literal decimal number (for example, calling
+ 64-bit binary floating-point number is not always the value that
+ results when passing a literal decimal number (for example, calling
  <code>ExtendedDecimal.FromDouble(0.1f)</code>), since not all decimal
  numbers can be converted to exact binary numbers (in the example
  given, the resulting arbitrary-precision decimal will be the value of
@@ -913,7 +927,7 @@ Creates a decimal number from an arbitrary-precision binary floating-point
 
 **Parameters:**
 
-* <code>bigfloat</code> - A big floating-point number.
+* <code>bigfloat</code> - An arbitrary-precision binary floating-point number.
 
 **Returns:**
 
@@ -1994,8 +2008,8 @@ Returns a decimal number with the same value as this object but rounded to
 
 ### RoundToExponent
     public EDecimal RoundToExponent(EInteger exponent, EContext ctx)
-Returns a decimal number with the same value as this object, and rounds it
- to a new exponent if necessary.
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 
@@ -2051,8 +2065,8 @@ Returns a decimal number with the same value as this object but rounded to
 
 ### RoundToExponent
     public EDecimal RoundToExponent(int exponentSmall, EContext ctx)
-Returns a decimal number with the same value as this object, and rounds it
- to a new exponent if necessary.
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 

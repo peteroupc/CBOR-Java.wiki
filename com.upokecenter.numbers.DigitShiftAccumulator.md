@@ -21,6 +21,7 @@
 * `void ShiftRightInt(int digits)`<br>
 * `void ShiftToDigits(FastInteger bits)`<br>
 * `void ShiftToDigitsInt(int digits)`<br>
+* `void TruncateRight(FastInteger fastint)`<br>
 
 ## Constructors
 
@@ -68,6 +69,8 @@ Gets the current integer after shifting.
     public final FastInteger getShiftedIntFast()
 ### ShiftRight
     public void ShiftRight(FastInteger fastint)
+### TruncateRight
+    public void TruncateRight(FastInteger fastint)
 ### ShiftRightInt
     public void ShiftRightInt(int digits)
 ### ShiftToDigits

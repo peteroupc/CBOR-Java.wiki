@@ -25,7 +25,19 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  UnsignedMantissa, Exponent, and IsNegative properties, and calling
  the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
  values combined will uniquely identify a particular
- arbitrary-precision binary float value.</li></ul>
+ arbitrary-precision binary float value.</li></ul> <p>If an operation
+ requires creating an intermediate value that might be too big to fit
+ in memory (or might require more than 2 gigabytes of memory to store
+ -- due to the current use of a 32-bit integer internally as a
+ length), the operation may signal an invalid-operation flag and
+ return not-a-number (NaN). In certain rare cases, the compareTo
+ method may throw OutOfMemoryError (called OutOfMemoryError in
+ Java) in the same circumstances.</p> <p><b>Thread
+ safety:</b>Instances of this class are immutable, so they are
+ inherently safe for use by multiple threads. Multiple instances of
+ this object with the same properties are interchangeable, so they
+ should not be compared using the "==" operator (which only checks if
+ each side of the operator is the same instance).</p>
 
 ## Fields
 
@@ -141,7 +153,8 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  those of another object.
 * `boolean equals(Object obj)`<br>
  Determines whether this object's mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
 * `boolean EqualsInternal(EFloat otherValue)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object.
@@ -345,22 +358,22 @@ Instead of this method use RoundToPrecision and pass a precision context
  with the IsPrecisionInBits property set.
 * `EFloat RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
- Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+ Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `EFloat RoundToExponent(int exponentSmall,
                EContext ctx)`<br>
- Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+ Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `EFloat RoundToExponentExact(EInteger exponent,
                     EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+ Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 * `EFloat RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+ Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 * `EFloat RoundToIntegralExact(EContext ctx)`<br>
  Returns a binary number with the same value as this object but rounded to an
  integer, and signals an invalid operation if the result would be
@@ -499,7 +512,8 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 ### equals
     public boolean equals(Object obj)
 Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
 
 **Overrides:**
 
@@ -1866,9 +1880,9 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, EContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 
 **Parameters:**
 
@@ -1893,8 +1907,8 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToExponent
     public EFloat RoundToExponent(EInteger exponent, EContext ctx)
-Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 
@@ -1923,9 +1937,9 @@ Returns a binary number with the same value as this object, and rounds it to
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(int exponentSmall, EContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 
 **Parameters:**
 
@@ -1950,8 +1964,8 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToExponent
     public EFloat RoundToExponent(int exponentSmall, EContext ctx)
-Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 

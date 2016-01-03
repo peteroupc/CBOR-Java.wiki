@@ -22,6 +22,7 @@
 * `void ShiftRightInt(int bits)`<br>
 * `void ShiftToDigits(FastInteger bits)`<br>
 * `void ShiftToDigitsInt(int bits)`<br>
+* `void TruncateRight(FastInteger fastint)`<br>
 
 ## Constructors
 
@@ -71,6 +72,8 @@ Gets the number of digits discarded.
 
 ### FromInt32
     public static BitShiftAccumulator FromInt32(int smallNumber)
+### TruncateRight
+    public void TruncateRight(FastInteger fastint)
 ### ShiftRight
     public void ShiftRight(FastInteger fastint)
 ### ShiftRightInt
