@@ -27,7 +27,7 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `int bitLength()`<br>
  Finds the minimum number of bits needed to represent this object's
  value, except for its sign.
-* `boolean canFitInInt()`<br>
+* `boolean CanFitInInt32()`<br>
  Returns whether this object's value can fit in a 32-bit signed integer.
 * `int compareTo(EInteger other)`<br>
  Compares an arbitrary-precision integer with this instance.
@@ -41,6 +41,7 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `static EInteger FromBytes(byte[] bytes,
          boolean littleEndian)`<br>
  Initializes an arbitrary-precision integer from an array of bytes.
+* `static EInteger FromInt32(int intValue)`<br>
 * `static EInteger FromInt64(long longerValue)`<br>
  Converts a 64-bit signed integer to a big integer.
 * `static EInteger FromRadixString(String str,
@@ -113,9 +114,9 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `boolean testBit(int index)`<br>
  Returns whether a bit is set in the two's-complement representation of this
  object's value.
-* `byte[] toBytes(boolean littleEndian)`<br>
+* `byte[] ToBytes(boolean littleEndian)`<br>
  Returns a byte array of this object's value.
-* `String toRadixString(int radix)`<br>
+* `String ToRadixString(int radix)`<br>
  Generates a string representing the value of this object, in the given
  radix.
 * `String toString()`<br>
@@ -172,6 +173,8 @@ Initializes an arbitrary-precision integer from an array of bytes.
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
+### FromInt32
+    public static EInteger FromInt32(int intValue)
 ### FromInt64
     public static EInteger FromInt64(long longerValue)
 Converts a 64-bit signed integer to a big integer.
@@ -372,8 +375,8 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 * The number of bits in this object's value. Returns 0 if this
  object's value is 0 or negative 1.
 
-### canFitInInt
-    public boolean canFitInInt()
+### CanFitInInt32
+    public boolean CanFitInInt32()
 Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
@@ -761,8 +764,8 @@ Returns whether a bit is set in the two's-complement representation of this
 * True if a bit is set in the two's-complement representation of this
  object's value; otherwise, false.
 
-### toBytes
-    public byte[] toBytes(boolean littleEndian)
+### ToBytes
+    public byte[] ToBytes(boolean littleEndian)
 Returns a byte array of this object&#x27;s value. The byte array will take
  the form of the number's two' s-complement representation, using the
  fewest bytes necessary to represent its value unambiguously. If this
@@ -778,8 +781,8 @@ Returns a byte array of this object&#x27;s value. The byte array will take
 * A byte array. If this value is 0, returns a byte array with the
  single element 0.
 
-### toRadixString
-    public String toRadixString(int radix)
+### ToRadixString
+    public String ToRadixString(int radix)
 Generates a string representing the value of this object, in the given
  radix.
 

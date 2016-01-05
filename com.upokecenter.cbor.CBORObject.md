@@ -36,40 +36,41 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  compareTo method might not be equal under the Equals method. This is
  important to consider especially if an application wants to compare
  numbers, since the CBOR number type supports numbers of different
- formats, such as big integers, rational numbers, and decimal
- fractions.</p> <p>Another consideration is that two values that are
- otherwise equal may have different tags. To strip the tags from a
- CBOR object before comparing, use the <code>Untag</code> method.</p> <p>To
- compare two numbers, the CompareToIgnoreTags or compareTo method
- should be used. Which method to use depends on whether two equal
- values should still be considered equal if they have different
- tags.</p> <p>Although this class is inconsistent with the Equals
- method, it is safe to use CBORObject instances as hash keys as long
- as all of the keys are untagged text strings (which means GetTags
- returns an empty array and the Type property, or "getType()" in Java,
- returns TextString). This is because the natural ordering of these
- instances is consistent with the Equals method.</p> <p><b>Thread
- Safety:</b></p> <p>CBOR objects that are numbers, "simple values",
- and text strings are immutable (their values can't be changed), so
- they are inherently safe for use by multiple threads.</p> <p>CBOR
- objects that are arrays, maps, and byte strings are mutable, but this
- class doesn't attempt to synchronize reads and writes to those
- objects by multiple threads, so those objects are not thread safe
- without such synchronization.</p> <p>One kind of CBOR object is
- called a map, or a list of key-value pairs. Keys can be any kind of
- CBOR object, including numbers, strings, arrays, and maps. However,
- text strings are the most suitable to use as keys; other kinds of
- CBOR object are much better used as map values instead, keeping in
- mind that some of them are not thread safe without synchronizing
- reads and writes to them.</p> <p>To find the type of a CBOR object,
- call its Type property (or "getType()" in Java). The return value can
- be Number, Boolean, SimpleValue, or TextString for immutable CBOR
- objects, and Array, Map, or ByteString for mutable CBOR objects.</p>
- <p><b>Nesting Depth:</b></p> <p>The DecodeFromBytes and Read methods
- can only read objects with a limited maximum depth of arrays and maps
- nested within other arrays and maps. The code sets this maximum depth
- to 500 (allowing more than enough nesting for most purposes), but
- it's possible that stack overflows in some runtimes might lower the
+ formats, such as big integers, rational numbers, and
+ arbitrary-precision decimal numbers.</p> <p>Another consideration is
+ that two values that are otherwise equal may have different tags. To
+ strip the tags from a CBOR object before comparing, use the
+ <code>Untag</code> method.</p> <p>To compare two numbers, the
+ CompareToIgnoreTags or compareTo method should be used. Which method
+ to use depends on whether two equal values should still be considered
+ equal if they have different tags.</p> <p>Although this class is
+ inconsistent with the Equals method, it is safe to use CBORObject
+ instances as hash keys as long as all of the keys are untagged text
+ strings (which means GetTags returns an empty array and the Type
+ property, or "getType()" in Java, returns TextString). This is
+ because the natural ordering of these instances is consistent with
+ the Equals method.</p> <p><b>Thread Safety:</b></p> <p>CBOR objects
+ that are numbers, "simple values", and text strings are immutable
+ (their values can't be changed), so they are inherently safe for use
+ by multiple threads.</p> <p>CBOR objects that are arrays, maps, and
+ byte strings are mutable, but this class doesn't attempt to
+ synchronize reads and writes to those objects by multiple threads, so
+ those objects are not thread safe without such synchronization.</p>
+ <p>One kind of CBOR object is called a map, or a list of key-value
+ pairs. Keys can be any kind of CBOR object, including numbers,
+ strings, arrays, and maps. However, text strings are the most
+ suitable to use as keys; other kinds of CBOR object are much better
+ used as map values instead, keeping in mind that some of them are not
+ thread safe without synchronizing reads and writes to them.</p> <p>To
+ find the type of a CBOR object, call its Type property (or
+ "getType()" in Java). The return value can be Number, Boolean,
+ SimpleValue, or TextString for immutable CBOR objects, and Array,
+ Map, or ByteString for mutable CBOR objects.</p> <p><b>Nesting
+ Depth:</b></p> <p>The DecodeFromBytes and Read methods can only read
+ objects with a limited maximum depth of arrays and maps nested within
+ other arrays and maps. The code sets this maximum depth to 500
+ (allowing more than enough nesting for most purposes), but it's
+ possible that stack overflows in some runtimes might lower the
  effective maximum nesting depth. When the nesting depth goes above
  500, the DecodeFromBytes and Read methods throw a CBORException.</p>
  <p>The ReadJSON and FromJSONString methods currently have nesting
@@ -1513,7 +1514,7 @@ Writes a decimal floating-point number in CBOR format to a data stream, as
 
 **Parameters:**
 
-* <code>bignum</code> - Decimal fraction to write. Can be null.
+* <code>bignum</code> - The arbitrary-precision decimal number to write. Can be null.
 
 * <code>stream</code> - InputStream to write to.
 
@@ -2411,15 +2412,16 @@ Converts this object to a string in JavaScript Object Notation (JSON)
  integers, strings, byte arrays, and other JSON data types. Notes:
  <ul> <li>If this object contains maps with non-string keys, the keys
  are converted to JSON strings before writing the map as a JSON
- string.</li> <li>If a number in the form of a big float has a very
- high binary exponent, it will be converted to a double before being
- converted to a JSON string. (The resulting double could overflow to
- infinity, in which case the big float is converted to null.)</li>
- <li>The string will not begin with a byte-order mark (U + FEFF); RFC
- 7159 (the JSON specification) forbids placing a byte-order mark at
- the beginning of a JSON string.</li> <li>Byte strings are converted
- to Base64 URL by default.</li> <li>Rational numbers will be converted
- to their exact form, if possible, otherwise to a high-precision
+ string.</li> <li>If a number in the form of an arbitrary-precision
+ binary float has a very high binary exponent, it will be converted to
+ a double before being converted to a JSON string. (The resulting
+ double could overflow to infinity, in which case the
+ arbitrary-precision binary float is converted to null.)</li> <li>The
+ string will not begin with a byte-order mark (U + FEFF); RFC 7159 (the
+ JSON specification) forbids placing a byte-order mark at the
+ beginning of a JSON string.</li> <li>Byte strings are converted to
+ Base64 URL by default.</li> <li>Rational numbers will be converted to
+ their exact form, if possible, otherwise to a high-precision
  approximation. (The resulting approximation could overflow to
  infinity, in which case the rational number is converted to
  null.)</li> <li>Simple values other than true and false will be
