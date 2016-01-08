@@ -5,9 +5,9 @@
 Represents an arbitrary-precision decimal floating-point number. <p><b>About
  decimal arithmetic</b></p> <p> Decimal (base-10) arithmetic, such as
  that provided by this class, is appropriate for calculations
- involving such real-world data as prices, tax rates, and
- measurements. These calculations often involve multiplying or
- dividing one decimal with another decimal, or performing other
+ involving such real-world data as prices and other sums of money, tax
+ rates, and measurements. These calculations often involve multiplying
+ or dividing one decimal with another decimal, or performing other
  operations on decimal numbers. Many of these calculations also rely
  on rounding behavior in which the result after rounding is a decimal
  number (for example, multiplying a price by a premium rate, then
@@ -82,7 +82,11 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  class's natural ordering (under the compareTo method) is not
  consistent with the Equals method. This means that two values that
  compare as equal under the compareTo method might not be equal under
- the Equals method.</p>
+ the Equals method. The compareTo method compares the mathematical
+ values of the two instances passed to it (and considers two different
+ NaN values as equal), while two instances with the same mathematical
+ value, but different exponents, will be considered unequal under the
+ Equals method.</p>
 
 ## Fields
 
@@ -355,7 +359,7 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Finds the next value that is closer to the other object's value than
  this object's value.
 * `static EDecimal PI(EContext ctx)`<br>
- Finds the constant pi.
+ Finds the constant π.
 * `EDecimal Plus(EContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent, and also converts negative zero
@@ -382,7 +386,8 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Returns a decimal number with the same value but a new exponent.
 * `EDecimal Quantize(int desiredExponentSmall,
         ERounding rounding)`<br>
- Returns a decimal number with the same value as this one but a new exponent.
+ Returns a decimal number with the same value as this one but a new
+ exponent.
 * `EDecimal Reduce(EContext ctx)`<br>
  Removes trailing zeros from this object's mantissa.
 * `EDecimal Remainder(EDecimal divisor,
@@ -401,12 +406,6 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Finds the distance to the closest multiple of the given divisor, based on
  the result of dividing this object's value by another
  object's value.
-* `EDecimal RoundToBinaryPrecision(EContext ctx)`<br>
- Deprecated.
-Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.
- Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.
 * `EDecimal RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to a
@@ -1155,7 +1154,7 @@ Divides two arbitrary-precision decimal numbers, and returns the integer
 
 ### Reduce
     public EDecimal Reduce(EContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.000
+Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
  becomes 1. <p>If this object's value is 0, changes the exponent to
  0.</p>
 
@@ -1855,11 +1854,27 @@ Returns a decimal number with the same value but a new exponent. <p>Note
  value's exponent and the desired exponent is too big, depending on
  the maximum precision. If rounding to a number of decimal places is
  desired, it's better to use the RoundToExponent and RoundToIntegral
- methods instead.</p>
+ methods instead.</p> <p><b>Remark:</b> This method can be used to
+ implement fixed-point decimal arithmetic, in which each decimal
+ number has a fixed number of digits after the decimal point. The
+ following code example returns a fixed-point number with up to 20
+ digits before and exactly 5 digits after the decimal point:</p>
+ <code>  // After performing arithmetic operations, adjust  // the
+ number to 5 digits after the decimal point number = number.Quantize(
+ EInteger.FromInt32(-5),  // five digits after the decimal point
+ PrecisionContext.ForPrecision(25)  // 25-digit precision); </code><p>
+ A fixed-point decimal arithmetic in which no digits come after the
+ decimal point (a desired exponent of 0) is considered an "integer
+ arithmetic". </p>
 
 **Parameters:**
 
-* <code>desiredExponent</code> - An arbitrary-precision integer.
+* <code>desiredExponent</code> - The desired exponent for the result. The exponent is
+ the number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - A precision context to control precision and rounding of the
  result. If HasFlags of the context is true, will also store the flags
@@ -1871,25 +1886,37 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 
 * A decimal number with the same value as this object but with the
  exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
- if the rounded result can't fit the given precision, or if the
- context defines an exponent range and the given exponent is outside
- that range.
+ if this object is infinity, if the rounded result can't fit the given
+ precision, or if the context defines an exponent range and the given
+ exponent is outside that range.
 
 ### Quantize
     public EDecimal Quantize(int desiredExponentSmall, ERounding rounding)
-Returns a decimal number with the same value as this one but a new exponent.
+Returns a decimal number with the same value as this one but a new
+ exponent.<p><b>Remark:</b> This method can be used to implement
+ fixed-point decimal arithmetic, in which a fixed number of digits
+ come after the decimal point. A fixed-point decimal arithmetic in
+ which no digits come after the decimal point (a desired exponent of
+ 0) is considered an "integer arithmetic".</p>
 
 **Parameters:**
 
-* <code>desiredExponentSmall</code> - A 32-bit signed integer.
+* <code>desiredExponentSmall</code> - The desired exponent for the result. The
+ exponent is the number of fractional digits in the result, expressed
+ as a negative number. Can also be positive, which eliminates
+ lower-order places from the number. For example, -3 means round to
+ the thousandth (10^-3, 0.0001), and 3 means round to the thousand
+ (10^3, 1000). A value of 0 rounds the number to an integer.
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - A rounding mode to use in case the result needs to be
+ rounded to fit the given exponent.
 
 **Returns:**
 
 * A decimal number with the same value as this object but with the
- exponent changed. Returns not-a-number (NaN) if the rounding mode is
- Rounding.Unnecessary and the result is not exact.
+ exponent changed. Returns not-a-number (NaN) if this object is
+ infinity, or if the rounding mode is ERounding.None and the result is
+ not exact.
 
 ### Quantize
     public EDecimal Quantize(int desiredExponentSmall, EContext ctx)
@@ -1899,7 +1926,18 @@ Returns a decimal number with the same value but a new exponent. <p>Note
  value's exponent and the desired exponent is too big, depending on
  the maximum precision. If rounding to a number of decimal places is
  desired, it's better to use the RoundToExponent and RoundToIntegral
- methods instead.</p>
+ methods instead.</p> <p><b>Remark:</b> This method can be used to
+ implement fixed-point decimal arithmetic, in which each decimal
+ number has a fixed number of digits after the decimal point. The
+ following code example returns a fixed-point number with up to 20
+ digits before and exactly 5 digits after the decimal point:</p>
+ <code>  // After performing arithmetic operations, adjust  // the
+ number to 5 digits after the decimal point number = number.Quantize(
+ -5,  // five digits after the decimal point
+ PrecisionContext.ForPrecision(25)  // 25-digit precision); </code><p>
+ A fixed-point decimal arithmetic in which no digits come after the
+ decimal point (a desired exponent of 0) is considered an "integer
+ arithmetic". </p>
 
 **Parameters:**
 
@@ -1920,9 +1958,9 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 
 * A decimal number with the same value as this object but with the
  exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
- if the rounded result can't fit the given precision, or if the
- context defines an exponent range and the given exponent is outside
- that range.
+ if this object is infinity, if the rounded result can't fit the given
+ precision, or if the context defines an exponent range and the given
+ exponent is outside that range.
 
 ### Quantize
     public EDecimal Quantize(EDecimal otherValue, EContext ctx)
@@ -1933,6 +1971,11 @@ Returns a decimal number with the same value as this object but with the
  the desired exponent is too big, depending on the maximum precision.
  If rounding to a number of decimal places is desired, it's better to
  use the RoundToExponent and RoundToIntegral methods instead.</p>
+ <p><b>Remark:</b> This method can be used to implement fixed-point
+ decimal arithmetic, in which a fixed number of digits come after the
+ decimal point. A fixed-point decimal arithmetic in which no digits
+ come after the decimal point (a desired exponent of 0) is considered
+ an "integer arithmetic".</p>
 
 **Parameters:**
 
@@ -2219,23 +2262,6 @@ Rounds this object&#x27;s value to a given precision, using the given
  precision. Returns the same value as this object if <code>ctx</code> is
  null or the precision and exponent range are unlimited.
 
-### RoundToBinaryPrecision
-    @Deprecated public EDecimal RoundToBinaryPrecision(EContext ctx)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.</span>
-
-**Parameters:**
-
-* <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. The precision is interpreted as the maximum bit
- length of the mantissa. Can be null.
-
-**Returns:**
-
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if <code>ctx</code> is
- null or the precision and exponent range are unlimited.
-
 ### SquareRoot
     public EDecimal SquareRoot(EContext ctx)
 Finds the square root of this object&#x27;s value.
@@ -2245,9 +2271,9 @@ Finds the square root of this object&#x27;s value.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the square root function's results are generally not exact for
- many inputs.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the square root function's results are generally not exact
+ for many inputs.</i>
 
 **Returns:**
 
@@ -2267,8 +2293,9 @@ Finds e (the base of natural logarithms) raised to the power of this
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the exponential function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the exponential function's results are generally not
+ exact.</i>
 
 **Returns:**
 
@@ -2289,8 +2316,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
 
 **Returns:**
 
@@ -2314,8 +2341,8 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
 
 **Returns:**
 
@@ -2379,19 +2406,19 @@ Raises this object&#x27;s value to the given exponent.
 
 ### PI
     public static EDecimal PI(EContext ctx)
-Finds the constant pi.
+Finds the constant &#x3c0;.
 
 **Parameters:**
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as pi can never be represented exactly.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as &#x3c0; can never be represented exactly.</i>
 
 **Returns:**
 
-* Pi rounded to the given precision. Signals FlagInvalid and returns
+* π rounded to the given precision. Signals FlagInvalid and returns
  not-a-number (NaN) if the parameter <code>ctx</code> is null or the
  precision is unlimited (the context's Precision property is 0).
 

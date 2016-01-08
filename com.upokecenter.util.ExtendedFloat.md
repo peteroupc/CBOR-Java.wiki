@@ -25,7 +25,19 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  UnsignedMantissa, Exponent, and IsNegative properties, and calling
  the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
  values combined will uniquely identify a particular
- arbitrary-precision binary float value.</li></ul>
+ arbitrary-precision binary float value.</li></ul> <p>If an operation
+ requires creating an intermediate value that might be too big to fit
+ in memory (or might require more than 2 gigabytes of memory to store
+ -- due to the current use of a 32-bit integer internally as a
+ length), the operation may signal an invalid-operation flag and
+ return not-a-number (NaN). In certain rare cases, the compareTo
+ method may throw OutOfMemoryError (called OutOfMemoryError in
+ Java) in the same circumstances.</p> <p><b>Thread
+ safety:</b>Instances of this class are immutable, so they are
+ inherently safe for use by multiple threads. Multiple instances of
+ this object with the same properties are interchangeable, so they
+ should not be compared using the "==" operator (which only checks if
+ each side of the operator is the same instance).</p>
 
 ## Fields
 
@@ -138,7 +150,8 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  another object.
 * `boolean equals(Object obj)`<br>
  Determines whether this object's mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
 * `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
  Determines whether this object's mantissa and exponent are equal to those of
  another object.
@@ -292,7 +305,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Finds the next value that is closer to the other object's value than this
  object's value.
 * `static ExtendedFloat PI(PrecisionContext ctx)`<br>
- Finds the constant pi.
+ Finds the constant π.
 * `ExtendedFloat Plus(PrecisionContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent, and also converts negative zero
@@ -341,22 +354,22 @@ Instead of this method use RoundToPrecision and pass a precision context
  with the IsPrecisionInBits property set.
 * `ExtendedFloat RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+ Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `ExtendedFloat RoundToExponent(int exponentSmall,
                PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+ Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `ExtendedFloat RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+ Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 * `ExtendedFloat RoundToExponentExact(int exponentSmall,
                     PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+ Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 * `ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
  Returns a binary number with the same value as this object but rounded to an
  integer, and signals an invalid operation if the result would be
@@ -505,7 +518,8 @@ Determines whether this object's mantissa and exponent are equal to those of
 ### equals
     public boolean equals(Object obj)
 Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is a decimal fraction.
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
 
 **Overrides:**
 
@@ -810,7 +824,7 @@ Converts a 64-bit integer to the same value as a binary float.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float with the exponent set to 0.
 
 ### FromInt32
     public static ExtendedFloat FromInt32(int valueSmaller)
@@ -822,7 +836,7 @@ Creates a binary float from a 32-bit signed integer.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float with the exponent set to 0.
 
 ### FromDouble
     public static ExtendedFloat FromDouble(double dbl)
@@ -1053,7 +1067,7 @@ Divides two arbitrary-precision binary floats, and returns the integer part
 
 ### Reduce
     public ExtendedFloat Reduce(PrecisionContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.000
+Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
  becomes 1. <p>If this object's value is 0, changes the exponent to
  0.</p>
 
@@ -2005,9 +2019,9 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToExponentExact
     public ExtendedFloat RoundToExponentExact(BigInteger exponent, PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 
 **Parameters:**
 
@@ -2036,8 +2050,8 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToExponent
     public ExtendedFloat RoundToExponent(BigInteger exponent, PrecisionContext ctx)
-Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 
@@ -2070,9 +2084,9 @@ Returns a binary number with the same value as this object, and rounds it to
 
 ### RoundToExponentExact
     public ExtendedFloat RoundToExponentExact(int exponentSmall, PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+Returns a binary number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 
 **Parameters:**
 
@@ -2097,8 +2111,8 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToExponent
     public ExtendedFloat RoundToExponent(int exponentSmall, PrecisionContext ctx)
-Returns a binary number with the same value as this object, and rounds it to
- a new exponent if necessary.
+Returns a binary number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 
@@ -2254,9 +2268,9 @@ Finds the square root of this object's value.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the square root function's results are generally not exact for
- many inputs.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the square root function's results are generally not exact
+ for many inputs.</i>
 
 **Returns:**
 
@@ -2279,8 +2293,9 @@ Finds e (the base of natural logarithms) raised to the power of this
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the exponential function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the exponential function's results are generally not
+ exact.</i>
 
 **Returns:**
 
@@ -2303,8 +2318,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
 
 **Returns:**
 
@@ -2329,8 +2344,8 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
 
 **Returns:**
 
@@ -2397,19 +2412,19 @@ Raises this object&#x27;s value to the given exponent.
 
 ### PI
     public static ExtendedFloat PI(PrecisionContext ctx)
-Finds the constant pi.
+Finds the constant &#x3c0;.
 
 **Parameters:**
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as pi can never be represented exactly.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as &#x3c0; can never be represented exactly.</i>
 
 **Returns:**
 
-* Pi rounded to the given precision.
+* π rounded to the given precision.
 
 **Throws:**
 
@@ -2651,8 +2666,7 @@ Returns the unit in the last place. The mantissa will be 1 and the exponent
 ### DivideAndRemainderNaturalScale
     public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor)
 Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale. This is meant to be similar
- to the divideAndRemainder method in Java's BigDecimal.
+ and the formula in RemainderNaturalScale.
 
 **Parameters:**
 
@@ -2666,8 +2680,7 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 ### DivideAndRemainderNaturalScale
     public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
 Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale. This is meant to be similar
- to the divideAndRemainder method in Java's BigDecimal.
+ and the formula in RemainderNaturalScale.
 
 **Parameters:**
 

@@ -32,12 +32,20 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  length), the operation may signal an invalid-operation flag and
  return not-a-number (NaN). In certain rare cases, the compareTo
  method may throw OutOfMemoryError (called OutOfMemoryError in
- Java) in the same circumstances.</p> <p><b>Thread
- safety:</b>Instances of this class are immutable, so they are
- inherently safe for use by multiple threads. Multiple instances of
- this object with the same properties are interchangeable, so they
- should not be compared using the "==" operator (which only checks if
- each side of the operator is the same instance).</p>
+ Java) in the same circumstances.</p> <p><b>Thread safety</b></p>
+ <p>Instances of this class are immutable, so they are inherently safe
+ for use by multiple threads. Multiple instances of this object with
+ the same properties are interchangeable, so they should not be
+ compared using the "==" operator (which only checks if each side of
+ the operator is the same instance).</p> <p><b>Comparison
+ considerations</b></p> <p>This class's natural ordering (under the
+ compareTo method) is not consistent with the Equals method. This
+ means that two values that compare as equal under the compareTo
+ method might not be equal under the Equals method. The compareTo
+ method compares the mathematical values of the two instances passed
+ to it (and considers two different NaN values as equal), while two
+ instances with the same mathematical value, but different exponents,
+ will be considered unequal under the Equals method.</p>
 
 ## Fields
 
@@ -308,7 +316,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Finds the next value that is closer to the other object's value than this
  object's value.
 * `static EFloat PI(EContext ctx)`<br>
- Finds the constant pi.
+ Finds the constant π.
 * `EFloat Plus(EContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent, and also converts negative zero
@@ -350,12 +358,6 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Finds the distance to the closest multiple of the given divisor, based on
  the result of dividing this object's value by another
  object's value.
-* `EFloat RoundToBinaryPrecision(EContext ctx)`<br>
- Deprecated.
-Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.
- Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.
 * `EFloat RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
  Returns a binary number with the same value as this object but rounded to a
@@ -816,7 +818,7 @@ Converts a 64-bit integer to the same value as a binary float.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float with the exponent set to 0.
 
 ### FromInt32
     public static EFloat FromInt32(int valueSmaller)
@@ -828,7 +830,7 @@ Creates a binary float from a 32-bit signed integer.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float with the exponent set to 0.
 
 ### FromDouble
     public static EFloat FromDouble(double dbl)
@@ -1045,7 +1047,7 @@ Divides two arbitrary-precision binary floats, and returns the integer part
 
 ### Reduce
     public EFloat Reduce(EContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.000
+Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
  becomes 1. <p>If this object's value is 0, changes the exponent to
  0.</p>
 
@@ -2087,23 +2089,6 @@ Rounds this object&#x27;s value to a given precision, using the given
  precision. Returns the same value as this object if <code>ctx</code> is
  null or the precision and exponent range are unlimited.
 
-### RoundToBinaryPrecision
-    @Deprecated public EFloat RoundToBinaryPrecision(EContext ctx)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.</span>
-
-**Parameters:**
-
-* <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. The precision is interpreted as the maximum bit
- length of the mantissa. Can be null.
-
-**Returns:**
-
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if <code>ctx</code> is
- null or the precision and exponent range are unlimited.
-
 ### SquareRoot
     public EFloat SquareRoot(EContext ctx)
 Finds the square root of this object's value.
@@ -2113,9 +2098,9 @@ Finds the square root of this object's value.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the square root function's results are generally not exact for
- many inputs.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the square root function's results are generally not exact
+ for many inputs.</i>
 
 **Returns:**
 
@@ -2138,8 +2123,9 @@ Finds e (the base of natural logarithms) raised to the power of this
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the exponential function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the exponential function's results are generally not
+ exact.</i>
 
 **Returns:**
 
@@ -2162,8 +2148,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
 
 **Returns:**
 
@@ -2188,8 +2174,8 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as the ln function's results are generally not exact.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
 
 **Returns:**
 
@@ -2254,19 +2240,19 @@ Raises this object&#x27;s value to the given exponent.
 
 ### PI
     public static EFloat PI(EContext ctx)
-Finds the constant pi.
+Finds the constant &#x3c0;.
 
 **Parameters:**
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). --This parameter cannot be null,
- as pi can never be represented exactly.--.
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as &#x3c0; can never be represented exactly.</i>
 
 **Returns:**
 
-* Pi rounded to the given precision.
+* π rounded to the given precision.
 
 **Throws:**
 
