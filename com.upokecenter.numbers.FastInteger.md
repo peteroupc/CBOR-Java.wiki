@@ -17,7 +17,7 @@
  Gets the sign of this object's value.
 * `String toString()`<br>
  Converts this object to a text string.
-* `static EInteger WordsToBigInteger(int[] words)`<br>
+* `static EInteger WordsToEInteger(int[] words)`<br>
 
 ## Method Details
 
@@ -32,8 +32,8 @@
 
 * <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;FastInteger&gt;</code>
 
-### WordsToBigInteger
-    public static EInteger WordsToBigInteger(int[] words)
+### WordsToEInteger
+    public static EInteger WordsToEInteger(int[] words)
 ### GetLastWords
     public static int[] GetLastWords(EInteger bigint, int numWords32Bit)
 ### isEvenNumber

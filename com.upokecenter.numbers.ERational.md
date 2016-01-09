@@ -39,6 +39,7 @@ Arbitrary-precision rational number. This class cannot be inherited.
 ## Methods
 
 * `ERational Abs()`<br>
+ Not documented yet.
 * `ERational Add(ERational otherValue)`<br>
  Adds two rational numbers.
 * `int compareTo(ERational other)`<br>
@@ -63,18 +64,21 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Divides this instance by the value of an arbitrary-precision rational number
  object.
 * `boolean equals(ERational other)`<br>
+ Not documented yet.
 * `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
-* `static ERational FromBigInteger(EInteger bigint)`<br>
- Converts a big integer to a rational number.
 * `static ERational FromDouble(double flt)`<br>
  Converts a 64-bit floating-point number to a rational number.
+* `static ERational FromEInteger(EInteger bigint)`<br>
+ Converts an arbitrary-precision integer to a rational number.
 * `static ERational FromExtendedDecimal(EDecimal ef)`<br>
  Converts an arbitrary-precision decimal number to a rational number.
 * `static ERational FromExtendedFloat(EFloat ef)`<br>
  Not documented yet.
 * `static ERational FromInt32(int smallint)`<br>
+ Not documented yet.
 * `static ERational FromInt64(long longInt)`<br>
+ Not documented yet.
 * `static ERational FromSingle(float flt)`<br>
  Converts a 32-bit floating-point number to a rational number.
 * `EInteger getDenominator()`<br>
@@ -110,6 +114,7 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Multiplies this instance by the value of an arbitrary-precision rational
  number.
 * `ERational Negate()`<br>
+ Not documented yet.
 * `ERational Remainder(ERational otherValue)`<br>
  Finds the remainder that results when this instance is divided by the value
  of an arbitrary-precision rational number.
@@ -117,13 +122,13 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Gets the sign of this rational number.
 * `ERational Subtract(ERational otherValue)`<br>
  Subtracts an arbitrary-precision rational number from this instance.
-* `EInteger ToBigInteger()`<br>
- Converts this value to an arbitrary-precision integer.
-* `EInteger ToBigIntegerExact()`<br>
- Converts this value to an arbitrary-precision integer, checking whether the
- value is an exact integer.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
+* `EInteger ToEInteger()`<br>
+ Converts this value to an arbitrary-precision integer.
+* `EInteger ToEIntegerExact()`<br>
+ Converts this value to an arbitrary-precision integer, checking whether the
+ value is an exact integer.
 * `EDecimal ToExtendedDecimal()`<br>
  Converts this rational number to a decimal number.
 * `EDecimal ToExtendedDecimal(EContext ctx)`<br>
@@ -272,9 +277,9 @@ Converts this object to a text string.
  NaN, or sNaN (with a minus sign before it for negative values), or a
  number of the following form: [-]numerator/denominator.
 
-### FromBigInteger
-    public static ERational FromBigInteger(EInteger bigint)
-Converts a big integer to a rational number.
+### FromEInteger
+    public static ERational FromEInteger(EInteger bigint)
+Converts an arbitrary-precision integer to a rational number.
 
 **Parameters:**
 
@@ -484,10 +489,11 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 * True if this object is finite (not infinity or NaN); otherwise,
  false.
 
-### ToBigInteger
-    public EInteger ToBigInteger()
+### ToEInteger
+    public EInteger ToEInteger()
 Converts this value to an arbitrary-precision integer. Any fractional part
- in this value will be discarded when converting to a big integer.
+ in this value will be discarded when converting to an
+ arbitrary-precision integer.
 
 **Returns:**
 
@@ -497,8 +503,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-### ToBigIntegerExact
-    public EInteger ToBigIntegerExact()
+### ToEIntegerExact
+    public EInteger ToEIntegerExact()
 Converts this value to an arbitrary-precision integer, checking whether the
  value is an exact integer.
 
@@ -514,8 +520,28 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 ### FromInt32
     public static ERational FromInt32(int smallint)
+Not documented yet.
+
+**Parameters:**
+
+* <code>smallint</code> - The parameter <code>smallint</code> is not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
 ### FromInt64
     public static ERational FromInt64(long longInt)
+Not documented yet.
+
+**Parameters:**
+
+* <code>longInt</code> - The parameter <code>longInt</code> is not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
 ### ToDouble
     public double ToDouble()
 Converts this value to a 64-bit floating-point number. The half-even
@@ -540,8 +566,20 @@ Converts this value to a 32-bit floating-point number. The half-even
 
 ### Abs
     public ERational Abs()
+Not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
 ### Negate
     public ERational Negate()
+Not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
 ### isZero
     public final boolean isZero()
 Gets a value indicating whether this object's value equals 0.
@@ -604,6 +642,16 @@ Compares an arbitrary-precision decimal number with this instance.
 
 ### equals
     public boolean equals(ERational other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
+
+**Returns:**
+
+* A Boolean object.
+
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
 Returns whether this object is negative infinity.

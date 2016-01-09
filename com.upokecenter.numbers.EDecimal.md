@@ -189,8 +189,8 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 * `EDecimal DivideToIntegerNaturalScale(EDecimal divisor,
                            EContext ctx)`<br>
  Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ result (which is initially rounded down), with the preferred exponent
+ set to this value's exponent minus the divisor's exponent.
 * `EDecimal DivideToIntegerZeroScale(EDecimal divisor,
                         EContext ctx)`<br>
  Divides this object by another object, and returns the integer part of the
@@ -209,10 +209,10 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 * `EDecimal Exp(EContext ctx)`<br>
  Finds e (the base of natural logarithms) raised to the power of this
  object's value.
-* `static EDecimal FromBigInteger(EInteger bigint)`<br>
- Converts a big integer to an arbitrary precision decimal.
 * `static EDecimal FromDouble(double dbl)`<br>
  Creates a decimal number from a 64-bit binary floating-point number.
+* `static EDecimal FromEInteger(EInteger bigint)`<br>
+ Converts an arbitrary-precision integer to an arbitrary precision decimal.
 * `static EDecimal FromExtendedFloat(EFloat bigfloat)`<br>
  Creates a decimal number from an arbitrary-precision binary floating-point
  number.
@@ -416,11 +416,12 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  new exponent if necessary.
 * `EDecimal RoundToExponent(int exponentSmall,
                ERounding rounding)`<br>
+ Not documented yet.
 * `EDecimal RoundToExponentExact(EInteger exponent,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
- inexact.
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
@@ -428,6 +429,7 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  inexact.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     ERounding rounding)`<br>
+ Not documented yet.
 * `EDecimal RoundToIntegralExact(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
@@ -458,13 +460,13 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 * `EDecimal Subtract(EDecimal otherValue,
         EContext ctx)`<br>
  Subtracts an arbitrary-precision decimal number from this instance.
-* `EInteger ToBigInteger()`<br>
- Converts this value to an arbitrary-precision integer.
-* `EInteger ToBigIntegerExact()`<br>
- Converts this value to an arbitrary-precision integer, checking whether the
- fractional part of the integer would be lost.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
+* `EInteger ToEInteger()`<br>
+ Converts this value to an arbitrary-precision integer.
+* `EInteger ToEIntegerExact()`<br>
+ Converts this value to an arbitrary-precision integer, checking whether the
+ fractional part of the integer would be lost.
 * `String ToEngineeringString()`<br>
  Same as toString(), except that when an exponent is used it will be a
  multiple of 3.
@@ -691,7 +693,8 @@ Creates a decimal number from a string that represents a number. See
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -759,7 +762,8 @@ Creates a decimal number from a string that represents a number. See
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -789,10 +793,11 @@ Compares an arbitrary-precision binary float with this instance.
  (even signaling NaN) and the other isn't, or if the other value is
  null.
 
-### ToBigInteger
-    public EInteger ToBigInteger()
+### ToEInteger
+    public EInteger ToEInteger()
 Converts this value to an arbitrary-precision integer. Any fractional part
- in this value will be discarded when converting to a big integer.
+ in this value will be discarded when converting to an
+ arbitrary-precision integer.
 
 **Returns:**
 
@@ -802,8 +807,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-### ToBigIntegerExact
-    public EInteger ToBigIntegerExact()
+### ToEIntegerExact
+    public EInteger ToEIntegerExact()
 Converts this value to an arbitrary-precision integer, checking whether the
  fractional part of the integer would be lost.
 
@@ -886,9 +891,9 @@ Creates a decimal number from a 32-bit binary floating-point number. This
 
 * A decimal number with the same value as <code>flt</code>.
 
-### FromBigInteger
-    public static EDecimal FromBigInteger(EInteger bigint)
-Converts a big integer to an arbitrary precision decimal.
+### FromEInteger
+    public static EDecimal FromEInteger(EInteger bigint)
+Converts an arbitrary-precision integer to an arbitrary precision decimal.
 
 **Parameters:**
 
@@ -1104,15 +1109,14 @@ Divides this object by another decimal number and returns the result. When
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 **Returns:**
 
-* The quotient of the two numbers. Signals FlagDivideByZero and
- returns infinity if the divisor is 0 and the dividend is nonzero.
- Returns not-a-number (NaN) if the divisor and the dividend are 0.
- Returns NaN if the result can't be exact because it would have a
- nonterminating decimal expansion.
+* The quotient of the two numbers. Returns infinity if the divisor is
+ 0 and the dividend is nonzero. Returns not-a-number (NaN) if the
+ divisor and the dividend are 0. Returns NaN if the result can't be
+ exact because it would have a nonterminating decimal expansion.
 
 ### DivideToSameExponent
     public EDecimal DivideToSameExponent(EDecimal divisor, ERounding rounding)
@@ -1132,8 +1136,8 @@ Divides this object by another decimal number and returns a result with the
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
  the dividend are 0. Signals FlagInvalid and returns not-a-number
- (NaN) if the rounding mode is Rounding.Unnecessary and the result is
- not exact.
+ (NaN) if the rounding mode is ERounding.None and the result is not
+ exact.
 
 ### DivideToIntegerNaturalScale
     public EDecimal DivideToIntegerNaturalScale(EDecimal divisor)
@@ -1143,7 +1147,7 @@ Divides two arbitrary-precision decimal numbers, and returns the integer
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 **Returns:**
 
@@ -1163,7 +1167,8 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1200,6 +1205,9 @@ Calculates the remainder of a number by the formula "this" - (("this" /
  in this context. Flags will be set on the given context only if the
  context's HasFlags is true and the integer part of the division
  result doesn't fit the precision and exponent range without rounding.
+ Can be null, in which the precision is unlimited and no additional
+ rounding, other than the rounding down to an integer after division,
+ is needed.
 
 **Returns:**
 
@@ -1212,12 +1220,13 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
- the cutoff point to the right of the usual decimal point. A positive
- number places the cutoff point to the left of the usual decimal
- point.
+ the cutoff point to the right of the usual decimal point (so a
+ negative number means the number of decimal places to round to). A
+ positive number places the cutoff point to the left of the usual
+ decimal point.
 
 * <code>ctx</code> - A precision context object to control the rounding mode to use if
  the result must be scaled down to have the same exponent as this
@@ -1237,8 +1246,8 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  the dividend are 0. Signals FlagInvalid and returns not-a-number
  (NaN) if the context defines an exponent range and the desired
  exponent is outside that range. Signals FlagInvalid and returns
- not-a-number (NaN) if the rounding mode is Rounding.Unnecessary and
- the result is not exact.
+ not-a-number (NaN) if the rounding mode is ERounding.None and the
+ result is not exact.
 
 ### Divide
     public EDecimal Divide(EDecimal divisor, EContext ctx)
@@ -1249,12 +1258,13 @@ Divides this arbitrary-precision decimal number by another
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -1263,8 +1273,8 @@ Divides this arbitrary-precision decimal number by another
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
  the dividend are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's
  precision is 0, and the result would have a nonterminating decimal
- expansion; or, the rounding mode is Rounding.Unnecessary and the
- result is not exact.
+ expansion; or, the rounding mode is ERounding.None and the result is
+ not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, ERounding rounding)
@@ -1273,12 +1283,13 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
- the cutoff point to the right of the usual decimal point. A positive
- number places the cutoff point to the left of the usual decimal
- point.
+ the cutoff point to the right of the usual decimal point (so a
+ negative number means the number of decimal places to round to). A
+ positive number places the cutoff point to the left of the usual
+ decimal point.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1289,8 +1300,8 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
  the dividend are 0. Signals FlagInvalid and returns not-a-number
- (NaN) if the rounding mode is Rounding.Unnecessary and the result is
- not exact.
+ (NaN) if the rounding mode is ERounding.None and the result is not
+ exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent, EContext ctx)
@@ -1299,10 +1310,11 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>exponent</code> - The desired exponent. A negative number places the cutoff
- point to the right of the usual decimal point. A positive number
+ point to the right of the usual decimal point (so a negative number
+ means the number of decimal places to round to). A positive number
  places the cutoff point to the left of the usual decimal point.
 
 * <code>ctx</code> - A precision context object to control the rounding mode to use if
@@ -1323,8 +1335,8 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  the dividend are 0. Signals FlagInvalid and returns not-a-number
  (NaN) if the context defines an exponent range and the desired
  exponent is outside that range. Signals FlagInvalid and returns
- not-a-number (NaN) if the rounding mode is Rounding.Unnecessary and
- the result is not exact.
+ not-a-number (NaN) if the rounding mode is ERounding.None and the
+ result is not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger desiredExponent, ERounding rounding)
@@ -1333,10 +1345,11 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>desiredExponent</code> - The desired exponent. A negative number places the
- cutoff point to the right of the usual decimal point. A positive
+ cutoff point to the right of the usual decimal point (so a negative
+ number means the number of decimal places to round to). A positive
  number places the cutoff point to the left of the usual decimal
  point.
 
@@ -1348,8 +1361,8 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Returns not-a-number (NaN) if the divisor and the dividend are 0.
- Returns NaN if the rounding mode is Rounding.Unnecessary and the
- result is not exact.
+ Returns NaN if the rounding mode is ERounding.None and the result is
+ not exact.
 
 ### Abs
     public EDecimal Abs(EContext context)
@@ -1361,7 +1374,8 @@ Finds the absolute value of this object (if it&#x27;s negative, it becomes
 * <code>context</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true,
  will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null.
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -1377,7 +1391,8 @@ Returns a decimal number with the same value as this object but with the
 * <code>context</code> - A precision context to control precision, rounding, and
  exponent range of the result. If HasFlags of the context is true,
  will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null.
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1403,7 +1418,7 @@ Subtracts an arbitrary-precision decimal number from this instance and
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal number.
+* <code>otherValue</code> - The number to subtract from this instance's value.
 
 **Returns:**
 
@@ -1415,12 +1430,13 @@ Subtracts an arbitrary-precision decimal number from this instance.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal number.
+* <code>otherValue</code> - The number to subtract from this instance's value.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -1461,8 +1477,8 @@ Multiplies by one decimal number, and then adds another decimal number.
 ### DivideToIntegerNaturalScale
     public EDecimal DivideToIntegerNaturalScale(EDecimal divisor, EContext ctx)
 Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value&#x27;s exponent
- minus the divisor&#x27;s exponent.
+ result (which is initially rounded down), with the preferred exponent
+ set to this value&#x27;s exponent minus the divisor&#x27;s exponent.
 
 **Parameters:**
 
@@ -1472,7 +1488,9 @@ Divides this object by another object, and returns the integer part of the
  and exponent range of the integer part of the result. Flags will be
  set on the given context only if the context's HasFlags is true and
  the integer part of the result doesn't fit the precision and exponent
- range without rounding.
+ range without rounding. Can be null, in which the precision is
+ unlimited and no additional rounding, other than the rounding down to
+ an integer after division, is needed.
 
 **Returns:**
 
@@ -1482,8 +1500,7 @@ Divides this object by another object, and returns the integer part of the
  infinity if the divisor is 0 and the dividend is nonzero. Signals
  FlagInvalid and returns not-a-number (NaN) if the divisor and the
  dividend are 0. Signals FlagInvalid and returns not-a-number (NaN) if
- the rounding mode is Rounding.Unnecessary and the result is not
- exact.
+ the rounding mode is ERounding.None and the result is not exact.
 
 ### DivideToIntegerZeroScale
     public EDecimal DivideToIntegerZeroScale(EDecimal divisor, EContext ctx)
@@ -1498,7 +1515,7 @@ Divides this object by another object, and returns the integer part of the
  and exponent range settings of this context are ignored. If HasFlags
  of the context is true, will also store the flags resulting from the
  operation (the flags are in addition to the pre-existing flags). Can
- be null.
+ be null, in which case the precision is unlimited.
 
 **Returns:**
 
@@ -1515,13 +1532,22 @@ Finds the remainder that results when dividing two arbitrary-precision
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number.
+* <code>divisor</code> - The number to divide by.
 
-* <code>ctx</code> - The parameter <code>ctx</code> is not documented yet.
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the result. This context will be used both in
+ the division portion and in the remainder portion of the remainder
+ calculation. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the precision is
+ unlimited and no additional rounding (other than the rounding from
+ integer division) is needed.
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two objects. Signals FlagInvalid and returns
+ not-a-number (NaN) if the divisor is 0, or if the result doesn't fit
+ the given precision.
 
 ### RemainderNear
     public EDecimal RemainderNear(EDecimal divisor, EContext ctx)
@@ -1544,13 +1570,14 @@ Finds the distance to the closest multiple of the given divisor, based on
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision. The rounding
  and exponent range settings of this context are ignored (the rounding
  mode is always treated as HalfEven). If HasFlags of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which the precision is unlimited.
 
 **Returns:**
 
@@ -1605,7 +1632,8 @@ Finds the next value that is closer to the other object&#x27;s value than
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision decimal number.
+* <code>otherValue</code> - An arbitrary-precision decimal number that the return
+ value will approach.
 
 * <code>ctx</code> - A precision context object to control the precision and exponent
  range of the result. The rounding mode from this context is ignored.
@@ -1633,7 +1661,8 @@ Gets the greater value between two decimal numbers.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1652,7 +1681,8 @@ Gets the lesser value between two decimal numbers.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1672,7 +1702,8 @@ Gets the greater value between two values, ignoring their signs. If the
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1692,7 +1723,8 @@ Gets the lesser value between two values, ignoring their signs. If the
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1840,7 +1872,8 @@ Finds the sum of this object and another object. The result&#x27;s exponent
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -2009,11 +2042,11 @@ Returns a decimal number with the same value as this object but rounded to
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding of the
- result. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -2043,17 +2076,17 @@ Returns a decimal number with the same value as this object but rounded to
 **Returns:**
 
 * A decimal number rounded to the closest integer representable in the
- given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Signals FlagInvalid
- and returns not-a-number (NaN) if the precision context defines an
- exponent range, the new exponent must be changed to 0 when rounding,
- and 0 is outside of the valid range of the precision context.
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to 0 when rounding, and 0 is
+ outside of the valid range of the precision context.
 
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(EInteger exponent, EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
- inexact.
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
 
 **Parameters:**
 
@@ -2064,7 +2097,11 @@ Returns a decimal number with the same value as this object but rounded to
  (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
  value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -2099,12 +2136,12 @@ Returns a decimal number with the same value as this object but rounded to a
 **Returns:**
 
 * A decimal number rounded to the closest value representable in the
- given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Signals FlagInvalid
- and returns not-a-number (NaN) if the precision context defines an
- exponent range, the new exponent must be changed to the given
- exponent when rounding, and the given exponent is outside of the
- valid range of the precision context.
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to the given exponent when
+ rounding, and the given exponent is outside of the valid range of the
+ precision context.
 
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(int exponentSmall, EContext ctx)
@@ -2121,7 +2158,11 @@ Returns a decimal number with the same value as this object but rounded to
  (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
  value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -2156,17 +2197,43 @@ Returns a decimal number with the same value as this object but rounded to a
 **Returns:**
 
 * A decimal number rounded to the closest value representable in the
- given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Signals FlagInvalid
- and returns not-a-number (NaN) if the precision context defines an
- exponent range, the new exponent must be changed to the given
- exponent when rounding, and the given exponent is outside of the
- valid range of the precision context.
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to the given exponent when
+ rounding, and the given exponent is outside of the valid range of the
+ precision context.
 
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(int exponentSmall, ERounding rounding)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
+ yet.
+
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
 ### RoundToExponent
     public EDecimal RoundToExponent(int exponentSmall, ERounding rounding)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
+ yet.
+
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
 ### Multiply
     public EDecimal Multiply(EDecimal op, EContext ctx)
 Multiplies two decimal numbers. The resulting scale will be the sum of the
@@ -2181,7 +2248,8 @@ Multiplies two decimal numbers. The resulting scale will be the sum of the
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2200,7 +2268,11 @@ Multiplies by one value, and then adds another value.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed. If the precision
+ doesn't indicate a simplified arithmetic, rounding and
+ precision/exponent adjustment is done only once, namely, after
+ multiplying and adding.
 
 **Returns:**
 
@@ -2219,7 +2291,11 @@ Multiplies by one value, and then subtracts another value.
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed. If the precision
+ doesn't indicate a simplified arithmetic, rounding and
+ precision/exponent adjustment is done only once, namely, after
+ multiplying and subtracting.
 
 **Returns:**
 
@@ -2236,8 +2312,11 @@ Rounds this object&#x27;s value to a given precision, using the given
 
 **Parameters:**
 
-* <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. Can be null.
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -2254,7 +2333,8 @@ Rounds this object&#x27;s value to a given precision, using the given
 **Parameters:**
 
 * <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. Can be null.
+ exponent range. Can be null, in which case the precision is unlimited
+ and rounding isn't needed.
 
 **Returns:**
 
@@ -2273,7 +2353,8 @@ Finds the square root of this object&#x27;s value.
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the square root function's results are generally not exact
- for many inputs.</i>
+ for many inputs.</i> (Unlike in the General Decimal Arithmetic
+ Specification, any rounding mode is allowed.)
 
 **Returns:**
 
@@ -2295,7 +2376,8 @@ Finds e (the base of natural logarithms) raised to the power of this
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the exponential function's results are generally not
- exact.</i>
+ exact.</i> (Unlike in the General Decimal Arithmetic Specification,
+ any rounding mode is allowed.)
 
 **Returns:**
 
@@ -2318,6 +2400,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the ln function's results are generally not exact.</i>
+ (Unlike in the General Decimal Arithmetic Specification, any rounding
+ mode is allowed.)
 
 **Returns:**
 
@@ -2343,6 +2427,8 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the ln function's results are generally not exact.</i>
+ (Unlike in the General Decimal Arithmetic Specification, any rounding
+ mode is allowed.)
 
 **Returns:**
 
@@ -2358,12 +2444,14 @@ Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponent</code> - An arbitrary-precision decimal number.
+* <code>exponent</code> - An arbitrary-precision decimal number expressing the
+ exponent to raise this object's value to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags).
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2379,12 +2467,13 @@ Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - A 32-bit signed integer.
+* <code>exponentSmall</code> - The exponent to raise this object's value to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags).
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2397,7 +2486,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - A 32-bit signed integer.
+* <code>exponentSmall</code> - The exponent to raise this object's value to.
 
 **Returns:**
 
@@ -2429,7 +2518,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of decimal places to move to the left.
 
 **Returns:**
 
@@ -2442,12 +2531,13 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of decimal places to move to the left.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2460,7 +2550,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of decimal places to move to the left.
 
 **Returns:**
 
@@ -2473,12 +2563,13 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of decimal places to move to the left.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2491,7 +2582,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of decimal places to move to the right.
 
 **Returns:**
 
@@ -2504,12 +2595,13 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of decimal places to move to the right.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2522,7 +2614,7 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of decimal places to move to the right.
 
 **Returns:**
 
@@ -2535,12 +2627,13 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of decimal places to move to the right.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2553,7 +2646,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The power of 10 to scale by.
 
 **Returns:**
 
@@ -2565,12 +2658,13 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The power of 10 to scale by.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -2582,7 +2676,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The power of 10 to scale by.
 
 **Returns:**
 
@@ -2594,12 +2688,13 @@ Returns a number similar to this number but with its scale adjusted.
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The power of 10 to scale by.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -2631,7 +2726,7 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 
 **Parameters:**
 
-* <code>divisor</code> - The number to divide by.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 **Returns:**
 
@@ -2645,7 +2740,7 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 
 **Parameters:**
 
-* <code>divisor</code> - The number to divide by.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
@@ -2654,6 +2749,9 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  this context. Flags will be set on the given context only if the
  context's HasFlags is true and the integer part of the division
  result doesn't fit the precision and exponent range without rounding.
+ Can be null, in which the precision is unlimited and no additional
+ rounding, other than the rounding down to an integer after division,
+ is needed.
 
 **Returns:**
 

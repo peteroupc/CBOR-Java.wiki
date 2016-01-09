@@ -169,10 +169,10 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 * `EFloat Exp(EContext ctx)`<br>
  Finds e (the base of natural logarithms) raised to the power of this
  object's value.
-* `static EFloat FromBigInteger(EInteger bigint)`<br>
- Converts a big integer to the same value as a binary float.
 * `static EFloat FromDouble(double dbl)`<br>
  Creates a binary float from a 64-bit floating-point number.
+* `static EFloat FromEInteger(EInteger bigint)`<br>
+ Converts an arbitrary-precision integer to the same value as a binary float.
 * `static EFloat FromInt32(int valueSmaller)`<br>
  Creates a binary float from a 32-bit signed integer.
 * `static EFloat FromInt64(long valueSmall)`<br>
@@ -406,17 +406,18 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 * `EFloat Subtract(EFloat otherValue,
         EContext ctx)`<br>
  Subtracts an arbitrary-precision binary float from this instance.
-* `EInteger ToBigInteger()`<br>
- Converts this value to an arbitrary-precision integer.
-* `EInteger ToBigIntegerExact()`<br>
- Converts this value to an arbitrary-precision integer, checking whether the
- value contains a fractional part.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
+* `EInteger ToEInteger()`<br>
+ Converts this value to an arbitrary-precision integer.
+* `EInteger ToEIntegerExact()`<br>
+ Converts this value to an arbitrary-precision integer, checking whether the
+ value contains a fractional part.
 * `String ToEngineeringString()`<br>
  Converts this value to an extended decimal, then returns the value of that
  decimal's ToEngineeringString method.
 * `EDecimal ToExtendedDecimal()`<br>
+ Not documented yet.
 * `String ToPlainString()`<br>
  Converts this value to a string, but without exponential notation.
 * `float ToSingle()`<br>
@@ -721,10 +722,11 @@ Not documented yet.
  less than 0 or greater than <code>str</code> 's length, or <code>str</code> ' s
  length minus <code>offset</code> is less than <code>length</code>.
 
-### ToBigInteger
-    public EInteger ToBigInteger()
+### ToEInteger
+    public EInteger ToEInteger()
 Converts this value to an arbitrary-precision integer. Any fractional part
- of this value will be discarded when converting to a big integer.
+ of this value will be discarded when converting to an
+ arbitrary-precision integer.
 
 **Returns:**
 
@@ -734,8 +736,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-### ToBigIntegerExact
-    public EInteger ToBigIntegerExact()
+### ToEIntegerExact
+    public EInteger ToEIntegerExact()
 Converts this value to an arbitrary-precision integer, checking whether the
  value contains a fractional part.
 
@@ -796,9 +798,9 @@ Creates a binary float from a 32-bit floating-point number. This method
 
 * A binary float with the same value as <code>flt</code>.
 
-### FromBigInteger
-    public static EFloat FromBigInteger(EInteger bigint)
-Converts a big integer to the same value as a binary float.
+### FromEInteger
+    public static EFloat FromEInteger(EInteger bigint)
+Converts an arbitrary-precision integer to the same value as a binary float.
 
 **Parameters:**
 
@@ -849,6 +851,12 @@ Creates a binary float from a 64-bit floating-point number. This method
 
 ### ToExtendedDecimal
     public EDecimal ToExtendedDecimal()
+Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
 ### toString
     public String toString()
 Converts this value to a string.
@@ -1025,8 +1033,8 @@ Divides this object by another binary float and returns a result with the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ result is not exact.
 
 ### DivideToIntegerNaturalScale
     public EFloat DivideToIntegerNaturalScale(EFloat divisor)
@@ -1132,8 +1140,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ result is not exact.
 
 ### Divide
     public EFloat Divide(EFloat divisor, EContext ctx)
@@ -1161,8 +1169,8 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 
 * <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's
  precision is 0, and the result would have a nonterminating binary
- expansion; or, the rounding mode is Rounding.Unnecessary and the
- result is not exact.
+ expansion; or, the rounding mode is ERounding.None and the result is
+ not exact.
 
 ### DivideToExponent
     public EFloat DivideToExponent(EFloat divisor, long desiredExponentSmall, ERounding rounding)
@@ -1190,8 +1198,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ result is not exact.
 
 ### DivideToExponent
     public EFloat DivideToExponent(EFloat divisor, EInteger exponent, EContext ctx)
@@ -1227,8 +1235,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ result is not exact.
 
 ### DivideToExponent
     public EFloat DivideToExponent(EFloat divisor, EInteger desiredExponent, ERounding rounding)
@@ -1256,8 +1264,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ result is not exact.
 
 ### Abs
     public EFloat Abs(EContext context)
@@ -1395,8 +1403,8 @@ Divides this object by another object, and returns the integer part of the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - The rounding mode is Rounding.Unnecessary and
- the integer part of the result is not exact.
+* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ integer part of the result is not exact.
 
 ### DivideToIntegerZeroScale
     public EFloat DivideToIntegerZeroScale(EFloat divisor, EContext ctx)
@@ -1874,11 +1882,11 @@ Returns a binary number with the same value as this object but rounded to an
 **Returns:**
 
 * A binary number rounded to the closest integer representable in the
- given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Signals FlagInvalid
- and returns not-a-number (NaN) if the precision context defines an
- exponent range, the new exponent must be changed to 0 when rounding,
- and 0 is outside of the valid range of the precision context.
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to 0 when rounding, and 0 is
+ outside of the valid range of the precision context.
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, EContext ctx)
@@ -1930,12 +1938,12 @@ Returns a binary number with the same value as this object but rounded to a
 **Returns:**
 
 * A binary number rounded to the closest value representable in the
- given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Signals FlagInvalid
- and returns not-a-number (NaN) if the precision context defines an
- exponent range, the new exponent must be changed to the given
- exponent when rounding, and the given exponent is outside of the
- valid range of the precision context.
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to the given exponent when
+ rounding, and the given exponent is outside of the valid range of the
+ precision context.
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(int exponentSmall, EContext ctx)
@@ -1987,12 +1995,12 @@ Returns a binary number with the same value as this object but rounded to a
 **Returns:**
 
 * A binary number rounded to the closest value representable in the
- given precision, meaning if the result can't fit the precision,
- additional digits are discarded to make it fit. Signals FlagInvalid
- and returns not-a-number (NaN) if the precision context defines an
- exponent range, the new exponent must be changed to the given
- exponent when rounding, and the given exponent is outside of the
- valid range of the precision context.
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to the given exponent when
+ rounding, and the given exponent is outside of the valid range of the
+ precision context.
 
 ### Multiply
     public EFloat Multiply(EFloat op, EContext ctx)

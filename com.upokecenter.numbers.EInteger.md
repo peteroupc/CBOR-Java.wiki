@@ -42,6 +42,7 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
          boolean littleEndian)`<br>
  Initializes an arbitrary-precision integer from an array of bytes.
 * `static EInteger FromInt32(int intValue)`<br>
+ Not documented yet.
 * `static EInteger FromInt64(long longerValue)`<br>
  Converts a 64-bit signed integer to a big integer.
 * `static EInteger FromRadixString(String str,
@@ -66,11 +67,14 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `int getLowBit()`<br>
  Gets the lowest set bit in this number's absolute value.
 * `static EInteger getOne()`<br>
+ Gets a value not documented yet.
 * `static EInteger getTen()`<br>
+ Gets a value not documented yet.
 * `int getUnsignedBitLength()`<br>
  Finds the minimum number of bits needed to represent this object's
  absolute value.
 * `static EInteger getZero()`<br>
+ Gets a value not documented yet.
 * `int hashCode()`<br>
  Returns the hash code for this instance.
 * `boolean isEven()`<br>
@@ -92,16 +96,18 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `EInteger Negate()`<br>
  Gets the value of this object with the sign reversed.
 * `EInteger pow(int powerSmall)`<br>
- Raises a big integer to a power.
+ Raises an arbitrary-precision integer to a power.
 * `EInteger PowBigIntVar(EInteger power)`<br>
- Raises a big integer to a power, which is given as another big integer.
+ Raises an arbitrary-precision integer to a power, which is given as another
+ big integer.
 * `EInteger Remainder(EInteger divisor)`<br>
  Finds the remainder that results when this instance is divided by the value
  of an arbitrary-precision integer.
 * `EInteger ShiftLeft(int numberBits)`<br>
- Returns a big integer with the bits shifted to the left by a number of bits.
+ Returns an arbitrary-precision integer with the bits shifted to the left by
+ a number of bits.
 * `EInteger ShiftRight(int numberBits)`<br>
- Returns a big integer with the bits shifted to the right.
+ Returns an arbitrary-precision integer with the bits shifted to the right.
 * `int signum()`<br>
  Gets the sign of this object's value.
 * `EInteger Sqrt()`<br>
@@ -126,10 +132,28 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 
 ### getOne
     public static EInteger getOne()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
 ### getTen
     public static EInteger getTen()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
 ### getZero
     public static EInteger getZero()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
+
 ### isEven
     public final boolean isEven()
 Gets a value indicating whether this value is even.
@@ -161,13 +185,24 @@ Initializes an arbitrary-precision integer from an array of bytes.
 
 **Parameters:**
 
-* <code>bytes</code> - A byte array.
+* <code>bytes</code> - A byte array consisting of the two's-complement integer
+ representation of the arbitrary-precision integer to create. The last
+ byte contains the lowest 8-bits, the next-to-last contains the next
+ lowest 8 bits, and so on. To encode negative numbers, take the
+ absolute value of the number, subtract by 1, encode the number into
+ bytes, XOR each byte, and if the most-significant bit of the first
+ byte isn't set, add an additional byte at the start with the value
+ 255. For little-endian, the byte order is reversed from the byte
+ order just discussed.
 
-* <code>littleEndian</code> - A Boolean object.
+* <code>littleEndian</code> - If true, the byte order is little-endian, or
+ least-significant-byte first. If false, the byte order is big-endian,
+ or most-significant-byte first.
 
 **Returns:**
 
-* An arbitrary-precision integer.
+* An arbitrary-precision integer. Returns 0 if the byte array's length
+ is 0.
 
 **Throws:**
 
@@ -175,6 +210,16 @@ Initializes an arbitrary-precision integer from an array of bytes.
 
 ### FromInt32
     public static EInteger FromInt32(int intValue)
+Not documented yet.
+
+**Parameters:**
+
+* <code>intValue</code> - The parameter <code>intValue</code> is not documented yet.
+
+**Returns:**
+
+* An EInteger object.
+
 ### FromInt64
     public static EInteger FromInt64(long longerValue)
 Converts a 64-bit signed integer to a big integer.
@@ -625,7 +670,7 @@ Gets the value of this object with the sign reversed.
 
 ### pow
     public EInteger pow(int powerSmall)
-Raises a big integer to a power.
+Raises an arbitrary-precision integer to a power.
 
 **Parameters:**
 
@@ -642,7 +687,8 @@ Raises a big integer to a power.
 
 ### PowBigIntVar
     public EInteger PowBigIntVar(EInteger power)
-Raises a big integer to a power, which is given as another big integer.
+Raises an arbitrary-precision integer to a power, which is given as another
+ big integer.
 
 **Parameters:**
 
@@ -682,9 +728,9 @@ Finds the remainder that results when this instance is divided by the value
 
 ### ShiftLeft
     public EInteger ShiftLeft(int numberBits)
-Returns a big integer with the bits shifted to the left by a number of bits.
- A value of 1 doubles this value, a value of 2 multiplies it by 4, a
- value of 3 by 8, a value of 4 by 16, and so on.
+Returns an arbitrary-precision integer with the bits shifted to the left by
+ a number of bits. A value of 1 doubles this value, a value of 2
+ multiplies it by 4, a value of 3 by 8, a value of 4 by 16, and so on.
 
 **Parameters:**
 
@@ -698,8 +744,8 @@ Returns a big integer with the bits shifted to the left by a number of bits.
 
 ### ShiftRight
     public EInteger ShiftRight(int numberBits)
-Returns a big integer with the bits shifted to the right. For this
- operation, the big integer is treated as a two's complement
+Returns an arbitrary-precision integer with the bits shifted to the right.
+ For this operation, the big integer is treated as a two's complement
  representation. Thus, for negative values, the arbitrary-precision
  integer is sign-extended.
 
