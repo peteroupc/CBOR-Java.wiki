@@ -27,51 +27,6 @@ Represents a type that a CBOR object can have.
 * [com.upokecenter.cbor.CBORException](wiki/com.upokecenter.cbor.CBORException) -
 Exception thrown for errors involving CBOR data.
 
-* [com.upokecenter.numbers.BigNumberFlags](wiki/com.upokecenter.numbers.BigNumberFlags) - &nbsp;
-
-* [com.upokecenter.numbers.BitShiftAccumulator](wiki/com.upokecenter.numbers.BitShiftAccumulator) - &nbsp;
-
-* [com.upokecenter.numbers.DecimalUtility](wiki/com.upokecenter.numbers.DecimalUtility) - &nbsp;
-
-* [com.upokecenter.numbers.DigitShiftAccumulator](wiki/com.upokecenter.numbers.DigitShiftAccumulator) - &nbsp;
-
-* [com.upokecenter.numbers.EContext](wiki/com.upokecenter.numbers.EContext) -
-Contains parameters for controlling the precision, rounding, and exponent
- range of arbitrary-precision numbers.
-
-* [com.upokecenter.numbers.EDecimal](wiki/com.upokecenter.numbers.EDecimal) -
-Represents an arbitrary-precision decimal floating-point number.
-
-* [com.upokecenter.numbers.EFloat](wiki/com.upokecenter.numbers.EFloat) -
-Represents an arbitrary-precision binary floating-point number.
-
-* [com.upokecenter.numbers.EInteger](wiki/com.upokecenter.numbers.EInteger) -
-An arbitrary-precision integer.
-
-* [com.upokecenter.numbers.ERational](wiki/com.upokecenter.numbers.ERational) -
-Arbitrary-precision rational number.
-
-* [com.upokecenter.numbers.ExtendedOrSimpleRadixMath&lt;T>](wiki/com.upokecenter.numbers.ExtendedOrSimpleRadixMath) - &nbsp;
-
-* [com.upokecenter.numbers.Extras](wiki/com.upokecenter.numbers.Extras) - &nbsp;
-
-* [com.upokecenter.numbers.FastInteger](wiki/com.upokecenter.numbers.FastInteger) - &nbsp;
-
-* [com.upokecenter.numbers.RadixMath&lt;T>](wiki/com.upokecenter.numbers.RadixMath) -
-Encapsulates radix-independent arithmetic.
-
-* [com.upokecenter.numbers.SimpleRadixMath&lt;T>](wiki/com.upokecenter.numbers.SimpleRadixMath) - &nbsp;
-
-* [com.upokecenter.numbers.TrappableRadixMath&lt;T>](wiki/com.upokecenter.numbers.TrappableRadixMath) - &nbsp;
-
-* [com.upokecenter.numbers.ERounding](wiki/com.upokecenter.numbers.ERounding) -
-Specifies the mode to use when "shortening" numbers that otherwise
- can't fit a given number of digits, so that the shortened number
- has about the same value.
-
-* [com.upokecenter.numbers.ETrapException](wiki/com.upokecenter.numbers.ETrapException) -
-Exception thrown for arithmetic trap errors.
-
 * [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) -
 An arbitrary-precision integer.
 
