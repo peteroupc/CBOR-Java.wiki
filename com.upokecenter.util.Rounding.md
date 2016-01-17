@@ -1,52 +1,50 @@
 # com.upokecenter.util.Rounding
 
-    public enum Rounding extends Enum<Rounding>
+    @Deprecated public enum Rounding extends Enum<Rounding>
 
-Specifies the mode to use when &#x22;shortening&#x22; numbers that otherwise
- can&#x27;t fit a given number of digits, so that the shortened number
- has about the same value. This &#x22;shortening&#x22; is known as
- rounding.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+<div class='block'><span class='deprecationComment'>Use ERounding from PeterO.Numbers/com.upokecenter.numbers.</span></div>
 
 ## Enum Constants
 
 * `Ceiling`<br>
- If there is a fractional part, the number is rounded to the highest
+ Deprecated.  If there is a fractional part, the number is rounded to the highest
  representable number that's closest to it.
 * `Down`<br>
- The fractional part is discarded (the number is truncated).
+ Deprecated.  The fractional part is discarded (the number is truncated).
 * `Floor`<br>
- If there is a fractional part, the number is rounded to the lowest
+ Deprecated.  If there is a fractional part, the number is rounded to the lowest
  representable number that's closest to it.
 * `HalfDown`<br>
- Rounded to the nearest number; if the fractional part is exactly half, it is
+ Deprecated.  Rounded to the nearest number; if the fractional part is exactly half, it is
  discarded.
 * `HalfEven`<br>
- Rounded to the nearest number; if the fractional part is exactly half, the
+ Deprecated.  Rounded to the nearest number; if the fractional part is exactly half, the
  number is rounded to the closest representable number that is even.
 * `HalfUp`<br>
- Rounded to the nearest number; if the fractional part is exactly half, the
+ Deprecated.  Rounded to the nearest number; if the fractional part is exactly half, the
  number is rounded to the closest representable number away from zero.
 * `Odd`<br>
- If there is a fractional part and the whole number part is even, the number
+ Deprecated.  If there is a fractional part and the whole number part is even, the number
  is rounded to the closest representable odd number away from zero.
 * `OddOrZeroFiveUp`<br>
- For binary floating point numbers, this is the same as Odd.
+ Deprecated.  For binary floating point numbers, this is the same as Odd.
 * `Unnecessary`<br>
- Indicates that rounding will not be used.
+ Deprecated.  Indicates that rounding will not be used.
 * `Up`<br>
- If there is a fractional part, the number is rounded to the closest
+ Deprecated.  If there is a fractional part, the number is rounded to the closest
  representable number away from zero.
 * `ZeroFiveUp`<br>
- If there is a fractional part and if the last digit before rounding is 0 or
+ Deprecated.  If there is a fractional part and if the last digit before rounding is 0 or
  half the radix, the number is rounded to the closest representable
  number away from zero; otherwise the fractional part is discarded.
 
 ## Methods
 
 * `static Rounding valueOf(String name)`<br>
- Returns the enum constant of this type with the specified name.
+ Deprecated.  Returns the enum constant of this type with the specified name.
 * `static Rounding[] values()`<br>
- Returns an array containing the constants of this enum type, in
+ Deprecated.  Returns an array containing the constants of this enum type, in
 the order they are declared.
 
 ## Method Details
@@ -81,51 +79,34 @@ the order they are declared.
 
 ### Up
     public static final Rounding Up
-If there is a fractional part, the number is rounded to the closest
- representable number away from zero.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### Down
     public static final Rounding Down
-The fractional part is discarded (the number is truncated).
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### Ceiling
     public static final Rounding Ceiling
-If there is a fractional part, the number is rounded to the highest
- representable number that&#x27;s closest to it.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### Floor
     public static final Rounding Floor
-If there is a fractional part, the number is rounded to the lowest
- representable number that&#x27;s closest to it.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### HalfUp
     public static final Rounding HalfUp
-Rounded to the nearest number; if the fractional part is exactly half, the
- number is rounded to the closest representable number away from zero.
- This is the most familiar rounding mode for many people.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### HalfDown
     public static final Rounding HalfDown
-Rounded to the nearest number; if the fractional part is exactly half, it is
- discarded.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### HalfEven
     public static final Rounding HalfEven
-Rounded to the nearest number; if the fractional part is exactly half, the
- number is rounded to the closest representable number that is even.
- This is sometimes also known as &#x22;banker&#x27;s rounding&#x22;.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### Unnecessary
     public static final Rounding Unnecessary
-Indicates that rounding will not be used. If rounding is required, the
- rounding operation will report an error.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### ZeroFiveUp
     public static final Rounding ZeroFiveUp
-If there is a fractional part and if the last digit before rounding is 0 or
- half the radix, the number is rounded to the closest representable
- number away from zero; otherwise the fractional part is discarded. In
- overflow, the fractional part is always discarded.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### Odd
     public static final Rounding Odd
-If there is a fractional part and the whole number part is even, the number
- is rounded to the closest representable odd number away from zero.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 ### OddOrZeroFiveUp
     public static final Rounding OddOrZeroFiveUp
-For binary floating point numbers, this is the same as Odd. For other bases
- (including decimal numbers), this is the same as ZeroFiveUp. This
- rounding mode is useful for rounding intermediate results at a
- slightly higher precision (at least 2 bits more for binary) than the
- final precision.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;

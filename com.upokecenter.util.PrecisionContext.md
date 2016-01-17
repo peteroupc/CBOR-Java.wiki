@@ -8,62 +8,89 @@ Contains parameters for controlling the precision, rounding, and exponent
 ## Fields
 
 * `static PrecisionContext Basic`<br>
- Basic precision context, 9 digits precision, rounding mode half-up,
- unlimited exponent range.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext BigDecimalJava`<br>
- Precision context for Java's BigDecimal format.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Binary128`<br>
- Precision context for the IEEE-754-2008 binary128 format, 113 bits
- precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Binary16`<br>
- Precision context for the IEEE-754-2008 binary16 format, 11 bits precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Binary32`<br>
- Precision context for the IEEE-754-2008 binary32 format, 24 bits precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Binary64`<br>
- Precision context for the IEEE-754-2008 binary64 format, 53 bits precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext CliDecimal`<br>
- Precision context for the Common Language Infrastructure (.NET Framework)
- decimal format, 96 bits precision, and a valid exponent range of -28
- to 0.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Decimal128`<br>
- Precision context for the IEEE-754-2008 decimal128 format.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Decimal32`<br>
- Precision context for the IEEE-754-2008 decimal32 format.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Decimal64`<br>
- Precision context for the IEEE-754-2008 decimal64 format.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagClamped`<br>
- Signals that the exponent was adjusted to fit the exponent range.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagDivideByZero`<br>
- Signals a division of a nonzero number by zero.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagInexact`<br>
- Signals that the result was rounded to a different mathematical value, but
- as close as possible to the original.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagInvalid`<br>
- Signals an invalid operation.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagLostDigits`<br>
- Signals that an operand was rounded to a different mathematical value before
- an operation.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagOverflow`<br>
- Signals that the result is non-zero and the exponent is higher than the
- highest exponent allowed.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagRounded`<br>
- Signals that the result was rounded to fit the precision; either the value
- or the exponent may have changed from the original.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagSubnormal`<br>
- Signals that the result's exponent, before rounding, is lower than the
- lowest exponent allowed.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static int FlagUnderflow`<br>
- Signals that the result's exponent, before rounding, is lower than the
- lowest exponent allowed, and the result was rounded to a different
- mathematical value, but as close as possible to the original.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext JavaBigDecimal`<br>
  Deprecated.
-This context had the wrong settings in previous versions. Use BigDecimalJava
- instead.
- This context had the wrong settings in previous versions. Use BigDecimalJava
- instead.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext Unlimited`<br>
- No specific limit on precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Constructors
 
@@ -72,196 +99,213 @@ This context had the wrong settings in previous versions. Use BigDecimalJava
                 int exponentMinSmall,
                 int exponentMaxSmall,
                 boolean clampNormalExponents)`<br>
- Initializes a new instance of the
- class.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Methods
 
 * `PrecisionContext Copy()`<br>
- Initializes a new PrecisionContext that is a copy of another
- PrecisionContext.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean ExponentWithinRange(BigInteger exponent)`<br>
- Determines whether a number can have the given Exponent property under this
- precision context.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext ForPrecision(int precision)`<br>
- Creates a new precision context using the given maximum number of digits, an
- unlimited exponent range, and the HalfUp rounding mode.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext ForPrecisionAndRounding(int precision,
                        Rounding rounding)`<br>
- Creates a new PrecisionContext object initialized with an unlimited exponent
- range, and the given rounding mode and maximum precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `static PrecisionContext ForRounding(Rounding rounding)`<br>
- Creates a new PrecisionContext object initialized with an unlimited
- precision, an unlimited exponent range, and the given rounding mode.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean getAdjustExponent()`<br>
- Gets a value indicating whether the EMax and EMin properties refer to the
- number's Exponent property adjusted to the number's precision, or
- just the number's Exponent property.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean getClampNormalExponents()`<br>
- Gets a value indicating whether a converted number's Exponent property
- will not be higher than EMax + 1 - Precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getEMax()`<br>
- Gets the highest exponent possible when a converted number is expressed in
- scientific notation with one digit before the decimal point.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getEMin()`<br>
- Gets the lowest exponent possible when a converted number is expressed in
- scientific notation with one digit before the decimal point.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `int getFlags()`<br>
- Gets the flags that are set from converting numbers according to this
- precision context.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean getHasExponentRange()`<br>
- Gets a value indicating whether this context defines a minimum and maximum
- exponent.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean getHasFlags()`<br>
- Gets a value indicating whether this context has a mutable Flags field.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean getHasMaxPrecision()`<br>
- Gets a value indicating whether this context defines a maximum precision.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getPrecision()`<br>
- Gets the maximum length of a converted number in digits, ignoring the
- decimal point and exponent.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `Rounding getRounding()`<br>
- Gets the desired rounding mode when converting numbers that can't be
- represented in the given precision and exponent range.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `int getTraps()`<br>
- Gets the traps that are set for each flag in the context.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean isPrecisionInBits()`<br>
- Gets a value indicating whether this context's Precision property is in
- bits, rather than digits.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean isSimplified()`<br>
- Gets a value indicating whether to use a "simplified" arithmetic.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `void setFlags(int value)`<br>
 * `String toString()`<br>
  Gets a string representation of this object.
 * `PrecisionContext WithAdjustExponent(boolean adjustExponent)`<br>
- Copies this PrecisionContext and sets the copy's "AdjustExponent" property
- to the given value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithBigExponentRange(BigInteger exponentMin,
                     BigInteger exponentMax)`<br>
- Copies this precision context and sets the copy's exponent range.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithBigPrecision(BigInteger bigintPrecision)`<br>
- Copies this PrecisionContext and gives it a particular precision value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithBlankFlags()`<br>
- Copies this PrecisionContext with HasFlags set to true and a Flags value of
- 0.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithExponentClamp(boolean clamp)`<br>
- Copies this precision context and sets the copy's
- "ClampNormalExponents" flag to the given value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithExponentRange(int exponentMinSmall,
                  int exponentMaxSmall)`<br>
- Copies this precision context and sets the copy's exponent range.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithNoFlags()`<br>
- Copies this PrecisionContext with HasFlags set to false and a Flags value of
- 0.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithPrecision(int precision)`<br>
- Copies this PrecisionContext and gives it a particular precision value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)`<br>
- Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
- property to the given value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithRounding(Rounding rounding)`<br>
- Copies this PrecisionContext with the specified rounding mode.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithSimplified(boolean simplified)`<br>
- Copies this PrecisionContext and sets the copy's "IsSimplified" property to
- the given value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithTraps(int traps)`<br>
- Copies this PrecisionContext with Traps set to the given value.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 * `PrecisionContext WithUnlimitedExponents()`<br>
- Copies this PrecisionContext with an unlimited exponent range.
+ Deprecated.
+Use EContext from PeterO.Numbers/com.upokecenter.numbers.
+ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Field Details
 
 ### FlagClamped
-    public static final int FlagClamped
-Signals that the exponent was adjusted to fit the exponent range.
+    @Deprecated public static final int FlagClamped
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagDivideByZero
-    public static final int FlagDivideByZero
-Signals a division of a nonzero number by zero.
+    @Deprecated public static final int FlagDivideByZero
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagInexact
-    public static final int FlagInexact
-Signals that the result was rounded to a different mathematical value, but
- as close as possible to the original.
+    @Deprecated public static final int FlagInexact
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagInvalid
-    public static final int FlagInvalid
-Signals an invalid operation.
+    @Deprecated public static final int FlagInvalid
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagLostDigits
-    public static final int FlagLostDigits
-Signals that an operand was rounded to a different mathematical value before
- an operation.
+    @Deprecated public static final int FlagLostDigits
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagOverflow
-    public static final int FlagOverflow
-Signals that the result is non-zero and the exponent is higher than the
- highest exponent allowed.
+    @Deprecated public static final int FlagOverflow
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagRounded
-    public static final int FlagRounded
-Signals that the result was rounded to fit the precision; either the value
- or the exponent may have changed from the original.
+    @Deprecated public static final int FlagRounded
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagSubnormal
-    public static final int FlagSubnormal
-Signals that the result&#x27;s exponent, before rounding, is lower than the
- lowest exponent allowed.
+    @Deprecated public static final int FlagSubnormal
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### FlagUnderflow
-    public static final int FlagUnderflow
-Signals that the result&#x27;s exponent, before rounding, is lower than the
- lowest exponent allowed, and the result was rounded to a different
- mathematical value, but as close as possible to the original.
+    @Deprecated public static final int FlagUnderflow
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Basic
-    public static final PrecisionContext Basic
-Basic precision context, 9 digits precision, rounding mode half-up,
- unlimited exponent range. The default rounding mode is HalfUp.
+    @Deprecated public static final PrecisionContext Basic
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### BigDecimalJava
-    public static final PrecisionContext BigDecimalJava
-Precision context for Java's BigDecimal format. The default rounding mode is
- HalfUp.
+    @Deprecated public static final PrecisionContext BigDecimalJava
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Binary128
-    public static final PrecisionContext Binary128
-Precision context for the IEEE-754-2008 binary128 format, 113 bits
- precision. The default rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Binary128
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Binary16
-    public static final PrecisionContext Binary16
-Precision context for the IEEE-754-2008 binary16 format, 11 bits precision.
- The default rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Binary16
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Binary32
-    public static final PrecisionContext Binary32
-Precision context for the IEEE-754-2008 binary32 format, 24 bits precision.
- The default rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Binary32
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Binary64
-    public static final PrecisionContext Binary64
-Precision context for the IEEE-754-2008 binary64 format, 53 bits precision.
- The default rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Binary64
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### CliDecimal
-    public static final PrecisionContext CliDecimal
-Precision context for the Common Language Infrastructure (.NET Framework)
- decimal format, 96 bits precision, and a valid exponent range of -28
- to 0. The default rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext CliDecimal
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Decimal128
-    public static final PrecisionContext Decimal128
-Precision context for the IEEE-754-2008 decimal128 format. The default
- rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Decimal128
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Decimal32
-    public static final PrecisionContext Decimal32
-Precision context for the IEEE-754-2008 decimal32 format. The default
- rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Decimal32
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Decimal64
-    public static final PrecisionContext Decimal64
-Precision context for the IEEE-754-2008 decimal64 format. The default
- rounding mode is HalfEven.
+    @Deprecated public static final PrecisionContext Decimal64
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### JavaBigDecimal
     @Deprecated public static final PrecisionContext JavaBigDecimal
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>This context had the wrong settings in previous versions. Use BigDecimalJava
- instead.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Unlimited
-    public static final PrecisionContext Unlimited
-No specific limit on precision. Rounding mode HalfUp.
+    @Deprecated public static final PrecisionContext Unlimited
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 ## Method Details
 
 ### getAdjustExponent
-    public final boolean getAdjustExponent()
-Gets a value indicating whether the EMax and EMin properties refer to the
- number's Exponent property adjusted to the number's precision, or
- just the number's Exponent property. The default value is true,
- meaning that EMax and EMin refer to the adjusted exponent. Setting
- this value to false (using WithAdjustExponent) is useful for modeling
- floating point representations with an integer mantissa and an
- integer exponent, such as Java's BigDecimal.
+    @Deprecated public final boolean getAdjustExponent()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -270,13 +314,8 @@ Gets a value indicating whether the EMax and EMin properties refer to the
  to just the number's Exponent property.
 
 ### getClampNormalExponents
-    public final boolean getClampNormalExponents()
-Gets a value indicating whether a converted number&#x27;s Exponent property
- will not be higher than EMax + 1 - Precision. If a number&#x27;s
- exponent is higher than that value, but not high enough to cause
- overflow, the exponent is clamped to that value and enough zeros are
- added to the number&#x27;s mantissa to account for the adjustment. If
- HasExponentRange is false, this value is always false.
+    @Deprecated public final boolean getClampNormalExponents()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -284,13 +323,8 @@ Gets a value indicating whether a converted number&#x27;s Exponent property
  than EMax + 1 - Precision.
 
 ### getEMax
-    public final BigInteger getEMax()
-Gets the highest exponent possible when a converted number is expressed in
- scientific notation with one digit before the decimal point. For
- example, with a precision of 3 and an EMax of 100, the maximum value
- possible is 9.99E + 100. (This is not the same as the highest
- possible Exponent property.) If HasExponentRange is false, this value
- will be 0.
+    @Deprecated public final BigInteger getEMax()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -302,13 +336,8 @@ Gets the highest exponent possible when a converted number is expressed in
  will be 0.
 
 ### getEMin
-    public final BigInteger getEMin()
-Gets the lowest exponent possible when a converted number is expressed in
- scientific notation with one digit before the decimal point. For
- example, with a precision of 3 and an EMin of -100, the next value
- that comes after 0 is 0.001E-100. (If AdjustExponent is false, this
- property specifies the lowest possible Exponent property instead.) If
- HasExponentRange is false, this value will be 0.
+    @Deprecated public final BigInteger getEMin()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -316,13 +345,8 @@ Gets the lowest exponent possible when a converted number is expressed in
  scientific notation with one digit before the decimal point.
 
 ### getFlags
-    public final int getFlags()
-Gets the flags that are set from converting numbers according to this
- precision context. If HasFlags is false, this value will be 0. This
- value is a combination of bit fields. To retrieve a particular flag,
- use the AND operation on the return value of this method. For
- example: <code>(this.getFlags() &amp; PrecisionContext.FlagInexact) != 0</code>
- returns TRUE if the Inexact flag is set.
+    @Deprecated public final int getFlags()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -332,10 +356,8 @@ Gets the flags that are set from converting numbers according to this
 ### setFlags
     public final void setFlags(int value)
 ### getHasExponentRange
-    public final boolean getHasExponentRange()
-Gets a value indicating whether this context defines a minimum and maximum
- exponent. If false, converted exponents can have any exponent and
- operations can't cause overflow or underflow.
+    @Deprecated public final boolean getHasExponentRange()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -343,25 +365,24 @@ Gets a value indicating whether this context defines a minimum and maximum
  otherwise, false.
 
 ### getHasFlags
-    public final boolean getHasFlags()
-Gets a value indicating whether this context has a mutable Flags field.
+    @Deprecated public final boolean getHasFlags()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this context has a mutable Flags field; otherwise, false.
 
 ### getHasMaxPrecision
-    public final boolean getHasMaxPrecision()
-Gets a value indicating whether this context defines a maximum precision.
+    @Deprecated public final boolean getHasMaxPrecision()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this context defines a maximum precision; otherwise, false.
 
 ### isPrecisionInBits
-    public final boolean isPrecisionInBits()
-Gets a value indicating whether this context's Precision property is in
- bits, rather than digits. The default is false.
+    @Deprecated public final boolean isPrecisionInBits()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -369,23 +390,16 @@ Gets a value indicating whether this context's Precision property is in
  digits; otherwise, false. The default is false.
 
 ### isSimplified
-    public final boolean isSimplified()
-Gets a value indicating whether to use a "simplified" arithmetic. In the
- simplified arithmetic, infinity, not-a-number, and subnormal numbers
- are not allowed, and negative zero is treated the same as positive
- zero. For further details, see
- <code>http://speleotrove.com/decimal/dax3274.html</code>
+    @Deprecated public final boolean isSimplified()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if a "simplified" arithmetic will be used; otherwise, false.
 
 ### getPrecision
-    public final BigInteger getPrecision()
-Gets the maximum length of a converted number in digits, ignoring the
- decimal point and exponent. For example, if precision is 3, a
- converted number&#x27;s mantissa can range from 0 to 999 (up to three
- digits long). If 0, converted numbers can have any precision.
+    @Deprecated public final BigInteger getPrecision()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -393,9 +407,8 @@ Gets the maximum length of a converted number in digits, ignoring the
  decimal point and exponent.
 
 ### getRounding
-    public final Rounding getRounding()
-Gets the desired rounding mode when converting numbers that can&#x27;t be
- represented in the given precision and exponent range.
+    @Deprecated public final Rounding getRounding()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -403,23 +416,16 @@ Gets the desired rounding mode when converting numbers that can&#x27;t be
  represented in the given precision and exponent range.
 
 ### getTraps
-    public final int getTraps()
-Gets the traps that are set for each flag in the context. Whenever a flag is
- signaled, even if HasFlags is false, and the flag's trap is enabled,
- the operation will throw a TrapException. <p>For example, if Traps
- equals FlagInexact and FlagSubnormal, a TrapException will be thrown
- if an operation's return value is not the same as the exact result
- (FlagInexact) or if the return value's exponent is lower than the
- lowest allowed (FlagSubnormal).</p>
+    @Deprecated public final int getTraps()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * The traps that are set for each flag in the context.
 
 ### ForPrecision
-    public static PrecisionContext ForPrecision(int precision)
-Creates a new precision context using the given maximum number of digits, an
- unlimited exponent range, and the HalfUp rounding mode.
+    @Deprecated public static PrecisionContext ForPrecision(int precision)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -430,9 +436,8 @@ Creates a new precision context using the given maximum number of digits, an
 * A context object for arbitrary-precision arithmetic settings.
 
 ### ForPrecisionAndRounding
-    public static PrecisionContext ForPrecisionAndRounding(int precision, Rounding rounding)
-Creates a new PrecisionContext object initialized with an unlimited exponent
- range, and the given rounding mode and maximum precision.
+    @Deprecated public static PrecisionContext ForPrecisionAndRounding(int precision, Rounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -445,9 +450,8 @@ Creates a new PrecisionContext object initialized with an unlimited exponent
 * A context object for arbitrary-precision arithmetic settings.
 
 ### ForRounding
-    public static PrecisionContext ForRounding(Rounding rounding)
-Creates a new PrecisionContext object initialized with an unlimited
- precision, an unlimited exponent range, and the given rounding mode.
+    @Deprecated public static PrecisionContext ForRounding(Rounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -458,18 +462,16 @@ Creates a new PrecisionContext object initialized with an unlimited
 * A context object for arbitrary-precision arithmetic settings.
 
 ### Copy
-    public PrecisionContext Copy()
-Initializes a new PrecisionContext that is a copy of another
- PrecisionContext.
+    @Deprecated public PrecisionContext Copy()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * A context object for arbitrary-precision arithmetic settings.
 
 ### ExponentWithinRange
-    public boolean ExponentWithinRange(BigInteger exponent)
-Determines whether a number can have the given Exponent property under this
- precision context.
+    @Deprecated public boolean ExponentWithinRange(BigInteger exponent)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -501,9 +503,8 @@ Gets a string representation of this object. Note that the format is not
 * A string representation of this object.
 
 ### WithAdjustExponent
-    public PrecisionContext WithAdjustExponent(boolean adjustExponent)
-Copies this PrecisionContext and sets the copy's "AdjustExponent" property
- to the given value.
+    @Deprecated public PrecisionContext WithAdjustExponent(boolean adjustExponent)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -515,8 +516,8 @@ Copies this PrecisionContext and sets the copy's "AdjustExponent" property
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithBigExponentRange
-    public PrecisionContext WithBigExponentRange(BigInteger exponentMin, BigInteger exponentMax)
-Copies this precision context and sets the copy's exponent range.
+    @Deprecated public PrecisionContext WithBigExponentRange(BigInteger exponentMin, BigInteger exponentMax)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -537,8 +538,8 @@ Copies this precision context and sets the copy's exponent range.
  null.
 
 ### WithBigPrecision
-    public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
-Copies this PrecisionContext and gives it a particular precision value.
+    @Deprecated public PrecisionContext WithBigPrecision(BigInteger bigintPrecision)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -555,18 +556,16 @@ Copies this PrecisionContext and gives it a particular precision value.
  is null.
 
 ### WithBlankFlags
-    public PrecisionContext WithBlankFlags()
-Copies this PrecisionContext with HasFlags set to true and a Flags value of
- 0.
+    @Deprecated public PrecisionContext WithBlankFlags()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithExponentClamp
-    public PrecisionContext WithExponentClamp(boolean clamp)
-Copies this precision context and sets the copy&#x27;s
- &#x22;ClampNormalExponents&#x22; flag to the given value.
+    @Deprecated public PrecisionContext WithExponentClamp(boolean clamp)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -577,8 +576,8 @@ Copies this precision context and sets the copy&#x27;s
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithExponentRange
-    public PrecisionContext WithExponentRange(int exponentMinSmall, int exponentMaxSmall)
-Copies this precision context and sets the copy&#x27;s exponent range.
+    @Deprecated public PrecisionContext WithExponentRange(int exponentMinSmall, int exponentMaxSmall)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -591,17 +590,16 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithNoFlags
-    public PrecisionContext WithNoFlags()
-Copies this PrecisionContext with HasFlags set to false and a Flags value of
- 0.
+    @Deprecated public PrecisionContext WithNoFlags()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithPrecision
-    public PrecisionContext WithPrecision(int precision)
-Copies this PrecisionContext and gives it a particular precision value.
+    @Deprecated public PrecisionContext WithPrecision(int precision)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -612,9 +610,8 @@ Copies this PrecisionContext and gives it a particular precision value.
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithPrecisionInBits
-    public PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)
-Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
- property to the given value.
+    @Deprecated public PrecisionContext WithPrecisionInBits(boolean isPrecisionBits)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -626,8 +623,8 @@ Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithRounding
-    public PrecisionContext WithRounding(Rounding rounding)
-Copies this PrecisionContext with the specified rounding mode.
+    @Deprecated public PrecisionContext WithRounding(Rounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -638,9 +635,8 @@ Copies this PrecisionContext with the specified rounding mode.
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithSimplified
-    public PrecisionContext WithSimplified(boolean simplified)
-Copies this PrecisionContext and sets the copy's "IsSimplified" property to
- the given value.
+    @Deprecated public PrecisionContext WithSimplified(boolean simplified)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -651,8 +647,8 @@ Copies this PrecisionContext and sets the copy's "IsSimplified" property to
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithTraps
-    public PrecisionContext WithTraps(int traps)
-Copies this PrecisionContext with Traps set to the given value.
+    @Deprecated public PrecisionContext WithTraps(int traps)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -664,8 +660,8 @@ Copies this PrecisionContext with Traps set to the given value.
 * A context object for arbitrary-precision arithmetic settings.
 
 ### WithUnlimitedExponents
-    public PrecisionContext WithUnlimitedExponents()
-Copies this PrecisionContext with an unlimited exponent range.
+    @Deprecated public PrecisionContext WithUnlimitedExponents()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EContext from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 

@@ -1,38 +1,38 @@
 # com.upokecenter.util.TrapException
 
-    public class TrapException extends ArithmeticException
+    @Deprecated public class TrapException extends ArithmeticException
 
-Exception thrown for arithmetic trap errors.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+<div class='block'><span class='deprecationComment'>Use ETrapException from PeterO.Numbers/com.upokecenter.numbers.</span></div>
 
 ## Methods
 
 * `TrapException(int flag,
              PrecisionContext ctx,
              Object result)`<br>
- Initializes a new instance of the
+ Deprecated.  Initializes a new instance of the
  class.
 * `PrecisionContext getContext()`<br>
- Gets the precision context used during the operation that triggered the
+ Deprecated.  Gets the precision context used during the operation that triggered the
  trap.
 * `int getError()`<br>
- Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
+ Deprecated.  Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
 * `Object getResult()`<br>
- Gets the defined result of the operation that caused the trap.
+ Deprecated.  Gets the defined result of the operation that caused the trap.
 
 ## Constructors
 
 * `TrapException(int flag,
              PrecisionContext ctx,
              Object result)`<br>
- Initializes a new instance of the
+ Deprecated.  Initializes a new instance of the
  class.
 
 ## Method Details
 
 ### TrapException
     public TrapException(int flag, PrecisionContext ctx, Object result)
-Initializes a new instance of the <see cref='T:PeterO.TrapException'/>
- class.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -47,8 +47,7 @@ Initializes a new instance of the <see cref='T:PeterO.TrapException'/>
 
 ### TrapException
     public TrapException(int flag, PrecisionContext ctx, Object result)
-Initializes a new instance of the <see cref='T:PeterO.TrapException'/>
- class.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -63,8 +62,7 @@ Initializes a new instance of the <see cref='T:PeterO.TrapException'/>
 
 ### getContext
     public final PrecisionContext getContext()
-Gets the precision context used during the operation that triggered the
- trap. May be null.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -73,7 +71,7 @@ Gets the precision context used during the operation that triggered the
 
 ### getResult
     public final Object getResult()
-Gets the defined result of the operation that caused the trap.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Returns:**
 
@@ -81,8 +79,7 @@ Gets the defined result of the operation that caused the trap.
 
 ### getError
     public final int getError()
-Gets the flag that specifies the kind of error (PrecisionContext.FlagXXX).
- This will only be one flag, such as FlagInexact or FlagSubnormal.
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Returns:**
 

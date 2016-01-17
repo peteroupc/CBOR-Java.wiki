@@ -31,7 +31,7 @@ Specifies what kinds of CBOR objects a tag can be. This class is used when a
 * `boolean ArrayIndexAllowed(int index)`<br>
  Determines whether this type filter allows CBOR arrays and the given array
  index is allowed under this type filter.
-* `boolean ArrayLengthMatches(BigInteger bigLength)`<br>
+* `boolean ArrayLengthMatches(EInteger bigLength)`<br>
  Returns whether an array's length is allowed under a filter.
 * `boolean ArrayLengthMatches(int length)`<br>
  Returns whether an array's length is allowed under this filter.
@@ -46,7 +46,7 @@ Specifies what kinds of CBOR objects a tag can be. This class is used when a
 * `boolean NonFPSimpleValueAllowed()`<br>
  Returns whether this filter allows simple values that are not floating-point
  numbers.
-* `boolean TagAllowed(BigInteger bigTag)`<br>
+* `boolean TagAllowed(EInteger bigTag)`<br>
  Gets a value indicating whether CBOR objects can have the given tag number.
 * `boolean TagAllowed(int tag)`<br>
  Gets a value indicating whether CBOR objects can have the given tag number.
@@ -70,7 +70,7 @@ Specifies what kinds of CBOR objects a tag can be. This class is used when a
  Copies this filter and includes maps in the new filter.
 * `CBORTypeFilter WithNegativeInteger()`<br>
  Copies this filter and includes negative integers in the new filter.
-* `CBORTypeFilter WithTags(BigInteger... tags)`<br>
+* `CBORTypeFilter WithTags(EInteger... tags)`<br>
  Not documented yet.
 * `CBORTypeFilter WithTags(int... tags)`<br>
  Not documented yet.
@@ -154,7 +154,7 @@ Not documented yet.
 * A CBORTypeFilter object.
 
 ### WithTags
-    public CBORTypeFilter WithTags(BigInteger... tags)
+    public CBORTypeFilter WithTags(EInteger... tags)
 Not documented yet.
 
 **Parameters:**
@@ -276,7 +276,7 @@ Returns whether an array's length is allowed under a filter.
  allowed under a filter; otherwise, false.
 
 ### ArrayLengthMatches
-    public boolean ArrayLengthMatches(BigInteger bigLength)
+    public boolean ArrayLengthMatches(EInteger bigLength)
 Returns whether an array's length is allowed under a filter.
 
 **Parameters:**
@@ -320,7 +320,7 @@ Gets a value indicating whether CBOR objects can have the given tag number.
  false.
 
 ### TagAllowed
-    public boolean TagAllowed(BigInteger bigTag)
+    public boolean TagAllowed(EInteger bigTag)
 Gets a value indicating whether CBOR objects can have the given tag number.
 
 **Parameters:**

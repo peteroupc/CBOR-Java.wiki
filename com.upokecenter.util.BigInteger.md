@@ -11,176 +11,240 @@ An arbitrary-precision integer. <p><b>Thread safety:</b>Instances of this
 ## Fields
 
 * `static BigInteger ONE`<br>
- BigInteger for the number one.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `static BigInteger TEN`<br>
- BigInteger for the number ten.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `static BigInteger ZERO`<br>
- BigInteger for the number zero.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Methods
 
 * `BigInteger abs()`<br>
- Returns the absolute value of this object's value.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger add(BigInteger bigintAugend)`<br>
- Adds this object and another object.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int bitLength()`<br>
- Finds the minimum number of bits needed to represent this object's
- value, except for its sign.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean canFitInInt()`<br>
- Returns whether this object's value can fit in a 32-bit signed integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int compareTo(BigInteger other)`<br>
- Compares an arbitrary-precision integer with this instance.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger divide(BigInteger bigintDivisor)`<br>
- Divides this instance by the value of an arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger[] divideAndRemainder(BigInteger divisor)`<br>
- Divides this object by another big integer and returns the quotient and
- remainder.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
 * `static BigInteger fromByteArray(byte[] bytes,
              boolean littleEndian)`<br>
  Deprecated.
-Renamed to 'fromBytes'.
- Renamed to 'fromBytes'.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `static BigInteger fromBytes(byte[] bytes,
          boolean littleEndian)`<br>
  Initializes an arbitrary-precision integer from an array of bytes.
 * `static BigInteger fromRadixString(String str,
                int radix)`<br>
- Converts a string to an arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `static BigInteger fromRadixSubstring(String str,
                   int radix,
                   int index,
                   int endIndex)`<br>
- Converts a portion of a string to an arbitrary-precision integer in a given
- radix.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `static BigInteger fromString(String str)`<br>
- Converts a string to an arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `static BigInteger fromSubstring(String str,
              int index,
              int endIndex)`<br>
- Converts a portion of a string to an arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger gcd(BigInteger bigintSecond)`<br>
- Returns the greatest common divisor of two integers.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int getDigitCount()`<br>
- Finds the number of decimal digits this number has.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int getLowBit()`<br>
- Gets the lowest set bit in this number's absolute value.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int getLowestSetBit()`<br>
  Deprecated.
-Renamed to getLowBit.
- Renamed to getLowBit.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int getUnsignedBitLength()`<br>
- Finds the minimum number of bits needed to represent this object's
- absolute value.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int hashCode()`<br>
  Returns the hash code for this instance.
 * `int intValue()`<br>
  Deprecated.
-To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead.
- To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int intValueChecked()`<br>
- Converts this object's value to a 32-bit signed integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int intValueUnchecked()`<br>
- Converts this object's value to a 32-bit signed integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean isEven()`<br>
- Gets a value indicating whether this value is even.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean isZero()`<br>
- Gets a value indicating whether this value is 0.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `long longValue()`<br>
  Deprecated.
-To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead.
- To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `long longValueChecked()`<br>
- Converts this object's value to a 64-bit signed integer, throwing an
- exception if it can't fit.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `long longValueUnchecked()`<br>
- Converts this object's value to a 64-bit signed integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger mod(BigInteger divisor)`<br>
- Finds the modulus remainder that results when this instance is divided by
- the value of an arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger ModPow(BigInteger pow,
       BigInteger mod)`<br>
- Calculates the remainder when an arbitrary-precision integer raised to a
- certain power is divided by another arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger multiply(BigInteger bigintMult)`<br>
- Multiplies this instance by the value of an arbitrary-precision integer
- object.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger negate()`<br>
- Gets the value of this object with the sign reversed.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger pow(int powerSmall)`<br>
- Raises a big integer to a power.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger PowBigIntVar(BigInteger power)`<br>
- Raises a big integer to a power, which is given as another big integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger remainder(BigInteger divisor)`<br>
- Finds the remainder that results when this instance is divided by the value
- of an arbitrary-precision integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger shiftLeft(int numberBits)`<br>
- Returns a big integer with the bits shifted to the left by a number of bits.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger shiftRight(int numberBits)`<br>
- Returns a big integer with the bits shifted to the right.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int signum()`<br>
- Gets the sign of this object's value.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger sqrt()`<br>
- Finds the square root of this instance's value, rounded down.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger[] sqrtWithRemainder()`<br>
- Calculates the square root and the remainder.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger subtract(BigInteger subtrahend)`<br>
- Subtracts an arbitrary-precision integer from this arbitrary-precision
- integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean testBit(int index)`<br>
- Returns whether a bit is set in the two's-complement representation of this
- object's value.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `byte[] toByteArray(boolean littleEndian)`<br>
  Deprecated.
-Renamed to 'toBytes'.
- Renamed to 'toBytes'.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `byte[] toBytes(boolean littleEndian)`<br>
  Returns a byte array of this object's value.
 * `String toRadixString(int radix)`<br>
- Generates a string representing the value of this object, in the given
- radix.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `String toString()`<br>
  Converts this object to a text string in base 10.
 * `static BigInteger valueOf(long longerValue)`<br>
- Converts a 64-bit signed integer to a big integer.
+ Deprecated.
+Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Field Details
 
 ### ONE
-    public static final BigInteger ONE
-BigInteger for the number one.
+    @Deprecated public static final BigInteger ONE
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### TEN
-    public static final BigInteger TEN
-BigInteger for the number ten.
+    @Deprecated public static final BigInteger TEN
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### ZERO
-    public static final BigInteger ZERO
-BigInteger for the number zero.
+    @Deprecated public static final BigInteger ZERO
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 ## Method Details
 
 ### isEven
-    public final boolean isEven()
-Gets a value indicating whether this value is even.
+    @Deprecated public final boolean isEven()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this value is even; otherwise, false.
 
 ### isZero
-    public final boolean isZero()
-Gets a value indicating whether this value is 0.
+    @Deprecated public final boolean isZero()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this value is 0; otherwise, false.
 
 ### signum
-    public final int signum()
-Gets the sign of this object's value.
+    @Deprecated public final int signum()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -189,7 +253,7 @@ Gets the sign of this object's value.
 
 ### fromByteArray
     @Deprecated public static BigInteger fromByteArray(byte[] bytes, boolean littleEndian)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'fromBytes'.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -235,8 +299,8 @@ Initializes an arbitrary-precision integer from an array of bytes.
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### fromRadixString
-    public static BigInteger fromRadixString(String str, int radix)
-Converts a string to an arbitrary-precision integer.
+    @Deprecated public static BigInteger fromRadixString(String str, int radix)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -265,9 +329,8 @@ Converts a string to an arbitrary-precision integer.
 * <code>NumberFormatException</code> - The string is empty or in an invalid format.
 
 ### fromRadixSubstring
-    public static BigInteger fromRadixSubstring(String str, int radix, int index, int endIndex)
-Converts a portion of a string to an arbitrary-precision integer in a given
- radix.
+    @Deprecated public static BigInteger fromRadixSubstring(String str, int radix, int index, int endIndex)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -304,8 +367,8 @@ Converts a portion of a string to an arbitrary-precision integer in a given
  format.
 
 ### fromString
-    public static BigInteger fromString(String str)
-Converts a string to an arbitrary-precision integer.
+    @Deprecated public static BigInteger fromString(String str)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -327,8 +390,8 @@ Converts a string to an arbitrary-precision integer.
  format.
 
 ### fromSubstring
-    public static BigInteger fromSubstring(String str, int index, int endIndex)
-Converts a portion of a string to an arbitrary-precision integer.
+    @Deprecated public static BigInteger fromSubstring(String str, int index, int endIndex)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -360,8 +423,8 @@ Converts a portion of a string to an arbitrary-precision integer.
  format.
 
 ### valueOf
-    public static BigInteger valueOf(long longerValue)
-Converts a 64-bit signed integer to a big integer.
+    @Deprecated public static BigInteger valueOf(long longerValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -373,16 +436,16 @@ Converts a 64-bit signed integer to a big integer.
  number.
 
 ### abs
-    public BigInteger abs()
-Returns the absolute value of this object's value.
+    @Deprecated public BigInteger abs()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * This object's value with the sign removed.
 
 ### add
-    public BigInteger add(BigInteger bigintAugend)
-Adds this object and another object.
+    @Deprecated public BigInteger add(BigInteger bigintAugend)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -398,11 +461,8 @@ Adds this object and another object.
  null.
 
 ### bitLength
-    public int bitLength()
-Finds the minimum number of bits needed to represent this object&#x27;s
- value, except for its sign. If the value is negative, finds the
- number of bits in a value equal to this object's absolute value minus
- 1.
+    @Deprecated public int bitLength()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -410,8 +470,8 @@ Finds the minimum number of bits needed to represent this object&#x27;s
  object's value is 0 or negative 1.
 
 ### canFitInInt
-    public boolean canFitInInt()
-Returns whether this object's value can fit in a 32-bit signed integer.
+    @Deprecated public boolean canFitInInt()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -419,8 +479,8 @@ Returns whether this object's value can fit in a 32-bit signed integer.
  less; otherwise, false.
 
 ### compareTo
-    public int compareTo(BigInteger other)
-Compares an arbitrary-precision integer with this instance.
+    @Deprecated public int compareTo(BigInteger other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Specified by:**
 
@@ -436,12 +496,8 @@ Compares an arbitrary-precision integer with this instance.
  less, or a positive number if this instance is greater.
 
 ### divide
-    public BigInteger divide(BigInteger bigintDivisor)
-Divides this instance by the value of an arbitrary-precision integer. The
- result is rounded down (the fractional part is discarded). Except if
- the result is 0, it will be negative if this object is positive and
- the other is negative, or vice versa, and will be positive if both
- are positive or both are negative.
+    @Deprecated public BigInteger divide(BigInteger bigintDivisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -461,9 +517,8 @@ Divides this instance by the value of an arbitrary-precision integer. The
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### divideAndRemainder
-    public BigInteger[] divideAndRemainder(BigInteger divisor)
-Divides this object by another big integer and returns the quotient and
- remainder.
+    @Deprecated public BigInteger[] divideAndRemainder(BigInteger divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -499,9 +554,8 @@ Determines whether this object and another object are equal.
 * True if this object and another object are equal; otherwise, false.
 
 ### gcd
-    public BigInteger gcd(BigInteger bigintSecond)
-Returns the greatest common divisor of two integers. The greatest common
- divisor (GCD) is also known as the greatest common factor (GCF).
+    @Deprecated public BigInteger gcd(BigInteger bigintSecond)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -517,8 +571,8 @@ Returns the greatest common divisor of two integers. The greatest common
  null.
 
 ### getDigitCount
-    public int getDigitCount()
-Finds the number of decimal digits this number has.
+    @Deprecated public int getDigitCount()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -538,8 +592,8 @@ Returns the hash code for this instance.
 * A 32-bit signed integer.
 
 ### getLowBit
-    public int getLowBit()
-Gets the lowest set bit in this number's absolute value.
+    @Deprecated public int getLowBit()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -549,16 +603,15 @@ Gets the lowest set bit in this number's absolute value.
 
 ### getLowestSetBit
     @Deprecated public int getLowestSetBit()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to getLowBit.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * See getLowBit().
 
 ### getUnsignedBitLength
-    public int getUnsignedBitLength()
-Finds the minimum number of bits needed to represent this object&#x27;s
- absolute value.
+    @Deprecated public int getUnsignedBitLength()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -567,8 +620,7 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 
 ### intValue
     @Deprecated public int intValue()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'intValueChecked' and
-'intValueUnchecked' methods instead.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -580,8 +632,8 @@ Finds the minimum number of bits needed to represent this object&#x27;s
  32-bit signed integer.
 
 ### intValueChecked
-    public int intValueChecked()
-Converts this object's value to a 32-bit signed integer.
+    @Deprecated public int intValueChecked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -593,11 +645,8 @@ Converts this object's value to a 32-bit signed integer.
  32-bit signed integer.
 
 ### intValueUnchecked
-    public int intValueUnchecked()
-Converts this object's value to a 32-bit signed integer. If the value can't
- fit in a 32-bit integer, returns the lower 32 bits of this object's
- two's complement representation (in which case the return value might
- have a different sign than this object's value).
+    @Deprecated public int intValueUnchecked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -605,8 +654,7 @@ Converts this object's value to a 32-bit signed integer. If the value can't
 
 ### longValue
     @Deprecated public long longValue()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>To make the conversion intention clearer use the 'longValueChecked' and
-'longValueUnchecked' methods instead.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -618,9 +666,8 @@ Converts this object's value to a 32-bit signed integer. If the value can't
  64-bit signed integer.
 
 ### longValueChecked
-    public long longValueChecked()
-Converts this object's value to a 64-bit signed integer, throwing an
- exception if it can't fit.
+    @Deprecated public long longValueChecked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -632,23 +679,16 @@ Converts this object's value to a 64-bit signed integer, throwing an
  64-bit signed integer.
 
 ### longValueUnchecked
-    public long longValueUnchecked()
-Converts this object's value to a 64-bit signed integer. If the value can't
- fit in a 64-bit integer, returns the lower 64 bits of this object's
- two's complement representation (in which case the return value might
- have a different sign than this object's value).
+    @Deprecated public long longValueUnchecked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * A 64-bit signed integer.
 
 ### mod
-    public BigInteger mod(BigInteger divisor)
-Finds the modulus remainder that results when this instance is divided by
- the value of an arbitrary-precision integer. The modulus remainder is
- the same as the normal remainder if the normal remainder is positive,
- and equals divisor plus normal remainder if the normal remainder is
- negative.
+    @Deprecated public BigInteger mod(BigInteger divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -665,9 +705,8 @@ Finds the modulus remainder that results when this instance is divided by
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### ModPow
-    public BigInteger ModPow(BigInteger pow, BigInteger mod)
-Calculates the remainder when an arbitrary-precision integer raised to a
- certain power is divided by another arbitrary-precision integer.
+    @Deprecated public BigInteger ModPow(BigInteger pow, BigInteger mod)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -684,9 +723,8 @@ Calculates the remainder when an arbitrary-precision integer raised to a
 * <code>NullPointerException</code> - The parameter <code>pow</code> or <code>mod</code> is null.
 
 ### multiply
-    public BigInteger multiply(BigInteger bigintMult)
-Multiplies this instance by the value of an arbitrary-precision integer
- object.
+    @Deprecated public BigInteger multiply(BigInteger bigintMult)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -702,16 +740,16 @@ Multiplies this instance by the value of an arbitrary-precision integer
  null.
 
 ### negate
-    public BigInteger negate()
-Gets the value of this object with the sign reversed.
+    @Deprecated public BigInteger negate()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * This object's value with the sign reversed.
 
 ### pow
-    public BigInteger pow(int powerSmall)
-Raises a big integer to a power.
+    @Deprecated public BigInteger pow(int powerSmall)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -727,8 +765,8 @@ Raises a big integer to a power.
  than 0.
 
 ### PowBigIntVar
-    public BigInteger PowBigIntVar(BigInteger power)
-Raises a big integer to a power, which is given as another big integer.
+    @Deprecated public BigInteger PowBigIntVar(BigInteger power)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -745,12 +783,8 @@ Raises a big integer to a power, which is given as another big integer.
 * <code>IllegalArgumentException</code> - The parameter <code>power</code> is less than 0.
 
 ### remainder
-    public BigInteger remainder(BigInteger divisor)
-Finds the remainder that results when this instance is divided by the value
- of an arbitrary-precision integer. The remainder is the value that
- remains when the absolute value of this object is divided by the
- absolute value of the other object; the remainder has the same sign
- (positive or negative) as this object.
+    @Deprecated public BigInteger remainder(BigInteger divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -767,10 +801,8 @@ Finds the remainder that results when this instance is divided by the value
 * <code>ArithmeticException</code> - Attempted to divide by zero.
 
 ### shiftLeft
-    public BigInteger shiftLeft(int numberBits)
-Returns a big integer with the bits shifted to the left by a number of bits.
- A value of 1 doubles this value, a value of 2 multiplies it by 4, a
- value of 3 by 8, a value of 4 by 16, and so on.
+    @Deprecated public BigInteger shiftLeft(int numberBits)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -783,11 +815,8 @@ Returns a big integer with the bits shifted to the left by a number of bits.
 * An arbitrary-precision integer.
 
 ### shiftRight
-    public BigInteger shiftRight(int numberBits)
-Returns a big integer with the bits shifted to the right. For this
- operation, the arbitrary-precision integer is treated as a two's
- complement representation. Thus, for negative values, the
- arbitrary-precision integer is sign-extended.
+    @Deprecated public BigInteger shiftRight(int numberBits)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -798,8 +827,8 @@ Returns a big integer with the bits shifted to the right. For this
 * An arbitrary-precision integer.
 
 ### sqrt
-    public BigInteger sqrt()
-Finds the square root of this instance&#x27;s value, rounded down.
+    @Deprecated public BigInteger sqrt()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -807,8 +836,8 @@ Finds the square root of this instance&#x27;s value, rounded down.
  or less.
 
 ### sqrtWithRemainder
-    public BigInteger[] sqrtWithRemainder()
-Calculates the square root and the remainder.
+    @Deprecated public BigInteger[] sqrtWithRemainder()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -818,9 +847,8 @@ Calculates the square root and the remainder.
  one and zero if this value equals 1.
 
 ### subtract
-    public BigInteger subtract(BigInteger subtrahend)
-Subtracts an arbitrary-precision integer from this arbitrary-precision
- integer.
+    @Deprecated public BigInteger subtract(BigInteger subtrahend)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -836,9 +864,8 @@ Subtracts an arbitrary-precision integer from this arbitrary-precision
  null.
 
 ### testBit
-    public boolean testBit(int index)
-Returns whether a bit is set in the two's-complement representation of this
- object's value.
+    @Deprecated public boolean testBit(int index)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -852,7 +879,7 @@ Returns whether a bit is set in the two's-complement representation of this
 
 ### toByteArray
     @Deprecated public byte[] toByteArray(boolean littleEndian)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to 'toBytes'.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -880,9 +907,8 @@ Returns a byte array of this object&#x27;s value. The byte array will take
  single element 0.
 
 ### toRadixString
-    public String toRadixString(int radix)
-Generates a string representing the value of this object, in the given
- radix.
+    @Deprecated public String toRadixString(int radix)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 

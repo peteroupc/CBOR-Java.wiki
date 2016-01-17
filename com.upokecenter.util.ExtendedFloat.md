@@ -42,419 +42,595 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 ## Fields
 
 * `static ExtendedFloat NaN`<br>
- A not-a-number value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat NegativeInfinity`<br>
- Negative infinity, less than any other number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat NegativeZero`<br>
- Represents the number negative zero.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat One`<br>
- Represents the number 1.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat PositiveInfinity`<br>
- Positive infinity, greater than any other number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat SignalingNaN`<br>
- A not-a-number value that signals an invalid operation flag when it's
- passed as an argument to any arithmetic operation in
- arbitrary-precision binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Ten`<br>
- Represents the number 10.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Zero`<br>
- Represents the number 0.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Methods
 
 * `ExtendedFloat Abs()`<br>
- Gets the absolute value of this object.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Abs(PrecisionContext context)`<br>
- Finds the absolute value of this object (if it's negative, it becomes
- positive).
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Add(ExtendedFloat otherValue)`<br>
- Adds this object and another binary float and returns the result.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Add(ExtendedFloat otherValue,
    PrecisionContext ctx)`<br>
- Finds the sum of this object and another object.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `int compareTo(ExtendedFloat other)`<br>
- Compares the mathematical values of this object and another object,
- accepting NaN values.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat CompareToSignal(ExtendedFloat other,
                PrecisionContext ctx)`<br>
- Compares the mathematical values of this object and another object, treating
- quiet NaN as signaling.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat CompareToWithContext(ExtendedFloat other,
                     PrecisionContext ctx)`<br>
- Compares the mathematical values of this object and another object.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Create(BigInteger mantissa,
       BigInteger exponent)`<br>
- Creates a number with the value exponent*2^mantissa.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Create(int mantissaSmall,
       int exponentSmall)`<br>
- Creates a number with the value exponent*2^mantissa.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat CreateNaN(BigInteger diag)`<br>
- Creates a not-a-number arbitrary-precision binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat CreateNaN(BigInteger diag,
          boolean signaling,
          boolean negative,
          PrecisionContext ctx)`<br>
- Creates a not-a-number arbitrary-precision binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Divide(ExtendedFloat divisor)`<br>
- Divides this object by another binary float and returns the result.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Divide(ExtendedFloat divisor,
       PrecisionContext ctx)`<br>
- Divides this arbitrary-precision binary float by another arbitrary-precision
- binary float object.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor)`<br>
- Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor,
                               PrecisionContext ctx)`<br>
- Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 BigInteger exponent,
                 PrecisionContext ctx)`<br>
- Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 BigInteger desiredExponent,
                 Rounding rounding)`<br>
- Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 long desiredExponentSmall,
                 PrecisionContext ctx)`<br>
- Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToExponent(ExtendedFloat divisor,
                 long desiredExponentSmall,
                 Rounding rounding)`<br>
- Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)`<br>
- Divides two arbitrary-precision binary floats, and returns the integer part
- of the result, rounded down, with the preferred exponent set to this
- value's exponent minus the divisor's exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor,
                            PrecisionContext ctx)`<br>
- Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor,
                         PrecisionContext ctx)`<br>
- Divides this object by another object, and returns the integer part of the
- result, with the exponent set to 0.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat DivideToSameExponent(ExtendedFloat divisor,
                     Rounding rounding)`<br>
- Divides this object by another binary float and returns a result with the
- same exponent as this object (the dividend).
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean equals(ExtendedFloat other)`<br>
- Determines whether this object's mantissa and exponent are equal to those of
- another object.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean equals(Object obj)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object and that other object is an
  arbitrary-precision decimal number.
 * `boolean EqualsInternal(ExtendedFloat otherValue)`<br>
- Determines whether this object's mantissa and exponent are equal to those of
- another object.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Exp(PrecisionContext ctx)`<br>
- Finds e (the base of natural logarithms) raised to the power of this
- object's value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromBigInteger(BigInteger bigint)`<br>
- Converts a big integer to the same value as a binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromDouble(double dbl)`<br>
- Creates a binary float from a 64-bit floating-point number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromInt32(int valueSmaller)`<br>
- Creates a binary float from a 32-bit signed integer.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromInt64(long valueSmall)`<br>
- Converts a 64-bit integer to the same value as a binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromSingle(float flt)`<br>
- Creates a binary float from a 32-bit floating-point number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromString(String str)`<br>
  Creates a binary float from a string that represents a number.
 * `static ExtendedFloat FromString(String str,
           int offset,
           int length)`<br>
- Not documented yet.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromString(String str,
           int offset,
           int length,
           PrecisionContext ctx)`<br>
- Creates a binary float from a string that represents a number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromString(String str,
           PrecisionContext ctx)`<br>
- Not documented yet.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getExponent()`<br>
- Gets this object's exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getMantissa()`<br>
- Gets this object's un-scaled value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getUnsignedMantissa()`<br>
- Gets the absolute value of this object's un-scaled value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `int hashCode()`<br>
  Calculates this object's hash code.
 * `boolean isFinite()`<br>
- Gets a value indicating whether this object is finite (not infinity or NaN).
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsInfinity()`<br>
- Gets a value indicating whether this object is positive or negative
- infinity.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsNaN()`<br>
- Returns whether this object is a not-a-number value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean isNegative()`<br>
- Gets a value indicating whether this object is negative, including negative
- zero.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsNegativeInfinity()`<br>
- Returns whether this object is negative infinity.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsPositiveInfinity()`<br>
- Returns whether this object is positive infinity.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsQuietNaN()`<br>
- Gets a value indicating whether this object is a quiet not-a-number value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsSignalingNaN()`<br>
- Gets a value indicating whether this object is a signaling not-a-number
- value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean isZero()`<br>
- Gets a value indicating whether this object's value equals 0.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Log(PrecisionContext ctx)`<br>
- Finds the natural logarithm of this object, that is, the power (exponent)
- that e (the base of natural logarithms) must be raised to in order to
- equal this object's value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Log10(PrecisionContext ctx)`<br>
- Finds the base-10 logarithm of this object, that is, the power (exponent)
- that the number 10 must be raised to in order to equal this
- object's value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Max(ExtendedFloat first,
    ExtendedFloat second)`<br>
- Gets the greater value between two binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Max(ExtendedFloat first,
    ExtendedFloat second,
    PrecisionContext ctx)`<br>
- Gets the greater value between two binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat MaxMagnitude(ExtendedFloat first,
             ExtendedFloat second)`<br>
- Gets the greater value between two values, ignoring their signs.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat MaxMagnitude(ExtendedFloat first,
             ExtendedFloat second,
             PrecisionContext ctx)`<br>
- Gets the greater value between two values, ignoring their signs.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Min(ExtendedFloat first,
    ExtendedFloat second)`<br>
- Gets the lesser value between two binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Min(ExtendedFloat first,
    ExtendedFloat second,
    PrecisionContext ctx)`<br>
- Gets the lesser value between two binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat MinMagnitude(ExtendedFloat first,
             ExtendedFloat second)`<br>
- Gets the lesser value between two values, ignoring their signs.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat MinMagnitude(ExtendedFloat first,
             ExtendedFloat second,
             PrecisionContext ctx)`<br>
- Gets the lesser value between two values, ignoring their signs.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointLeft(BigInteger bigPlaces)`<br>
- Returns a number similar to this number but with the radix point moved to
- the left.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointLeft(BigInteger bigPlaces,
              PrecisionContext ctx)`<br>
- Returns a number similar to this number but with the radix point moved to
- the left.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointLeft(int places)`<br>
- Returns a number similar to this number but with the radix point moved to
- the left.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointLeft(int places,
              PrecisionContext ctx)`<br>
- Returns a number similar to this number but with the radix point moved to
- the left.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointRight(BigInteger bigPlaces)`<br>
- Returns a number similar to this number but with the radix point moved to
- the right.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointRight(BigInteger bigPlaces,
               PrecisionContext ctx)`<br>
- Returns a number similar to this number but with the radix point moved to
- the right.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointRight(int places)`<br>
- Returns a number similar to this number but with the radix point moved to
- the right.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MovePointRight(int places,
               PrecisionContext ctx)`<br>
- Returns a number similar to this number but with the radix point moved to
- the right.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Multiply(ExtendedFloat otherValue)`<br>
- Multiplies two binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Multiply(ExtendedFloat op,
         PrecisionContext ctx)`<br>
- Multiplies two binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MultiplyAndAdd(ExtendedFloat multiplicand,
               ExtendedFloat augend)`<br>
- Multiplies by one binary float, and then adds another binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MultiplyAndAdd(ExtendedFloat op,
               ExtendedFloat augend,
               PrecisionContext ctx)`<br>
- Multiplies by one value, and then adds another value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat MultiplyAndSubtract(ExtendedFloat op,
                    ExtendedFloat subtrahend,
                    PrecisionContext ctx)`<br>
- Multiplies by one value, and then subtracts another value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Negate()`<br>
- Gets an object with the same value as this one, but with the sign reversed.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Negate(PrecisionContext context)`<br>
- Returns a binary float with the same value as this object but with the sign
- reversed.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat NextMinus(PrecisionContext ctx)`<br>
- Finds the largest value that's smaller than the given value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat NextPlus(PrecisionContext ctx)`<br>
- Finds the smallest value that's greater than the given value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat NextToward(ExtendedFloat otherValue,
           PrecisionContext ctx)`<br>
- Finds the next value that is closer to the other object's value than this
- object's value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat PI(PrecisionContext ctx)`<br>
- Finds the constant π.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Plus(PrecisionContext ctx)`<br>
- Rounds this object's value to a given precision, using the given
- rounding mode and range of exponent, and also converts negative zero
- to positive zero.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Pow(ExtendedFloat exponent,
    PrecisionContext ctx)`<br>
- Raises this object's value to the given exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Pow(int exponentSmall)`<br>
- Raises this object's value to the given exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Pow(int exponentSmall,
    PrecisionContext ctx)`<br>
- Raises this object's value to the given exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger Precision()`<br>
- Finds the number of digits in this number's mantissa.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Quantize(BigInteger desiredExponent,
         PrecisionContext ctx)`<br>
- Returns a binary float with the same value but a new exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Quantize(ExtendedFloat otherValue,
         PrecisionContext ctx)`<br>
- Returns a binary float with the same value as this object but with the same
- exponent as another binary float.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Quantize(int desiredExponentSmall,
         PrecisionContext ctx)`<br>
- Returns a binary float with the same value but a new exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Reduce(PrecisionContext ctx)`<br>
- Removes trailing zeros from this object's mantissa.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Remainder(ExtendedFloat divisor,
          PrecisionContext ctx)`<br>
- Finds the remainder that results when dividing two arbitrary-precision
- binary floats.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)`<br>
- Not documented yet.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor,
                      PrecisionContext ctx)`<br>
- Calculates the remainder of a number by the formula this - ((this / divisor)
- * divisor).
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RemainderNear(ExtendedFloat divisor,
              PrecisionContext ctx)`<br>
- Finds the distance to the closest multiple of the given divisor, based on
- the result of dividing this object's value by another object's value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToBinaryPrecision(PrecisionContext ctx)`<br>
  Deprecated.
-Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.
- Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToExponent(BigInteger exponent,
                PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to a
- new exponent if necessary.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToExponent(int exponentSmall,
                PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to a
- new exponent if necessary.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToExponentExact(BigInteger exponent,
                     PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToExponentExact(int exponentSmall,
                     PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, without adding the FlagInexact or FlagRounded flags.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat RoundToPrecision(PrecisionContext ctx)`<br>
- Rounds this object's value to a given precision, using the given
- rounding mode and range of exponent.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces)`<br>
- Returns a number similar to this number but with the scale adjusted.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces,
                  PrecisionContext ctx)`<br>
- Returns a number similar to this number but with its scale adjusted.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat ScaleByPowerOfTwo(int places)`<br>
- Returns a number similar to this number but with the scale adjusted.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat ScaleByPowerOfTwo(int places,
                  PrecisionContext ctx)`<br>
- Returns a number similar to this number but with the scale adjusted.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `int signum()`<br>
- Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat SquareRoot(PrecisionContext ctx)`<br>
- Finds the square root of this object's value.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Subtract(ExtendedFloat otherValue)`<br>
- Subtracts an arbitrary-precision binary float from this instance and returns
- the result..
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedFloat Subtract(ExtendedFloat otherValue,
         PrecisionContext ctx)`<br>
- Subtracts an arbitrary-precision binary float from this instance.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger ToBigInteger()`<br>
- Converts this value to an arbitrary-precision integer.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger ToBigIntegerExact()`<br>
- Converts this value to an arbitrary-precision integer, checking whether the
- value contains a fractional part.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `double ToDouble()`<br>
- Converts this value to a 64-bit floating-point number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `String ToEngineeringString()`<br>
- Converts this value to an extended decimal, then returns the value of that
- decimal's ToEngineeringString method.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `ExtendedDecimal ToExtendedDecimal()`<br>
- Converts this value to an extended decimal.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `String ToPlainString()`<br>
- Converts this value to a string, but without exponential notation.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `float ToSingle()`<br>
- Converts this value to a 32-bit floating-point number.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `String toString()`<br>
  Converts this value to a string.
 * `ExtendedFloat Ulp()`<br>
- Returns the unit in the last place.
+ Deprecated.
+Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 
 ## Field Details
 
 ### One
-    public static final ExtendedFloat One
-Represents the number 1.
+    @Deprecated public static final ExtendedFloat One
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Zero
-    public static final ExtendedFloat Zero
-Represents the number 0.
+    @Deprecated public static final ExtendedFloat Zero
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### NegativeZero
-    public static final ExtendedFloat NegativeZero
-Represents the number negative zero.
+    @Deprecated public static final ExtendedFloat NegativeZero
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Ten
-    public static final ExtendedFloat Ten
-Represents the number 10.
+    @Deprecated public static final ExtendedFloat Ten
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### NaN
-    public static final ExtendedFloat NaN
-A not-a-number value.
+    @Deprecated public static final ExtendedFloat NaN
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### SignalingNaN
-    public static final ExtendedFloat SignalingNaN
-A not-a-number value that signals an invalid operation flag when it&#x27;s
- passed as an argument to any arithmetic operation in
- arbitrary-precision binary float.
+    @Deprecated public static final ExtendedFloat SignalingNaN
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### PositiveInfinity
-    public static final ExtendedFloat PositiveInfinity
-Positive infinity, greater than any other number.
+    @Deprecated public static final ExtendedFloat PositiveInfinity
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### NegativeInfinity
-    public static final ExtendedFloat NegativeInfinity
-Negative infinity, less than any other number.
+    @Deprecated public static final ExtendedFloat NegativeInfinity
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ## Method Details
 
 ### getExponent
-    public final BigInteger getExponent()
-Gets this object&#x27;s exponent. This object&#x27;s value will be an
- integer if the exponent is positive or zero.
+    @Deprecated public final BigInteger getExponent()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -462,16 +638,16 @@ Gets this object&#x27;s exponent. This object&#x27;s value will be an
  the exponent is positive or zero.
 
 ### getUnsignedMantissa
-    public final BigInteger getUnsignedMantissa()
-Gets the absolute value of this object&#x27;s un-scaled value.
+    @Deprecated public final BigInteger getUnsignedMantissa()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * The absolute value of this object's un-scaled value.
 
 ### getMantissa
-    public final BigInteger getMantissa()
-Gets this object&#x27;s un-scaled value.
+    @Deprecated public final BigInteger getMantissa()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -479,9 +655,8 @@ Gets this object&#x27;s un-scaled value.
  value is negative (including a negative NaN).
 
 ### EqualsInternal
-    public boolean EqualsInternal(ExtendedFloat otherValue)
-Determines whether this object's mantissa and exponent are equal to those of
- another object.
+    @Deprecated public boolean EqualsInternal(ExtendedFloat otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -498,9 +673,8 @@ Determines whether this object's mantissa and exponent are equal to those of
  null.
 
 ### equals
-    public boolean equals(ExtendedFloat other)
-Determines whether this object's mantissa and exponent are equal to those of
- another object.
+    @Deprecated public boolean equals(ExtendedFloat other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -546,8 +720,8 @@ Calculates this object&#x27;s hash code.
 * This object's hash code.
 
 ### CreateNaN
-    public static ExtendedFloat CreateNaN(BigInteger diag)
-Creates a not-a-number arbitrary-precision binary float.
+    @Deprecated public static ExtendedFloat CreateNaN(BigInteger diag)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -565,8 +739,8 @@ Creates a not-a-number arbitrary-precision binary float.
 * <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### CreateNaN
-    public static ExtendedFloat CreateNaN(BigInteger diag, boolean signaling, boolean negative, PrecisionContext ctx)
-Creates a not-a-number arbitrary-precision binary float.
+    @Deprecated public static ExtendedFloat CreateNaN(BigInteger diag, boolean signaling, boolean negative, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -591,8 +765,8 @@ Creates a not-a-number arbitrary-precision binary float.
 * <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### Create
-    public static ExtendedFloat Create(int mantissaSmall, int exponentSmall)
-Creates a number with the value exponent*2^mantissa.
+    @Deprecated public static ExtendedFloat Create(int mantissaSmall, int exponentSmall)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -605,8 +779,8 @@ Creates a number with the value exponent*2^mantissa.
 * An arbitrary-precision binary float.
 
 ### Create
-    public static ExtendedFloat Create(BigInteger mantissa, BigInteger exponent)
-Creates a number with the value exponent*2^mantissa.
+    @Deprecated public static ExtendedFloat Create(BigInteger mantissa, BigInteger exponent)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -624,25 +798,8 @@ Creates a number with the value exponent*2^mantissa.
  <code>exponent</code> is null.
 
 ### FromString
-    public static ExtendedFloat FromString(String str, int offset, int length, PrecisionContext ctx)
-Creates a binary float from a string that represents a number. Note that if
- the string contains a negative exponent, the resulting value might
- not be exact. However, the resulting binary float will contain enough
- precision to accurately convert it to a 32-bit or 64-bit floating
- point number (float or double). <p>The format of the string generally
- consists of:</p> <ul> <li>An optional plus sign ("+" , U+002B) or
- minus sign ("-", U+002D) (if '-' , the value is negative.)</li>
- <li>One or more digits, with a single optional decimal point after
- the first digit and before the last digit.</li> <li>Optionally,
- "E+"/"e+" (positive exponent) or "E-"/"e-" (negative exponent) plus
- one or more digits specifying the exponent.</li></ul> <p>The string
- can also be "-INF", "-Infinity", "Infinity", "INF", quiet NaN ("NaN")
- followed by any number of digits, or signaling NaN ("sNaN") followed
- by any number of digits, all in any combination of upper and lower
- case.</p> <p>All characters mentioned above are the corresponding
- characters in the Basic Latin range. In particular, the digits must
- be the basic digits 0 to 9 (U + 0030 to U + 0039). The string is not
- allowed to contain white space characters, including spaces.</p>
+    @Deprecated public static ExtendedFloat FromString(String str, int offset, int length, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -681,8 +838,8 @@ Creates a binary float from a string that represents a number. See the
 * The parsed number, converted to arbitrary-precision binary float.
 
 ### FromString
-    public static ExtendedFloat FromString(String str, PrecisionContext ctx)
-Not documented yet.
+    @Deprecated public static ExtendedFloat FromString(String str, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -700,8 +857,8 @@ Not documented yet.
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### FromString
-    public static ExtendedFloat FromString(String str, int offset, int length)
-Not documented yet.
+    @Deprecated public static ExtendedFloat FromString(String str, int offset, int length)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -724,9 +881,8 @@ Not documented yet.
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToBigInteger
-    public BigInteger ToBigInteger()
-Converts this value to an arbitrary-precision integer. Any fractional part
- of this value will be discarded when converting to a big integer.
+    @Deprecated public BigInteger ToBigInteger()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -737,9 +893,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 * <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
 ### ToBigIntegerExact
-    public BigInteger ToBigIntegerExact()
-Converts this value to an arbitrary-precision integer, checking whether the
- value contains a fractional part.
+    @Deprecated public BigInteger ToBigIntegerExact()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -752,14 +907,8 @@ Converts this value to an arbitrary-precision integer, checking whether the
 * <code>ArithmeticException</code> - This object's value is not an exact integer.
 
 ### ToSingle
-    public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used. <p>If this value is a NaN, sets the high bit
- of the 32-bit floating point number's mantissa for a quiet NaN, and
- clears it for a signaling NaN. Then the next highest bit of the
- mantissa is cleared for a quiet NaN, and set for a signaling NaN.
- Then the other bits of the mantissa are set to the lowest bits of
- this object's unsigned mantissa.</p>
+    @Deprecated public float ToSingle()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -768,14 +917,8 @@ Converts this value to a 32-bit floating-point number. The half-even
  exceeds the range of a 32-bit floating point number.
 
 ### ToDouble
-    public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used. <p>If this value is a NaN, sets the high bit
- of the 64-bit floating point number's mantissa for a quiet NaN, and
- clears it for a signaling NaN. Then the next highest bit of the
- mantissa is cleared for a quiet NaN, and set for a signaling NaN.
- Then the other bits of the mantissa are set to the lowest bits of
- this object's unsigned mantissa.</p>
+    @Deprecated public double ToDouble()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -784,11 +927,8 @@ Converts this value to a 64-bit floating-point number. The half-even
  exceeds the range of a 64-bit floating point number.
 
 ### FromSingle
-    public static ExtendedFloat FromSingle(float flt)
-Creates a binary float from a 32-bit floating-point number. This method
- computes the exact value of the floating point number, not an
- approximation, as is often the case by converting the floating point
- number to a string first.
+    @Deprecated public static ExtendedFloat FromSingle(float flt)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -799,8 +939,8 @@ Creates a binary float from a 32-bit floating-point number. This method
 * A binary float with the same value as <code>flt</code>.
 
 ### FromBigInteger
-    public static ExtendedFloat FromBigInteger(BigInteger bigint)
-Converts a big integer to the same value as a binary float.
+    @Deprecated public static ExtendedFloat FromBigInteger(BigInteger bigint)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -815,8 +955,8 @@ Converts a big integer to the same value as a binary float.
 * <code>NullPointerException</code> - The parameter <code>bigint</code> is null.
 
 ### FromInt64
-    public static ExtendedFloat FromInt64(long valueSmall)
-Converts a 64-bit integer to the same value as a binary float.
+    @Deprecated public static ExtendedFloat FromInt64(long valueSmall)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -827,8 +967,8 @@ Converts a 64-bit integer to the same value as a binary float.
 * An arbitrary-precision binary float with the exponent set to 0.
 
 ### FromInt32
-    public static ExtendedFloat FromInt32(int valueSmaller)
-Creates a binary float from a 32-bit signed integer.
+    @Deprecated public static ExtendedFloat FromInt32(int valueSmaller)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -839,11 +979,8 @@ Creates a binary float from a 32-bit signed integer.
 * An arbitrary-precision binary float with the exponent set to 0.
 
 ### FromDouble
-    public static ExtendedFloat FromDouble(double dbl)
-Creates a binary float from a 64-bit floating-point number. This method
- computes the exact value of the floating point number, not an
- approximation, as is often the case by converting the floating point
- number to a string first.
+    @Deprecated public static ExtendedFloat FromDouble(double dbl)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -854,8 +991,8 @@ Creates a binary float from a 64-bit floating-point number. This method
 * A binary float with the same value as <code>dbl</code>.
 
 ### ToExtendedDecimal
-    public ExtendedDecimal ToExtendedDecimal()
-Converts this value to an extended decimal.
+    @Deprecated public ExtendedDecimal ToExtendedDecimal()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -875,50 +1012,48 @@ Converts this value to a string.
  decimal and the decimal form of this number's value is returned.
 
 ### ToEngineeringString
-    public String ToEngineeringString()
-Converts this value to an extended decimal, then returns the value of that
- decimal's ToEngineeringString method.
+    @Deprecated public String ToEngineeringString()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * A text string.
 
 ### ToPlainString
-    public String ToPlainString()
-Converts this value to a string, but without exponential notation.
+    @Deprecated public String ToPlainString()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * A text string.
 
 ### IsNegativeInfinity
-    public boolean IsNegativeInfinity()
-Returns whether this object is negative infinity.
+    @Deprecated public boolean IsNegativeInfinity()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this object is negative infinity; otherwise, false.
 
 ### IsPositiveInfinity
-    public boolean IsPositiveInfinity()
-Returns whether this object is positive infinity.
+    @Deprecated public boolean IsPositiveInfinity()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this object is positive infinity; otherwise, false.
 
 ### IsNaN
-    public boolean IsNaN()
-Returns whether this object is a not-a-number value.
+    @Deprecated public boolean IsNaN()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this object is a not-a-number value; otherwise, false.
 
 ### IsInfinity
-    public boolean IsInfinity()
-Gets a value indicating whether this object is positive or negative
- infinity.
+    @Deprecated public boolean IsInfinity()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -926,8 +1061,8 @@ Gets a value indicating whether this object is positive or negative
  false.
 
 ### isFinite
-    public final boolean isFinite()
-Gets a value indicating whether this object is finite (not infinity or NaN).
+    @Deprecated public final boolean isFinite()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -935,9 +1070,8 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
  false.
 
 ### isNegative
-    public final boolean isNegative()
-Gets a value indicating whether this object is negative, including negative
- zero.
+    @Deprecated public final boolean isNegative()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -945,17 +1079,16 @@ Gets a value indicating whether this object is negative, including negative
  false.
 
 ### IsQuietNaN
-    public boolean IsQuietNaN()
-Gets a value indicating whether this object is a quiet not-a-number value.
+    @Deprecated public boolean IsQuietNaN()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this object is a quiet not-a-number value; otherwise, false.
 
 ### IsSignalingNaN
-    public boolean IsSignalingNaN()
-Gets a value indicating whether this object is a signaling not-a-number
- value.
+    @Deprecated public boolean IsSignalingNaN()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -963,32 +1096,32 @@ Gets a value indicating whether this object is a signaling not-a-number
  false.
 
 ### signum
-    public final int signum()
-Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
+    @Deprecated public final int signum()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * This value's sign: -1 if negative; 1 if positive; 0 if zero.
 
 ### isZero
-    public final boolean isZero()
-Gets a value indicating whether this object&#x27;s value equals 0.
+    @Deprecated public final boolean isZero()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * True if this object's value equals 0; otherwise, false.
 
 ### Abs
-    public ExtendedFloat Abs()
-Gets the absolute value of this object.
+    @Deprecated public ExtendedFloat Abs()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * An arbitrary-precision binary float.
 
 ### Negate
-    public ExtendedFloat Negate()
-Gets an object with the same value as this one, but with the sign reversed.
+    @Deprecated public ExtendedFloat Negate()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
@@ -996,9 +1129,8 @@ Gets an object with the same value as this one, but with the sign reversed.
  returns positive zero.
 
 ### Divide
-    public ExtendedFloat Divide(ExtendedFloat divisor)
-Divides this object by another binary float and returns the result. When
- possible, the result will be exact.
+    @Deprecated public ExtendedFloat Divide(ExtendedFloat divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1019,9 +1151,8 @@ Divides this object by another binary float and returns the result. When
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToSameExponent
-    public ExtendedFloat DivideToSameExponent(ExtendedFloat divisor, Rounding rounding)
-Divides this object by another binary float and returns a result with the
- same exponent as this object (the dividend).
+    @Deprecated public ExtendedFloat DivideToSameExponent(ExtendedFloat divisor, Rounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1045,10 +1176,8 @@ Divides this object by another binary float and returns a result with the
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToIntegerNaturalScale
-    public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)
-Divides two arbitrary-precision binary floats, and returns the integer part
- of the result, rounded down, with the preferred exponent set to this
- value's exponent minus the divisor's exponent.
+    @Deprecated public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1066,10 +1195,8 @@ Divides two arbitrary-precision binary floats, and returns the integer part
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### Reduce
-    public ExtendedFloat Reduce(PrecisionContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
- becomes 1. <p>If this object's value is 0, changes the exponent to
- 0.</p>
+    @Deprecated public ExtendedFloat Reduce(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1085,8 +1212,8 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
  there may still be some trailing zeros in the mantissa.
 
 ### RemainderNaturalScale
-    public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)
-Not documented yet.
+    @Deprecated public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1101,10 +1228,8 @@ Not documented yet.
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### RemainderNaturalScale
-    public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
-Calculates the remainder of a number by the formula this - ((this / divisor)
- * divisor). This is meant to be similar to the remainder operation in
- Java's BigDecimal.
+    @Deprecated public ExtendedFloat RemainderNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1126,9 +1251,8 @@ Calculates the remainder of a number by the formula this - ((this / divisor)
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToExponent
-    public ExtendedFloat DivideToExponent(ExtendedFloat divisor, long desiredExponentSmall, PrecisionContext ctx)
-Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+    @Deprecated public ExtendedFloat DivideToExponent(ExtendedFloat divisor, long desiredExponentSmall, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1166,10 +1290,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### Divide
-    public ExtendedFloat Divide(ExtendedFloat divisor, PrecisionContext ctx)
-Divides this arbitrary-precision binary float by another arbitrary-precision
- binary float object. The preferred exponent for the result is this
- object's exponent minus the divisor's exponent.
+    @Deprecated public ExtendedFloat Divide(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1197,9 +1319,8 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToExponent
-    public ExtendedFloat DivideToExponent(ExtendedFloat divisor, long desiredExponentSmall, Rounding rounding)
-Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+    @Deprecated public ExtendedFloat DivideToExponent(ExtendedFloat divisor, long desiredExponentSmall, Rounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1228,9 +1349,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToExponent
-    public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger exponent, PrecisionContext ctx)
-Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+    @Deprecated public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger exponent, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1267,9 +1387,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 * <code>NullPointerException</code> - The parameter <code>divisor</code> or <code>exponent</code> is null.
 
 ### DivideToExponent
-    public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger desiredExponent, Rounding rounding)
-Divides two arbitrary-precision binary floats, and gives a particular
- exponent to the result.
+    @Deprecated public ExtendedFloat DivideToExponent(ExtendedFloat divisor, BigInteger desiredExponent, Rounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1298,9 +1417,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
 * <code>NullPointerException</code> - The parameter <code>divisor</code> or <code>desiredExponent</code> is null.
 
 ### Abs
-    public ExtendedFloat Abs(PrecisionContext context)
-Finds the absolute value of this object (if it&#x27;s negative, it becomes
- positive).
+    @Deprecated public ExtendedFloat Abs(PrecisionContext context)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1314,9 +1432,8 @@ Finds the absolute value of this object (if it&#x27;s negative, it becomes
 * The absolute value of this object.
 
 ### Negate
-    public ExtendedFloat Negate(PrecisionContext context)
-Returns a binary float with the same value as this object but with the sign
- reversed.
+    @Deprecated public ExtendedFloat Negate(PrecisionContext context)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1335,8 +1452,8 @@ Returns a binary float with the same value as this object but with the sign
 * <code>NullPointerException</code> - The parameter <code>context</code> is null.
 
 ### Add
-    public ExtendedFloat Add(ExtendedFloat otherValue)
-Adds this object and another binary float and returns the result.
+    @Deprecated public ExtendedFloat Add(ExtendedFloat otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1352,9 +1469,8 @@ Adds this object and another binary float and returns the result.
  null.
 
 ### Subtract
-    public ExtendedFloat Subtract(ExtendedFloat otherValue)
-Subtracts an arbitrary-precision binary float from this instance and returns
- the result..
+    @Deprecated public ExtendedFloat Subtract(ExtendedFloat otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1370,8 +1486,8 @@ Subtracts an arbitrary-precision binary float from this instance and returns
  null.
 
 ### Subtract
-    public ExtendedFloat Subtract(ExtendedFloat otherValue, PrecisionContext ctx)
-Subtracts an arbitrary-precision binary float from this instance.
+    @Deprecated public ExtendedFloat Subtract(ExtendedFloat otherValue, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1392,9 +1508,8 @@ Subtracts an arbitrary-precision binary float from this instance.
  null.
 
 ### Multiply
-    public ExtendedFloat Multiply(ExtendedFloat otherValue)
-Multiplies two binary floats. The resulting exponent will be the sum of the
- exponents of the two binary floats.
+    @Deprecated public ExtendedFloat Multiply(ExtendedFloat otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1410,8 +1525,8 @@ Multiplies two binary floats. The resulting exponent will be the sum of the
  null.
 
 ### MultiplyAndAdd
-    public ExtendedFloat MultiplyAndAdd(ExtendedFloat multiplicand, ExtendedFloat augend)
-Multiplies by one binary float, and then adds another binary float.
+    @Deprecated public ExtendedFloat MultiplyAndAdd(ExtendedFloat multiplicand, ExtendedFloat augend)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1429,10 +1544,8 @@ Multiplies by one binary float, and then adds another binary float.
  <code>augend</code> is null.
 
 ### DivideToIntegerNaturalScale
-    public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
-Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+    @Deprecated public ExtendedFloat DivideToIntegerNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1463,9 +1576,8 @@ Divides this object by another object, and returns the integer part of the
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### DivideToIntegerZeroScale
-    public ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor, PrecisionContext ctx)
-Divides this object by another object, and returns the integer part of the
- result, with the exponent set to 0.
+    @Deprecated public ExtendedFloat DivideToIntegerZeroScale(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1490,9 +1602,8 @@ Divides this object by another object, and returns the integer part of the
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### Remainder
-    public ExtendedFloat Remainder(ExtendedFloat divisor, PrecisionContext ctx)
-Finds the remainder that results when dividing two arbitrary-precision
- binary floats.
+    @Deprecated public ExtendedFloat Remainder(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1509,22 +1620,8 @@ Finds the remainder that results when dividing two arbitrary-precision
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### RemainderNear
-    public ExtendedFloat RemainderNear(ExtendedFloat divisor, PrecisionContext ctx)
-Finds the distance to the closest multiple of the given divisor, based on
- the result of dividing this object's value by another object's value.
- <ul> <li>If this and the other object divide evenly, the result is
- 0.</li> <li>If the remainder's absolute value is less than half of
- the divisor's absolute value, the result has the same sign as this
- object and will be the distance to the closest multiple.</li> <li>If
- the remainder's absolute value is more than half of the divisor' s
- absolute value, the result has the opposite sign of this object and
- will be the distance to the closest multiple.</li> <li>If the
- remainder's absolute value is exactly half of the divisor's absolute
- value, the result has the opposite sign of this object if the
- quotient, rounded down, is odd, and has the same sign as this object
- if the quotient, rounded down, is even, and the result's absolute
- value is half of the divisor's absolute value.</li></ul> This
- function is also known as the "IEEE Remainder" function.
+    @Deprecated public ExtendedFloat RemainderNear(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1548,8 +1645,8 @@ Finds the distance to the closest multiple of the given divisor, based on
 * <code>NullPointerException</code> - The parameter <code>divisor</code> is null.
 
 ### NextMinus
-    public ExtendedFloat NextMinus(PrecisionContext ctx)
-Finds the largest value that's smaller than the given value.
+    @Deprecated public ExtendedFloat NextMinus(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1570,8 +1667,8 @@ Finds the largest value that's smaller than the given value.
  precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextPlus
-    public ExtendedFloat NextPlus(PrecisionContext ctx)
-Finds the smallest value that's greater than the given value.
+    @Deprecated public ExtendedFloat NextPlus(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1591,9 +1688,8 @@ Finds the smallest value that's greater than the given value.
  precision is 0, or <code>ctx</code> has an unlimited exponent range.
 
 ### NextToward
-    public ExtendedFloat NextToward(ExtendedFloat otherValue, PrecisionContext ctx)
-Finds the next value that is closer to the other object's value than this
- object's value.
+    @Deprecated public ExtendedFloat NextToward(ExtendedFloat otherValue, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1619,8 +1715,8 @@ Finds the next value that is closer to the other object's value than this
  null.
 
 ### Max
-    public static ExtendedFloat Max(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
-Gets the greater value between two binary floats.
+    @Deprecated public static ExtendedFloat Max(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1642,8 +1738,8 @@ Gets the greater value between two binary floats.
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### Min
-    public static ExtendedFloat Min(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
-Gets the lesser value between two binary floats.
+    @Deprecated public static ExtendedFloat Min(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1665,9 +1761,8 @@ Gets the lesser value between two binary floats.
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### MaxMagnitude
-    public static ExtendedFloat MaxMagnitude(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
-Gets the greater value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Max.
+    @Deprecated public static ExtendedFloat MaxMagnitude(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1689,9 +1784,8 @@ Gets the greater value between two values, ignoring their signs. If the
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### MinMagnitude
-    public static ExtendedFloat MinMagnitude(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
-Gets the lesser value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Min.
+    @Deprecated public static ExtendedFloat MinMagnitude(ExtendedFloat first, ExtendedFloat second, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1713,8 +1807,8 @@ Gets the lesser value between two values, ignoring their signs. If the
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### Max
-    public static ExtendedFloat Max(ExtendedFloat first, ExtendedFloat second)
-Gets the greater value between two binary floats.
+    @Deprecated public static ExtendedFloat Max(ExtendedFloat first, ExtendedFloat second)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1731,8 +1825,8 @@ Gets the greater value between two binary floats.
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### Min
-    public static ExtendedFloat Min(ExtendedFloat first, ExtendedFloat second)
-Gets the lesser value between two binary floats.
+    @Deprecated public static ExtendedFloat Min(ExtendedFloat first, ExtendedFloat second)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1749,9 +1843,8 @@ Gets the lesser value between two binary floats.
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### MaxMagnitude
-    public static ExtendedFloat MaxMagnitude(ExtendedFloat first, ExtendedFloat second)
-Gets the greater value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Max.
+    @Deprecated public static ExtendedFloat MaxMagnitude(ExtendedFloat first, ExtendedFloat second)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1768,9 +1861,8 @@ Gets the greater value between two values, ignoring their signs. If the
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### MinMagnitude
-    public static ExtendedFloat MinMagnitude(ExtendedFloat first, ExtendedFloat second)
-Gets the lesser value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Min.
+    @Deprecated public static ExtendedFloat MinMagnitude(ExtendedFloat first, ExtendedFloat second)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1787,16 +1879,8 @@ Gets the lesser value between two values, ignoring their signs. If the
 * <code>NullPointerException</code> - The parameter <code>first</code> or <code>second</code> is null.
 
 ### compareTo
-    public int compareTo(ExtendedFloat other)
-Compares the mathematical values of this object and another object,
- accepting NaN values. <p>This method is not consistent with the
- Equals method because two different numbers with the same
- mathematical value, but different exponents, will compare as
- equal.</p> <p>In this method, negative zero and positive zero are
- considered equal.</p> <p>If this object or the other object is a
- quiet NaN or signaling NaN, this method will not trigger an error.
- Instead, NaN will compare greater than any other number, including
- infinity. Two different NaN values will be considered equal.</p>
+    @Deprecated public int compareTo(ExtendedFloat other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Specified by:**
 
@@ -1817,12 +1901,8 @@ Compares the mathematical values of this object and another object,
 * <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### CompareToWithContext
-    public ExtendedFloat CompareToWithContext(ExtendedFloat other, PrecisionContext ctx)
-Compares the mathematical values of this object and another object. <p>In
- this method, negative zero and positive zero are considered
- equal.</p> <p>If this object or the other object is a quiet NaN or
- signaling NaN, this method returns a quiet NaN, and will signal a
- FlagInvalid flag if either is a signaling NaN.</p>
+    @Deprecated public ExtendedFloat CompareToWithContext(ExtendedFloat other, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1844,12 +1924,8 @@ Compares the mathematical values of this object and another object. <p>In
 * <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### CompareToSignal
-    public ExtendedFloat CompareToSignal(ExtendedFloat other, PrecisionContext ctx)
-Compares the mathematical values of this object and another object, treating
- quiet NaN as signaling. <p>In this method, negative zero and positive
- zero are considered equal.</p> <p>If this object or the other object
- is a quiet NaN or signaling NaN, this method will return a quiet NaN
- and will signal a FlagInvalid flag.</p>
+    @Deprecated public ExtendedFloat CompareToSignal(ExtendedFloat other, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1871,9 +1947,8 @@ Compares the mathematical values of this object and another object, treating
 * <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### Add
-    public ExtendedFloat Add(ExtendedFloat otherValue, PrecisionContext ctx)
-Finds the sum of this object and another object. The result's exponent is
- set to the lower of the exponents of the two operands.
+    @Deprecated public ExtendedFloat Add(ExtendedFloat otherValue, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1894,8 +1969,8 @@ Finds the sum of this object and another object. The result's exponent is
  null.
 
 ### Quantize
-    public ExtendedFloat Quantize(BigInteger desiredExponent, PrecisionContext ctx)
-Returns a binary float with the same value but a new exponent.
+    @Deprecated public ExtendedFloat Quantize(BigInteger desiredExponent, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1917,8 +1992,8 @@ Returns a binary float with the same value but a new exponent.
  is null.
 
 ### Quantize
-    public ExtendedFloat Quantize(int desiredExponentSmall, PrecisionContext ctx)
-Returns a binary float with the same value but a new exponent.
+    @Deprecated public ExtendedFloat Quantize(int desiredExponentSmall, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1935,9 +2010,8 @@ Returns a binary float with the same value but a new exponent.
  given exponent is outside that range.
 
 ### Quantize
-    public ExtendedFloat Quantize(ExtendedFloat otherValue, PrecisionContext ctx)
-Returns a binary float with the same value as this object but with the same
- exponent as another binary float.
+    @Deprecated public ExtendedFloat Quantize(ExtendedFloat otherValue, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1970,10 +2044,8 @@ Returns a binary float with the same value as this object but with the same
  null.
 
 ### RoundToIntegralExact
-    public ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+    @Deprecated public ExtendedFloat RoundToIntegralExact(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -1994,9 +2066,8 @@ Returns a binary number with the same value as this object but rounded to an
  context.
 
 ### RoundToIntegralNoRoundedFlag
-    public ExtendedFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, without adding the FlagInexact or FlagRounded flags.
+    @Deprecated public ExtendedFloat RoundToIntegralNoRoundedFlag(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2018,10 +2089,8 @@ Returns a binary number with the same value as this object but rounded to an
  and 0 is outside of the valid range of the precision context.
 
 ### RoundToExponentExact
-    public ExtendedFloat RoundToExponentExact(BigInteger exponent, PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+    @Deprecated public ExtendedFloat RoundToExponentExact(BigInteger exponent, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2049,9 +2118,8 @@ Returns a binary number with the same value as this object but rounded to
 * <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
 
 ### RoundToExponent
-    public ExtendedFloat RoundToExponent(BigInteger exponent, PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to a
- new exponent if necessary.
+    @Deprecated public ExtendedFloat RoundToExponent(BigInteger exponent, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2083,10 +2151,8 @@ Returns a binary number with the same value as this object but rounded to a
 * <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
 
 ### RoundToExponentExact
-    public ExtendedFloat RoundToExponentExact(int exponentSmall, PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+    @Deprecated public ExtendedFloat RoundToExponentExact(int exponentSmall, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2110,9 +2176,8 @@ Returns a binary number with the same value as this object but rounded to
  the valid range of the precision context.
 
 ### RoundToExponent
-    public ExtendedFloat RoundToExponent(int exponentSmall, PrecisionContext ctx)
-Returns a binary number with the same value as this object but rounded to a
- new exponent if necessary.
+    @Deprecated public ExtendedFloat RoundToExponent(int exponentSmall, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2140,11 +2205,8 @@ Returns a binary number with the same value as this object but rounded to a
  valid range of the precision context.
 
 ### Multiply
-    public ExtendedFloat Multiply(ExtendedFloat op, PrecisionContext ctx)
-Multiplies two binary floats. The resulting scale will be the sum of the
- scales of the two binary floats. The result's sign is positive if
- both operands have the same sign, and negative if they have different
- signs.
+    @Deprecated public ExtendedFloat Multiply(ExtendedFloat op, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2164,8 +2226,8 @@ Multiplies two binary floats. The resulting scale will be the sum of the
 * <code>NullPointerException</code> - The parameter <code>op</code> is null.
 
 ### MultiplyAndAdd
-    public ExtendedFloat MultiplyAndAdd(ExtendedFloat op, ExtendedFloat augend, PrecisionContext ctx)
-Multiplies by one value, and then adds another value.
+    @Deprecated public ExtendedFloat MultiplyAndAdd(ExtendedFloat op, ExtendedFloat augend, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2187,8 +2249,8 @@ Multiplies by one value, and then adds another value.
 * <code>NullPointerException</code> - The parameter <code>op</code> or <code>augend</code> is null.
 
 ### MultiplyAndSubtract
-    public ExtendedFloat MultiplyAndSubtract(ExtendedFloat op, ExtendedFloat subtrahend, PrecisionContext ctx)
-Multiplies by one value, and then subtracts another value.
+    @Deprecated public ExtendedFloat MultiplyAndSubtract(ExtendedFloat op, ExtendedFloat subtrahend, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2210,9 +2272,8 @@ Multiplies by one value, and then subtracts another value.
 * <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code> is null.
 
 ### RoundToPrecision
-    public ExtendedFloat RoundToPrecision(PrecisionContext ctx)
-Rounds this object&#x27;s value to a given precision, using the given
- rounding mode and range of exponent.
+    @Deprecated public ExtendedFloat RoundToPrecision(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2226,10 +2287,8 @@ Rounds this object&#x27;s value to a given precision, using the given
  null or the precision and exponent range are unlimited.
 
 ### Plus
-    public ExtendedFloat Plus(PrecisionContext ctx)
-Rounds this object&#x27;s value to a given precision, using the given
- rounding mode and range of exponent, and also converts negative zero
- to positive zero.
+    @Deprecated public ExtendedFloat Plus(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2244,8 +2303,7 @@ Rounds this object&#x27;s value to a given precision, using the given
 
 ### RoundToBinaryPrecision
     @Deprecated public ExtendedFloat RoundToBinaryPrecision(PrecisionContext ctx)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Instead of this method use RoundToPrecision and pass a precision context
- with the IsPrecisionInBits property set.</span>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2260,8 +2318,8 @@ Rounds this object&#x27;s value to a given precision, using the given
  null or the precision and exponent range are unlimited.
 
 ### SquareRoot
-    public ExtendedFloat SquareRoot(PrecisionContext ctx)
-Finds the square root of this object's value.
+    @Deprecated public ExtendedFloat SquareRoot(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2284,9 +2342,8 @@ Finds the square root of this object's value.
  precision is unlimited (the context's Precision property is 0).
 
 ### Exp
-    public ExtendedFloat Exp(PrecisionContext ctx)
-Finds e (the base of natural logarithms) raised to the power of this
- object's value.
+    @Deprecated public ExtendedFloat Exp(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2308,10 +2365,8 @@ Finds e (the base of natural logarithms) raised to the power of this
  precision is unlimited (the context's Precision property is 0).
 
 ### Log
-    public ExtendedFloat Log(PrecisionContext ctx)
-Finds the natural logarithm of this object, that is, the power (exponent)
- that e (the base of natural logarithms) must be raised to in order to
- equal this object's value.
+    @Deprecated public ExtendedFloat Log(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2334,10 +2389,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  precision is unlimited (the context's Precision property is 0).
 
 ### Log10
-    public ExtendedFloat Log10(PrecisionContext ctx)
-Finds the base-10 logarithm of this object, that is, the power (exponent)
- that the number 10 must be raised to in order to equal this
- object&#x27;s value.
+    @Deprecated public ExtendedFloat Log10(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2356,8 +2409,8 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
  0).
 
 ### Pow
-    public ExtendedFloat Pow(ExtendedFloat exponent, PrecisionContext ctx)
-Raises this object's value to the given exponent.
+    @Deprecated public ExtendedFloat Pow(ExtendedFloat exponent, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2380,8 +2433,8 @@ Raises this object's value to the given exponent.
 * <code>NullPointerException</code> - The parameter <code>exponent</code> is null.
 
 ### Pow
-    public ExtendedFloat Pow(int exponentSmall, PrecisionContext ctx)
-Raises this object&#x27;s value to the given exponent.
+    @Deprecated public ExtendedFloat Pow(int exponentSmall, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2398,8 +2451,8 @@ Raises this object&#x27;s value to the given exponent.
  object and exponent are both 0.
 
 ### Pow
-    public ExtendedFloat Pow(int exponentSmall)
-Raises this object&#x27;s value to the given exponent.
+    @Deprecated public ExtendedFloat Pow(int exponentSmall)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2411,8 +2464,8 @@ Raises this object&#x27;s value to the given exponent.
  exponent are both 0.
 
 ### PI
-    public static ExtendedFloat PI(PrecisionContext ctx)
-Finds the constant &#x3c0;.
+    @Deprecated public static ExtendedFloat PI(PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2432,9 +2485,8 @@ Finds the constant &#x3c0;.
  precision is unlimited (the context's Precision property is 0).
 
 ### MovePointLeft
-    public ExtendedFloat MovePointLeft(int places)
-Returns a number similar to this number but with the radix point moved to
- the left.
+    @Deprecated public ExtendedFloat MovePointLeft(int places)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2445,9 +2497,8 @@ Returns a number similar to this number but with the radix point moved to
 * An arbitrary-precision binary float.
 
 ### MovePointLeft
-    public ExtendedFloat MovePointLeft(int places, PrecisionContext ctx)
-Returns a number similar to this number but with the radix point moved to
- the left.
+    @Deprecated public ExtendedFloat MovePointLeft(int places, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2463,9 +2514,8 @@ Returns a number similar to this number but with the radix point moved to
 * An arbitrary-precision binary float.
 
 ### MovePointLeft
-    public ExtendedFloat MovePointLeft(BigInteger bigPlaces)
-Returns a number similar to this number but with the radix point moved to
- the left.
+    @Deprecated public ExtendedFloat MovePointLeft(BigInteger bigPlaces)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2481,9 +2531,8 @@ Returns a number similar to this number but with the radix point moved to
  null.
 
 ### MovePointLeft
-    public ExtendedFloat MovePointLeft(BigInteger bigPlaces, PrecisionContext ctx)
-Returns a number similar to this number but with the radix point moved to
- the left.
+    @Deprecated public ExtendedFloat MovePointLeft(BigInteger bigPlaces, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2504,9 +2553,8 @@ Returns a number similar to this number but with the radix point moved to
  null.
 
 ### MovePointRight
-    public ExtendedFloat MovePointRight(int places)
-Returns a number similar to this number but with the radix point moved to
- the right.
+    @Deprecated public ExtendedFloat MovePointRight(int places)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2517,9 +2565,8 @@ Returns a number similar to this number but with the radix point moved to
 * An arbitrary-precision binary float.
 
 ### MovePointRight
-    public ExtendedFloat MovePointRight(int places, PrecisionContext ctx)
-Returns a number similar to this number but with the radix point moved to
- the right.
+    @Deprecated public ExtendedFloat MovePointRight(int places, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2535,9 +2582,8 @@ Returns a number similar to this number but with the radix point moved to
 * An arbitrary-precision binary float.
 
 ### MovePointRight
-    public ExtendedFloat MovePointRight(BigInteger bigPlaces)
-Returns a number similar to this number but with the radix point moved to
- the right.
+    @Deprecated public ExtendedFloat MovePointRight(BigInteger bigPlaces)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2553,9 +2599,8 @@ Returns a number similar to this number but with the radix point moved to
  null.
 
 ### MovePointRight
-    public ExtendedFloat MovePointRight(BigInteger bigPlaces, PrecisionContext ctx)
-Returns a number similar to this number but with the radix point moved to
- the right.
+    @Deprecated public ExtendedFloat MovePointRight(BigInteger bigPlaces, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2577,8 +2622,8 @@ Returns a number similar to this number but with the radix point moved to
  null.
 
 ### ScaleByPowerOfTwo
-    public ExtendedFloat ScaleByPowerOfTwo(int places)
-Returns a number similar to this number but with the scale adjusted.
+    @Deprecated public ExtendedFloat ScaleByPowerOfTwo(int places)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2589,8 +2634,8 @@ Returns a number similar to this number but with the scale adjusted.
 * An arbitrary-precision binary float.
 
 ### ScaleByPowerOfTwo
-    public ExtendedFloat ScaleByPowerOfTwo(int places, PrecisionContext ctx)
-Returns a number similar to this number but with the scale adjusted.
+    @Deprecated public ExtendedFloat ScaleByPowerOfTwo(int places, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2606,8 +2651,8 @@ Returns a number similar to this number but with the scale adjusted.
 * An arbitrary-precision binary float.
 
 ### ScaleByPowerOfTwo
-    public ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces)
-Returns a number similar to this number but with the scale adjusted.
+    @Deprecated public ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2623,8 +2668,8 @@ Returns a number similar to this number but with the scale adjusted.
  null.
 
 ### ScaleByPowerOfTwo
-    public ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces, PrecisionContext ctx)
-Returns a number similar to this number but with its scale adjusted.
+    @Deprecated public ExtendedFloat ScaleByPowerOfTwo(BigInteger bigPlaces, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2645,28 +2690,24 @@ Returns a number similar to this number but with its scale adjusted.
  null.
 
 ### Precision
-    public BigInteger Precision()
-Finds the number of digits in this number's mantissa. Returns 1 if this
- value is 0, and 0 if this value is infinity or NaN.
+    @Deprecated public BigInteger Precision()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * An arbitrary-precision integer.
 
 ### Ulp
-    public ExtendedFloat Ulp()
-Returns the unit in the last place. The mantissa will be 1 and the exponent
- will be this number's exponent. Returns 1 with an exponent of 0 if
- this number is infinity or NaN.
+    @Deprecated public ExtendedFloat Ulp()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Returns:**
 
 * An arbitrary-precision binary float.
 
 ### DivideAndRemainderNaturalScale
-    public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor)
-Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
+    @Deprecated public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
@@ -2678,9 +2719,8 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  order.
 
 ### DivideAndRemainderNaturalScale
-    public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
-Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
+    @Deprecated public ExtendedFloat[] DivideAndRemainderNaturalScale(ExtendedFloat divisor, PrecisionContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
