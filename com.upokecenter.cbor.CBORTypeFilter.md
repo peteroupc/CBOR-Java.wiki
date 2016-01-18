@@ -50,7 +50,7 @@ Specifies what kinds of CBOR objects a tag can be. This class is used when a
  Gets a value indicating whether CBOR objects can have the given tag number.
 * `boolean TagAllowed(int tag)`<br>
  Gets a value indicating whether CBOR objects can have the given tag number.
-* `boolean TagAllowed(long tag)`<br>
+* `boolean TagAllowed(long longTag)`<br>
  Gets a value indicating whether CBOR objects can have the given tag number.
 * `CBORTypeFilter WithArrayAnyLength()`<br>
  Copies this filter and includes arrays of any length in the new filter.
@@ -307,12 +307,12 @@ Gets a value indicating whether CBOR objects can have the given tag number.
  false.
 
 ### TagAllowed
-    public boolean TagAllowed(long tag)
+    public boolean TagAllowed(long longTag)
 Gets a value indicating whether CBOR objects can have the given tag number.
 
 **Parameters:**
 
-* <code>tag</code> - A tag number. Returns false if this is less than 0.
+* <code>longTag</code> - A tag number. Returns false if this is less than 0.
 
 **Returns:**
 
