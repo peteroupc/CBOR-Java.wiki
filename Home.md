@@ -26,28 +26,3 @@ Represents a type that a CBOR object can have.
 
 * [com.upokecenter.cbor.CBORException](wiki/com.upokecenter.cbor.CBORException) -
 Exception thrown for errors involving CBOR data.
-
-* [com.upokecenter.util.BigInteger](wiki/com.upokecenter.util.BigInteger) -
-An arbitrary-precision integer.
-
-* [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) -
-Contains methods useful for reading and writing strings.
-
-* [com.upokecenter.util.ExtendedDecimal](wiki/com.upokecenter.util.ExtendedDecimal) -
-Represents an arbitrary-precision decimal floating-point number.
-
-* [com.upokecenter.util.ExtendedFloat](wiki/com.upokecenter.util.ExtendedFloat) -
-Represents an arbitrary-precision binary floating-point number.
-
-* [com.upokecenter.util.ExtendedRational](wiki/com.upokecenter.util.ExtendedRational) -
-Arbitrary-precision rational number.
-
-* [com.upokecenter.util.PrecisionContext](wiki/com.upokecenter.util.PrecisionContext) -
-Contains parameters for controlling the precision, rounding, and exponent
- range of arbitrary-precision numbers.
-
-* [com.upokecenter.util.Rounding](wiki/com.upokecenter.util.Rounding) - Deprecated
-Use ERounding from PeterO.Numbers/com.upokecenter.numbers.
-
-* [com.upokecenter.util.TrapException](wiki/com.upokecenter.util.TrapException) - Deprecated
-Use ETrapException from PeterO.Numbers/com.upokecenter.numbers.
