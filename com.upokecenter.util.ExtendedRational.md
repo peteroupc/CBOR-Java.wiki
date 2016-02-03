@@ -7,11 +7,10 @@
  <code>PeterO.Numbers.ERational</code> in the <code>PeterO.Numbers</code> library
  (in .NET), or <code>com.upokecenter.numbers.getERational()</code> in the
  <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
- class can be used in the <code>CBORObject.FromObject(Object)</code> method,
- among other things, but for method, among other things (by including
- the new library in your code), but for this versionof the CBOR
- library doesn't include any methods that explicitly take an
- <code>ERational</code> as a parameter or return
+ class can be used in the <code>CBORObject.FromObject(Object)</code> method
+ (by including the new library in your code, among other things), but
+ this version of the CBOR library doesn't include any methods that
+ explicitly take an <code>ERational</code> as a parameter or return
  value.</b></p>Arbitrary-precision rational number. This class cannot
  be inherited; this is a change in version 2.0 from previous versions,
  where the class was inadvertently left inheritable. <p><b>Thread
