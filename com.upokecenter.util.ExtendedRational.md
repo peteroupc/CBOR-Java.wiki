@@ -2,14 +2,24 @@
 
     public final class ExtendedRational extends Object implements Comparable<ExtendedRational>
 
-Arbitrary-precision rational number. This class cannot be inherited; this is
- a change in version 2.0 from previous versions, where the class was
- inadvertently left inheritable. <p><b>Thread safety:</b>Instances of
- this class are immutable, so they are inherently safe for use by
- multiple threads. Multiple instances of this object with the same
- properties are interchangeable, so they should not be compared using
- the "==" operator (which only checks if each side of the operator is
- the same instance).</p>
+<p><b>This class is largely obsolete. It will be replaced by a new version
+ of this class in a different namespace/package and library, called
+ <code>PeterO.Numbers.ERational</code> in the <code>PeterO.Numbers</code> library
+ (in .NET), or <code>com.upokecenter.numbers.getERational()</code> in the
+ <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
+ class can be used in the <code>CBORObject.FromObject(Object)</code> method,
+ among other things, but for method, among other things (by including
+ the new library in your code), but for this versionof the CBOR
+ library doesn't include any methods that explicitly take an
+ <code>ERational</code> as a parameter or return
+ value.</b></p>Arbitrary-precision rational number. This class cannot
+ be inherited; this is a change in version 2.0 from previous versions,
+ where the class was inadvertently left inheritable. <p><b>Thread
+ safety:</b>Instances of this class are immutable, so they are
+ inherently safe for use by multiple threads. Multiple instances of
+ this object with the same properties are interchangeable, so they
+ should not be compared using the "==" operator (which only checks if
+ each side of the operator is the same instance).</p>
 
 ## Fields
 
@@ -22,13 +32,9 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedRational NegativeZero`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ A rational number for negative zero.
 * `static ExtendedRational One`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ The rational number one.
 * `static ExtendedRational PositiveInfinity`<br>
  Deprecated.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
@@ -38,13 +44,9 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedRational Ten`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ The rational number ten.
 * `static ExtendedRational Zero`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ A rational number for zero.
 
 ## Constructors
 
@@ -262,17 +264,17 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
     @Deprecated public static final ExtendedRational NegativeInfinity
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Zero
-    @Deprecated public static final ExtendedRational Zero
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedRational Zero
+A rational number for zero.
 ### NegativeZero
-    @Deprecated public static final ExtendedRational NegativeZero
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedRational NegativeZero
+A rational number for negative zero.
 ### One
-    @Deprecated public static final ExtendedRational One
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedRational One
+The rational number one.
 ### Ten
-    @Deprecated public static final ExtendedRational Ten
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedRational Ten
+The rational number ten.
 ## Method Details
 
 ### getNumerator

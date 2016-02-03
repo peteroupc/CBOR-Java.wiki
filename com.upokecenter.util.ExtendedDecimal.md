@@ -2,7 +2,17 @@
 
     public final class ExtendedDecimal extends Object implements Comparable<ExtendedDecimal>
 
-Represents an arbitrary-precision decimal floating-point number. <p><b>About
+<p><b>This class is largely obsolete. It will be replaced by a new version
+ of this class in a different namespace/package and library, called
+ <code>PeterO.Numbers.EDecimal</code> in the <code>PeterO.Numbers</code> library
+ (in .NET), or <code>com.upokecenter.numbers.getEDecimal()</code> in the
+ <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
+ class can be used in the <code>CBORObject.FromObject(Object)</code> method,
+ among other things, but for method, among other things (by including
+ the new library in your code), but for this versionof the CBOR
+ library doesn't include any methods that explicitly take an
+ <code>EDecimal</code> as a parameter or return value.</b></p> Represents an
+ arbitrary-precision decimal floating-point number. <p><b>About
  decimal arithmetic</b></p> <p> Decimal (base-10) arithmetic, such as
  that provided by this class, is appropriate for calculations
  involving such real-world data as prices and other sums of money, tax
@@ -91,33 +101,23 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 ## Fields
 
 * `static ExtendedDecimal NaN`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ A not-a-number value.
 * `static ExtendedDecimal NegativeInfinity`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ Negative infinity, less than any other number.
 * `static ExtendedDecimal NegativeZero`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ Represents the number negative zero.
 * `static ExtendedDecimal One`<br>
  Deprecated.
 Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
  Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedDecimal PositiveInfinity`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ Positive infinity, greater than any other number.
 * `static ExtendedDecimal SignalingNaN`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ A not-a-number value that signals an invalid operation flag when it's
+ passed as an argument to any arithmetic operation in
+ arbitrary-precision decimal.
 * `static ExtendedDecimal Ten`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ Represents the number 10.
 * `static ExtendedDecimal Zero`<br>
  Deprecated.
 Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
@@ -667,23 +667,25 @@ Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
     @Deprecated public static final ExtendedDecimal Zero
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### NegativeZero
-    @Deprecated public static final ExtendedDecimal NegativeZero
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedDecimal NegativeZero
+Represents the number negative zero.
 ### Ten
-    @Deprecated public static final ExtendedDecimal Ten
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedDecimal Ten
+Represents the number 10.
 ### NaN
-    @Deprecated public static final ExtendedDecimal NaN
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedDecimal NaN
+A not-a-number value.
 ### SignalingNaN
-    @Deprecated public static final ExtendedDecimal SignalingNaN
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedDecimal SignalingNaN
+A not-a-number value that signals an invalid operation flag when it&#x27;s
+ passed as an argument to any arithmetic operation in
+ arbitrary-precision decimal.
 ### PositiveInfinity
-    @Deprecated public static final ExtendedDecimal PositiveInfinity
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedDecimal PositiveInfinity
+Positive infinity, greater than any other number.
 ### NegativeInfinity
-    @Deprecated public static final ExtendedDecimal NegativeInfinity
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedDecimal NegativeInfinity
+Negative infinity, less than any other number.
 ## Method Details
 
 ### getExponent
