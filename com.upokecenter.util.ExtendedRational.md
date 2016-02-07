@@ -74,9 +74,7 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedRational Create(BigInteger numerator,
       BigInteger denominator)`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Creates a rational number with the given numerator and denominator.
 * `static ExtendedRational Create(int numeratorSmall,
       int denominatorSmall)`<br>
  Creates a rational number with the given numerator and denominator.
@@ -337,8 +335,8 @@ Creates a rational number with the given numerator and denominator.
 * An arbitrary-precision rational number.
 
 ### Create
-    @Deprecated public static ExtendedRational Create(BigInteger numerator, BigInteger denominator)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static ExtendedRational Create(BigInteger numerator, BigInteger denominator)
+Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 

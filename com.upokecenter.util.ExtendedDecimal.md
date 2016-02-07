@@ -308,13 +308,10 @@ Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
 Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
  Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsInfinity()`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ Gets a value indicating whether this object is positive or negative
+ infinity.
 * `boolean IsNaN()`<br>
- Deprecated.
-Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
- Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
+ Gets a value indicating whether this object is not a number (NaN).
 * `boolean isNegative()`<br>
  Deprecated.
 Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
@@ -1128,16 +1125,17 @@ Converts this value to a string. Returns a value compatible with this
 * True if this object is positive infinity; otherwise, false.
 
 ### IsNaN
-    @Deprecated public boolean IsNaN()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public boolean IsNaN()
+Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
 * True if this object is not a number (NaN); otherwise, false.
 
 ### IsInfinity
-    @Deprecated public boolean IsInfinity()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public boolean IsInfinity()
+Gets a value indicating whether this object is positive or negative
+ infinity.
 
 **Returns:**
 

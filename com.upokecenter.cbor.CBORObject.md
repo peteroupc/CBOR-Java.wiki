@@ -92,6 +92,8 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Represents the value true.
 * `static CBORObject Undefined`<br>
  Represents the value undefined.
+* `static CBORObject Zero`<br>
+ Not documented yet.
 
 ## Methods
 
@@ -379,6 +381,9 @@ Represents the value true.
 ### Undefined
     public static final CBORObject Undefined
 Represents the value undefined.
+### Zero
+    public static final CBORObject Zero
+Not documented yet.
 ## Method Details
 
 ### size

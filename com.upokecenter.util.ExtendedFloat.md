@@ -65,9 +65,9 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat PositiveInfinity`<br>
  Positive infinity, greater than any other number.
 * `static ExtendedFloat SignalingNaN`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ A not-a-number value that signals an invalid operation flag when it's
+ passed as an argument to any arithmetic operation in
+ arbitrary-precision binary float.
 * `static ExtendedFloat Ten`<br>
  Deprecated.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
@@ -608,8 +608,10 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
     public static final ExtendedFloat NaN
 A not-a-number value.
 ### SignalingNaN
-    @Deprecated public static final ExtendedFloat SignalingNaN
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedFloat SignalingNaN
+A not-a-number value that signals an invalid operation flag when it&#x27;s
+ passed as an argument to any arithmetic operation in
+ arbitrary-precision binary float.
 ### PositiveInfinity
     public static final ExtendedFloat PositiveInfinity
 Positive infinity, greater than any other number.
