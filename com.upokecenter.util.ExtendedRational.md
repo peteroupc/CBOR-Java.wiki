@@ -27,17 +27,13 @@
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedRational NegativeInfinity`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Negative infinity, less than any other number.
 * `static ExtendedRational NegativeZero`<br>
  A rational number for negative zero.
 * `static ExtendedRational One`<br>
  The rational number one.
 * `static ExtendedRational PositiveInfinity`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Positive infinity, greater than any other number.
 * `static ExtendedRational SignalingNaN`<br>
  Deprecated.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
@@ -51,9 +47,8 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 
 * `ExtendedRational(BigInteger numerator,
                 BigInteger denominator)`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Initializes a new instance of the
+ class.
 
 ## Methods
 
@@ -84,9 +79,7 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedRational Create(int numeratorSmall,
       int denominatorSmall)`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Creates a rational number with the given numerator and denominator.
 * `static ExtendedRational CreateNaN(BigInteger diag)`<br>
  Deprecated.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
@@ -136,17 +129,11 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getDenominator()`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Gets this object's denominator.
 * `BigInteger getNumerator()`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Gets this object's numerator.
 * `BigInteger getUnsignedNumerator()`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Gets this object's numerator with the sign removed.
 * `int hashCode()`<br>
  Returns the hash code for this instance.
 * `boolean isFinite()`<br>
@@ -158,13 +145,10 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsNaN()`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Returns whether this object is a not-a-number value.
 * `boolean isNegative()`<br>
- Deprecated.
-Use ERational from PeterO.Numbers/com.upokecenter.numbers.
- Use ERational from PeterO.Numbers/com.upokecenter.numbers.
+ Gets a value indicating whether this object's value is negative (including
+ negative zero).
 * `boolean IsNegativeInfinity()`<br>
  Deprecated.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
@@ -253,32 +237,66 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
 ### NaN
     @Deprecated public static final ExtendedRational NaN
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-### SignalingNaN
-    @Deprecated public static final ExtendedRational SignalingNaN
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-### PositiveInfinity
-    @Deprecated public static final ExtendedRational PositiveInfinity
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### NegativeInfinity
-    @Deprecated public static final ExtendedRational NegativeInfinity
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-### Zero
-    public static final ExtendedRational Zero
-A rational number for zero.
+    public static final ExtendedRational NegativeInfinity
+Negative infinity, less than any other number.
 ### NegativeZero
     public static final ExtendedRational NegativeZero
 A rational number for negative zero.
 ### One
     public static final ExtendedRational One
 The rational number one.
+### PositiveInfinity
+    public static final ExtendedRational PositiveInfinity
+Positive infinity, greater than any other number.
+### SignalingNaN
+    @Deprecated public static final ExtendedRational SignalingNaN
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### Ten
     public static final ExtendedRational Ten
 The rational number ten.
+### Zero
+    public static final ExtendedRational Zero
+A rational number for zero.
 ## Method Details
 
-### getNumerator
-    @Deprecated public final BigInteger getNumerator()
+### getDenominator
+    public final BigInteger getDenominator()
+Gets this object's denominator.
+
+**Returns:**
+
+* This object's denominator.
+
+### isFinite
+    @Deprecated public final boolean isFinite()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object is finite (not infinity or NaN); otherwise,
+ false.
+
+### isNegative
+    public final boolean isNegative()
+Gets a value indicating whether this object's value is negative (including
+ negative zero).
+
+**Returns:**
+
+* True if this object's value is negative; otherwise, false.
+
+### isZero
+    @Deprecated public final boolean isZero()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object's value equals 0; otherwise, false.
+
+### getNumerator
+    public final BigInteger getNumerator()
+Gets this object's numerator.
 
 **Returns:**
 
@@ -286,54 +304,27 @@ The rational number ten.
  returns the diagnostic information (which will be negative if this
  object is negative).
 
-### getUnsignedNumerator
-    @Deprecated public final BigInteger getUnsignedNumerator()
+### signum
+    @Deprecated public final int signum()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* Zero if this value is zero or negative zero; -1 if this value is
+ less than 0; and 1 if this value is greater than 0.
+
+### getUnsignedNumerator
+    public final BigInteger getUnsignedNumerator()
+Gets this object's numerator with the sign removed.
 
 **Returns:**
 
 * This object's numerator. If this object is a not-a-number value,
  returns the diagnostic information.
 
-### getDenominator
-    @Deprecated public final BigInteger getDenominator()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* This object's denominator.
-
-### equals
-    public boolean equals(Object obj)
-Determines whether this object and another object are equal.
-
-**Overrides:**
-
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
-
-**Returns:**
-
-* True if the objects are equal; otherwise, false.
-
-### hashCode
-    public int hashCode()
-Returns the hash code for this instance.
-
-**Overrides:**
-
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A 32-bit hash code.
-
 ### Create
-    @Deprecated public static ExtendedRational Create(int numeratorSmall, int denominatorSmall)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static ExtendedRational Create(int numeratorSmall, int denominatorSmall)
+Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
@@ -363,66 +354,6 @@ Returns the hash code for this instance.
 
 * <code>NullPointerException</code> - The parameter <code>numerator</code> or
  <code>denominator</code> is null.
-
-### toString
-    public String toString()
-Converts this object to a text string.
-
-**Overrides:**
-
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A string representation of this object. The result can be Infinity,
- NaN, or sNaN (with a minus sign before it for negative values), or a
- number of the following form: [-]numerator/denominator.
-
-### FromBigInteger
-    @Deprecated public static ExtendedRational FromBigInteger(BigInteger bigint)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>bigint</code> - An arbitrary-precision integer.
-
-**Returns:**
-
-* The exact value of the integer as a rational number.
-
-### ToExtendedDecimal
-    @Deprecated public ExtendedDecimal ToExtendedDecimal()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* The exact value of the rational number, or not-a-number (NaN) if the
- result can't be exact because it has a nonterminating decimal
- expansion.
-
-### FromSingle
-    @Deprecated public static ExtendedRational FromSingle(float flt)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>flt</code> - A 32-bit floating-point number.
-
-**Returns:**
-
-* A rational number with the same value as <code>flt</code>.
-
-### FromDouble
-    @Deprecated public static ExtendedRational FromDouble(double flt)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>flt</code> - A 64-bit floating-point number.
-
-**Returns:**
-
-* A rational number with the same value as <code>flt</code>.
 
 ### CreateNaN
     @Deprecated public static ExtendedRational CreateNaN(BigInteger diag)
@@ -467,21 +398,29 @@ Converts this object to a text string.
 
 * <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
-### FromExtendedFloat
-    @Deprecated public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
+### FromBigInteger
+    @Deprecated public static ExtendedRational FromBigInteger(BigInteger bigint)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
 
 **Parameters:**
 
-* <code>ef</code> - An arbitrary-precision binary float.
+* <code>bigint</code> - An arbitrary-precision integer.
 
 **Returns:**
 
-* An arbitrary-precision rational number.
+* The exact value of the integer as a rational number.
 
-**Throws:**
+### FromDouble
+    @Deprecated public static ExtendedRational FromDouble(double flt)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
 
-* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+**Parameters:**
+
+* <code>flt</code> - A 64-bit floating-point number.
+
+**Returns:**
+
+* A rational number with the same value as <code>flt</code>.
 
 ### FromExtendedDecimal
     @Deprecated public static ExtendedRational FromExtendedDecimal(ExtendedDecimal ef)
@@ -498,6 +437,355 @@ Converts this object to a text string.
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+
+### FromExtendedFloat
+    @Deprecated public static ExtendedRational FromExtendedFloat(ExtendedFloat ef)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>ef</code> - An arbitrary-precision binary float.
+
+**Returns:**
+
+* An arbitrary-precision rational number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+
+### FromInt32
+    @Deprecated public static ExtendedRational FromInt32(int smallint)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>smallint</code> - A 32-bit signed integer.
+
+**Returns:**
+
+* An arbitrary-precision rational number.
+
+### FromInt64
+    @Deprecated public static ExtendedRational FromInt64(long longInt)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>longInt</code> - A 64-bit signed integer.
+
+**Returns:**
+
+* An arbitrary-precision rational number.
+
+### FromSingle
+    @Deprecated public static ExtendedRational FromSingle(float flt)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>flt</code> - A 32-bit floating-point number.
+
+**Returns:**
+
+* A rational number with the same value as <code>flt</code>.
+
+### Abs
+    @Deprecated public ExtendedRational Abs()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* An arbitrary-precision rational number.
+
+### Add
+    @Deprecated public ExtendedRational Add(ExtendedRational otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>otherValue</code> - Another arbitrary-precision rational number.
+
+**Returns:**
+
+* The sum of the two numbers. Returns not-a-number (NaN) if either
+ operand is NaN.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### compareTo
+    @Deprecated public int compareTo(ExtendedRational other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
+### CompareToBinary
+    @Deprecated public int CompareToBinary(ExtendedFloat other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision binary float.
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
+### CompareToDecimal
+    @Deprecated public int CompareToDecimal(ExtendedDecimal other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision decimal number.
+
+**Returns:**
+
+* Zero if the values are equal; a negative number if this instance is
+ less, or a positive number if this instance is greater.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
+### Divide
+    @Deprecated public ExtendedRational Divide(ExtendedRational otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* The quotient of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### equals
+    public boolean equals(Object obj)
+Determines whether this object and another object are equal.
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
+
+### equals
+    @Deprecated public boolean equals(ExtendedRational other)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* A Boolean object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
+### hashCode
+    public int hashCode()
+Returns the hash code for this instance.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* A 32-bit hash code.
+
+### IsInfinity
+    @Deprecated public boolean IsInfinity()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object's value is infinity; otherwise, false.
+
+### IsNaN
+    public boolean IsNaN()
+Returns whether this object is a not-a-number value.
+
+**Returns:**
+
+* True if this object is a not-a-number value; otherwise, false.
+
+### IsNegativeInfinity
+    @Deprecated public boolean IsNegativeInfinity()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object is negative infinity; otherwise, false.
+
+### IsPositiveInfinity
+    @Deprecated public boolean IsPositiveInfinity()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object is positive infinity; otherwise, false.
+
+### IsQuietNaN
+    @Deprecated public boolean IsQuietNaN()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object is a quiet not-a-number value; otherwise, false.
+
+### IsSignalingNaN
+    @Deprecated public boolean IsSignalingNaN()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* True if this object is a signaling not-a-number value (which causes
+ an error if the value is passed to any arithmetic operation in this
+ class); otherwise, false.
+
+### Multiply
+    @Deprecated public ExtendedRational Multiply(ExtendedRational otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* The product of the two numbers.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### Negate
+    @Deprecated public ExtendedRational Negate()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* The negated form of this rational number.
+
+### Remainder
+    @Deprecated public ExtendedRational Remainder(ExtendedRational otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* The remainder of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### Subtract
+    @Deprecated public ExtendedRational Subtract(ExtendedRational otherValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* The difference of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### ToBigInteger
+    @Deprecated public BigInteger ToBigInteger()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* An arbitrary-precision integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+### ToBigIntegerExact
+    @Deprecated public BigInteger ToBigIntegerExact()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* An arbitrary-precision integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
+
+### ToDouble
+    @Deprecated public double ToDouble()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* The closest 64-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 64-bit floating point number.
+
+### ToExtendedDecimal
+    @Deprecated public ExtendedDecimal ToExtendedDecimal()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating decimal
+ expansion.
 
 ### ToExtendedDecimal
     @Deprecated public ExtendedDecimal ToExtendedDecimal(PrecisionContext ctx)
@@ -569,75 +857,6 @@ Converts this object to a text string.
 
 * An arbitrary-precision binary float.
 
-### isFinite
-    @Deprecated public final boolean isFinite()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object is finite (not infinity or NaN); otherwise,
- false.
-
-### ToBigInteger
-    @Deprecated public BigInteger ToBigInteger()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* An arbitrary-precision integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
-
-### ToBigIntegerExact
-    @Deprecated public BigInteger ToBigIntegerExact()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* An arbitrary-precision integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
-
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
-
-### FromInt32
-    @Deprecated public static ExtendedRational FromInt32(int smallint)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>smallint</code> - A 32-bit signed integer.
-
-**Returns:**
-
-* An arbitrary-precision rational number.
-
-### FromInt64
-    @Deprecated public static ExtendedRational FromInt64(long longInt)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>longInt</code> - A 64-bit signed integer.
-
-**Returns:**
-
-* An arbitrary-precision rational number.
-
-### ToDouble
-    @Deprecated public double ToDouble()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* The closest 64-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 64-bit floating point number.
-
 ### ToSingle
     @Deprecated public float ToSingle()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
@@ -648,250 +867,16 @@ Converts this object to a text string.
  value can be positive infinity or negative infinity if this value
  exceeds the range of a 32-bit floating point number.
 
-### Abs
-    @Deprecated public ExtendedRational Abs()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
+### toString
+    public String toString()
+Converts this object to a text string.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
-* An arbitrary-precision rational number.
-
-### Negate
-    @Deprecated public ExtendedRational Negate()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* The negated form of this rational number.
-
-### isZero
-    @Deprecated public final boolean isZero()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object's value equals 0; otherwise, false.
-
-### signum
-    @Deprecated public final int signum()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* Zero if this value is zero or negative zero; -1 if this value is
- less than 0; and 1 if this value is greater than 0.
-
-### compareTo
-    @Deprecated public int compareTo(ExtendedRational other)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Specified by:**
-
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;ExtendedRational&gt;</code>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision rational number.
-
-**Returns:**
-
-* Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>other</code> is null.
-
-### CompareToBinary
-    @Deprecated public int CompareToBinary(ExtendedFloat other)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision binary float.
-
-**Returns:**
-
-* Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>other</code> is null.
-
-### CompareToDecimal
-    @Deprecated public int CompareToDecimal(ExtendedDecimal other)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision decimal number.
-
-**Returns:**
-
-* Zero if the values are equal; a negative number if this instance is
- less, or a positive number if this instance is greater.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>other</code> is null.
-
-### equals
-    @Deprecated public boolean equals(ExtendedRational other)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision rational number.
-
-**Returns:**
-
-* A Boolean object.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>other</code> is null.
-
-### IsNegativeInfinity
-    @Deprecated public boolean IsNegativeInfinity()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object is negative infinity; otherwise, false.
-
-### IsPositiveInfinity
-    @Deprecated public boolean IsPositiveInfinity()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object is positive infinity; otherwise, false.
-
-### IsNaN
-    @Deprecated public boolean IsNaN()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object is a not-a-number value; otherwise, false.
-
-### isNegative
-    @Deprecated public final boolean isNegative()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object's value is negative; otherwise, false.
-
-### IsInfinity
-    @Deprecated public boolean IsInfinity()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object's value is infinity; otherwise, false.
-
-### IsQuietNaN
-    @Deprecated public boolean IsQuietNaN()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object is a quiet not-a-number value; otherwise, false.
-
-### IsSignalingNaN
-    @Deprecated public boolean IsSignalingNaN()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Returns:**
-
-* True if this object is a signaling not-a-number value (which causes
- an error if the value is passed to any arithmetic operation in this
- class); otherwise, false.
-
-### Add
-    @Deprecated public ExtendedRational Add(ExtendedRational otherValue)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>otherValue</code> - Another arbitrary-precision rational number.
-
-**Returns:**
-
-* The sum of the two numbers. Returns not-a-number (NaN) if either
- operand is NaN.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
-
-### Subtract
-    @Deprecated public ExtendedRational Subtract(ExtendedRational otherValue)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
-
-**Returns:**
-
-* The difference of the two objects.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
-
-### Multiply
-    @Deprecated public ExtendedRational Multiply(ExtendedRational otherValue)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
-
-**Returns:**
-
-* The product of the two numbers.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
-
-### Divide
-    @Deprecated public ExtendedRational Divide(ExtendedRational otherValue)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
-
-**Returns:**
-
-* The quotient of the two objects.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
-
-### Remainder
-    @Deprecated public ExtendedRational Remainder(ExtendedRational otherValue)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ERational from PeterO.Numbers/com.upokecenter.numbers.</span>
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
-
-**Returns:**
-
-* The remainder of the two objects.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
+* A string representation of this object. The result can be Infinity,
+ NaN, or sNaN (with a minus sign before it for negative values), or a
+ number of the following form: [-]numerator/denominator.

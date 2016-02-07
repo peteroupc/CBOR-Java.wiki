@@ -249,6 +249,8 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Gets a value indicating whether this CBOR object represents a not-a-number
  value (as opposed to whether this object's type is not a number
  type).
+* `boolean isNegative()`<br>
+ Gets a value not documented yet.
 * `boolean IsNegativeInfinity()`<br>
  Gets a value indicating whether this CBOR object represents negative
  infinity.
@@ -478,6 +480,14 @@ Gets a collection of the keys of this CBOR object in an undefined order.
 **Throws:**
 
 * <code>IllegalStateException</code> - This object is not a map.
+
+### isNegative
+    public final boolean isNegative()
+Gets a value not documented yet.
+
+**Returns:**
+
+* A value not documented yet.
 
 ### getOutermostTag
     public final BigInteger getOutermostTag()

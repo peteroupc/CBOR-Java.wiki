@@ -7,16 +7,16 @@
  <code>PeterO.Numbers.EInteger</code> in the <code>PeterO.Numbers</code> library
  (in .NET), or <code>com.upokecenter.numbers.getEInteger()</code> in the
  <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
- class can be used in the <code>CBORObject.FromObject(Object)</code> method,
- among other things, but for method, among other things (by including
- the new library in your code), but for this versionof the CBOR
- library doesn't include any methods that explicitly take an
- <code>EInteger</code> as a parameter or return value.</b></p> An
- arbitrary-precision integer. <p><b>Thread safety:</b>Instances of
- this class are immutable, so they are inherently safe for use by
- multiple threads. Multiple instances of this object with the same
- value are interchangeable, but they should be compared using the
- "Equals" method rather than the "==" operator.</p>
+ class can be used in the <code>CBORObject.FromObject(Object)</code> method
+ (by including the new library in your code, among other things), but
+ this version of the CBOR library doesn't include any methods that
+ explicitly take an <code>EInteger</code> as a parameter or return
+ value.</b></p> An arbitrary-precision integer. <p><b>Thread
+ safety:</b>Instances of this class are immutable, so they are
+ inherently safe for use by multiple threads. Multiple instances of
+ this object with the same value are interchangeable, but they should
+ be compared using the "Equals" method rather than the "=="
+ operator.</p>
 
 ## Fields
 
@@ -44,9 +44,8 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
  Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `int bitLength()`<br>
- Deprecated.
-Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
- Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Finds the minimum number of bits needed to represent this object's
+ value, except for its sign.
 * `boolean canFitInInt()`<br>
  Deprecated.
 Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
@@ -75,9 +74,7 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
  Initializes an arbitrary-precision integer from an array of bytes.
 * `static BigInteger fromRadixString(String str,
                int radix)`<br>
- Deprecated.
-Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
- Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Converts a string to an arbitrary-precision integer.
 * `static BigInteger fromRadixSubstring(String str,
                   int radix,
                   int index,
@@ -211,15 +208,12 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 * `byte[] toBytes(boolean littleEndian)`<br>
  Returns a byte array of this object's value.
 * `String toRadixString(int radix)`<br>
- Deprecated.
-Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
- Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Generates a string representing the value of this object, in the given
+ radix.
 * `String toString()`<br>
  Converts this object to a text string in base 10.
 * `static BigInteger valueOf(long longerValue)`<br>
- Deprecated.
-Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
- Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
+ Converts a 64-bit signed integer to a big integer.
 
 ## Field Details
 
@@ -307,8 +301,8 @@ Initializes an arbitrary-precision integer from an array of bytes.
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### fromRadixString
-    @Deprecated public static BigInteger fromRadixString(String str, int radix)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static BigInteger fromRadixString(String str, int radix)
+Converts a string to an arbitrary-precision integer.
 
 **Parameters:**
 
@@ -431,8 +425,8 @@ Converts a string to an arbitrary-precision integer.
  format.
 
 ### valueOf
-    @Deprecated public static BigInteger valueOf(long longerValue)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static BigInteger valueOf(long longerValue)
+Converts a 64-bit signed integer to a big integer.
 
 **Parameters:**
 
@@ -469,8 +463,11 @@ Converts a string to an arbitrary-precision integer.
  null.
 
 ### bitLength
-    @Deprecated public int bitLength()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public int bitLength()
+Finds the minimum number of bits needed to represent this object&#x27;s
+ value, except for its sign. If the value is negative, finds the
+ number of bits in a value equal to this object's absolute value minus
+ 1.
 
 **Returns:**
 
@@ -915,8 +912,9 @@ Returns a byte array of this object&#x27;s value. The byte array will take
  single element 0.
 
 ### toRadixString
-    @Deprecated public String toRadixString(int radix)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EInteger from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public String toRadixString(int radix)
+Generates a string representing the value of this object, in the given
+ radix.
 
 **Parameters:**
 

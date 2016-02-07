@@ -2,37 +2,46 @@
 
     public final class ExtendedFloat extends Object implements Comparable<ExtendedFloat>
 
-Represents an arbitrary-precision binary floating-point number. Consists of
- an integer mantissa and an integer exponent, both
- arbitrary-precision. The value of the number equals mantissa *
- 2^exponent. This class also supports values for negative zero,
- not-a-number (NaN) values, and infinity. <p>Passing a signaling NaN
- to any arithmetic operation shown here will signal the flag
- FlagInvalid and return a quiet NaN, even if another operand to that
- operation is a quiet NaN, unless noted otherwise.</p> <p>Passing a
- quiet NaN to any arithmetic operation shown here will return a quiet
- NaN, unless noted otherwise.</p> <p>Unless noted otherwise, passing a
- null arbitrary-precision binary float argument to any method here
- will throw an exception.</p> <p>When an arithmetic operation signals
- the flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
- throw an exception too, unless the operation's trap is enabled in the
- precision context (see PrecisionContext's Traps property).</p> <p>An
- arbitrary-precision binary float value can be serialized in one of
- the following ways:</p> <ul> <li>By calling the toString() method.
- However, not all strings can be converted back to an
- arbitrary-precision binary float without loss, especially if the
- string has a fractional part.</li> <li>By calling the
- UnsignedMantissa, Exponent, and IsNegative properties, and calling
- the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
- values combined will uniquely identify a particular
- arbitrary-precision binary float value.</li></ul> <p>If an operation
- requires creating an intermediate value that might be too big to fit
- in memory (or might require more than 2 gigabytes of memory to store
- -- due to the current use of a 32-bit integer internally as a
- length), the operation may signal an invalid-operation flag and
- return not-a-number (NaN). In certain rare cases, the compareTo
- method may throw OutOfMemoryError (called OutOfMemoryError in
- Java) in the same circumstances.</p> <p><b>Thread
+<p><b>This class is largely obsolete. It will be replaced by a new version
+ of this class in a different namespace/package and library, called
+ <code>PeterO.Numbers.EFloat</code> in the <code>PeterO.Numbers</code> library (in
+ .NET), or <code>com.upokecenter.numbers.getEFloat()</code> in the
+ <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
+ class can be used in the <code>CBORObject.FromObject(Object)</code> method
+ (by including the new library in your code, among other things), but
+ this version of the CBOR library doesn't include any methods that
+ explicitly take an <code>EFloat</code> as a parameter or return
+ value.</b></p> <p> Represents an arbitrary-precision binary
+ floating-point number. Consists of an integer mantissa and an integer
+ exponent, both arbitrary-precision. The value of the number equals
+ mantissa * 2^exponent. This class also supports values for negative
+ zero, not-a-number (NaN) values, and infinity.</p> <p>Passing a
+ signaling NaN to any arithmetic operation shown here will signal the
+ flag FlagInvalid and return a quiet NaN, even if another operand to
+ that operation is a quiet NaN, unless noted otherwise.</p> <p>Passing
+ a quiet NaN to any arithmetic operation shown here will return a
+ quiet NaN, unless noted otherwise.</p> <p>Unless noted otherwise,
+ passing a null arbitrary-precision binary float argument to any
+ method here will throw an exception.</p> <p>When an arithmetic
+ operation signals the flag FlagInvalid, FlagOverflow, or
+ FlagDivideByZero, it will not throw an exception too, unless the
+ operation's trap is enabled in the precision context (see
+ PrecisionContext's Traps property).</p> <p>An arbitrary-precision
+ binary float value can be serialized in one of the following
+ ways:</p> <ul> <li>By calling the toString() method. However, not all
+ strings can be converted back to an arbitrary-precision binary float
+ without loss, especially if the string has a fractional part.</li>
+ <li>By calling the UnsignedMantissa, Exponent, and IsNegative
+ properties, and calling the IsInfinity, IsQuietNaN, and
+ IsSignalingNaN methods. The return values combined will uniquely
+ identify a particular arbitrary-precision binary float
+ value.</li></ul> <p>If an operation requires creating an intermediate
+ value that might be too big to fit in memory (or might require more
+ than 2 gigabytes of memory to store -- due to the current use of a
+ 32-bit integer internally as a length), the operation may signal an
+ invalid-operation flag and return not-a-number (NaN). In certain rare
+ cases, the compareTo method may throw OutOfMemoryError (called
+ OutOfMemoryError in Java) in the same circumstances.</p> <p><b>Thread
  safety:</b>Instances of this class are immutable, so they are
  inherently safe for use by multiple threads. Multiple instances of
  this object with the same properties are interchangeable, so they
@@ -42,13 +51,9 @@ Represents an arbitrary-precision binary floating-point number. Consists of
 ## Fields
 
 * `static ExtendedFloat NaN`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ A not-a-number value.
 * `static ExtendedFloat NegativeInfinity`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Negative infinity, less than any other number.
 * `static ExtendedFloat NegativeZero`<br>
  Deprecated.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
@@ -58,9 +63,7 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat PositiveInfinity`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Positive infinity, greater than any other number.
 * `static ExtendedFloat SignalingNaN`<br>
  Deprecated.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
@@ -109,14 +112,10 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat Create(BigInteger mantissa,
       BigInteger exponent)`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Creates a number with the value exponent*2^mantissa.
 * `static ExtendedFloat Create(int mantissaSmall,
       int exponentSmall)`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Creates a number with the value exponent*2^mantissa.
 * `static ExtendedFloat CreateNaN(BigInteger diag)`<br>
  Deprecated.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
@@ -246,17 +245,11 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `BigInteger getExponent()`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Gets this object's exponent.
 * `BigInteger getMantissa()`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Gets this object's un-scaled value.
 * `BigInteger getUnsignedMantissa()`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Gets the absolute value of this object's un-scaled value.
 * `int hashCode()`<br>
  Calculates this object's hash code.
 * `boolean isFinite()`<br>
@@ -264,13 +257,10 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `boolean IsInfinity()`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Gets a value indicating whether this object is positive or negative
+ infinity.
 * `boolean IsNaN()`<br>
- Deprecated.
-Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
- Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
+ Returns whether this object is a not-a-number value.
 * `boolean isNegative()`<br>
  Deprecated.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
@@ -615,22 +605,23 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
     @Deprecated public static final ExtendedFloat Ten
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### NaN
-    @Deprecated public static final ExtendedFloat NaN
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedFloat NaN
+A not-a-number value.
 ### SignalingNaN
     @Deprecated public static final ExtendedFloat SignalingNaN
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
 ### PositiveInfinity
-    @Deprecated public static final ExtendedFloat PositiveInfinity
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedFloat PositiveInfinity
+Positive infinity, greater than any other number.
 ### NegativeInfinity
-    @Deprecated public static final ExtendedFloat NegativeInfinity
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static final ExtendedFloat NegativeInfinity
+Negative infinity, less than any other number.
 ## Method Details
 
 ### getExponent
-    @Deprecated public final BigInteger getExponent()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public final BigInteger getExponent()
+Gets this object&#x27;s exponent. This object&#x27;s value will be an
+ integer if the exponent is positive or zero.
 
 **Returns:**
 
@@ -638,16 +629,16 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  the exponent is positive or zero.
 
 ### getUnsignedMantissa
-    @Deprecated public final BigInteger getUnsignedMantissa()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public final BigInteger getUnsignedMantissa()
+Gets the absolute value of this object&#x27;s un-scaled value.
 
 **Returns:**
 
 * The absolute value of this object's un-scaled value.
 
 ### getMantissa
-    @Deprecated public final BigInteger getMantissa()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public final BigInteger getMantissa()
+Gets this object&#x27;s un-scaled value.
 
 **Returns:**
 
@@ -765,8 +756,8 @@ Calculates this object&#x27;s hash code.
 * <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
 ### Create
-    @Deprecated public static ExtendedFloat Create(int mantissaSmall, int exponentSmall)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static ExtendedFloat Create(int mantissaSmall, int exponentSmall)
+Creates a number with the value exponent*2^mantissa.
 
 **Parameters:**
 
@@ -779,8 +770,8 @@ Calculates this object&#x27;s hash code.
 * An arbitrary-precision binary float.
 
 ### Create
-    @Deprecated public static ExtendedFloat Create(BigInteger mantissa, BigInteger exponent)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public static ExtendedFloat Create(BigInteger mantissa, BigInteger exponent)
+Creates a number with the value exponent*2^mantissa.
 
 **Parameters:**
 
@@ -1044,16 +1035,17 @@ Converts this value to a string.
 * True if this object is positive infinity; otherwise, false.
 
 ### IsNaN
-    @Deprecated public boolean IsNaN()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public boolean IsNaN()
+Returns whether this object is a not-a-number value.
 
 **Returns:**
 
 * True if this object is a not-a-number value; otherwise, false.
 
 ### IsInfinity
-    @Deprecated public boolean IsInfinity()
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use EFloat from PeterO.Numbers/com.upokecenter.numbers.</span>
+    public boolean IsInfinity()
+Gets a value indicating whether this object is positive or negative
+ infinity.
 
 **Returns:**
 
