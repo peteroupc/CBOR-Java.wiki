@@ -93,7 +93,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `static CBORObject Undefined`<br>
  Represents the value undefined.
 * `static CBORObject Zero`<br>
- Not documented yet.
+ Gets a CBOR object for the number zero.
 
 ## Methods
 
@@ -252,7 +252,7 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  value (as opposed to whether this object's type is not a number
  type).
 * `boolean isNegative()`<br>
- Gets a value not documented yet.
+ Gets a value indicating whether this object is a negative number.
 * `boolean IsNegativeInfinity()`<br>
  Gets a value indicating whether this CBOR object represents negative
  infinity.
@@ -383,7 +383,7 @@ Represents the value true.
 Represents the value undefined.
 ### Zero
     public static final CBORObject Zero
-Not documented yet.
+Gets a CBOR object for the number zero.
 ## Method Details
 
 ### size
@@ -488,11 +488,11 @@ Gets a collection of the keys of this CBOR object in an undefined order.
 
 ### isNegative
     public final boolean isNegative()
-Gets a value not documented yet.
+Gets a value indicating whether this object is a negative number.
 
 **Returns:**
 
-* A value not documented yet.
+* True if this object is a negative number; otherwise, false.
 
 ### getOutermostTag
     public final BigInteger getOutermostTag()
