@@ -4,98 +4,99 @@
 
 <p><b>This class is largely obsolete. It will be replaced by a new version
  of this class in a different namespace/package and library, called
- <code>PeterO.Numbers.EDecimal</code> in the <code>PeterO.Numbers</code> library
- (in .NET), or <code>com.upokecenter.numbers.getEDecimal()</code> in the
- <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
- class can be used in the <code>CBORObject.FromObject(Object)</code> method
- (by including the new library in your code, among other things), but
- this version of the CBOR library doesn't include any methods that
- explicitly take an <code>EDecimal</code> as a parameter or return
- value.</b></p> Represents an arbitrary-precision decimal
- floating-point number. <p><b>About decimal arithmetic</b></p> <p>
- Decimal (base-10) arithmetic, such as that provided by this class, is
- appropriate for calculations involving such real-world data as prices
- and other sums of money, tax rates, and measurements. These
- calculations often involve multiplying or dividing one decimal with
- another decimal, or performing other operations on decimal numbers.
- Many of these calculations also rely on rounding behavior in which
- the result after rounding is a decimal number (for example,
- multiplying a price by a premium rate, then rounding, should result
- in a decimal amount of money). </p> <p>On the other hand, most
- implementations of <code>float</code> and <code>double</code>, including in C#
- and Java, store numbers in a binary (base-2) floating-point format
- and use binary floating-point arithmetic. Many decimal numbers can't
- be represented exactly in binary floating-point format (regardless of
- its length). Applying binary arithmetic to numbers intended to be
- decimals can sometimes lead to unintuitive results, as is shown in
- the description for the FromDouble() method of this class.</p>
- <p><b>About ExtendedDecimal instances</b></p> <p> Each instance of
- this class consists of an integer mantissa and an integer exponent,
- both arbitrary-precision. The value of the number equals mantissa *
- 10^exponent.</p> <p>The mantissa is the value of the digits that make
- up a number, ignoring the decimal point and exponent. For example, in
- the number 2356.78, the mantissa is 235678. The exponent is where the
- "floating" decimal point of the number is located. A positive
- exponent means "move it to the right", and a negative exponent means
- "move it to the left." In the example 2, 356.78, the exponent is -2,
- since it has 2 decimal places and the decimal point is "moved to the
- left by 2." Therefore, in the arbitrary-precision decimal
- representation, this number would be stored as 235678 * 10^-2.</p>
- <p>The mantissa and exponent format preserves trailing zeros in the
- number's value. This may give rise to multiple ways to store the same
- value. For example, 1.00 and 1 would be stored differently, even
- though they have the same value. In the first case, 100 * 10^-2 (100
- with decimal point moved left by 2), and in the second case, 1 * 10^0
- (1 with decimal point moved 0).</p> <p>This class also supports
- values for negative zero, not-a-number (NaN) values, and infinity.
- <b>Negative zero</b> is generally used when a negative number is
- rounded to 0; it has the same mathematical value as positive zero.
- <b>Infinity</b> is generally used when a non-zero number is divided
- by zero, or when a very high number can't be represented in a given
- exponent range. <b>Not-a-number</b> is generally used to signal
- errors.</p> <p>This class implements the General Decimal Arithmetic
- Specification version 1.70 (except part of chapter 6):
- <code>http://speleotrove.com/decimal/decarith.html</code></p> <p><b>Errors
- and Exceptions</b></p> <p>Passing a signaling NaN to any arithmetic
- operation shown here will signal the flag FlagInvalid and return a
- quiet NaN, even if another operand to that operation is a quiet NaN,
- unless noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
- operation shown here will return a quiet NaN, unless noted otherwise.
- Invalid operations will also return a quiet NaN, as stated in the
- individual methods.</p> <p>Unless noted otherwise, passing a null
- arbitrary-precision decimal argument to any method here will throw an
- exception.</p> <p>When an arithmetic operation signals the flag
- FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not throw an
- exception too, unless the flag's trap is enabled in the precision
- context (see EContext's Traps property).</p> <p>If an operation
- requires creating an intermediate value that might be too big to fit
- in memory (or might require more than 2 gigabytes of memory to store
- -- due to the current use of a 32-bit integer internally as a
- length), the operation may signal an invalid-operation flag and
- return not-a-number (NaN). In certain rare cases, the compareTo
- method may throw OutOfMemoryError (called OutOfMemoryError in
- Java) in the same circumstances.</p> <p><b>Serialization</b></p>
- <p>An arbitrary-precision decimal value can be serialized (converted
- to a stable format) in one of the following ways:</p> <ul> <li>By
- calling the toString() method, which will always return distinct
- strings for distinct arbitrary-precision decimal values.</li> <li>By
- calling the UnsignedMantissa, Exponent, and IsNegative properties,
- and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods.
- The return values combined will uniquely identify a particular
- arbitrary-precision decimal value.</li></ul> <p><b>Thread
- safety</b></p> <p>Instances of this class are immutable, so they are
- inherently safe for use by multiple threads. Multiple instances of
- this object with the same properties are interchangeable, so they
- should not be compared using the "==" operator (which only checks if
- each side of the operator is the same instance).</p> <p><b>Comparison
- considerations</b></p> <p>This class's natural ordering (under the
- compareTo method) is not consistent with the Equals method. This
- means that two values that compare as equal under the compareTo
- method might not be equal under the Equals method. The compareTo
- method compares the mathematical values of the two instances passed
- to it (and considers two different NaN values as equal), while two
- instances with the same mathematical value, but different exponents,
- will be considered unequal under the Equals method.</p>
+ <code>PeterO.Numbers.EDecimal</code> in the <code>PeterO.Numbers</code>
+ library (in .NET), or <code>com.upokecenter.numbers.EDecimal</code> in the
+ <code>com.github.peteroupc/numbers</code>
+ artifact (in Java). This new class can be used in the
+ <code>CBORObject.FromObject(Object)</code> method (by including the new
+ library in your code, among other things), but this version of the
+ CBOR library doesn't include any methods that explicitly take an
+ <code>EDecimal</code> as a parameter or return value.</b></p> Represents an
+ arbitrary-precision decimal floating-point number. <p><b>About
+ decimal arithmetic</b></p> <p> Decimal (base-10) arithmetic, such as
+ that provided by this class, is appropriate for calculations
+ involving such real-world data as prices and other sums of money, tax
+ rates, and measurements. These calculations often involve multiplying
+ or dividing one decimal with another decimal, or performing other
+ operations on decimal numbers. Many of these calculations also rely
+ on rounding behavior in which the result after rounding is a decimal
+ number (for example, multiplying a price by a premium rate, then
+ rounding, should result in a decimal amount of money). </p> <p>On the
+ other hand, most implementations of <code>float</code> and <code>double</code>,
+ including in C# and Java, store numbers in a binary (base-2)
+ floating-point format and use binary floating-point arithmetic. Many
+ decimal numbers can't be represented exactly in binary floating-point
+ format (regardless of its length). Applying binary arithmetic to
+ numbers intended to be decimals can sometimes lead to unintuitive
+ results, as is shown in the description for the FromDouble() method
+ of this class.</p> <p><b>About ExtendedDecimal instances</b></p> <p>
+ Each instance of this class consists of an integer mantissa and an
+ integer exponent, both arbitrary-precision. The value of the number
+ equals mantissa * 10^exponent.</p> <p>The mantissa is the value of
+ the digits that make up a number, ignoring the decimal point and
+ exponent. For example, in the number 2356.78, the mantissa is 235678.
+ The exponent is where the "floating" decimal point of the number is
+ located. A positive exponent means "move it to the right", and a
+ negative exponent means "move it to the left." In the example 2,
+ 356.78, the exponent is -2, since it has 2 decimal places and the
+ decimal point is "moved to the left by 2." Therefore, in the
+ arbitrary-precision decimal representation, this number would be
+ stored as 235678 * 10^-2.</p> <p>The mantissa and exponent format
+ preserves trailing zeros in the number's value. This may give rise to
+ multiple ways to store the same value. For example, 1.00 and 1 would
+ be stored differently, even though they have the same value. In the
+ first case, 100 * 10^-2 (100 with decimal point moved left by 2), and
+ in the second case, 1 * 10^0 (1 with decimal point moved 0).</p>
+ <p>This class also supports values for negative zero, not-a-number
+ (NaN) values, and infinity. <b>Negative zero</b> is generally used
+ when a negative number is rounded to 0; it has the same mathematical
+ value as positive zero. <b>Infinity</b> is generally used when a
+ non-zero number is divided by zero, or when a very high number can't
+ be represented in a given exponent range. <b>Not-a-number</b> is
+ generally used to signal errors.</p> <p>This class implements the
+ General Decimal Arithmetic Specification version 1.70 (except part of
+ chapter 6): <code>http://speleotrove.com/decimal/decarith.html</code></p>
+ <p><b>Errors and Exceptions</b></p> <p>Passing a signaling NaN to any
+ arithmetic operation shown here will signal the flag FlagInvalid and
+ return a quiet NaN, even if another operand to that operation is a
+ quiet NaN, unless noted otherwise.</p> <p>Passing a quiet NaN to any
+ arithmetic operation shown here will return a quiet NaN, unless noted
+ otherwise. Invalid operations will also return a quiet NaN, as stated
+ in the individual methods.</p> <p>Unless noted otherwise, passing a
+ null arbitrary-precision decimal argument to any method here will
+ throw an exception.</p> <p>When an arithmetic operation signals the
+ flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
+ throw an exception too, unless the flag's trap is enabled in the
+ precision context (see EContext's Traps property).</p> <p>If an
+ operation requires creating an intermediate value that might be too
+ big to fit in memory (or might require more than 2 gigabytes of
+ memory to store -- due to the current use of a 32-bit integer
+ internally as a length), the operation may signal an
+ invalid-operation flag and return not-a-number (NaN). In certain rare
+ cases, the compareTo method may throw OutOfMemoryError (called
+ OutOfMemoryError in Java) in the same circumstances.</p>
+ <p><b>Serialization</b></p> <p>An arbitrary-precision decimal value
+ can be serialized (converted to a stable format) in one of the
+ following ways:</p> <ul> <li>By calling the toString() method, which
+ will always return distinct strings for distinct arbitrary-precision
+ decimal values.</li> <li>By calling the UnsignedMantissa, Exponent,
+ and IsNegative properties, and calling the IsInfinity, IsQuietNaN,
+ and IsSignalingNaN methods. The return values combined will uniquely
+ identify a particular arbitrary-precision decimal value.</li></ul>
+ <p><b>Thread safety</b></p> <p>Instances of this class are immutable,
+ so they are inherently safe for use by multiple threads. Multiple
+ instances of this object with the same properties are
+ interchangeable, so they should not be compared using the "=="
+ operator (which only checks if each side of the operator is the same
+ instance).</p> <p><b>Comparison considerations</b></p> <p>This
+ class's natural ordering (under the compareTo method) is not
+ consistent with the Equals method. This means that two values that
+ compare as equal under the compareTo method might not be equal under
+ the Equals method. The compareTo method compares the mathematical
+ values of the two instances passed to it (and considers two different
+ NaN values as equal), while two instances with the same mathematical
+ value, but different exponents, will be considered unequal under the
+ Equals method.</p>
 
 ## Fields
 
@@ -709,7 +710,7 @@ Gets this object&#x27;s un-scaled value.
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
+* true if this object's mantissa and exponent are equal to those of
  another object; otherwise, false.
 
 ### equals
@@ -728,7 +729,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -1114,7 +1115,7 @@ Converts this value to a string. Returns a value compatible with this
 
 **Returns:**
 
-* True if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity, otherwise, false.
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -1122,7 +1123,7 @@ Converts this value to a string. Returns a value compatible with this
 
 **Returns:**
 
-* True if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity, otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -1130,7 +1131,7 @@ Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
-* True if this object is not a number (NaN); otherwise, false.
+* true if this object is not a number (NaN), otherwise, false.
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -1139,7 +1140,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is positive or negative infinity; otherwise,
+* true if this object is positive or negative infinity; otherwise,
  false.
 
 ### isFinite
@@ -1148,7 +1149,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is finite (not infinity or NaN); otherwise,
+* true if this object is finite (not infinity or NaN); otherwise,
  false.
 
 ### isNegative
@@ -1157,7 +1158,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is negative, including negative zero; otherwise,
+* true if this object is negative, including negative zero; otherwise,
  false.
 
 ### IsQuietNaN
@@ -1166,7 +1167,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise, false.
+* true if this object is a quiet not-a-number value; otherwise, false.
 
 ### IsSignalingNaN
     @Deprecated public boolean IsSignalingNaN()
@@ -1174,7 +1175,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value; otherwise,
+* true if this object is a signaling not-a-number value; otherwise,
  false.
 
 ### signum
@@ -1191,7 +1192,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0, otherwise, false.
 
 ### Abs
     @Deprecated public ExtendedDecimal Abs()
@@ -1216,7 +1217,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -1236,7 +1237,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1260,7 +1261,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -1374,7 +1375,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1622,7 +1623,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
@@ -1651,7 +1652,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision. The rounding
  and exponent range settings of this context are ignored. If HasFlags
@@ -1695,7 +1696,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision. The rounding
  and exponent range settings of this context are ignored (the rounding
@@ -2065,9 +2066,15 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>desiredExponentSmall</code> - A 32-bit signed integer.
+* <code>desiredExponentSmall</code> - The desired exponent for the result. The
+ exponent is the number of fractional digits in the result, expressed
+ as a negative number. Can also be positive, which eliminates
+ lower-order places from the number. For example, -3 means round to
+ the thousandth (10^-3, 0.0001), and 3 means round to the thousand
+ (10^3, 1000). A value of 0 rounds the number to an integer.
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - The mode to use when the result needs to be rounded in order
+ to have the given exponent.
 
 **Returns:**
 
