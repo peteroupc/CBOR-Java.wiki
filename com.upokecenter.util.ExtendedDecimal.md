@@ -277,7 +277,7 @@ Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
 Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
  Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedDecimal FromString(String str)`<br>
- Creates a decimal number from a string that represents a number.
+ Creates a decimal number from a text string that represents a number.
 * `static ExtendedDecimal FromString(String str,
           int offset,
           int length)`<br>
@@ -821,7 +821,7 @@ Creates a number with the value exponent*10^mantissa.
 
 ### FromString
     public static ExtendedDecimal FromString(String str)
-Creates a decimal number from a string that represents a number. See
+Creates a decimal number from a text string that represents a number. See
  <code>FromString(String, int, int, EContext)</code> for more information.
 
 **Parameters:**

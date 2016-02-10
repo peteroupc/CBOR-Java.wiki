@@ -38,9 +38,9 @@ Specifies what kinds of CBOR objects a tag can be. This class is used when a
 * `boolean ArrayLengthMatches(long length)`<br>
  Returns whether an array's length is allowed under a filter.
 * `CBORTypeFilter GetSubFilter(int index)`<br>
- Not documented yet.
+ Gets the type filter for this array filter by its index.
 * `CBORTypeFilter GetSubFilter(long index)`<br>
- Not documented yet.
+ Gets the type filter for this array filter by its index.
 * `boolean MajorTypeMatches(int type)`<br>
  Returns whether the given CBOR major type matches a major type allowed by
  this filter.
@@ -160,27 +160,31 @@ Returns whether an array's length is allowed under a filter.
 
 ### GetSubFilter
     public CBORTypeFilter GetSubFilter(int index)
-Not documented yet.
+Gets the type filter for this array filter by its index.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - A zero-based index of the filter to retrieve.
 
 **Returns:**
 
-* A CBORTypeFilter object.
+* Returns None if the index is out of range, or Any if this filter
+ doesn't filter an array. Returns the appropriate filter for the array
+ index otherwise.
 
 ### GetSubFilter
     public CBORTypeFilter GetSubFilter(long index)
-Not documented yet.
+Gets the type filter for this array filter by its index.
 
 **Parameters:**
 
-* <code>index</code> - A 64-bit signed integer.
+* <code>index</code> - A zero-based index of the filter to retrieve.
 
 **Returns:**
 
-* A CBORTypeFilter object.
+* Returns None if the index is out of range, or Any if this filter
+ doesn't filter an array. Returns the appropriate filter for the array
+ index otherwise.
 
 ### MajorTypeMatches
     public boolean MajorTypeMatches(int type)

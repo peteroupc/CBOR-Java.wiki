@@ -5,10 +5,10 @@
 <p><b>This class is largely obsolete. It will be replaced by a new version
  of this class in a different namespace/package and library, called
  <code>PeterO.Numbers.EContext</code> in the <code>PeterO.EContext</code> library
- (in .NET), or <code>com.upokecenter.numbers.getEFloat()</code> in the
- <code>com.github.peteroupc/numbers</code> artifact (in
- Java).</b></p>Contains parameters for controlling the precision,
- rounding, and exponent range of arbitrary-precision numbers.
+ (in .NET), or <code>com.upokecenter.numbers.EFloat</code> in the <code>com.github.peteroupc/numbers</code>
+ artifact (in Java).</b></p>Contains parameters for controlling the
+ precision, rounding, and exponent range of arbitrary-precision
+ numbers.
 
 ## Fields
 
@@ -314,7 +314,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if the EMax and EMin properties refer to the number's Exponent
+* true if the EMax and EMin properties refer to the number's Exponent
  property adjusted to the number's precision, or false if they refer
  to just the number's Exponent property.
 
@@ -366,7 +366,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if this context defines a minimum and maximum exponent;
+* true if this context defines a minimum and maximum exponent;
  otherwise, false.
 
 ### getHasFlags
@@ -375,7 +375,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if this context has a mutable Flags field; otherwise, false.
+* true if this context has a mutable Flags field, otherwise, false.
 
 ### getHasMaxPrecision
     @Deprecated public final boolean getHasMaxPrecision()
@@ -383,7 +383,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if this context defines a maximum precision; otherwise, false.
+* true if this context defines a maximum precision, otherwise, false.
 
 ### isPrecisionInBits
     @Deprecated public final boolean isPrecisionInBits()
@@ -391,7 +391,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if this context's Precision property is in bits, rather than
+* true if this context's Precision property is in bits, rather than
  digits; otherwise, false. The default is false.
 
 ### isSimplified
@@ -400,7 +400,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if a "simplified" arithmetic will be used; otherwise, false.
+* true if a "simplified" arithmetic will be used; otherwise, false.
 
 ### getPrecision
     @Deprecated public final BigInteger getPrecision()
@@ -485,7 +485,7 @@ Use EContext from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if a number can have the given Exponent property under this
+* true if a number can have the given Exponent property under this
  precision context; otherwise, false. If this context allows unlimited
  precision, returns true for the exponent EMax and any exponent less
  than EMax.
@@ -513,8 +513,8 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>adjustExponent</code> - The parameter <code>adjustExponent</code> is not documented
- yet.
+* <code>adjustExponent</code> - The new value of the "AdjustExponent" property for the
+ copy.
 
 **Returns:**
 
@@ -548,8 +548,8 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>bigintPrecision</code> - The parameter <code>bigintPrecision</code> is not
- documented yet.
+* <code>bigintPrecision</code> - Desired maximum number of digits a number can have.
+ If 0, the number of digits is unlimited.
 
 **Returns:**
 
@@ -574,7 +574,7 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>clamp</code> - The parameter <code>clamp</code> is not documented yet.
+* <code>clamp</code> - Desired value for ClampNormalExponents.
 
 **Returns:**
 
@@ -608,7 +608,8 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>precision</code> - Desired precision. 0 means unlimited precision.
+* <code>precision</code> - Desired maximum number of digits a number can have. If 0,
+ the number of digits is unlimited.
 
 **Returns:**
 
@@ -620,8 +621,8 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>isPrecisionBits</code> - The parameter <code>isPrecisionBits</code> is not
- documented yet.
+* <code>isPrecisionBits</code> - The new value of the "IsPrecisionInBits" property for
+ the copy.
 
 **Returns:**
 
@@ -633,7 +634,7 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - Desired value of the Rounding property.
 
 **Returns:**
 
@@ -645,7 +646,7 @@ Gets a string representation of this object. Note that the format is not
 
 **Parameters:**
 
-* <code>simplified</code> - The parameter <code>simplified</code> is not documented yet.
+* <code>simplified</code> - The new value of the "IsSimplified" property for the copy.
 
 **Returns:**
 

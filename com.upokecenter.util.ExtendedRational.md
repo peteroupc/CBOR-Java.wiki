@@ -4,13 +4,14 @@
 
 <p><b>This class is largely obsolete. It will be replaced by a new version
  of this class in a different namespace/package and library, called
- <code>PeterO.Numbers.ERational</code> in the <code>PeterO.Numbers</code> library
- (in .NET), or <code>com.upokecenter.numbers.getERational()</code> in the
- <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
- class can be used in the <code>CBORObject.FromObject(Object)</code> method
- (by including the new library in your code, among other things), but
- this version of the CBOR library doesn't include any methods that
- explicitly take an <code>ERational</code> as a parameter or return
+ <code>PeterO.Numbers.ERational</code> in the <code>PeterO.Numbers</code>
+ library (in .NET), or <code>com.upokecenter.numbers.ERational</code> in the
+ <code>com.github.peteroupc/numbers</code>
+ artifact (in Java). This new class can be used in the
+ <code>CBORObject.FromObject(Object)</code> method (by including the new
+ library in your code, among other things), but this version of the
+ CBOR library doesn't include any methods that explicitly take an
+ <code>ERational</code> as a parameter or return
  value.</b></p>Arbitrary-precision rational number. This class cannot
  be inherited; this is a change in version 2.0 from previous versions,
  where the class was inadvertently left inheritable. <p><b>Thread
@@ -272,7 +273,7 @@ Gets this object's denominator.
 
 **Returns:**
 
-* True if this object is finite (not infinity or NaN); otherwise,
+* true if this object is finite (not infinity or NaN); otherwise,
  false.
 
 ### isNegative
@@ -282,7 +283,7 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* True if this object's value is negative; otherwise, false.
+* true if this object's value is negative, otherwise, false.
 
 ### isZero
     @Deprecated public final boolean isZero()
@@ -290,7 +291,7 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0, otherwise, false.
 
 ### getNumerator
     public final BigInteger getNumerator()
@@ -600,7 +601,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false.
 
 ### equals
     @Deprecated public boolean equals(ExtendedRational other)
@@ -608,11 +609,12 @@ Determines whether this object and another object are equal.
 
 **Parameters:**
 
-* <code>other</code> - An arbitrary-precision rational number.
+* <code>other</code> - Another arbitrary-precision rational number.
 
 **Returns:**
 
-* A Boolean object.
+* true if this object's properties are equal to the properties of
+ another rational number object; otherwise, false.
 
 **Throws:**
 
@@ -636,7 +638,7 @@ Returns the hash code for this instance.
 
 **Returns:**
 
-* True if this object's value is infinity; otherwise, false.
+* true if this object's value is infinity, otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -644,7 +646,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is a not-a-number value; otherwise, false.
+* true if this object is a not-a-number value, otherwise, false.
 
 ### IsNegativeInfinity
     @Deprecated public boolean IsNegativeInfinity()
@@ -652,7 +654,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity, otherwise, false.
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -660,7 +662,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity, otherwise, false.
 
 ### IsQuietNaN
     @Deprecated public boolean IsQuietNaN()
@@ -668,7 +670,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise, false.
+* true if this object is a quiet not-a-number value; otherwise, false.
 
 ### IsSignalingNaN
     @Deprecated public boolean IsSignalingNaN()
@@ -676,7 +678,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value (which causes
+* true if this object is a signaling not-a-number value (which causes
  an error if the value is passed to any arithmetic operation in this
  class); otherwise, false.
 
