@@ -1115,7 +1115,7 @@ Converts this value to a string. Returns a value compatible with this
 
 **Returns:**
 
-* true if this object is negative infinity, otherwise, false.
+* true if this object is negative infinity; otherwise, false.
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -1123,7 +1123,7 @@ Converts this value to a string. Returns a value compatible with this
 
 **Returns:**
 
-* true if this object is positive infinity, otherwise, false.
+* true if this object is positive infinity; otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -1131,7 +1131,7 @@ Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
-* true if this object is not a number (NaN), otherwise, false.
+* true if this object is not a number (NaN); otherwise, false.
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -1192,7 +1192,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object's value equals 0, otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### Abs
     @Deprecated public ExtendedDecimal Abs()

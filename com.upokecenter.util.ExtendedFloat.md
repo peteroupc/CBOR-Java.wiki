@@ -4,44 +4,44 @@
 
 <p><b>This class is largely obsolete. It will be replaced by a new version
  of this class in a different namespace/package and library, called
- <code>PeterO.Numbers.EFloat</code> in the <code>PeterO.Numbers</code> library (in
- .NET), or <code>com.upokecenter.numbers.getEFloat()</code> in the
- <code>com.github.peteroupc/numbers</code> artifact (in Java). This new
- class can be used in the <code>CBORObject.FromObject(Object)</code> method
- (by including the new library in your code, among other things), but
- this version of the CBOR library doesn't include any methods that
- explicitly take an <code>EFloat</code> as a parameter or return
- value.</b></p> <p> Represents an arbitrary-precision binary
- floating-point number. Consists of an integer mantissa and an integer
- exponent, both arbitrary-precision. The value of the number equals
- mantissa * 2^exponent. This class also supports values for negative
- zero, not-a-number (NaN) values, and infinity.</p> <p>Passing a
- signaling NaN to any arithmetic operation shown here will signal the
- flag FlagInvalid and return a quiet NaN, even if another operand to
- that operation is a quiet NaN, unless noted otherwise.</p> <p>Passing
- a quiet NaN to any arithmetic operation shown here will return a
- quiet NaN, unless noted otherwise.</p> <p>Unless noted otherwise,
- passing a null arbitrary-precision binary float argument to any
- method here will throw an exception.</p> <p>When an arithmetic
- operation signals the flag FlagInvalid, FlagOverflow, or
- FlagDivideByZero, it will not throw an exception too, unless the
- operation's trap is enabled in the precision context (see
- PrecisionContext's Traps property).</p> <p>An arbitrary-precision
- binary float value can be serialized in one of the following
- ways:</p> <ul> <li>By calling the toString() method. However, not all
- strings can be converted back to an arbitrary-precision binary float
- without loss, especially if the string has a fractional part.</li>
- <li>By calling the UnsignedMantissa, Exponent, and IsNegative
- properties, and calling the IsInfinity, IsQuietNaN, and
- IsSignalingNaN methods. The return values combined will uniquely
- identify a particular arbitrary-precision binary float
- value.</li></ul> <p>If an operation requires creating an intermediate
- value that might be too big to fit in memory (or might require more
- than 2 gigabytes of memory to store -- due to the current use of a
- 32-bit integer internally as a length), the operation may signal an
- invalid-operation flag and return not-a-number (NaN). In certain rare
- cases, the compareTo method may throw OutOfMemoryError (called
- OutOfMemoryError in Java) in the same circumstances.</p> <p><b>Thread
+ <code>PeterO.Numbers.EFloat</code> in the <code>PeterO.Numbers</code>
+ library (in .NET), or <code>com.upokecenter.numbers.EFloat</code> in the <code>com.github.peteroupc/numbers</code>
+ artifact (in Java). This new class can be used in the
+ <code>CBORObject.FromObject(Object)</code> method (by including the new
+ library in your code, among other things), but this version of the
+ CBOR library doesn't include any methods that explicitly take an
+ <code>EFloat</code> as a parameter or return value.</b></p> <p> Represents
+ an arbitrary-precision binary floating-point number. Consists of an
+ integer mantissa and an integer exponent, both arbitrary-precision.
+ The value of the number equals mantissa * 2^exponent. This class also
+ supports values for negative zero, not-a-number (NaN) values, and
+ infinity.</p> <p>Passing a signaling NaN to any arithmetic operation
+ shown here will signal the flag FlagInvalid and return a quiet NaN,
+ even if another operand to that operation is a quiet NaN, unless
+ noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
+ operation shown here will return a quiet NaN, unless noted
+ otherwise.</p> <p>Unless noted otherwise, passing a null
+ arbitrary-precision binary float argument to any method here will
+ throw an exception.</p> <p>When an arithmetic operation signals the
+ flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
+ throw an exception too, unless the operation's trap is enabled in the
+ precision context (see PrecisionContext's Traps property).</p> <p>An
+ arbitrary-precision binary float value can be serialized in one of
+ the following ways:</p> <ul> <li>By calling the toString() method.
+ However, not all strings can be converted back to an
+ arbitrary-precision binary float without loss, especially if the
+ string has a fractional part.</li> <li>By calling the
+ UnsignedMantissa, Exponent, and IsNegative properties, and calling
+ the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
+ values combined will uniquely identify a particular
+ arbitrary-precision binary float value.</li></ul> <p>If an operation
+ requires creating an intermediate value that might be too big to fit
+ in memory (or might require more than 2 gigabytes of memory to store
+ -- due to the current use of a 32-bit integer internally as a
+ length), the operation may signal an invalid-operation flag and
+ return not-a-number (NaN). In certain rare cases, the compareTo
+ method may throw OutOfMemoryError (called OutOfMemoryError in
+ Java) in the same circumstances.</p> <p><b>Thread
  safety:</b>Instances of this class are immutable, so they are
  inherently safe for use by multiple threads. Multiple instances of
  this object with the same properties are interchangeable, so they
@@ -225,7 +225,7 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromString(String str)`<br>
- Creates a binary float from a string that represents a number.
+ Creates a binary float from a text string that represents a number.
 * `static ExtendedFloat FromString(String str,
           int offset,
           int length)`<br>
@@ -657,7 +657,7 @@ Gets this object&#x27;s un-scaled value.
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
+* true if this object's mantissa and exponent are equal to those of
  another object; otherwise, false.
 
 **Throws:**
@@ -675,7 +675,7 @@ Gets this object&#x27;s un-scaled value.
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
+* true if this object's mantissa and exponent are equal to those of
  another object; otherwise, false.
 
 **Throws:**
@@ -698,7 +698,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false.
 
 ### hashCode
     public int hashCode()
@@ -819,7 +819,7 @@ Creates a number with the value exponent*2^mantissa.
 
 ### FromString
     public static ExtendedFloat FromString(String str)
-Creates a binary float from a string that represents a number. See the
+Creates a binary float from a text string that represents a number. See the
  four-parameter FromString method.
 
 **Parameters:**
@@ -1026,7 +1026,7 @@ Converts this value to a string.
 
 **Returns:**
 
-* True if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity; otherwise, false.
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -1034,7 +1034,7 @@ Converts this value to a string.
 
 **Returns:**
 
-* True if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity; otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -1042,7 +1042,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is a not-a-number value; otherwise, false.
+* true if this object is a not-a-number value; otherwise, false.
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -1051,7 +1051,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is positive or negative infinity; otherwise,
+* true if this object is positive or negative infinity; otherwise,
  false.
 
 ### isFinite
@@ -1060,7 +1060,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is finite (not infinity or NaN); otherwise,
+* true if this object is finite (not infinity or NaN); otherwise,
  false.
 
 ### isNegative
@@ -1069,7 +1069,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is negative, including negative zero; otherwise,
+* true if this object is negative, including negative zero; otherwise,
  false.
 
 ### IsQuietNaN
@@ -1078,7 +1078,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise, false.
+* true if this object is a quiet not-a-number value; otherwise, false.
 
 ### IsSignalingNaN
     @Deprecated public boolean IsSignalingNaN()
@@ -1086,7 +1086,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value; otherwise,
+* true if this object is a signaling not-a-number value; otherwise,
  false.
 
 ### signum
@@ -1103,7 +1103,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### Abs
     @Deprecated public ExtendedFloat Abs()
@@ -1128,7 +1128,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -1150,7 +1150,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1175,7 +1175,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -1211,7 +1211,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - Another arbitrary-precision binary float.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -1227,7 +1227,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - Another arbitrary-precision binary float.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. This context
@@ -1289,7 +1289,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1543,7 +1543,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
@@ -1575,7 +1575,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision. The rounding
  and exponent range settings of this context are ignored. If HasFlags
@@ -1619,7 +1619,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision. The rounding
  and exponent range settings of this context are ignored (the rounding
@@ -2153,9 +2153,9 @@ Gets a value indicating whether this object is positive or negative
 * <code>exponentSmall</code> - The minimum exponent the result can have. This is the
  maximum number of fractional digits in the result, expressed as a
  negative number. Can also be positive, which eliminates lower-order
- places number. For example, -3 means round to the sixteenth (10b^-3,
- 0.0001b), and 3 means round to the sixteen-place (10b^3, 1000b). A
- value of 0 rounds the number to an integer.
+ places in the number. For example, -3 means round to the sixteenth
+ (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
+ 1000b). A value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - A PrecisionContext object.
 
@@ -2178,9 +2178,9 @@ Gets a value indicating whether this object is positive or negative
 * <code>exponentSmall</code> - The minimum exponent the result can have. This is the
  maximum number of fractional digits in the result, expressed as a
  negative number. Can also be positive, which eliminates lower-order
- places number. For example, -3 means round to the sixteenth (10b^-3,
- 0.0001b), and 3 means round to the sixteen-place (10b^3, 1000b). A
- value of 0 rounds the number to an integer.
+ places in the number. For example, -3 means round to the sixteenth
+ (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
+ 1000b). A value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also

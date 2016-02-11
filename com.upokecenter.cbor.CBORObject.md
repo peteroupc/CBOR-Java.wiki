@@ -185,12 +185,12 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
 * `static CBORObject FromJSONString(String str)`<br>
- Generates a CBOR object from a string in JavaScript Object Notation (JSON)
- format.
+ Generates a CBOR object from a text string in JavaScript Object Notation
+ (JSON) format.
 * `static CBORObject FromJSONString(String str,
               CBOREncodeOptions options)`<br>
- Generates a CBOR object from a string in JavaScript Object Notation (JSON)
- format.
+ Generates a CBOR object from a text string in JavaScript Object Notation
+ (JSON) format.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
  Generates a CBOR object from an arbitrary-precision integer.
 * `static CBORObject FromObject(CBORObject value)`<br>
@@ -412,7 +412,7 @@ Gets a value indicating whether this value is a CBOR false value.
 
 **Returns:**
 
-* True if this value is a CBOR false value; otherwise, false.
+* true if this value is a CBOR false value; otherwise, false.
 
 ### isFinite
     public final boolean isFinite()
@@ -420,7 +420,7 @@ Gets a value indicating whether this CBOR object represents a finite number.
 
 **Returns:**
 
-* True if this CBOR object represents a finite number; otherwise,
+* true if this CBOR object represents a finite number; otherwise,
  false.
 
 ### isIntegral
@@ -431,7 +431,7 @@ Gets a value indicating whether this object represents an integral number,
 
 **Returns:**
 
-* True if this object represents an integral number, that is, a number
+* true if this object represents an integral number, that is, a number
  without a fractional part; otherwise, false.
 
 ### isNull
@@ -440,7 +440,7 @@ Gets a value indicating whether this value is a CBOR null value.
 
 **Returns:**
 
-* True if this value is a CBOR null value; otherwise, false.
+* true if this value is a CBOR null value; otherwise, false.
 
 ### isTagged
     public final boolean isTagged()
@@ -448,7 +448,7 @@ Gets a value indicating whether this data item has at least one tag.
 
 **Returns:**
 
-* True if this data item has at least one tag; otherwise, false.
+* true if this data item has at least one tag; otherwise, false.
 
 ### isTrue
     public final boolean isTrue()
@@ -456,7 +456,7 @@ Gets a value indicating whether this value is a CBOR true value.
 
 **Returns:**
 
-* True if this value is a CBOR true value; otherwise, false.
+* true if this value is a CBOR true value; otherwise, false.
 
 ### isUndefined
     public final boolean isUndefined()
@@ -464,7 +464,7 @@ Gets a value indicating whether this value is a CBOR undefined value.
 
 **Returns:**
 
-* True if this value is a CBOR undefined value; otherwise, false.
+* true if this value is a CBOR undefined value; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -472,7 +472,7 @@ Gets a value indicating whether this object&#x27;s value equals 0.
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### getKeys
     public final Collection<CBORObject> getKeys()
@@ -492,7 +492,7 @@ Gets a value indicating whether this object is a negative number.
 
 **Returns:**
 
-* True if this object is a negative number; otherwise, false.
+* true if this object is a negative number; otherwise, false.
 
 ### getOutermostTag
     public final BigInteger getOutermostTag()
@@ -729,9 +729,9 @@ Divides a CBORObject object by the value of a CBORObject object.
 
 ### FromJSONString
     public static CBORObject FromJSONString(String str)
-Generates a CBOR object from a string in JavaScript Object Notation (JSON)
- format. <p>If a JSON object has the same key, only the last given
- value will be used for each duplicated key.</p>
+Generates a CBOR object from a text string in JavaScript Object Notation
+ (JSON) format. <p>If a JSON object has the same key, only the last
+ given value will be used for each duplicated key.</p>
 
 **Parameters:**
 
@@ -751,9 +751,9 @@ Generates a CBOR object from a string in JavaScript Object Notation (JSON)
 
 ### FromJSONString
     public static CBORObject FromJSONString(String str, CBOREncodeOptions options)
-Generates a CBOR object from a string in JavaScript Object Notation (JSON)
- format. <p>By default, if a JSON object has the same key, only the
- last given value will be used for each duplicated key.</p>
+Generates a CBOR object from a text string in JavaScript Object Notation
+ (JSON) format. <p>By default, if a JSON object has the same key, only
+ the last given value will be used for each duplicated key.</p>
 
 **Parameters:**
 
@@ -1409,7 +1409,7 @@ Returns whether this object's value is an integral value, is -(2^31) or
 
 **Returns:**
 
-* True if this object's value is an integral value, is -(2^31) or
+* true if this object's value is an integral value, is -(2^31) or
  greater, and is less than 2^31; otherwise, false.
 
 ### CanFitInInt64
@@ -1419,7 +1419,7 @@ Returns whether this object's value is an integral value, is -(2^63) or
 
 **Returns:**
 
-* True if this object's value is an integral value, is -(2^63) or
+* true if this object's value is an integral value, is -(2^63) or
  greater, and is less than 2^63; otherwise, false.
 
 ### CanFitInSingle
@@ -1441,7 +1441,7 @@ Returns whether this object's value, truncated to an integer, would be
 
 **Returns:**
 
-* True if this object's value, truncated to an integer, would be
+* true if this object's value, truncated to an integer, would be
  -(2^31) or greater, and less than 2^31; otherwise, false.
 
 ### CanTruncatedIntFitInInt64
@@ -1451,7 +1451,7 @@ Returns whether this object's value, truncated to an integer, would be
 
 **Returns:**
 
-* True if this object's value, truncated to an integer, would be
+* true if this object's value, truncated to an integer, would be
  -(2^63) or greater, and less than 2^63; otherwise, false.
 
 ### compareTo
@@ -1524,7 +1524,7 @@ Determines whether a value of the given key exists in this object.
 
 **Returns:**
 
-* True if the given key is found, or false if the given key is not
+* true if the given key is found, or false if the given key is not
  found or this object is not a map.
 
 **Throws:**
@@ -1542,7 +1542,7 @@ Determines whether a value of the given key exists in this object.
 
 **Returns:**
 
-* True if the given key (as a CBOR object) is found, or false if the
+* true if the given key (as a CBOR object) is found, or false if the
  given key is not found or this object is not a map.
 
 **Throws:**
@@ -1587,7 +1587,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false.
 
 ### equals
     public boolean equals(CBORObject other)
@@ -1599,7 +1599,7 @@ Compares the equality of two CBOR objects.
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false.
 
 ### GetByteString
     public byte[] GetByteString()
@@ -1646,7 +1646,7 @@ Returns whether this object has a tag of the given number.
 
 **Returns:**
 
-* True if this object has a tag of the given number; otherwise, false.
+* true if this object has a tag of the given number; otherwise, false.
 
 **Throws:**
 
@@ -1664,7 +1664,7 @@ Returns whether this object has a tag of the given number.
 
 **Returns:**
 
-* True if this object has a tag of the given number; otherwise, false.
+* true if this object has a tag of the given number; otherwise, false.
 
 **Throws:**
 
@@ -1702,7 +1702,7 @@ Gets a value indicating whether this CBOR object represents infinity.
 
 **Returns:**
 
-* True if this CBOR object represents infinity; otherwise, false.
+* true if this CBOR object represents infinity; otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -1712,7 +1712,7 @@ Gets a value indicating whether this CBOR object represents a not-a-number
 
 **Returns:**
 
-* True if this CBOR object represents a not-a-number value (as opposed
+* true if this CBOR object represents a not-a-number value (as opposed
  to whether this object's type is not a number type); otherwise,
  false.
 
@@ -1723,7 +1723,7 @@ Gets a value indicating whether this CBOR object represents negative
 
 **Returns:**
 
-* True if this CBOR object represents negative infinity; otherwise,
+* true if this CBOR object represents negative infinity; otherwise,
  false.
 
 ### IsPositiveInfinity
@@ -1733,7 +1733,7 @@ Gets a value indicating whether this CBOR object represents positive
 
 **Returns:**
 
-* True if this CBOR object represents positive infinity; otherwise,
+* true if this CBOR object represents positive infinity; otherwise,
  false.
 
 ### Negate
@@ -1760,7 +1760,7 @@ If this object is an array, removes the first instance of the specified item
 
 **Returns:**
 
-* True if the item was removed; otherwise, false.
+* true if the item was removed; otherwise, false.
 
 **Throws:**
 

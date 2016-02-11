@@ -234,7 +234,7 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if this value is even; otherwise, false.
+* true if this value is even; otherwise, false.
 
 ### isZero
     @Deprecated public final boolean isZero()
@@ -242,7 +242,7 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* True if this value is 0; otherwise, false.
+* true if this value is 0; otherwise, false.
 
 ### signum
     @Deprecated public final int signum()
@@ -480,7 +480,7 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 
 **Returns:**
 
-* True if this object's value is MinValue or greater, and MaxValue or
+* true if this object's value is MinValue or greater, and MaxValue or
  less; otherwise, false.
 
 ### compareTo
@@ -556,7 +556,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if this object and another object are equal; otherwise, false.
+* true if this object and another object are equal; otherwise, false.
 
 ### gcd
     @Deprecated public BigInteger gcd(BigInteger bigintSecond)
@@ -879,7 +879,7 @@ Returns the hash code for this instance.
 
 **Returns:**
 
-* True if a bit is set in the two's-complement representation of this
+* true if a bit is set in the two's-complement representation of this
  object's value; otherwise, false.
 
 ### toByteArray

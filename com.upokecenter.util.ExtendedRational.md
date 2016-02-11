@@ -283,7 +283,7 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* true if this object's value is negative, otherwise, false.
+* true if this object's value is negative; otherwise, false.
 
 ### isZero
     @Deprecated public final boolean isZero()
@@ -291,7 +291,7 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* true if this object's value equals 0, otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### getNumerator
     public final BigInteger getNumerator()
@@ -638,7 +638,7 @@ Returns the hash code for this instance.
 
 **Returns:**
 
-* true if this object's value is infinity, otherwise, false.
+* true if this object's value is infinity; otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -646,7 +646,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is a not-a-number value, otherwise, false.
+* true if this object is a not-a-number value; otherwise, false.
 
 ### IsNegativeInfinity
     @Deprecated public boolean IsNegativeInfinity()
@@ -654,7 +654,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is negative infinity, otherwise, false.
+* true if this object is negative infinity; otherwise, false.
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -662,7 +662,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is positive infinity, otherwise, false.
+* true if this object is positive infinity; otherwise, false.
 
 ### IsQuietNaN
     @Deprecated public boolean IsQuietNaN()
