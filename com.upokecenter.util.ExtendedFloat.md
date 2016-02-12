@@ -1057,9 +1057,8 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* <code>true</code> if this object is finite (not infinity or NaN);
- otherwise, <code>false</code>. true if this object is finite (not infinity
- or NaN); otherwise, false.
+* true if this object is finite (not infinity or NaN); otherwise,
+ false.
 
 ### isNegative
     @Deprecated public final boolean isNegative()
@@ -1067,9 +1066,8 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* <code>true</code> if this object is negative, including negative zero;
- otherwise, <code>false</code>. true if this object is negative, including
- negative zero; otherwise, false.
+* true if this object is negative, including negative zero; otherwise,
+ false.
 
 ### IsQuietNaN
     @Deprecated public boolean IsQuietNaN()
@@ -1102,8 +1100,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* <code>true</code> if this object&#x27;s value equals 0; otherwise,
- <code>false</code>. true if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### Abs
     @Deprecated public ExtendedFloat Abs()
@@ -2320,9 +2317,9 @@ Gets a value indicating whether this object is positive or negative
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the square root function's results are generally not exact
- for many inputs.</i>.
+ addition to the pre-existing flags). <i>This parameter can't be null,
+ as the square root function's results are generally not exact for
+ many inputs.</i>.
 
 **Returns:**
 
@@ -2344,9 +2341,8 @@ Gets a value indicating whether this object is positive or negative
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the exponential function's results are generally not
- exact.</i>.
+ addition to the pre-existing flags). <i>This parameter can't be null,
+ as the exponential function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2367,8 +2363,8 @@ Gets a value indicating whether this object is positive or negative
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>.
+ addition to the pre-existing flags). <i>This parameter can't be null,
+ as the ln function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2391,8 +2387,8 @@ Gets a value indicating whether this object is positive or negative
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>.
+ addition to the pre-existing flags). <i>This parameter can't be null,
+ as the ln function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2466,8 +2462,8 @@ Gets a value indicating whether this object is positive or negative
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as &#x3c0; can never be represented exactly.</i>.
+ addition to the pre-existing flags). <i>This parameter can't be null,
+ as &#x3c0; can never be represented exactly.</i>.
 
 **Returns:**
 
