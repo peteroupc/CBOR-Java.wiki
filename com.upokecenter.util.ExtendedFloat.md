@@ -7,10 +7,10 @@
  <code>PeterO.Numbers.EFloat</code> in the <code>PeterO.Numbers</code>
  library (in .NET), or <code>com.upokecenter.numbers.EFloat</code> in the <code>com.github.peteroupc/numbers</code>
  artifact (in Java). This new class can be used in the
- <code>CBORObject.FromObject(Object)</code> method (by including the new
+ <code>CBORObject.FromObject(object)</code> method (by including the new
  library in your code, among other things), but this version of the
  CBOR library doesn't include any methods that explicitly take an
- <code>EFloat</code> as a parameter or return value.</b></p> <p> Represents
+ <code>EFloat</code> as a parameter or return value.</b></p> <p>Represents
  an arbitrary-precision binary floating-point number. Consists of an
  integer mantissa and an integer exponent, both arbitrary-precision.
  The value of the number equals mantissa * 2^exponent. This class also
@@ -41,12 +41,12 @@
  length), the operation may signal an invalid-operation flag and
  return not-a-number (NaN). In certain rare cases, the compareTo
  method may throw OutOfMemoryError (called OutOfMemoryError in
- Java) in the same circumstances.</p> <p><b>Thread
- safety:</b>Instances of this class are immutable, so they are
- inherently safe for use by multiple threads. Multiple instances of
- this object with the same properties are interchangeable, so they
- should not be compared using the "==" operator (which only checks if
- each side of the operator is the same instance).</p>
+ Java) in the same circumstances.</p> <p><b>Thread safety:</b>
+ Instances of this class are immutable, so they are inherently safe
+ for use by multiple threads. Multiple instances of this object with
+ the same properties are interchangeable, so they should not be
+ compared using the "==" operator (which only checks if each side of
+ the operator is the same instance).</p>
 
 ## Fields
 
@@ -225,7 +225,7 @@ Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
  Use EFloat from PeterO.Numbers/com.upokecenter.numbers.
 * `static ExtendedFloat FromString(String str)`<br>
- Creates a binary float from a text string that represents a number.
+ Not documented yet.
 * `static ExtendedFloat FromString(String str,
           int offset,
           int length)`<br>
@@ -698,7 +698,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* true if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### hashCode
     public int hashCode()
@@ -819,8 +819,7 @@ Creates a number with the value exponent*2^mantissa.
 
 ### FromString
     public static ExtendedFloat FromString(String str)
-Creates a binary float from a text string that represents a number. See the
- four-parameter FromString method.
+Not documented yet.
 
 **Parameters:**
 
@@ -828,7 +827,7 @@ Creates a binary float from a text string that represents a number. See the
 
 **Returns:**
 
-* The parsed number, converted to arbitrary-precision binary float.
+* An ExtendedFloat object.
 
 ### FromString
     @Deprecated public static ExtendedFloat FromString(String str, PrecisionContext ctx)
@@ -915,9 +914,7 @@ Creates a binary float from a text string that represents a number. See the
 
 **Returns:**
 
-* The closest 64-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 64-bit floating point number.
+* A 64-bit floating-point number.
 
 ### FromSingle
     @Deprecated public static ExtendedFloat FromSingle(float flt)
@@ -1026,7 +1023,7 @@ Converts this value to a string.
 
 **Returns:**
 
-* true if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity; otherwise, false .
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -1034,7 +1031,7 @@ Converts this value to a string.
 
 **Returns:**
 
-* true if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity; otherwise, false .
 
 ### IsNaN
     public boolean IsNaN()
@@ -1042,7 +1039,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is a not-a-number value; otherwise, false.
+* true if this object is a not-a-number value; otherwise, false .
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -1060,8 +1057,9 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object is finite (not infinity or NaN); otherwise,
- false.
+* <code>true</code> if this object is finite (not infinity or NaN);
+ otherwise, <code>false</code>. true if this object is finite (not infinity
+ or NaN); otherwise, false.
 
 ### isNegative
     @Deprecated public final boolean isNegative()
@@ -1069,8 +1067,9 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object is negative, including negative zero; otherwise,
- false.
+* <code>true</code> if this object is negative, including negative zero;
+ otherwise, <code>false</code>. true if this object is negative, including
+ negative zero; otherwise, false.
 
 ### IsQuietNaN
     @Deprecated public boolean IsQuietNaN()
@@ -1103,7 +1102,8 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object's value equals 0; otherwise, false.
+* <code>true</code> if this object&#x27;s value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### Abs
     @Deprecated public ExtendedFloat Abs()
@@ -1607,7 +1607,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 **Throws:**
 
@@ -1725,7 +1725,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 **Throws:**
 
@@ -1748,7 +1748,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 **Throws:**
 
@@ -1812,7 +1812,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 **Throws:**
 
@@ -1830,7 +1830,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 **Throws:**
 
@@ -2322,7 +2322,7 @@ Gets a value indicating whether this object is positive or negative
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the square root function's results are generally not exact
- for many inputs.</i>
+ for many inputs.</i>.
 
 **Returns:**
 
@@ -2346,7 +2346,7 @@ Gets a value indicating whether this object is positive or negative
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the exponential function's results are generally not
- exact.</i>
+ exact.</i>.
 
 **Returns:**
 
@@ -2368,7 +2368,7 @@ Gets a value indicating whether this object is positive or negative
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
+ null, as the ln function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2392,7 +2392,7 @@ Gets a value indicating whether this object is positive or negative
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
+ null, as the ln function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2467,11 +2467,11 @@ Gets a value indicating whether this object is positive or negative
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
- null, as &#x3c0; can never be represented exactly.</i>
+ null, as &#x3c0; can never be represented exactly.</i>.
 
 **Returns:**
 
-* π rounded to the given precision.
+* The constant π rounded to the given precision.
 
 **Throws:**
 

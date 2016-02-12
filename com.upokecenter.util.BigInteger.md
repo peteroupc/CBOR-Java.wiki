@@ -7,12 +7,12 @@
  <code>PeterO.Numbers.EInteger</code> in the <code>PeterO.Numbers</code>
  library (in .NET), or <code>com.upokecenter.numbers.EInteger</code> in the
  <code>com.github.peteroupc/numbers</code>
- artifact (in Java). This new class can be used in the
- <code>CBORObject.FromObject(Object)</code> method (by including the new
+ cartifact (in Java). This new class can be used in the
+ <code>CBORObject.FromObject(object)</code> method (by including the new
  library in your code, among other things), but this version of the
  CBOR library doesn't include any methods that explicitly take an
  <code>EInteger</code> as a parameter or return value.</b></p> An
- arbitrary-precision integer. <p><b>Thread safety:</b>Instances of
+ arbitrary-precision integer. <p><b>Thread safety:</b> Instances of
  this class are immutable, so they are inherently safe for use by
  multiple threads. Multiple instances of this object with the same
  value are interchangeable, but they should be compared using the
@@ -234,7 +234,8 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* true if this value is even; otherwise, false.
+* <code>true</code> if this value is even; otherwise, <code>false</code>. true if
+ this value is even; otherwise, false.
 
 ### isZero
     @Deprecated public final boolean isZero()
@@ -242,7 +243,8 @@ Use EInteger from PeterO.Numbers/com.upokecenter.numbers.
 
 **Returns:**
 
-* true if this value is 0; otherwise, false.
+* <code>true</code> if this value is 0; otherwise, <code>false</code>. true if
+ this value is 0; otherwise, false.
 
 ### signum
     @Deprecated public final int signum()
@@ -797,7 +799,7 @@ Returns the hash code for this instance.
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 **Throws:**
 

@@ -412,7 +412,9 @@ Gets a value indicating whether this value is a CBOR false value.
 
 **Returns:**
 
-* true if this value is a CBOR false value; otherwise, false.
+* <code>true</code> if this value is a CBOR false value; otherwise,
+ <code>false</code>. true if this value is a CBOR false value; otherwise,
+ false.
 
 ### isFinite
     public final boolean isFinite()
@@ -420,8 +422,9 @@ Gets a value indicating whether this CBOR object represents a finite number.
 
 **Returns:**
 
-* true if this CBOR object represents a finite number; otherwise,
- false.
+* <code>true</code> if this CBOR object represents a finite number;
+ otherwise, <code>false</code>. true if this CBOR object represents a finite
+ number; otherwise, false.
 
 ### isIntegral
     public final boolean isIntegral()
@@ -431,8 +434,11 @@ Gets a value indicating whether this object represents an integral number,
 
 **Returns:**
 
-* true if this object represents an integral number, that is, a number
- without a fractional part; otherwise, false.
+* <code>true</code> if this object represents an integral number, that is, a
+ number without a fractional part; otherwise, <code>false</code>.. Infinity
+ and not-a-number are not considered integral. true if this object
+ represents an integral number, that is, a number without a fractional
+ part; otherwise, false.
 
 ### isNull
     public final boolean isNull()
@@ -440,7 +446,9 @@ Gets a value indicating whether this value is a CBOR null value.
 
 **Returns:**
 
-* true if this value is a CBOR null value; otherwise, false.
+* <code>true</code> if this value is a CBOR null value; otherwise,
+ <code>false</code>. true if this value is a CBOR null value; otherwise,
+ false.
 
 ### isTagged
     public final boolean isTagged()
@@ -448,7 +456,9 @@ Gets a value indicating whether this data item has at least one tag.
 
 **Returns:**
 
-* true if this data item has at least one tag; otherwise, false.
+* <code>true</code> if this data item has at least one tag; otherwise,
+ <code>false</code>. true if this data item has at least one tag; otherwise,
+ false.
 
 ### isTrue
     public final boolean isTrue()
@@ -456,7 +466,9 @@ Gets a value indicating whether this value is a CBOR true value.
 
 **Returns:**
 
-* true if this value is a CBOR true value; otherwise, false.
+* <code>true</code> if this value is a CBOR true value; otherwise,
+ <code>false</code>. true if this value is a CBOR true value; otherwise,
+ false.
 
 ### isUndefined
     public final boolean isUndefined()
@@ -464,7 +476,9 @@ Gets a value indicating whether this value is a CBOR undefined value.
 
 **Returns:**
 
-* true if this value is a CBOR undefined value; otherwise, false.
+* <code>true</code> if this value is a CBOR undefined value; otherwise,
+ <code>false</code>. true if this value is a CBOR undefined value;
+ otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -472,7 +486,8 @@ Gets a value indicating whether this object&#x27;s value equals 0.
 
 **Returns:**
 
-* true if this object's value equals 0; otherwise, false.
+* <code>true</code> if this object&#x27;s value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### getKeys
     public final Collection<CBORObject> getKeys()
@@ -492,7 +507,9 @@ Gets a value indicating whether this object is a negative number.
 
 **Returns:**
 
-* true if this object is a negative number; otherwise, false.
+* <code>true</code> if this object is a negative number; otherwise,
+ <code>false</code>. true if this object is a negative number; otherwise,
+ false.
 
 ### getOutermostTag
     public final BigInteger getOutermostTag()
@@ -1011,7 +1028,7 @@ Finds the remainder that results when a CBORObject object is divided by the
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 ### Subtract
     public static CBORObject Subtract(CBORObject first, CBORObject second)
@@ -1410,7 +1427,7 @@ Returns whether this object's value is an integral value, is -(2^31) or
 **Returns:**
 
 * true if this object's value is an integral value, is -(2^31) or
- greater, and is less than 2^31; otherwise, false.
+ greater, and is less than 2^31; otherwise, false .
 
 ### CanFitInInt64
     public boolean CanFitInInt64()
@@ -1420,7 +1437,7 @@ Returns whether this object's value is an integral value, is -(2^63) or
 **Returns:**
 
 * true if this object's value is an integral value, is -(2^63) or
- greater, and is less than 2^63; otherwise, false.
+ greater, and is less than 2^63; otherwise, false .
 
 ### CanFitInSingle
     public boolean CanFitInSingle()
@@ -1442,7 +1459,7 @@ Returns whether this object's value, truncated to an integer, would be
 **Returns:**
 
 * true if this object's value, truncated to an integer, would be
- -(2^31) or greater, and less than 2^31; otherwise, false.
+ -(2^31) or greater, and less than 2^31; otherwise, false .
 
 ### CanTruncatedIntFitInInt64
     public boolean CanTruncatedIntFitInInt64()
@@ -1452,7 +1469,7 @@ Returns whether this object's value, truncated to an integer, would be
 **Returns:**
 
 * true if this object's value, truncated to an integer, would be
- -(2^63) or greater, and less than 2^63; otherwise, false.
+ -(2^63) or greater, and less than 2^63; otherwise, false .
 
 ### compareTo
     public int compareTo(CBORObject other)
@@ -1587,7 +1604,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* true if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### equals
     public boolean equals(CBORObject other)
@@ -1599,7 +1616,7 @@ Compares the equality of two CBOR objects.
 
 **Returns:**
 
-* true if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### GetByteString
     public byte[] GetByteString()
@@ -1702,7 +1719,7 @@ Gets a value indicating whether this CBOR object represents infinity.
 
 **Returns:**
 
-* true if this CBOR object represents infinity; otherwise, false.
+* true if this CBOR object represents infinity; otherwise, false .
 
 ### IsNaN
     public boolean IsNaN()

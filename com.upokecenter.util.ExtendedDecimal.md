@@ -8,12 +8,12 @@
  library (in .NET), or <code>com.upokecenter.numbers.EDecimal</code> in the
  <code>com.github.peteroupc/numbers</code>
  artifact (in Java). This new class can be used in the
- <code>CBORObject.FromObject(Object)</code> method (by including the new
+ <code>CBORObject.FromObject(object)</code> method (by including the new
  library in your code, among other things), but this version of the
  CBOR library doesn't include any methods that explicitly take an
  <code>EDecimal</code> as a parameter or return value.</b></p> Represents an
  arbitrary-precision decimal floating-point number. <p><b>About
- decimal arithmetic</b></p> <p> Decimal (base-10) arithmetic, such as
+ decimal arithmetic</b></p> <p>Decimal (base-10) arithmetic, such as
  that provided by this class, is appropriate for calculations
  involving such real-world data as prices and other sums of money, tax
  rates, and measurements. These calculations often involve multiplying
@@ -21,7 +21,7 @@
  operations on decimal numbers. Many of these calculations also rely
  on rounding behavior in which the result after rounding is a decimal
  number (for example, multiplying a price by a premium rate, then
- rounding, should result in a decimal amount of money). </p> <p>On the
+ rounding, should result in a decimal amount of money).</p> <p>On the
  other hand, most implementations of <code>float</code> and <code>double</code>,
  including in C# and Java, store numbers in a binary (base-2)
  floating-point format and use binary floating-point arithmetic. Many
@@ -29,8 +29,8 @@
  format (regardless of its length). Applying binary arithmetic to
  numbers intended to be decimals can sometimes lead to unintuitive
  results, as is shown in the description for the FromDouble() method
- of this class.</p> <p><b>About ExtendedDecimal instances</b></p> <p>
- Each instance of this class consists of an integer mantissa and an
+ of this class.</p> <p><b>About ExtendedDecimal instances</b></p>
+ <p>Each instance of this class consists of an integer mantissa and an
  integer exponent, both arbitrary-precision. The value of the number
  equals mantissa * 10^exponent.</p> <p>The mantissa is the value of
  the digits that make up a number, ignoring the decimal point and
@@ -729,7 +729,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* true if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### hashCode
     public int hashCode()
@@ -1115,7 +1115,7 @@ Converts this value to a string. Returns a value compatible with this
 
 **Returns:**
 
-* true if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity; otherwise, false .
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -1123,7 +1123,7 @@ Converts this value to a string. Returns a value compatible with this
 
 **Returns:**
 
-* true if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity; otherwise, false .
 
 ### IsNaN
     public boolean IsNaN()
@@ -1131,7 +1131,7 @@ Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
-* true if this object is not a number (NaN); otherwise, false.
+* true if this object is not a number (NaN); otherwise, false .
 
 ### IsInfinity
     public boolean IsInfinity()
@@ -1149,8 +1149,9 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object is finite (not infinity or NaN); otherwise,
- false.
+* <code>true</code> if this object is finite (not infinity or NaN);
+ otherwise, <code>false</code>. true if this object is finite (not infinity
+ or NaN); otherwise, false.
 
 ### isNegative
     @Deprecated public final boolean isNegative()
@@ -1158,8 +1159,9 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object is negative, including negative zero; otherwise,
- false.
+* <code>true</code> if this object is negative, including negative zero;
+ otherwise, <code>false</code>. true if this object is negative, including
+ negative zero; otherwise, false.
 
 ### IsQuietNaN
     @Deprecated public boolean IsQuietNaN()
@@ -1192,7 +1194,8 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object's value equals 0; otherwise, false.
+* <code>true</code> if this object&#x27;s value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### Abs
     @Deprecated public ExtendedDecimal Abs()
@@ -1684,7 +1687,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 **Throws:**
 
@@ -1796,7 +1799,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 **Throws:**
 
@@ -1819,7 +1822,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 **Throws:**
 
@@ -1883,7 +1886,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 **Throws:**
 
@@ -1901,7 +1904,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 **Throws:**
 
@@ -2427,7 +2430,7 @@ Gets a value indicating whether this object is positive or negative
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the square root function's results are generally not exact
- for many inputs.</i>
+ for many inputs.</i>.
 
 **Returns:**
 
@@ -2448,7 +2451,7 @@ Gets a value indicating whether this object is positive or negative
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
  null, as the exponential function's results are generally not
- exact.</i>
+ exact.</i>.
 
 **Returns:**
 
@@ -2468,7 +2471,7 @@ Gets a value indicating whether this object is positive or negative
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
+ null, as the ln function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2491,7 +2494,7 @@ Gets a value indicating whether this object is positive or negative
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
+ null, as the ln function's results are generally not exact.</i>.
 
 **Returns:**
 
@@ -2567,13 +2570,14 @@ Gets a value indicating whether this object is positive or negative
  range of the result. If HasFlags of the context is true, will also
  store the flags resulting from the operation (the flags are in
  addition to the pre-existing flags). <i>This parameter cannot be
- null, as &#x3c0; can never be represented exactly.</i>
+ null, as &#x3c0; can never be represented exactly.</i>.
 
 **Returns:**
 
-* π rounded to the given precision. Signals FlagInvalid and returns
- not-a-number (NaN) if the parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+* The constant π rounded to the given precision. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
 
 ### MovePointLeft
     @Deprecated public ExtendedDecimal MovePointLeft(int places)

@@ -8,18 +8,18 @@
  library (in .NET), or <code>com.upokecenter.numbers.ERational</code> in the
  <code>com.github.peteroupc/numbers</code>
  artifact (in Java). This new class can be used in the
- <code>CBORObject.FromObject(Object)</code> method (by including the new
+ <code>CBORObject.FromObject(object)</code> method (by including the new
  library in your code, among other things), but this version of the
  CBOR library doesn't include any methods that explicitly take an
- <code>ERational</code> as a parameter or return
- value.</b></p>Arbitrary-precision rational number. This class cannot
- be inherited; this is a change in version 2.0 from previous versions,
- where the class was inadvertently left inheritable. <p><b>Thread
- safety:</b>Instances of this class are immutable, so they are
- inherently safe for use by multiple threads. Multiple instances of
- this object with the same properties are interchangeable, so they
- should not be compared using the "==" operator (which only checks if
- each side of the operator is the same instance).</p>
+ <code>ERational</code> as a parameter or return value.</b></p>
+ Arbitrary-precision rational number. This class cannot be inherited;
+ this is a change in version 2.0 from previous versions, where the
+ class was inadvertently left inheritable. <p><b>Thread safety:</b>
+ Instances of this class are immutable, so they are inherently safe
+ for use by multiple threads. Multiple instances of this object with
+ the same properties are interchangeable, so they should not be
+ compared using the "==" operator (which only checks if each side of
+ the operator is the same instance).</p>
 
 ## Fields
 
@@ -273,8 +273,9 @@ Gets this object's denominator.
 
 **Returns:**
 
-* true if this object is finite (not infinity or NaN); otherwise,
- false.
+* <code>true</code> if this object is finite (not infinity or NaN);
+ otherwise, <code>false</code>. true if this object is finite (not infinity
+ or NaN); otherwise, false.
 
 ### isNegative
     public final boolean isNegative()
@@ -283,7 +284,9 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* true if this object's value is negative; otherwise, false.
+* <code>true</code> if this object's value is negative (including negative
+ zero); otherwise, <code>false</code>. true if this object's value is
+ negative; otherwise, false.
 
 ### isZero
     @Deprecated public final boolean isZero()
@@ -291,7 +294,8 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* true if this object's value equals 0; otherwise, false.
+* <code>true</code> if this object's value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### getNumerator
     public final BigInteger getNumerator()
@@ -601,7 +605,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* true if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### equals
     @Deprecated public boolean equals(ExtendedRational other)
@@ -614,7 +618,7 @@ Determines whether this object and another object are equal.
 **Returns:**
 
 * true if this object's properties are equal to the properties of
- another rational number object; otherwise, false.
+ another rational number object; otherwise, false .
 
 **Throws:**
 
@@ -638,7 +642,7 @@ Returns the hash code for this instance.
 
 **Returns:**
 
-* true if this object's value is infinity; otherwise, false.
+* true if this object's value is infinity; otherwise, false .
 
 ### IsNaN
     public boolean IsNaN()
@@ -646,7 +650,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is a not-a-number value; otherwise, false.
+* true if this object is a not-a-number value; otherwise, false .
 
 ### IsNegativeInfinity
     @Deprecated public boolean IsNegativeInfinity()
@@ -654,7 +658,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity; otherwise, false .
 
 ### IsPositiveInfinity
     @Deprecated public boolean IsPositiveInfinity()
@@ -662,7 +666,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity; otherwise, false .
 
 ### IsQuietNaN
     @Deprecated public boolean IsQuietNaN()
@@ -717,7 +721,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 **Throws:**
 
