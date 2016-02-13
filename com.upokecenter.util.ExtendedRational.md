@@ -63,12 +63,14 @@ Use ERational from PeterO.Numbers/com.upokecenter.numbers.
  Creates a rational number with the given numerator and denominator.
 * `boolean equals(ExtendedRational other)`<br>
  Not documented yet.
+* `boolean equals(Object obj)`<br>
 * `BigInteger getDenominator()`<br>
  Gets this object's denominator.
 * `BigInteger getNumerator()`<br>
  Gets this object's numerator.
 * `BigInteger getUnsignedNumerator()`<br>
  Gets this object's numerator with the sign removed.
+* `int hashCode()`<br>
 * `boolean isFinite()`<br>
  Deprecated.
 Use ERational from PeterO.Numbers/com.upokecenter.numbers.
@@ -251,3 +253,21 @@ Not documented yet.
 **Returns:**
 
 * A Boolean object.
+
+### equals
+    public boolean equals(Object obj)
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> -
+
+### hashCode
+    public int hashCode()
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>

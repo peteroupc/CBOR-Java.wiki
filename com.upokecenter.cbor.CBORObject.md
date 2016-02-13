@@ -116,21 +116,38 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Finds the sum of two CBOR numbers.
 * `static void AddTagHandler(BigInteger bigintTag,
              ICBORTag handler)`<br>
+ Deprecated.
+Use the EInteger version of this method.
+ Use the EInteger version of this method.
+* `static void AddTagHandler(EInteger bigintTag,
+             ICBORTag handler)`<br>
  Registers an object that validates CBOR objects with new tags.
 * `BigInteger AsBigInteger()`<br>
- Converts this object to an arbitrary-precision integer.
+ Deprecated.
+Use the AsEInteger method instead.
+ Use the AsEInteger method instead.
 * `boolean AsBoolean()`<br>
  Returns false if this object is False, Null, or Undefined; otherwise, true.
 * `byte AsByte()`<br>
  Converts this object to a byte (0 to 255).
 * `double AsDouble()`<br>
  Converts this object to a 64-bit floating point number.
+* `EDecimal AsEDecimal()`<br>
+* `EFloat AsEFloat()`<br>
+* `EInteger AsEInteger()`<br>
+* `ERational AsERational()`<br>
 * `ExtendedDecimal AsExtendedDecimal()`<br>
- Converts this object to a decimal number.
+ Deprecated.
+Use AsEDecimal instead.
+ Use AsEDecimal instead.
 * `ExtendedFloat AsExtendedFloat()`<br>
- Converts this object to an arbitrary-precision binary floating point number.
+ Deprecated.
+Use AsEFloat instead.
+ Use AsEFloat instead.
 * `ExtendedRational AsExtendedRational()`<br>
- Converts this object to a rational number.
+ Deprecated.
+Use AsERational instead.
+ Use AsERational instead.
 * `short AsInt16()`<br>
  Converts this object to a 16-bit signed integer.
 * `int AsInt32()`<br>
@@ -192,15 +209,22 @@ Represents an object in Concise Binary Object Representation (CBOR) and
  Generates a CBOR object from a text string in JavaScript Object Notation
  (JSON) format.
 * `static CBORObject FromObject(BigInteger bigintValue)`<br>
- Generates a CBOR object from an arbitrary-precision integer.
+ Deprecated.
+Use the EInteger version of this method.
+ Use the EInteger version of this method.
 * `static CBORObject FromObject(CBORObject value)`<br>
  Generates a CBOR object from a CBOR object.
+* `static CBORObject FromObject(EInteger bigintValue)`<br>
+ Not documented yet.
 * `static CBORObject FromObject(long value)`<br>
  Generates a CBOR object from a 64-bit signed integer.
 * `static CBORObject FromObjectAndTag(Object valueOb,
                 BigInteger bigintTag)`<br>
- Generates a CBOR object from an arbitrary object and gives the resulting
- object a tag.
+ Deprecated.
+Use the EInteger version instead.
+ Use the EInteger version instead.
+* `static CBORObject FromObjectAndTag(Object valueOb,
+                EInteger tagEInt)`<br>
 * `static CBORObject FromSimpleValue(int simpleValue)`<br>
  Creates a CBOR object from a simple value number.
 * `CBORObject get(CBORObject key)`<br>
@@ -212,14 +236,22 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `byte[] GetByteString()`<br>
  Gets the byte array used in this object, if this object is a byte string,
  without copying the data to a new one.
-* `BigInteger getInnermostTag()`<br>
+* `EInteger getEInnermostTag()`<br>
  Gets the last defined tag for this CBOR data item, or -1 if the item is
  untagged.
+* `EInteger getEOutermostTag()`<br>
+ Gets the outermost tag for this CBOR data item, or -1 if the item is
+ untagged.
+* `BigInteger getInnermostTag()`<br>
+ Deprecated.
+Use the EInteger version of this method.
+ Use the EInteger version of this method.
 * `Collection<CBORObject> getKeys()`<br>
  Gets a collection of the keys of this CBOR object in an undefined order.
 * `BigInteger getOutermostTag()`<br>
- Gets the outermost tag for this CBOR data item, or -1 if the item is
- untagged.
+ Deprecated.
+Use the EInteger version of this method.
+ Use the EInteger version of this method.
 * `int getSimpleValue()`<br>
  Gets the simple value ID of this object, or -1 if this object is not a
  simple value (including if the value is a floating-point number).
@@ -232,7 +264,10 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `int hashCode()`<br>
  Calculates the hash code of this object.
 * `boolean HasTag(BigInteger bigTagValue)`<br>
- Returns whether this object has a tag of the given number.
+ Deprecated.
+Use the EInteger version of this method.
+ Use the EInteger version of this method.
+* `boolean HasTag(EInteger bigTagValue)`<br>
 * `boolean HasTag(int tagValue)`<br>
  Returns whether this object has a tag of the given number.
 * `CBORObject Insert(int index,
@@ -326,6 +361,12 @@ Represents an object in Concise Binary Object Representation (CBOR) and
 * `CBORObject UntagOne()`<br>
  Gets an object with the same value as this one but without this object's
  outermost tag, if any.
+* `static void Write(EDecimal bignum,
+     OutputStream stream) double double`<br>
+ Writes a decimal floating-point number in CBOR format to a data stream, as
+ follows:  If the value is null, writes the byte 0xF6.
+ If the value is negative zero, infinity, or NaN, converts the
+ number to a double and writes that double.
 * `static void Write(ExtendedFloat bignum,
      OutputStream stream) double double`<br>
  Writes a binary floating-point number in CBOR format to a data stream as
@@ -397,7 +438,13 @@ Gets the number of keys in this map, or the number of items in this array,
  array, or 0 if this item is neither an array nor a map.
 
 ### getInnermostTag
-    public final BigInteger getInnermostTag()
+    @Deprecated public final BigInteger getInnermostTag()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the EInteger version of this method.</span>
+### getOutermostTag
+    @Deprecated public final BigInteger getOutermostTag()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the EInteger version of this method.</span>
+### getEInnermostTag
+    public final EInteger getEInnermostTag()
 Gets the last defined tag for this CBOR data item, or -1 if the item is
  untagged.
 
@@ -412,9 +459,7 @@ Gets a value indicating whether this value is a CBOR false value.
 
 **Returns:**
 
-* <code>true</code> if this value is a CBOR false value; otherwise,
- <code>false</code>. true if this value is a CBOR false value; otherwise,
- false.
+* true if this value is a CBOR false value; otherwise, false.
 
 ### isFinite
     public final boolean isFinite()
@@ -422,9 +467,8 @@ Gets a value indicating whether this CBOR object represents a finite number.
 
 **Returns:**
 
-* <code>true</code> if this CBOR object represents a finite number;
- otherwise, <code>false</code>. true if this CBOR object represents a finite
- number; otherwise, false.
+* true if this CBOR object represents a finite number; otherwise,
+ false.
 
 ### isIntegral
     public final boolean isIntegral()
@@ -434,11 +478,8 @@ Gets a value indicating whether this object represents an integral number,
 
 **Returns:**
 
-* <code>true</code> if this object represents an integral number, that is, a
- number without a fractional part; otherwise, <code>false</code>.. Infinity
- and not-a-number are not considered integral. true if this object
- represents an integral number, that is, a number without a fractional
- part; otherwise, false.
+* true if this object represents an integral number, that is, a number
+ without a fractional part; otherwise, false.
 
 ### isNull
     public final boolean isNull()
@@ -446,9 +487,7 @@ Gets a value indicating whether this value is a CBOR null value.
 
 **Returns:**
 
-* <code>true</code> if this value is a CBOR null value; otherwise,
- <code>false</code>. true if this value is a CBOR null value; otherwise,
- false.
+* true if this value is a CBOR null value; otherwise, false.
 
 ### isTagged
     public final boolean isTagged()
@@ -456,9 +495,7 @@ Gets a value indicating whether this data item has at least one tag.
 
 **Returns:**
 
-* <code>true</code> if this data item has at least one tag; otherwise,
- <code>false</code>. true if this data item has at least one tag; otherwise,
- false.
+* true if this data item has at least one tag; otherwise, false.
 
 ### isTrue
     public final boolean isTrue()
@@ -466,9 +503,7 @@ Gets a value indicating whether this value is a CBOR true value.
 
 **Returns:**
 
-* <code>true</code> if this value is a CBOR true value; otherwise,
- <code>false</code>. true if this value is a CBOR true value; otherwise,
- false.
+* true if this value is a CBOR true value; otherwise, false.
 
 ### isUndefined
     public final boolean isUndefined()
@@ -476,9 +511,7 @@ Gets a value indicating whether this value is a CBOR undefined value.
 
 **Returns:**
 
-* <code>true</code> if this value is a CBOR undefined value; otherwise,
- <code>false</code>. true if this value is a CBOR undefined value;
- otherwise, false.
+* true if this value is a CBOR undefined value; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -486,8 +519,7 @@ Gets a value indicating whether this object&#x27;s value equals 0.
 
 **Returns:**
 
-* <code>true</code> if this object&#x27;s value equals 0; otherwise,
- <code>false</code>. true if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### getKeys
     public final Collection<CBORObject> getKeys()
@@ -507,12 +539,10 @@ Gets a value indicating whether this object is a negative number.
 
 **Returns:**
 
-* <code>true</code> if this object is a negative number; otherwise,
- <code>false</code>. true if this object is a negative number; otherwise,
- false.
+* true if this object is a negative number; otherwise, false.
 
-### getOutermostTag
-    public final BigInteger getOutermostTag()
+### getEOutermostTag
+    public final EInteger getEOutermostTag()
 Gets the outermost tag for this CBOR data item, or -1 if the item is
  untagged.
 
@@ -669,7 +699,25 @@ Finds the sum of two CBOR numbers.
  opposed to Not-a-Number, NaN).
 
 ### AddTagHandler
-    public static void AddTagHandler(BigInteger bigintTag, ICBORTag handler)
+    @Deprecated public static void AddTagHandler(BigInteger bigintTag, ICBORTag handler)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the EInteger version of this method.</span>
+
+**Parameters:**
+
+* <code>bigintTag</code> - An arbitrary-precision integer.
+
+* <code>handler</code> - An ICBORTag object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> or
+ <code>handler</code> is null.
+
+* <code>NullPointerException</code> - The parameter <code>bigintTag</code> is less
+ than 0 or greater than (2^64-1).
+
+### AddTagHandler
+    public static void AddTagHandler(EInteger bigintTag, ICBORTag handler)
 Registers an object that validates CBOR objects with new tags.
 
 **Parameters:**
@@ -815,8 +863,8 @@ Generates a CBOR object from a CBOR object.
 * Same as.
 
 ### FromObject
-    public static CBORObject FromObject(BigInteger bigintValue)
-Generates a CBOR object from an arbitrary-precision integer.
+    @Deprecated public static CBORObject FromObject(BigInteger bigintValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the EInteger version of this method.</span>
 
 **Parameters:**
 
@@ -826,10 +874,21 @@ Generates a CBOR object from an arbitrary-precision integer.
 
 * A CBOR number.
 
+### FromObject
+    public static CBORObject FromObject(EInteger bigintValue)
+Not documented yet.
+
+**Parameters:**
+
+* <code>bigintValue</code> - Not documented yet.
+
+**Returns:**
+
+* A CBORObject object.
+
 ### FromObjectAndTag
-    public static CBORObject FromObjectAndTag(Object valueOb, BigInteger bigintTag)
-Generates a CBOR object from an arbitrary object and gives the resulting
- object a tag.
+    @Deprecated public static CBORObject FromObjectAndTag(Object valueOb, BigInteger bigintTag)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the EInteger version instead.</span>
 
 **Parameters:**
 
@@ -857,6 +916,8 @@ Generates a CBOR object from an arbitrary object and gives the resulting
 * <code>NullPointerException</code> - The parameter <code>bigintTag</code> is
  null.
 
+### FromObjectAndTag
+    public static CBORObject FromObjectAndTag(Object valueOb, EInteger tagEInt)
 ### FromSimpleValue
     public static CBORObject FromSimpleValue(int simpleValue)
 Creates a CBOR object from a simple value number.
@@ -1111,6 +1172,30 @@ Writes a binary floating-point number in CBOR format to a data stream as
 * <code>IOException</code> - An I/O error occurred.
 
 ### Write
+    public static void Write(EDecimal bignum, OutputStream stream) throws IOException
+Writes a decimal floating-point number in CBOR format to a data stream, as
+ follows: <ul> <li>If the value is null, writes the byte 0xF6.</li>
+ <li>If the value is negative zero, infinity, or NaN, converts the
+ number to a <code>double</code> and writes that <code>double</code>. If negative
+ zero should not be written this way, use the Plus method to convert
+ the value beforehand.</li> <li>If the value has an exponent of zero,
+ writes the value as an unsigned integer or signed integer if the
+ number can fit either type or as a big integer otherwise.</li> <li>In
+ all other cases, writes the value as a decimal number.</li></ul>
+
+**Parameters:**
+
+* <code>bignum</code> - The arbitrary-precision decimal number to write. Can be null.
+
+* <code>stream</code> - InputStream to write to.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+* <code>IOException</code> - An I/O error occurred.
+
+### Write
     public static void Write(Object objValue, OutputStream output, CBOREncodeOptions options) throws IOException
 Writes an arbitrary object to a CBOR data stream. Currently, the following
  objects are supported: <ul> <li>Lists of CBORObject.</li> <li>Maps of
@@ -1231,9 +1316,8 @@ Converts an object to a CBOR object and adds it to the end of this array.
 * <code>IllegalArgumentException</code> - The type of <code>obj</code> is not supported.
 
 ### AsBigInteger
-    public BigInteger AsBigInteger()
-Converts this object to an arbitrary-precision integer. Fractional values
- are truncated to an integer.
+    @Deprecated public BigInteger AsBigInteger()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the AsEInteger method instead.</span>
 
 **Returns:**
 
@@ -1247,6 +1331,8 @@ Converts this object to an arbitrary-precision integer. Fractional values
 * <code>ArithmeticException</code> - This object's value is infinity or
  not-a-number (NaN).
 
+### AsEInteger
+    public EInteger AsEInteger()
 ### AsBoolean
     public boolean AsBoolean()
 Returns false if this object is False, Null, or Undefined; otherwise, true.
@@ -1287,8 +1373,8 @@ Converts this object to a 64-bit floating point number.
 * <code>IllegalStateException</code> - This object's type is not a number type.
 
 ### AsExtendedDecimal
-    public ExtendedDecimal AsExtendedDecimal()
-Converts this object to a decimal number.
+    @Deprecated public ExtendedDecimal AsExtendedDecimal()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use AsEDecimal instead.</span>
 
 **Returns:**
 
@@ -1301,9 +1387,11 @@ Converts this object to a decimal number.
 * <code>IllegalStateException</code> - This object's type is not a number type,
  including if this object is CBORObject.Null.
 
+### AsEDecimal
+    public EDecimal AsEDecimal()
 ### AsExtendedFloat
-    public ExtendedFloat AsExtendedFloat()
-Converts this object to an arbitrary-precision binary floating point number.
+    @Deprecated public ExtendedFloat AsExtendedFloat()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use AsEFloat instead.</span>
 
 **Returns:**
 
@@ -1319,9 +1407,11 @@ Converts this object to an arbitrary-precision binary floating point number.
 * <code>IllegalStateException</code> - This object's type is not a number type,
  including if this object is CBORObject.Null.
 
+### AsEFloat
+    public EFloat AsEFloat()
 ### AsExtendedRational
-    public ExtendedRational AsExtendedRational()
-Converts this object to a rational number.
+    @Deprecated public ExtendedRational AsExtendedRational()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use AsERational instead.</span>
 
 **Returns:**
 
@@ -1332,6 +1422,8 @@ Converts this object to a rational number.
 * <code>IllegalStateException</code> - This object's type is not a number type,
  including if this object is CBORObject.Null.
 
+### AsERational
+    public ERational AsERational()
 ### AsInt16
     public short AsInt16()
 Converts this object to a 16-bit signed integer. Floating point values are
@@ -1672,8 +1764,8 @@ Returns whether this object has a tag of the given number.
 * <code>NullPointerException</code> - The parameter "obj" is null.
 
 ### HasTag
-    public boolean HasTag(BigInteger bigTagValue)
-Returns whether this object has a tag of the given number.
+    @Deprecated public boolean HasTag(BigInteger bigTagValue)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use the EInteger version of this method.</span>
 
 **Parameters:**
 
@@ -1689,6 +1781,8 @@ Returns whether this object has a tag of the given number.
 
 * <code>IllegalArgumentException</code> - BigTagValue is less than 0.
 
+### HasTag
+    public boolean HasTag(EInteger bigTagValue)
 ### Insert
     public CBORObject Insert(int index, Object valueOb)
 Inserts an object at the specified position in this CBOR array.

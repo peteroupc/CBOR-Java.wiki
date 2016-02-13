@@ -126,7 +126,6 @@ Use EDecimal from PeterO.Numbers/com.upokecenter.numbers.
 ## Methods
 
 * `int compareTo(ExtendedDecimal other)`<br>
- Not documented yet.
 * `static ExtendedDecimal Create(BigInteger mantissa,
       BigInteger exponent)`<br>
  Creates a number with the value exponent*10^mantissa.
@@ -394,7 +393,6 @@ Gets a value indicating whether this object is positive or negative
 
 ### compareTo
     public int compareTo(ExtendedDecimal other)
-Not documented yet.
 
 **Specified by:**
 
@@ -402,11 +400,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
-
-**Returns:**
-
-* A 32-bit signed integer.
+* <code>other</code> -
 
 ### signum
     @Deprecated public final int signum()
